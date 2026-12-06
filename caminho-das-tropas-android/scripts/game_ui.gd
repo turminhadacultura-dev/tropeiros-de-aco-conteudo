@@ -38,6 +38,7 @@ var prompt: Label
 var toast: Label
 var viewer: Control
 var viewer_tex: TextureRect
+var viewer_cap: Label
 var viewer_title: Label
 var viewer_text: Label
 var viewer_num: Label
@@ -438,6 +439,10 @@ func _build_viewer() -> void:
 	viewer_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	viewer_tex.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(viewer_tex)
+	# Legenda da pintura: o título da obra e o texto que acompanha a ilustração.
+	viewer_cap = _label("", 19, Color(0.82, 0.74, 0.6))
+	viewer_cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(viewer_cap)
 	viewer_title = _label("", 40, ACCENT)
 	box.add_child(viewer_title)
 	viewer_text = _label("", 22, INK)
@@ -457,6 +462,8 @@ func open_viewer(index: int, total: int, data: Dictionary, tex: Texture2D, page:
 	viewer_num.text = "Página %d de %d" % [index + 1, total]
 	viewer_tex.texture = tex
 	viewer_tex.visible = tex != null
+	viewer_cap.text = str(data.get("legenda", ""))
+	viewer_cap.visible = viewer_cap.text != ""
 	viewer_title.text = str(data.get("titulo", ""))
 	viewer_text.text = str(data.get("texto", ""))
 	viewer.visible = true
@@ -523,6 +530,7 @@ func fill_journal(obras: Array, textures: Array, collected: Array[bool], badges:
 			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 			b.text = str((obras[i] as Dictionary).get("titulo", ""))
+			b.tooltip_text = str((obras[i] as Dictionary).get("legenda", ""))
 			b.add_theme_font_size_override("font_size", 16)
 			var idx := i
 			b.pressed.connect(func() -> void: journal_pick.emit(idx))

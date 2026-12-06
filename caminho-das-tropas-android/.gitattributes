@@ -1,0 +1,15 @@
+# Normaliza as quebras de linha (o projeto é aberto em dois PCs Windows)
+* text=auto
+
+# Scripts do Windows precisam de CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários: não mexer
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.blend binary
+*.ttf binary
+*.otf binary

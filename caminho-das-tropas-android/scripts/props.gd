@@ -157,7 +157,7 @@ static func make(id: String) -> Node3D:
 static func sela() -> Node3D:
 	var b := MeshBuf.new()
 	var wood := Color(0.42, 0.3, 0.19)
-	# Cavalete de madeira
+	# Base de madeira da sela
 	box(b, Vector3(0, 0.55, 0), Vector3(0.07, 0.06, 0.55), wood)
 	for sx in [-1.0, 1.0]:
 		for sz in [-1.0, 1.0]:

@@ -40,7 +40,7 @@ var collected: Array[bool] = []
 var historia: Dictionary = {}
 var camps: Array = []
 ## Etapa de cada acampamento: 0 = não visitado, 1 = desafio em andamento,
-## 2 = desafio completo (obra pode ser descoberta), 3 = obra descoberta.
+## 2 = desafio completo, 3 = página do diário achada (a pintura é a ilustração dela).
 var stage: Array[int] = []
 var challenges: Array[Challenge] = []
 
@@ -154,7 +154,7 @@ var _gate_cum: Array[float] = []
 var _stream_cum := -1.0
 ## Qual painel de papel está aberto: "carta", "camp" (chegada) ou "page" (diário).
 var _story_kind := ""
-## Página do diário que aparece quando o visualizador da obra fecha.
+## Página do diário que aparece quando o visualizador da página fecha.
 var _pending_page := -1
 const RUMORES := [
 	"Faz uma semana que ninguém vê o velho Joaquim.",
@@ -812,7 +812,7 @@ func _build_sites() -> void:
 		var c := world.site_points[i]
 		s.global_position = c
 		s.basis = Basis.looking_at(world.site_facing[i], Vector3.UP)
-		s.setup(i, obras[i] as Dictionary, textures[i], shared)
+		s.setup(i, obras[i] as Dictionary, shared)
 		sites.append(s)
 
 
@@ -1019,7 +1019,7 @@ func _escort_rancho() -> Rancho:
 	return ranchos[ranchos.size() - 1] if ranchos.size() > 0 else null
 
 
-## Todas as pinturas achadas: o Joaquim está amarrado atrás da barraca da última toca.
+## Todas as páginas achadas: o Joaquim está amarrado atrás da barraca da última toca.
 func _start_resgate() -> void:
 	var rs := historia.get("resgate", {}) as Dictionary
 	ui.show_story("O fim da busca", str(rs.get("titulo", "Joaquim")), str(rs.get("texto", "")),
@@ -1997,7 +1997,7 @@ func _show_letter() -> void:
 	_say(text)
 
 
-## Página do diário achada com a obra do pouso i: conta a história e
+## Página do diário achada no pouso i: conta a história e
 ## traz a pista do pouso seguinte.
 func _show_page(i: int) -> void:
 	var d := _camp(i).get("diario", {}) as Dictionary
@@ -2072,7 +2072,6 @@ func _complete(i: int) -> void:
 	# diário que o Joaquim escondeu na toca, com a pista da toca seguinte.
 	stage[i] = 3
 	collected[i] = true
-	sites[i].reveal(false)
 	if i < sites.size() - 1 and c.has("diario"):
 		_pending_page = i
 	_save_progress()
@@ -2263,7 +2262,7 @@ func _prompt_text() -> String:
 			return "[E]  Dormir no pouso até o dia raiar"
 		"fire":
 			return "[E]  Descansar junto ao fogo até anoitecer" if _rest_need == "night" else "[E]  Descansar junto ao fogo até o Sol voltar"
-		"painting":
+		"sort":
 			var i := _focus.index
 			match stage[i]:
 				1:
@@ -2385,7 +2384,7 @@ func _input(event: InputEvent) -> void:
 			elif event.is_action_pressed("pause"):
 				_set_state(State.PAUSED)
 			elif event.is_action_pressed("journal"):
-				ui.fill_journal(_journal_cards(), [], collected, _badges(), _journal_clue(), _caderno_text())
+				ui.fill_journal(_journal_cards(), textures, collected, _badges(), _journal_clue(), _caderno_text())
 				_set_state(State.JOURNAL)
 			elif event.is_action_pressed("interact"):
 				_interact()
@@ -2448,7 +2447,7 @@ Para descer, aperte [E].", 6.0)
 		"dormir":
 			await _dormir(_dormir_em)
 			return
-		"painting":
+		"sort":
 			pass
 		_:
 			return
@@ -2473,7 +2472,13 @@ func _open_viewer(i: int, return_to: State) -> void:
 		page = (r.get("educational_page", r.get("story_unlock", {}))) as Dictionary
 	var d := _camp(i).get("diario", {}) as Dictionary
 	var texto := str(d.get("texto", str(_camp(i).get("completion_text", "")))).replace("{pista}", _clue_long(i + 1) if i + 1 < sites.size() else "")
-	ui.open_viewer(i, obras.size(), {"titulo": str(d.get("titulo", _camp(i).get("title", ""))), "texto": texto.strip_edges()}, null, page)
+	# A pintura da viagem é a ilustração da página; a legenda é o texto dela.
+	var legenda := ""
+	if i < obras.size():
+		var o := obras[i] as Dictionary
+		legenda = "%s\n%s" % [str(o.get("titulo", "")), str(o.get("texto", ""))]
+	var tex: Texture2D = textures[i] if i < textures.size() else null
+	ui.open_viewer(i, obras.size(), {"titulo": str(d.get("titulo", _camp(i).get("title", ""))), "texto": texto.strip_edges(), "legenda": legenda}, tex, page)
 	_set_state(State.VIEWER)
 
 
@@ -2498,7 +2503,7 @@ func _journal_clue() -> String:
 	return "Encontre o próximo esconderijo para achar mais uma página."
 
 
-## Depois da última pintura (e da página dela), o final da jornada.
+## Depois da última página, o final da jornada.
 func _check_ending() -> void:
 	if collected.count(false) == 0 and not bool(_get_flag("ending_seen")):
 		if not bool(_get_flag("escolta")):
@@ -2526,11 +2531,16 @@ func _show_final() -> void:
 	_set_state(State.PLAYING)
 
 
-## Cartões do diário: uma página por toca (sem as obras).
+## Cartões do diário: uma página por toca. Cada página leva a ilustração da
+## pintura da viagem (a obra que o Joaquim deixou) e a legenda dela.
 func _journal_cards() -> Array:
 	var out: Array = []
 	for k in sites.size():
-		out.append({"titulo": "Página %d\n%s" % [k + 1, str(_camp(k).get("title", ""))]})
+		var legenda := ""
+		if k < obras.size():
+			var o := obras[k] as Dictionary
+			legenda = "%s\n%s" % [str(o.get("titulo", "")), str(o.get("texto", ""))]
+		out.append({"titulo": "Página %d\n%s" % [k + 1, str(_camp(k).get("title", ""))], "legenda": legenda})
 	return out
 
 
@@ -2578,7 +2588,7 @@ func _process(delta: float) -> void:
 				_arrive(i)
 				return
 
-	# O que está em foco para o [E]: alvo de desafio, obra ou fogueira.
+	# O que está em foco para o [E]: alvo de desafio, memórias da viagem ou fogueira.
 	_focus = null
 	_focus_kind = ""
 	_focus_target = {}
@@ -2599,11 +2609,11 @@ func _process(delta: float) -> void:
 			for s in sites:
 				if stage[s.index] != 1 or challenges[s.index].type != "sort_images":
 					continue
-				var d := cam.distance_to(s.painting_global)
-				if d < closest and (s.painting_global - cam).normalized().dot(fwd) > 0.5:
+				var d := cam.distance_to(s.foco_global)
+				if d < closest and (s.foco_global - cam).normalized().dot(fwd) > 0.5:
 					closest = d
 					_focus = s
-					_focus_kind = "painting"
+					_focus_kind = "sort"
 		if _focus_kind == "":
 			for i in sites.size():
 				var need := challenges[i].pending_need()
@@ -2712,7 +2722,6 @@ func _load_progress() -> bool:
 			challenges[k].activate()
 		if stage[k] == 3:
 			collected[k] = true
-			sites[k].reveal(false)
 	_current = int(cfg.get_value("progresso", "atual", -1))
 	_voice = bool(cfg.get_value("progresso", "voz", true))
 	ui.voice_check.set_pressed_no_signal(_voice)
@@ -2791,7 +2800,7 @@ func _run_selftest() -> void:
 
 	# Chega ao primeiro acampamento: narração da história e começo do desafio.
 	var s := sites[0]
-	var stand := s.painting_global + (-s.global_transform.basis.z) * 2.2
+	var stand := s.foco_global + (-s.global_transform.basis.z) * 2.2
 	stand.y = world.height_at(stand.x, stand.z) + 0.1
 	player.global_position = stand
 	for f in 5:
@@ -2901,12 +2910,12 @@ func _run_selftest() -> void:
 	all_ok = _check(loaded and stage == st_before and challenges[0].found_keys() == keys_before, "progresso recarregado (etapas e objetos achados)") and all_ok
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(cfg_path))
 
-	# Todos os pousos alcançáveis: acima da água e com obra.
+	# Todos os pousos alcançáveis: acima da água e com página ilustrada.
 	var dry := true
 	for site in sites:
-		if site.global_position.y < world.water_level + 0.5 or site.texture == null:
+		if site.global_position.y < world.water_level + 0.5:
 			dry = false
-	all_ok = _check(dry, "%d pousos em terra firme, com obra" % sites.size()) and all_ok
+	all_ok = _check(dry and textures.size() >= sites.size(), "%d pousos em terra firme, cada um com página ilustrada" % sites.size()) and all_ok
 	# Mundo linear: vale de ponta a ponta, vau no riacho, pousos escondidos e em ordem.
 	var t0p := world.trail[0]
 	var t1p := world.trail[world.trail.size() - 1]
@@ -3397,7 +3406,7 @@ func _test_final() -> bool:
 	_put_player(sites[sites.size() - 1].global_transform * Vector3(2.0, 0, 4.0))
 	await _frames(3)
 	_check_ending()
-	ok = _check(state == State.NARRATION and _story_kind == "resgate", "todas as pinturas: o Joaquim é achado amarrado (cena do resgate)") and ok
+	ok = _check(state == State.NARRATION and _story_kind == "resgate", "todas as páginas: o Joaquim é achado amarrado (cena do resgate)") and ok
 	_close_story()
 	await _frames(5)
 	var last := sites[sites.size() - 1].global_position
@@ -4011,13 +4020,12 @@ func _run_shot() -> void:
 	if _args.has("site"):
 		var s := sites[int(_args["site"])]
 		if _args.has("reveal"):
-			s.reveal(false)
 			collected[s.index] = true
 		var fwd := -s.global_transform.basis.z
-		var cam_pos := s.painting_global + fwd * 3.0 + s.global_transform.basis.x * -1.0
+		var cam_pos := s.foco_global + fwd * 3.0 + s.global_transform.basis.x * -1.0
 		cam_pos.y = world.height_at(cam_pos.x, cam_pos.z)
 		player.global_position = cam_pos
-		var look := s.painting_global - (cam_pos + Vector3(0, Player.EYE, 0))
+		var look := s.foco_global - (cam_pos + Vector3(0, Player.EYE, 0))
 		player.rotation.y = atan2(-look.x, -look.z)
 		player.head.rotation.x = atan2(look.y, Vector2(look.x, look.z).length())
 	if _args.has("tropa"):
@@ -4198,7 +4206,7 @@ func _run_shot() -> void:
 		stage[ri] = 2
 		var r := _camp(ri).get("reward", {}) as Dictionary
 		var b := _badge(ri)
-		ui.show_reward(str(b.get("icon", "")), str(b.get("title", "")), str(_camp(ri).get("completion_text", "")), r.get("educational_page", r.get("story_unlock", {})) as Dictionary, "Agora descubra a obra no cavalete!")
+		ui.show_reward(str(b.get("icon", "")), str(b.get("title", "")), str(_camp(ri).get("completion_text", "")), r.get("educational_page", r.get("story_unlock", {})) as Dictionary, "A página do diário ficou guardada no diário [Tab].")
 		ui.reward.visible = true
 	if _args.has("sorter"):
 		_open_sorter()
@@ -4308,10 +4316,15 @@ func _run_shot() -> void:
 	if _args.has("view"):
 		var vi := int(_args["view"])
 		ui.open_viewer(vi, obras.size(), obras[vi] as Dictionary, textures[vi])
+	if _args.has("pagina"):
+		# A página do diário como o jogador a vê: a pintura é a ilustração dela.
+		var pi := clampi(int(_args["pagina"]), 0, sites.size() - 1)
+		collected[pi] = true
+		_open_viewer(pi, State.JOURNAL)
 	if _args.has("journal"):
 		for i in collected.size():
 			collected[i] = i % 3 != 2
-		ui.fill_journal(obras, textures, collected)
+		ui.fill_journal(_journal_cards(), textures, collected, _badges(), _journal_clue(), _caderno_text())
 		ui.journal.visible = true
 	if _args.has("title"):
 		ui.hud.visible = false

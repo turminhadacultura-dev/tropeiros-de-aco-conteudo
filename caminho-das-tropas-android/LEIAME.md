@@ -290,6 +290,8 @@ godot_console --headless --path . -- --selftest
 # Captura de tela de qualquer situação
 godot_console --path . -- --shot=C:/temp/foto.png --hour=18.5 --site=3 [--reveal] [--lantern]
 godot_console --path . -- --shot=C:/temp/aerea.png --pos=0,800 --height=120 --pitch=-30
+godot_console --path . -- --shot=C:/temp/pagina.png --pagina=2      # a página do diário (pintura + legenda + pista)
+godot_console --path . -- --shot=C:/temp/diario.png --journal      # o diário aberto, com as páginas ilustradas
 godot_console --path . -- --shot=C:/temp/trilha.png --trail=0.5      # fração da viagem
 godot_console --path . -- --shot=C:/temp/vau.png --stream            # travessia do riacho
 godot_console --path . -- --shot=C:/temp/tropa.png --hour=16.5 --tropa=0 --member=1 --dist=5

@@ -1,0 +1,17 @@
+# O jogo tem repositório próprio (caminho-das-tropas/.git) — este repositório
+# guarda o workspace: documentos, espelho Android e ferramentas.
+# A pasta do jogo NÃO é copiada aqui: ela é versionada no repositório dela.
+caminho-das-tropas/
+
+# Cópias de pasta antigas (as etapas estão nas tags do repositório do jogo)
+backups/
+
+# Worktree temporário do git
+_historico/
+
+# Cache e builds
+.godot/
+build/
+__pycache__/
+*.pyc
+*.tpz

@@ -1,36 +1,30 @@
 class_name CampSite
 extends Node3D
 ## Um esconderijo do bando do Corvo, no meio da mata: fogueira, barraca,
-## tocos para sentar e um cavalete com uma obra coberta por um pano.
+## tocos para sentar, rede e a bandeira do bando. Sem obra e sem cavalete:
+## no acampamento o jogador acha só as pistas (a página do diário).
 ## O eixo -Z local aponta para a trilha.
-
-signal revealed(site: CampSite)
 
 var index := 0
 var data: Dictionary = {}
-var texture: Texture2D
-var collected := false
-var painting_global := Vector3.ZERO
+## Onde o jogador fica de pé para juntar as memórias da viagem (o fogo).
+var foco_global := Vector3.ZERO
 
 var _fire_light: OmniLight3D
 var _light_base := 1.7
-var _cloth: MeshInstance3D
-var _painting_root: Node3D
 var _t := 0.0
 var _flicker := FastNoiseLite.new()
 
 
-func setup(i: int, d: Dictionary, tex: Texture2D, shared: Dictionary) -> void:
+func setup(i: int, d: Dictionary, shared: Dictionary) -> void:
 	index = i
 	data = d
-	texture = tex
 	_flicker.seed = i * 7 + 1
 	_flicker.frequency = 2.0
 	var wood: Material = shared["wood"]
 	var dark_wood: Material = shared["dark_wood"]
 	var stone: Material = shared["stone"]
 	var canvas: Material = shared["canvas"]
-	var cloth_mat: Material = shared["cloth"]
 
 	var body := StaticBody3D.new()
 	add_child(body)
@@ -111,9 +105,11 @@ func setup(i: int, d: Dictionary, tex: Texture2D, shared: Dictionary) -> void:
 		crate2.material = wood
 		_add_mesh(crate2, Transform3D(Basis(Vector3.UP, -0.3), Vector3(2.5, 0.7, 2.25)))
 
-	# Sem cavalete (pedido do usuário, 04/12/2026): o jogo é só achar as pistas. O ponto de
-	# "montar as memórias no último" é o fogo.
-	painting_global = global_transform * Vector3(0, 0.8, 0)
+	# Sem cavalete e sem obra (pedido do usuário, 04/12/2026): no acampamento o
+	# jogador acha só as pistas. As pinturas são a ilustração da página do
+	# diário, mostrada no diário [Tab]. O ponto de juntar as memórias no
+	# último acampamento é o fogo.
+	foco_global = global_transform * Vector3(0, 0.8, 0)
 
 	# --- Caldeirão pendurado numa trave, ao lado do fogo
 	var cal := Modelos.criar("cenario/trempe_caldeirao")
@@ -213,75 +209,6 @@ func _tent(buf: MeshBuf, width: float, height: float, depth: float) -> void:
 	b = buf.add(rf, nf, dark, Vector2(1, 0))
 	p = buf.add(peak_f + Vector3(0, 0, 0.3), nf, dark, Vector2(0.5, 1))
 	buf.tri(a, b, p)
-
-
-func _build_easel(wood: Material, cloth_mat: Material, body: StaticBody3D) -> void:
-	var img_size := Vector2(1.0, 1.0)
-	if texture:
-		var sz := texture.get_size()
-		var aspect := sz.x / maxf(sz.y, 1.0)
-		img_size = Vector2(1.3, 1.3 / aspect) if aspect >= 1.0 else Vector2(1.3 * aspect, 1.3)
-	var tilt := Basis(Vector3.RIGHT, deg_to_rad(-9.0))
-	var center_y := 0.75 + img_size.y * 0.5
-
-	# Pernas
-	var leg := MeshBuf.new()
-	var spread := img_size.x * 0.45
-	leg.box(Vector3(-spread, center_y * 0.55 + 0.25, 0.1), Vector3(0.035, center_y * 0.55 + 0.4, 0.035), Basis(Vector3.FORWARD, 0.12) * tilt)
-	leg.box(Vector3(spread, center_y * 0.55 + 0.25, 0.1), Vector3(0.035, center_y * 0.55 + 0.4, 0.035), Basis(Vector3.FORWARD, -0.12) * tilt)
-	leg.box(Vector3(0, center_y * 0.5, 0.55), Vector3(0.03, center_y * 0.55, 0.03), Basis(Vector3.RIGHT, 0.45))
-	# Apoio sob o quadro
-	leg.box(Vector3(0, 0.72, 0.02), Vector3(spread + 0.15, 0.03, 0.08), tilt)
-	# Moldura
-	var fw := 0.05
-	var hx := img_size.x * 0.5
-	var hy := img_size.y * 0.5
-	var fc := Vector3(0, center_y, 0)
-	leg.box(fc + tilt * Vector3(0, hy + fw * 0.5, 0), Vector3(hx + fw, fw * 0.5, 0.03), tilt)
-	leg.box(fc + tilt * Vector3(0, -hy - fw * 0.5, 0), Vector3(hx + fw, fw * 0.5, 0.03), tilt)
-	leg.box(fc + tilt * Vector3(-hx - fw * 0.5, 0, 0), Vector3(fw * 0.5, hy, 0.03), tilt)
-	leg.box(fc + tilt * Vector3(hx + fw * 0.5, 0, 0), Vector3(fw * 0.5, hy, 0.03), tilt)
-	var easel := MeshInstance3D.new()
-	easel.mesh = leg.to_mesh(wood)
-	_painting_root.add_child(easel)
-
-	# A obra (face voltada para -Z, a trilha).
-	var quad := QuadMesh.new()
-	quad.size = img_size
-	var mat := StandardMaterial3D.new()
-	mat.albedo_texture = texture
-	mat.emission_enabled = true
-	mat.emission_texture = texture
-	mat.emission = Color.WHITE
-	mat.emission_energy_multiplier = 0.18
-	mat.roughness = 1.0
-	mat.metallic_specular = 0.08
-	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	quad.material = mat
-	var pic := MeshInstance3D.new()
-	pic.mesh = quad
-	pic.transform = Transform3D(tilt * Basis(Vector3.UP, PI), fc + tilt * Vector3(0, 0, -0.035))
-	_painting_root.add_child(pic)
-
-	# Pano que cobre a obra até o jogador descobri-la.
-	var cloth := QuadMesh.new()
-	cloth.size = img_size + Vector2(0.25, 0.3)
-	cloth.subdivide_width = 6
-	cloth.subdivide_depth = 6
-	cloth.material = cloth_mat
-	_cloth = MeshInstance3D.new()
-	_cloth.mesh = cloth
-	_cloth.transform = Transform3D(tilt * Basis(Vector3.UP, PI), fc + tilt * Vector3(0, -0.1, -0.07))
-	_painting_root.add_child(_cloth)
-
-	painting_global = _painting_root.global_transform * fc
-
-	var cs := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = Vector3(img_size.x + 0.2, center_y + hy, 0.8)
-	cs.shape = bs
-	cs.transform = _painting_root.transform * Transform3D(Basis(), Vector3(0, (center_y + hy) * 0.5, 0.2))
-	body.add_child(cs)
 
 
 func _signpost(text: String, wood: Material, pos: Vector3) -> void:
@@ -422,22 +349,3 @@ func _set_range(n: Node, end: float) -> void:
 			g.visibility_range_end_margin = 6.0 if end > 0.0 else 0.0
 			g.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		_set_range(c, end)
-
-
-## Tira o pano da obra (com animação) e avisa o jogo.
-func reveal(animate: bool = true) -> void:
-	if collected:
-		return
-	collected = true
-	if not animate or _cloth == null:
-		if _cloth:
-			_cloth.visible = false
-		return
-	var tw := create_tween()
-	tw.set_parallel(true)
-	var start := _cloth.transform
-	var end_basis := (start.basis * Basis(Vector3.RIGHT, deg_to_rad(-80))).scaled(Vector3(1.0, 0.3, 1.0))
-	var end_xf := Transform3D(end_basis, start.origin + Vector3(0.2, -1.0, -0.35))
-	tw.tween_property(_cloth, "transform", end_xf, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.chain().tween_callback(func() -> void: _cloth.visible = false)
-	revealed.emit(self)

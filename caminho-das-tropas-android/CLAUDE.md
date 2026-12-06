@@ -12,7 +12,26 @@ O Godot vem do winget (`winget install GodotEngine.GodotEngine`). O console fica
 - Desempenho: `godot_console --path . -- --bench` → FPS médio e 1% pior percorrendo a trilha.
   Referência (notebook RTX 3050, 1600×900): 68.7 médio / 52 no 1% pior antes da etapa 6; 68.5 / 52.5 depois dela.
 - Capturas: ver `LEIAME.md` (`--shot=...`). Rode com Start-Process e tempo limite; o pipe direto pode travar.
-- Antes de cada etapa grande: copiar o projeto (sem `.godot`) para `..\backups\etapaN-...`.
+
+## Git (desde 06/12/2026)
+
+Esta pasta é um repositório git próprio (remoto: `github.com/turminhadacultura-dev/caminho-das-tropas.git`).
+
+- **Uma etapa = um commit + uma tag.** As cópias de pasta em `..\backups\` são arquivo morto:
+  o histórico agora são as tags `etapa0` … `etapa10b` (13 etapas reconstruídas a partir dos
+  backups) e `etapa10` (estado atual). Ver uma etapa antiga: `git checkout etapa7`.
+  Voltar ao estado atual: `git checkout main`. Ver o que mudou: `git diff etapa7 etapa8`.
+- **No fim de cada etapa:** atualizar este arquivo, commitar e taguear (`git tag -a etapaN`).
+- **O que está no git:** código, dados, modelos `.glb`, os desenhos do usuário (`art/desenhos`)
+  e as fontes do Blender (`art/blender`: receitas `.py` e os `.blend`).
+  **O que não está:** `.godot/`, `build/`, `art/blender/oficina/fotos/`, `*.blend1`.
+- `.gitattributes` normaliza as quebras de linha: o projeto é aberto em dois PCs (um commita,
+  o outro faz `git pull`).
+- A pasta `caminho-das-tropas/caminho-das-tropas/` é um clone aninhado acidental (só tem um
+  `.gitattributes`); está ignorada e pode ser apagada.
+- O espelho `..\caminho-das-tropas-android` **não é** um repositório: é gerado por
+  `mobile/sincronizar.py`. Não se edita lá.
+- O mapa do workspace inteiro (docs, backups, Android) está em `..\CLAUDE.md`.
 
 ## Direção do jogo (decidida com o usuário)
 
@@ -247,6 +266,29 @@ Ver `CONTINUAR-AQUI.md` (passos e decisões) e `art/modelos/LISTA.md` (peças, t
       só acha as pistas, que liberam a toca e as pistas da próxima (história do Joaquim sequestrado pelo bando);
       ao gerar o mundo, mais araucárias (sobretudo perto dos pousos) e mais árvores e arbustos, como nas referências
       `art/desenhos/vegetacao/` (o usuário vai mandar mais).
+
+## Etapa 11 (06/12/2026 — tirar as obras das tocas; a pintura vira a ilustração da página)
+O que o jogo já tinha (04/12): as tocas não tinham mais cavalete nem obra 3D, e o diário
+mostrava só cartões de texto. Sobravam código morto e uma mensagem errada.
+- [x] **As 10 pinturas voltaram como a ilustração da página do diário** (decisão do usuário):
+      o cartão do diário mostra a pintura, e ao abrir a página aparece a ilustração grande,
+      a legenda (título + texto da obra) e o texto da página com a pista da próxima toca.
+      `main.gd _journal_cards` (leva a legenda), `_open_viewer` (manda a textura), `game_ui.gd`
+      (`viewer_cap` novo, tooltip no cartão).
+- [x] **Código morto fora**: `camp_site.gd` perdeu `_build_easel` (o cavalete, a obra e o pano),
+      `reveal()`, o sinal `revealed`, `_cloth` e `_painting_root`; `painting_global` virou
+      `foco_global` (o ponto do fogo, onde o jogador junta as memórias no último acampamento).
+      O foco `[E]` "painting" virou "sort" (o desafio final é organizar as tocas, no fogo).
+- [x] **Mensagem errada corrigida**: o painel de recompensa dizia "Agora descubra a obra no
+      cavalete!" — não existe cavalete. Agora: "A página do diário ficou guardada no diário [Tab]."
+- [x] Os textos do jogo (`data/historia.json`) **não falavam de obra nenhuma** — nada a mudar lá.
+- [x] Capturas novas: `--journal` (o diário aberto, com as páginas ilustradas) e `--pagina=N`
+      (a página aberta). As duas conferidas.
+- [x] autoteste: as mesmas **7 falhas do baseline** (vigia 2, salteador 1, onça 3, desmaio 1),
+      nenhuma nova. Bench 62.0 médio / 47.8 no 1% pior (faixa normal do notebook).
+- **Os textos do diário e a página do HTML** (`..\Caminho das Tropas - Documento do Jogo.md`)
+      ainda podem falar de "achar a pintura na toca" — vale conferir e ajustar, para a história
+      do jogo e o texto do diário contarem a mesma coisa.
 
 ## Problema "a tela pisca e trava ao virar o mouse" (notebook, 04/12/2026)
 - Não reproduzido: bench normal 59/44 FPS; `--bench --giro` (gira a câmera como o mouse) 54/38, pior

@@ -323,7 +323,7 @@ func _find_water(c: Vector3, radius: float) -> Vector3:
 	return best
 
 
-## Lugar seco, plano, fora da mata e longe da fogueira, barraca e cavalete.
+## Lugar seco, plano, fora da mata e longe da fogueira e da barraca.
 func _spot(rmin: float, rmax: float, max_forest: float = 0.3) -> Vector3:
 	var c := site.global_position
 	for attempt in 60:

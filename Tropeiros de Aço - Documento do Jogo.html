@@ -1,0 +1,481 @@
+<title>Tropeiros de Aço</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* PLANO DE DESIGN — "caderno de tropeiro": papel frio de campo, tinta azul-petróleo,
+   o vermelho do poncho do Corvo e o latão da máquina do tempo. Display: Fraunces
+   (serifa dehadowed antiga); texto: Inter; dados: Space Mono (numeração de marco). */
+:root {
+  --bg: #eef1ed;
+  --surface: #e2e8e2;
+  --surface-2: #d8e0d9;
+  --ink: #16201f;
+  --muted: #5a6764;
+  --line: #c3cec4;
+  --accent: #96301f;
+  --accent-soft: #c9705a;
+  --brass: #7d5f16;
+  --brass-soft: #b8933c;
+  --verdant: #2f5145;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", monospace;
+  --pad-l: max(16px, env(safe-area-inset-left, 0px));
+  --pad-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171a;
+    --surface: #1a2124;
+    --surface-2: #222b2e;
+    --ink: #e7e6df;
+    --muted: #97a3a2;
+    --line: #303c40;
+    --accent: #d9614a;
+    --accent-soft: #8d3a2b;
+    --brass: #d9ab45;
+    --brass-soft: #7a6224;
+    --verdant: #7fb3a0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171a;
+  --surface: #1a2124;
+  --surface-2: #222b2e;
+  --ink: #e7e6df;
+  --muted: #97a3a2;
+  --line: #303c40;
+  --accent: #d9614a;
+  --accent-soft: #8d3a2b;
+  --brass: #d9ab45;
+  --brass-soft: #7a6224;
+  --verdant: #7fb3a0;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.62;
+  padding-left: var(--pad-l);
+  padding-right: var(--pad-r);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 10;
+}
+.wrap { max-width: 940px; margin: 0 auto; padding-bottom: 4rem; }
+
+/* ---------- tipografia ---------- */
+h1, h2, h3 { font-family: var(--font-display); font-optical-sizing: auto; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 9vw, 4.6rem); line-height: 0.96; font-weight: 800; margin: 0 0 .4em; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.7rem, 4.6vw, 2.4rem); line-height: 1.12; font-weight: 700; margin: 0 0 .2em; letter-spacing: -0.01em; }
+h3 { font-size: 1.16rem; font-weight: 700; margin: 0 0 .35em; }
+p { margin: 0 0 1em; max-width: 62ch; }
+.lead { font-size: clamp(1.05rem, 2.6vw, 1.24rem); color: var(--muted); max-width: 58ch; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 .9em;
+}
+em { font-style: italic; }
+strong { font-weight: 600; }
+
+/* ---------- herói ---------- */
+.hero { padding: 3.6rem 0 2.2rem; border-bottom: 1px solid var(--line); margin-bottom: 3rem; }
+.hero .brand {
+  display: flex; align-items: center; gap: .8rem; margin-bottom: 1.6rem;
+}
+.dial { width: 46px; height: 46px; flex: none; }
+.hero h1 .em { color: var(--accent); font-style: italic; }
+.meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2.4rem;
+}
+.meta div { background: var(--bg); padding: .85rem 1rem; }
+.meta dt { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 .3rem; }
+.meta dd { margin: 0; font-size: .95rem; font-weight: 500; }
+
+/* ---------- seções ---------- */
+section { margin-bottom: 3.6rem; }
+.section-head { margin-bottom: 1.8rem; }
+.section-head .rule { height: 3px; width: 52px; background: var(--accent); margin-bottom: 1rem; }
+
+/* ---------- cartões do que muda ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--brass);
+  padding: 1.15rem 1.2rem; border-radius: 3px; min-width: 0;
+}
+.card p { font-size: .93rem; color: var(--muted); margin: 0; max-width: none; }
+.card.accent { border-left-color: var(--accent); }
+.card .tag {
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--brass); display: block; margin-bottom: .45rem;
+}
+.card.accent .tag { color: var(--accent); }
+
+/* ---------- a trilha das dez fases ---------- */
+.spine { position: relative; padding-left: 2.6rem; }
+.spine::before {
+  content: ""; position: absolute; left: 15px; top: .6rem; bottom: 1.2rem;
+  width: 2px; background: linear-gradient(var(--line), var(--brass-soft));
+}
+.fase { position: relative; margin-bottom: 1.15rem; min-width: 0; }
+.fase::before {
+  content: attr(data-n); position: absolute; left: -2.6rem; top: .1rem;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--line);
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; color: var(--muted);
+}
+.fase.pronta::before { border-color: var(--verdant); background: var(--verdant); color: var(--bg); }
+.fase.pronta { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 1rem 1.15rem; }
+.fase.pronta::before { left: -2.6rem; }
+.fase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .9rem; margin-bottom: .35rem; }
+.fase-head h3 { margin: 0; }
+.epoch { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.fase dl { margin: .5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .25rem .8rem; font-size: .9rem; }
+.fase dt { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .28rem; }
+.fase dd { margin: 0; color: var(--muted); min-width: 0; }
+.fase dd strong { color: var(--ink); font-weight: 600; }
+.badge {
+  display: inline-block; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .1em;
+  text-transform: uppercase; padding: .12rem .5rem; border-radius: 2px;
+  border: 1px solid var(--line); color: var(--muted);
+}
+.badge.feito { border-color: var(--verdant); color: var(--verdant); }
+.badge.fenda { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- tabelas ---------- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .9rem; }
+th, td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); font-weight: 400; background: var(--bg);
+}
+tr:last-child td { border-bottom: none; }
+td .mono { font-family: var(--font-mono); font-size: .8rem; }
+.pill { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.pill.s { color: var(--verdant); }
+.pill.m { color: var(--brass); }
+.pill.g { color: var(--accent); }
+
+/* ---------- o plano ---------- */
+.plano { counter-reset: etapa; }
+.plano li { list-style: none; margin-bottom: .8rem; padding-left: 3.4rem; position: relative; }
+.plano { margin: 0; padding: 0; }
+.plano li::before {
+  counter-increment: etapa; content: counter(etapa);
+  position: absolute; left: 0; top: .05rem; width: 2.3rem; height: 1.5rem;
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 2px; color: var(--muted);
+}
+.plano h3 { display: inline; margin: 0; }
+.plano .size { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-left: .6rem; }
+.plano p { margin: .2rem 0 0; font-size: .93rem; color: var(--muted); }
+
+/* ---------- citação final ---------- */
+.final {
+  background: var(--surface-2); border-radius: 3px; padding: 1.8rem 1.6rem;
+  border-top: 3px solid var(--brass);
+}
+.final blockquote { margin: 0; font-family: var(--font-display); font-size: 1.06rem; font-style: italic; line-height: 1.55; }
+.final .who { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); display: block; margin-top: .8rem; }
+
+/* ---------- rodapé ---------- */
+footer { border-top: 1px solid var(--line); padding-top: 1.6rem; font-size: .88rem; color: var(--muted); }
+footer p { max-width: 68ch; }
+.note {
+  font-size: .86rem; color: var(--muted); border-left: 2px solid var(--line);
+  padding-left: 1rem; margin: 1.2rem 0 0;
+}
+@media (max-width: 560px) {
+  .hero { padding-top: 2.4rem; }
+  .fase dl { grid-template-columns: 1fr; gap: .1rem; }
+  .fase dt { padding-top: .5rem; }
+  .plano li { padding-left: 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dial { animation: tique 2.4s steps(12, end) infinite; transform-origin: 50% 50%; }
+  @keyframes tique { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } }
+}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand">
+    <svg class="dial" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+      <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".2"/>
+      <path d="M24 24 L24 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M24 24 L34 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+      <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+    </svg>
+    <span class="eyebrow" style="margin:0">Especificação do jogo · 6 de dezembro de 2026</span>
+  </div>
+  <h1>Tropeiros de <span class="em">Aço</span></h1>
+  <p class="lead">O Bando do Corvo sequestra o velho tropeiro Joaquim e usa a <strong>Máquina do Tempo de Dunkfield Jones</strong> para reescrever a linha do tempo. Chico Léguas segue os rastros do mestre, fase após fase, atravessando dez épocas até a luta final no Cânion Guartelá.</p>
+
+  <dl class="meta">
+    <div><dt>Gênero</dt><dd>Aventura, exploração e mistério</dd></div>
+    <div><dt>Público</dt><dd>Jovens e adolescentes (12+)</dd></div>
+    <div><dt>Motor</dt><dd>Godot 4.7 · GDScript</dd></div>
+    <div><dt>Plataformas</dt><dd>Windows e Android</dd></div>
+    <div><dt>Contexto</dt><dd>Os Campos Gerais, do pré-colonial ao século XX</dd></div>
+    <div><dt>Ilustrações</dt><dd>10 pinturas da viagem dos tropeiros</dd></div>
+  </dl>
+</header>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">O que muda</p>
+    <h2>Quatro peças novas</h2>
+  </div>
+  <div class="cards">
+    <div class="card accent">
+      <span class="tag">O pulso</span>
+      <h3>A viagem no tempo</h3>
+      <p>Ao fim de cada fase a máquina dispara: a tela vibra, o som distorce e o mundo se monta de novo noutra época. É o coração do conceito novo.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Dez mundos</span>
+      <h3>Uma fase, uma época</h3>
+      <p>Cada fase tem semente, paleta, clima e dangers próprios: mata de araucária, trilhos a vapor, arenitos, geada, cânion.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Dez chefões</span>
+      <h3>Um por fase</h3>
+      <p>Do golem do Peabiru ao Comandante Corvo. Cada um se vence com o que a fase teach — furtividade, a cheia, a gravidade, a fenda.</p>
+    </div>
+    <div class="card">
+      <span class="tag">Cinco fendas</span>
+      <h3>O segredo</h3>
+      <p>Em cinco fases há uma fenda escondida entre três possíveis. Atrás dela, a Dimensão dos Puzzles: um enigma que devolve uma dica e uma curiosidade histórica.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">A trilha</p>
+    <h2>As dez fases</h2>
+    <p class="lead">Cada fase é uma toca do bando: a mesma gramática de sempre — trilha, pista, desafio, fenda, chefão, e o salto para a próxima.</p>
+  </div>
+
+  <div class="spine">
+
+    <article class="fase">
+      <div class="fase-head"><h3>Caminho de Peabiru</h3><span class="epoch">Passado ancestral</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Mata fechada, trilhas de grama baixa, neblina densa, ruínas antigas</dd>
+        <dt>Pista</dt><dd>Um lenço rasgado preso num galho de araucária</dd>
+        <dt>Chefão</dt><dd><strong>Guardião de Pedra do Peabiru</strong> — golem despertado pela fenda</dd>
+      </dl>
+    </article>
+
+    <article class="fase pronta">
+      <div class="fase-head">
+        <h3>Caminho de Viamão</h3><span class="epoch">Era dos tropeiros · séc. XVIII–XIX</span>
+        <span class="badge feito">já construído</span>
+      </div>
+      <dl>
+        <dt>Clima</dt><dd>Poeira vermelha, pousos de tropa, estradas de terra batida, emboscadas</dd>
+        <dt>Pista</dt><dd>Uma ferradura marcada a ferro e um bilhete rabiscado</dd>
+        <dt>Chefão</dt><dd><strong>Zé Espora</strong> — batedor do Corvo em mula blindada</dd>
+        <dt>Estado</dt><dd>É o jogo inteiro que existe hoje: o vale do Iapó, as 10 tocas, os 10 desafios, a mula, as tropas, a cheia, o diário com as 10 pinturas</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Caminho dos Trilhos</h3><span class="epoch">Era ferroviária · steampunk</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Vapor, ferro, pontes metálicas, locomotivas em movimento, sucata a vapor</dd>
+        <dt>Pista</dt><dd>O relógio de bolso quebrado de Joaquim, parado na hora do próximo salto</dd>
+        <dt>Chefão</dt><dd><strong>Maquinista Caldeira</strong> — engenheiro rebelde numa locomotiva armada</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Furnas do Espelho</h3><span class="epoch">Dimensão alternativa</span><span class="badge fenda">fenda</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Gravidade oscila, cachoeiras sobem em vez de cair, cristais refletem ecos do passado</dd>
+        <dt>Pista</dt><dd>Um cantil de metal amassado flutuando perto da cachoeira invertida</dd>
+        <dt>Chefão</dt><dd><strong>O Reflexo de Aço</strong> — cópia sombria do próprio Chico</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Corredeiras do Rio Iapó</h3><span class="epoch">Convergência fluvial</span><span class="badge fenda">fenda</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Águas revoltas, pedras escorregadias, relâmpagos temporais, fragmentos de outras eras na correnteza</dd>
+        <dt>Pista</dt><dd>O berrante de Joaquim</dd>
+        <dt>Chefão</dt><dd><strong>A Balsa de Ferro</strong> — embarcação armada do Corvo</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Muros de Capão Alto</h3><span class="epoch">Era das grandes fazendas</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Taipa de pilão, mangueiras de pedra, lampiões a querosene, neblina de madrugada. Ritmo furtivo</dd>
+        <dt>Pista</dt><dd>Um estribo de ferro marcado, numa fresta da parede de taipa</dd>
+        <dt>Chefão</dt><dd><strong>Capataz Sombra</strong> — tenente com chicote de correntes</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Arenitos de Vila Velha</h3><span class="epoch">Passado geológico</span><span class="badge fenda">fenda</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Formações rochosas gigantes sob céu alaranjado, vento forte, plataformas estreitas</dd>
+        <dt>Pista</dt><dd>Um croqui a carvão na base de um arenito</dd>
+        <dt>Chefão</dt><dd><strong>Corvo-de-Aço</strong> — autômato voador da máquina</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Noite na Vila Nova de Castro</h3><span class="epoch">Virada do XIX para XX</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Paralelepípedo, casarões coloniais, neblina de várzea, sinos fora de hora. Combates nos telhados</dd>
+        <dt>Pista</dt><dd>Uma folha de jornal antigo com letras circuladas à mão</dd>
+        <dt>Chefão</dt><dd><strong>Os Irmãos Gatilho</strong> — pistoleiros que atacam em sincronia</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Bosque da Geada Negra</h3><span class="epoch">Inverno dos Campos Gerais</span><span class="badge fenda">fenda</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Araucárias cobertas de gelo, chão escorregadio, pinhas caindo como projéteis, cerração</dd>
+        <dt>Pista</dt><dd>O poncho de lã de Joaquim, rasgado e preso nos galhos altos</dd>
+        <dt>Chefão</dt><dd><strong>O Lobo da Cerração</strong> — fera corrompida pela máquina</dd>
+      </dl>
+    </article>
+
+    <article class="fase">
+      <div class="fase-head"><h3>Paredões do Cânion Guartelá</h3><span class="epoch">Clímax — convergência de eras</span></div>
+      <dl>
+        <dt>Clima</dt><dd>Cânion rasgado por raios temporais, pinturas rupestres brilhando nas pedras, pontes suspensas sobre o abismo</dd>
+        <dt>Pista</dt><dd>O próprio <strong>Joaquim</strong>, refém ao lado da máquina</dd>
+        <dt>Chefão</dt><dd><strong>Comandante Corvo</strong> — o líder, usando a máquina em combate</dd>
+      </dl>
+    </article>
+
+  </div>
+  <p class="note">Cada fase usa <strong>um mecanismo que já existe</strong> no jogo, tweakado. Nenhuma fase inventa mecânica nova do zero: a 4 muda a gravidade, a 5 usa a cheia do Iapó, a 6 é furtividade em área construída, a 7 é escalada, a 8 é telhado, a 9 é gelo.</p>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">Nada se perde</p>
+    <h2>O que já existe, para onde vai</h2>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>O que existe</th><th>Onde vive no jogo novo</th></tr></thead>
+      <tbody>
+        <tr><td>O vale de 2,5 km, a estrada, o vau do Iapó, os 4 pousos</td><td><strong>Fase 2</strong> — o mundo atual, íntegro</td></tr>
+        <tr><td>As 10 tocas do bando e os 10 desafios</td><td>As <strong>10 fases</strong> — uma toca = uma fase</td></tr>
+        <tr><td>A carta do Joaquim e as 10 páginas do diário</td><td>A trilha de pistas que atravessa as fases</td></tr>
+        <tr><td>As 10 pinturas</td><td>A ilustração de cada página do diário</td></tr>
+        <tr><td>Os bichos, a onça, os vigias, os salteadores</td><td>Os habitantes de cada fase; a onça vira fera, os vigias viram guardas</td></tr>
+        <tr><td>A mula, as tropas do Seu Bento e da Dona Firmina, a cheia do Iapó</td><td>As fases de época dos tropeiros</td></tr>
+        <tr><td>O resgate do Joaquim e a escolta</td><td><strong>Fase 2</strong> — e é o que dá à Fase 3 o motivo de existir</td></tr>
+        <tr><td>Os sons sintetizados, o céu dinâmico, o relevo procedural</td><td>Viram <strong>parâmetro de era</strong>: semente, paleta, clima, props</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">O segredo</p>
+    <h2>As cinco fendas</h2>
+    <p class="lead">A máquina é instável, e cada salto deixa microfendas na mata. Em cinco fases há uma fenda escondida entre <strong>três possíveis esconderijos</strong>, sinalizada por vaga-lumes de ré, faíscas azuladas ou um tique-taque abafado. Atrás dela, a Dimensão dos Puzzles.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Enigma</th><th>Recompensa</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · Peabiru</strong></td><td>Trilha das Pedras — girar peças de rocha para reconectar o caminho ancestral</td><td>Atalho seguro antes do primeiro confronto · a rede indígena do Peabiru</td></tr>
+        <tr><td><strong>2 · Viamão</strong></td><td>Equilíbrio da Bruaca — distribuir sal, charque e ferramentas na cangalha</td><td>O momento de esquivar do Zé Espora · a rota de tropas entre o Sul e Sorocaba</td></tr>
+        <tr><td><strong>5 · Iapó</strong></td><td>Pedras da Correnteza — sequência de sons e brilhos para acalmar o redemoinho</td><td>As plataformas que não afundam · a travessia do Iapó e o nascimento de Castro</td></tr>
+        <tr><td><strong>7 · Arenitos</strong></td><td>Sombras de Pedra — espelhos que projetam a silhueta na parede</td><td>O ponto fraco das armas a vapor · os arenitos esculpidos por milhões de anos</td></tr>
+        <tr><td><strong>9 · Geada Negra</strong></td><td>O Relógio Congelado — engrenagens de latão na ordem certa</td><td>O padrão da batalha final · geadas, araucária e pinhão</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">O plano</p>
+    <h2>Por onde o jogo vai ser construído</h2>
+    <p class="lead">Cada etapa é um commit e uma tag no repositório. O alvo é o <strong>coração do conceito</strong> — o salto temporal — antes de espalhar o jogo por dez mundos.</p>
+  </div>
+  <ol class="plano">
+    <li>
+      <h3>Re-branding</h3><span class="size">pequeno</span>
+      <p>Nome do jogo, protagonista (Chico Léguas), carta do Joaquim, texto de abertura, HUD, diário.</p>
+    </li>
+    <li>
+      <h3>Estrutura de fase</h3><span class="size">médio</span>
+      <p><code>data/fases.json</code> como fonte da verdade; o gerador de fase; a Fase 2 vira Fase 2 de verdade, com semente, paleta e clima por dados.</p>
+    </li>
+    <li>
+      <h3>O salto temporal</h3><span class="size">pequeno</span>
+      <p>A cena de transição, o pulso, as frases do Chico, o contador. O conceito novo fica visível.</p>
+    </li>
+    <li>
+      <h3>A Fase 1 (Peabiru)</h3><span class="size">médio</span>
+      <p>Prova que o motor de era funciona: mata fechada, neblina, ruínas e um golem simples.</p>
+    </li>
+    <li>
+      <h3>Fendas e Dimensão dos Puzzles</h3><span class="size">grande</span>
+      <p>Os cinco enigmas, a recompensa em dica e o cartão de curiosidade histórica.</p>
+    </li>
+    <li>
+      <h3>Combate</h3><span class="size">grande</span>
+      <p>Ataque do jogador, vida de chefe, três padrões de golpe, e o primeiro chefão: o Zé Espora.</p>
+    </li>
+    <li>
+      <h3>As fases 3 a 10</h3><span class="size">muito grande</span>
+      <p>Uma por etapa, cada uma com sua época e seu chefão. Agora é repetição: o motor já existe.</p>
+    </li>
+    <li>
+      <h3>Final secreto e Novo Jogo+</h3><span class="size">pequeno</span>
+      <p>O dono do relógio aparece, o calibre se fecha, e o jogo libera o traje e a galeria completa.</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="rule"></div>
+    <p class="eyebrow">O último cenário</p>
+    <h2>O final secreto</h2>
+  </div>
+  <div class="final">
+    <blockquote>Impressionante… achei que ninguém jamais juntaria os cinco fragmentos do meu calibrador. Ainda mais no meio dos Campos Gerais.</blockquote>
+    <span class="who">Dunkfield Jones — no Cânion Guartelá, depois da queda do Comandante Corvo</span>
+  </div>
+  <p class="note">A condição: ter resolvido <strong>as cinco fendas</strong> antes de derrotar o Comandante Corvo. O final normal liberta o Joaquim e estabiliza a máquina; o final secreto mostra quem a construiu — e por que ela caiu aqui.</p>
+</section>
+
+<footer>
+  <p><strong>Este documento é a especificação viva.</strong> O código segue o que está escrito aqui; quando o código e o documento discordarem, o documento ganha e o código se ajusta. A versão completa, com os detalhes técnicos de cada sistema, está no arquivo <code>Tropeiros de Aço - Documento do Jogo.md</code>, na pasta do projeto.</p>
+  <p>Construído com <code>PROJETO/caminho-das-tropas</code> — Godot 4.7, GDScript, mundo gerado por código.</p>
+</footer>
+
+</div>

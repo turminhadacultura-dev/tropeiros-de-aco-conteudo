@@ -10,6 +10,14 @@ build/
 __pycache__/
 *.pyc
 
-# Fontes do Blender e desenhos de referência (têm .gdignore, mas ficam fora do git também)
-art/blender/
-art/desenhos/
+# Blender: backup automático do Blender e fotos de conferência (não são fonte)
+*.blend1
+art/blender/oficina/fotos/
+art/blender/oficina/fila/
+
+# Desenhos e fontes do Blender agora SÃO versionados (art/desenhos, art/blender).
+# Só o que é gerado fica de fora; ver o comentário no fim.
+
+# Clone aninhado que sobrou de um `git clone` acidental (só tem um .gitattributes).
+# A pasta pode ser apagada à mão; não é do jogo.
+caminho-das-tropas/
