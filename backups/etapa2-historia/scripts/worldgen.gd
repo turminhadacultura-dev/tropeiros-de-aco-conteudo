@@ -1,0 +1,441 @@
+class_name WorldGen
+extends RefCounted
+## Gera um vale estreito e comprido nos Campos Gerais: fundo ondulado com
+## lagoas, encostas de mata, a trilha dos tropeiros serpenteando de uma ponta
+## à outra (spline Catmull-Rom), um riacho atravessando o vale e as
+## clareiras dos acampamentos.
+## Coordenadas centradas na origem: x em [-HALF_X, HALF_X], z em [-HALF_Z, HALF_Z].
+## A viagem começa no sul (+Z) e termina no norte (-Z), no Pouso do Iapó.
+
+const SIZE_X := 384.0
+const SIZE_Z := 2560.0
+const RES := 2.0
+const NX := 193
+const NZ := 1281
+const HALF_X := SIZE_X * 0.5
+const HALF_Z := SIZE_Z * 0.5
+const TRAIL_RADIUS := 11.0
+const WATER := -2.0
+
+var seed_value := 0
+var rng := RandomNumberGenerator.new()
+
+var heights := PackedFloat32Array()
+var trail_mask := PackedFloat32Array()   # 1 = chão batido da trilha
+var trail_dist := PackedFloat32Array()   # distância até a trilha (limitada)
+var clearing := PackedFloat32Array()     # 1 = clareira
+var forest := PackedFloat32Array()       # densidade de mata
+
+var trail := PackedVector3Array()
+var trail_cum := PackedFloat32Array()    # distância acumulada ao longo da trilha
+var site_points := PackedVector3Array()
+var site_facing := PackedVector3Array()  # direção do acampamento para o ponto de acesso
+var site_access := PackedVector3Array()  # ponto da trilha mais próximo do acampamento
+var water_level := WATER
+var stream_z := 0.0                      # onde o riacho cruza o vale
+
+var _ctrl: Array[Vector2] = []           # pontos de controle da trilha
+var _spline := PackedVector2Array()
+var _valley_x := PackedFloat32Array()    # centro do vale por linha da grade
+var _valley_w := PackedFloat32Array()    # meia-largura do fundo do vale por linha
+
+var _n_base := FastNoiseLite.new()
+var _n_ridge := FastNoiseLite.new()
+var _n_detail := FastNoiseLite.new()
+var _n_forest := FastNoiseLite.new()
+var _n_width := FastNoiseLite.new()
+
+
+func _init(p_seed: int) -> void:
+	seed_value = p_seed
+	rng.seed = p_seed
+	_n_base.seed = p_seed
+	_n_base.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_n_base.frequency = 0.006
+	_n_base.fractal_type = FastNoiseLite.FRACTAL_FBM
+	_n_base.fractal_octaves = 4
+	_n_ridge.seed = p_seed + 11
+	_n_ridge.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_n_ridge.frequency = 0.012
+	_n_ridge.fractal_type = FastNoiseLite.FRACTAL_RIDGED
+	_n_ridge.fractal_octaves = 3
+	_n_detail.seed = p_seed + 23
+	_n_detail.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_n_detail.frequency = 0.03
+	_n_detail.fractal_octaves = 2
+	_n_forest.seed = p_seed + 37
+	_n_forest.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_n_forest.frequency = 0.011
+	_n_forest.fractal_type = FastNoiseLite.FRACTAL_FBM
+	_n_forest.fractal_octaves = 3
+	_n_width.seed = p_seed + 51
+	_n_width.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	_n_width.frequency = 0.004
+
+
+func idx(i: int, j: int) -> int:
+	return j * NX + i
+
+
+static func gx(i: int) -> float:
+	return -HALF_X + i * RES
+
+
+static func gz(j: int) -> float:
+	return -HALF_Z + j * RES
+
+
+# ---------------------------------------------------------------- fases
+
+## Traçado: pontos de controle de sul a norte, spline e centro do vale.
+func gen_layout() -> void:
+	var z := HALF_Z - 90.0
+	var x := rng.randf_range(-30.0, 30.0)
+	var lim := HALF_X - 115.0
+	_ctrl.append(Vector2(x, z))
+	while z > -HALF_Z + 90.0:
+		z = maxf(z - rng.randf_range(75.0, 100.0), -HALF_Z + 90.0)
+		x = clampf(x + rng.randf_range(-38.0, 38.0), -lim, lim)
+		_ctrl.append(Vector2(x, z))
+
+	_spline.clear()
+	for s in _ctrl.size() - 1:
+		var p0 := _ctrl[maxi(s - 1, 0)]
+		var p1 := _ctrl[s]
+		var p2 := _ctrl[s + 1]
+		var p3 := _ctrl[mini(s + 2, _ctrl.size() - 1)]
+		for t in 40:
+			_spline.append(p1.cubic_interpolate(p2, p0, p3, float(t) / 40.0))
+	_spline.append(_ctrl[_ctrl.size() - 1])
+
+	# Centro do vale: a trilha suavizada (a trilha passeia dentro do vale).
+	_valley_x.resize(NZ)
+	_valley_w.resize(NZ)
+	for j in NZ:
+		var zz := gz(j)
+		var acc := 0.0
+		var wsum := 0.0
+		for c in _ctrl:
+			var w := exp(-pow((c.y - zz) / 110.0, 2.0))
+			acc += c.x * w
+			wsum += w
+		_valley_x[j] = acc / maxf(wsum, 0.0001)
+		_valley_w[j] = 62.0 + _n_width.get_noise_1d(zz) * 22.0
+
+	# O riacho cruza o vale perto de 27% da viagem.
+	stream_z = HALF_Z - SIZE_Z * 0.27
+
+
+func raw_height(x: float, z: float, j: int) -> float:
+	var vx := _valley_x[j]
+	var vw := _valley_w[j]
+	var d := absf(x - vx)
+	# Fundo do vale: coxilhas suaves, com algumas lagoas.
+	var h := 3.0 + _n_base.get_noise_2d(x, z) * 7.0
+	h += _n_detail.get_noise_2d(x, z) * 0.8
+	# Encostas: sobem forte a partir da borda do fundo, com cristas.
+	var wall := smoothstep(vw, vw + 75.0, d)
+	var r := _n_ridge.get_noise_2d(x, z) * 0.5 + 0.5
+	h += pow(wall, 1.25) * (48.0 + r * 18.0)
+	# Bordas do mapa e as duas pontas do vale fechadas.
+	var ex := smoothstep(HALF_X - 45.0, HALF_X, absf(x))
+	h += ex * 40.0
+	var ez := smoothstep(HALF_Z - 70.0, HALF_Z, absf(z))
+	h += ez * 60.0
+	return h
+
+
+func gen_heights() -> void:
+	var total := NX * NZ
+	heights.resize(total)
+	forest.resize(total)
+	trail_mask.resize(total)
+	trail_dist.resize(total)
+	clearing.resize(total)
+	trail_mask.fill(0.0)
+	trail_dist.fill(99.0)
+	clearing.fill(0.0)
+	for j in NZ:
+		var z := gz(j)
+		for i in NX:
+			var x := gx(i)
+			var id := j * NX + i
+			heights[id] = raw_height(x, z, j)
+			var dens := smoothstep(-0.08, 0.28, _n_forest.get_noise_2d(x, z))
+			# Encostas bem arborizadas; fundo com capões e campo aberto.
+			var d := absf(x - _valley_x[j]) - _valley_w[j]
+			dens = maxf(dens, smoothstep(-15.0, 25.0, d) * 0.85)
+			forest[id] = dens
+
+
+func gen_water() -> void:
+	water_level = WATER
+	var floor_h := water_level - 1.3
+	for id in heights.size():
+		var h := heights[id]
+		if h < floor_h:
+			heights[id] = floor_h - (floor_h - h) * 0.08
+		if h < water_level + 0.3:
+			forest[id] = 0.0
+
+
+## Riacho atravessando o fundo do vale (raso: dá para passar a vau).
+func gen_stream() -> void:
+	var bed := water_level - 1.0
+	for j in NZ:
+		var z := gz(j)
+		if absf(z - stream_z) > 70.0:
+			continue
+		for i in NX:
+			var x := gx(i)
+			var sz := stream_z + sin(x * 0.025) * 14.0 + sin(x * 0.07 + 1.0) * 4.0
+			var d := absf(z - sz)
+			if d > 42.0:
+				continue
+			var id := j * NX + i
+			var h := heights[id]
+			# Só no fundo do vale: some ao subir a encosta (nasce de uma mina).
+			var dv := absf(x - _valley_x[j])
+			var floor_f := 1.0 - smoothstep(_valley_w[j] - 5.0, _valley_w[j] + 25.0, dv)
+			# Várzea: o terreno desce suave até perto da água...
+			var meadow := (1.0 - smoothstep(9.0, 40.0, d)) * floor_f
+			h = lerpf(h, minf(h, water_level + 1.0), meadow)
+			# ...e o leito do riacho é cavado no meio.
+			var w := (1.0 - smoothstep(3.0, 7.5, d)) * floor_f
+			heights[id] = lerpf(h, bed, w)
+			forest[id] *= smoothstep(5.0, 22.0, d)
+
+
+func gen_trail() -> void:
+	var raw := _spline
+	# Altura da trilha: terreno suavizado, nunca mais fundo que um vau raso.
+	var th := PackedFloat32Array()
+	th.resize(raw.size())
+	for k in raw.size():
+		th[k] = maxf(height_at(raw[k].x, raw[k].y), water_level - 0.3)
+	for _pass in 3:
+		var sm := th.duplicate()
+		for k in raw.size():
+			var acc := 0.0
+			var cnt := 0
+			for o in range(-10, 11):
+				var q := clampi(k + o, 0, raw.size() - 1)
+				acc += th[q]
+				cnt += 1
+			sm[k] = maxf(acc / cnt, water_level - 0.3)
+		th = sm
+
+	# Vau: onde o terreno original está abaixo da água (o riacho), a trilha
+	# desce até o leito raso, com rampas suaves (inclinação máxima de 12%).
+	var ford_h := water_level - 0.3
+	for k in raw.size():
+		if height_at(raw[k].x, raw[k].y) < water_level + 0.1:
+			th[k] = ford_h
+	var max_step := 0.12 * 1.6
+	for k in range(1, raw.size()):
+		th[k] = minf(th[k], th[k - 1] + max_step)
+	for k in range(raw.size() - 2, -1, -1):
+		th[k] = minf(th[k], th[k + 1] + max_step)
+	for k in raw.size():
+		th[k] = maxf(th[k], ford_h)
+
+	var theight := PackedFloat32Array()
+	theight.resize(heights.size())
+	_stamp_path(raw, th, TRAIL_RADIUS, theight)
+	for id in heights.size():
+		var d := trail_dist[id]
+		if d >= TRAIL_RADIUS:
+			continue
+		var w := 1.0 - smoothstep(3.0, 10.5, d)
+		var rut := (1.0 - smoothstep(0.0, 2.2, d)) * 0.12
+		heights[id] = lerpf(heights[id], theight[id] - rut, w)
+		trail_mask[id] = maxf(trail_mask[id], 1.0 - smoothstep(1.4, 2.9, d))
+		forest[id] *= smoothstep(3.0, 9.0, d)
+
+	trail.resize(raw.size())
+	trail_cum.resize(raw.size())
+	var acc_d := 0.0
+	for k in raw.size():
+		trail[k] = Vector3(raw[k].x, th[k], raw[k].y)
+		if k > 0:
+			acc_d += raw[k].distance_to(raw[k - 1])
+		trail_cum[k] = acc_d
+
+
+## Registra a distância mínima até uma polilinha (para trilhas e picadas).
+func _stamp_path(pts: PackedVector2Array, th: PackedFloat32Array, radius: float, theight: PackedFloat32Array) -> void:
+	var rc := int(ceil(radius / RES))
+	for k in pts.size():
+		var p := pts[k]
+		var ci := int(round((p.x + HALF_X) / RES))
+		var cj := int(round((p.y + HALF_Z) / RES))
+		for dj in range(-rc, rc + 1):
+			var j := cj + dj
+			if j < 0 or j >= NZ:
+				continue
+			var dz := gz(j) - p.y
+			for di in range(-rc, rc + 1):
+				var i := ci + di
+				if i < 0 or i >= NX:
+					continue
+				var dx := gx(i) - p.x
+				var d := sqrt(dx * dx + dz * dz)
+				var id := j * NX + i
+				if d < trail_dist[id]:
+					trail_dist[id] = d
+					if theight.size() > 0:
+						theight[id] = th[k]
+
+
+## Acampamentos escondidos: afastados da trilha, dentro da mata.
+## (A etapa 2 refina com picadas, fumaça e marcos de pedra.)
+func gen_sites(count: int) -> void:
+	var total := trail.size()
+	for s in count:
+		var f := lerpf(0.05, 0.97, float(s) / float(count - 1))
+		var k := int(f * (total - 1))
+		if s == 2:
+			# O acampamento 3 ("O Riacho") fica junto do riacho, antes do vau.
+			var best_k := k
+			var best_d := INF
+			for q in total:
+				var dd := absf(trail[q].z - stream_z)
+				if dd < best_d:
+					best_d = dd
+					best_k = q
+			k = maxi(best_k - 14, 0)
+		var p := trail[k]
+		var tangent := trail_direction(k)
+		var best := Vector3.ZERO
+		var best_score := -INF
+		var best_side := Vector3.ZERO
+		# Procura um lugar plano, seco, longe da trilha e (se possível) na mata.
+		for attempt in 24:
+			var side := Vector3(-tangent.z, 0.0, tangent.x) * (1.0 if (attempt + s) % 2 == 0 else -1.0)
+			var off := rng.randf_range(24.0, 42.0) if s != 2 else rng.randf_range(20.0, 28.0)
+			var along := rng.randf_range(-15.0, 15.0)
+			var c := p + side * off + tangent * along
+			if absf(c.x) > HALF_X - 30.0:
+				continue
+			var h := height_at(c.x, c.z)
+			if h < water_level + 1.0:
+				continue
+			var slope := 1.0 - normal_at(c.x, c.z).y
+			var dens := sample(forest, c.x, c.z)
+			var score := dens * 2.0 - slope * 6.0 - absf(h - p.y) * 0.15
+			if trail_dist_at(c.x, c.z) < 18.0:
+				score -= 5.0
+			if score > best_score:
+				best_score = score
+				best = c
+				best_side = side
+		best.y = height_at(best.x, best.z)
+		site_points.append(best)
+		site_access.append(p)
+		var face := p - best
+		face.y = 0.0
+		site_facing.append(face.normalized() if face.length() > 0.1 else -best_side)
+		_stamp_clearing(best, 12.0)
+	var start := trail[0]
+	start.y = height_at(start.x, start.z)
+	_stamp_clearing(start, 8.0)
+
+
+func _stamp_clearing(c: Vector3, radius: float) -> void:
+	var rc := int(ceil(radius / RES)) + 1
+	var ci := int(round((c.x + HALF_X) / RES))
+	var cj := int(round((c.z + HALF_Z) / RES))
+	for dj in range(-rc, rc + 1):
+		var j := cj + dj
+		if j < 0 or j >= NZ:
+			continue
+		for di in range(-rc, rc + 1):
+			var i := ci + di
+			if i < 0 or i >= NX:
+				continue
+			var dx := gx(i) - c.x
+			var dz := gz(j) - c.z
+			var d := sqrt(dx * dx + dz * dz)
+			if d > radius:
+				continue
+			var id := j * NX + i
+			var w := 1.0 - smoothstep(radius * 0.45, radius, d)
+			heights[id] = lerpf(heights[id], c.y, w)
+			clearing[id] = maxf(clearing[id], 1.0 - smoothstep(radius * 0.55, radius * 0.95, d))
+			forest[id] *= smoothstep(radius * 0.5, radius * 1.1, d)
+
+
+# ---------------------------------------------------------------- consultas
+
+func sample(arr: PackedFloat32Array, x: float, z: float) -> float:
+	var fx := clampf((x + HALF_X) / RES, 0.0, NX - 1.001)
+	var fz := clampf((z + HALF_Z) / RES, 0.0, NZ - 1.001)
+	var i := int(fx)
+	var j := int(fz)
+	var tx := fx - i
+	var tz := fz - j
+	var a := arr[j * NX + i]
+	var b := arr[j * NX + i + 1]
+	var c := arr[(j + 1) * NX + i]
+	var d := arr[(j + 1) * NX + i + 1]
+	return lerpf(lerpf(a, b, tx), lerpf(c, d, tx), tz)
+
+
+func height_at(x: float, z: float) -> float:
+	return sample(heights, x, z)
+
+
+func trail_dist_at(x: float, z: float) -> float:
+	return sample(trail_dist, x, z)
+
+
+func normal_at(x: float, z: float) -> Vector3:
+	var hl := height_at(x - 1.0, z)
+	var hr := height_at(x + 1.0, z)
+	var hd := height_at(x, z - 1.0)
+	var hu := height_at(x, z + 1.0)
+	return Vector3(hl - hr, 2.0, hd - hu).normalized()
+
+
+func trail_direction(k: int) -> Vector3:
+	var a := trail[clampi(k - 3, 0, trail.size() - 1)]
+	var b := trail[clampi(k + 3, 0, trail.size() - 1)]
+	var d := b - a
+	d.y = 0.0
+	return d.normalized()
+
+
+func trail_length() -> float:
+	return trail_cum[trail_cum.size() - 1]
+
+
+## Índice do ponto da trilha mais próximo (busca linear; uso ocasional).
+func nearest_trail_index(p: Vector3) -> int:
+	var best := 0
+	var bd := INF
+	for k in trail.size():
+		var d := Vector2(trail[k].x - p.x, trail[k].z - p.z).length_squared()
+		if d < bd:
+			bd = d
+			best = k
+	return best
+
+
+func in_bounds(x: float, z: float, margin: float = 0.0) -> bool:
+	return absf(x) < HALF_X - margin and absf(z) < HALF_Z - margin
+
+
+func height_image() -> Image:
+	return Image.create_from_data(NX, NZ, false, Image.FORMAT_RF, heights.to_byte_array())
+
+
+func mask_image() -> Image:
+	var bytes := PackedByteArray()
+	bytes.resize(NX * NZ * 4)
+	for id in NX * NZ:
+		var o := id * 4
+		bytes[o] = int(clampf(trail_mask[id], 0.0, 1.0) * 255.0)
+		bytes[o + 1] = int(clampf(clearing[id], 0.0, 1.0) * 255.0)
+		bytes[o + 2] = int(clampf(forest[id], 0.0, 1.0) * 255.0)
+		bytes[o + 3] = 255
+	return Image.create_from_data(NX, NZ, false, Image.FORMAT_RGBA8, bytes)

@@ -1,0 +1,242 @@
+class_name Tropeiro
+extends Rig
+## Tropeiro sapo (no estilo da Turminha da Cultura): chapéu de aba larga,
+## poncho, lenço no pescoço e botas. Anda, monta, vira a cabeça para o
+## jogador, fala (balão) e carrega lampião à noite.
+
+const HIP_Y := 0.8
+const STRIDE := 1.35
+
+const PONCHOS := [Color(0.55, 0.14, 0.1), Color(0.42, 0.24, 0.12), Color(0.22, 0.3, 0.2), Color(0.5, 0.36, 0.2)]
+const HATS := [Color(0.35, 0.22, 0.12), Color(0.12, 0.1, 0.09), Color(0.55, 0.42, 0.26)]
+const SKINS := [Color(0.36, 0.56, 0.26), Color(0.3, 0.5, 0.28), Color(0.42, 0.58, 0.3)]
+
+var pelvis: Node3D
+var hips: Array[Node3D] = []
+var knees: Array[Node3D] = []
+var arms: Array[Node3D] = []
+var head: Node3D
+var lantern_light: OmniLight3D
+var lantern_mesh: MeshInstance3D
+var bubble: Label3D
+var riding := false
+var sitting := false
+var name_tag := ""
+## Cores forçadas (alfa > 0): o bando do Corvo veste poncho e chapéu pretos.
+var poncho_override := Color(0, 0, 0, 0)
+var hat_override := Color(0, 0, 0, 0)
+
+var _move := 0.0
+var _t := 0.0
+var _look_yaw := 0.0
+var _look_target := 0.0
+var _bubble_tw: Tween
+var _rng := RandomNumberGenerator.new()
+
+
+func build(seed_value: int) -> void:
+	_rng.seed = seed_value
+	var skin: Color = SKINS[_rng.randi() % SKINS.size()]
+	var poncho: Color = PONCHOS[_rng.randi() % PONCHOS.size()]
+	var hat: Color = HATS[_rng.randi() % HATS.size()]
+	if poncho_override.a > 0.0:
+		poncho = poncho_override
+	if hat_override.a > 0.0:
+		hat = hat_override
+	var pants := Color(0.4, 0.33, 0.22).darkened(_rng.randf_range(0.0, 0.3))
+	var boots := Color(0.16, 0.1, 0.06)
+	var scarf: Color = [Color(0.75, 0.2, 0.15), Color(0.85, 0.7, 0.3), Color(0.25, 0.35, 0.6)][_rng.randi() % 3]
+	var I := Transform3D()
+
+	var pel_xf := Transform3D(Basis(), Vector3(0, HIP_Y, 0))
+	pelvis = piv(self, I, pel_xf)
+
+	for s in [-1.0, 1.0]:
+		var hp := Vector3(s * 0.11, HIP_Y, 0)
+		var hip_xf := Transform3D(Basis(), hp)
+		var hip := piv(pelvis, pel_xf, hip_xf)
+		part(hip, hip_xf, capsule(0.08, 0.46, pants), Transform3D(Basis(), hp + Vector3(0, -0.2, 0)))
+		var kn_xf := Transform3D(Basis(), hp + Vector3(0, -0.4, 0))
+		var knee := piv(hip, hip_xf, kn_xf)
+		part(knee, kn_xf, capsule(0.07, 0.36, pants), Transform3D(Basis(), hp + Vector3(0, -0.56, 0)))
+		part(knee, kn_xf, box(Vector3(0.13, 0.2, 0.25), boots), Transform3D(Basis(), hp + Vector3(0, -0.7, -0.04)))
+		hips.append(hip)
+		knees.append(knee)
+
+	# Tronco, poncho e lenço.
+	part(pelvis, pel_xf, capsule(0.2, 0.6, pants.lightened(0.15)), Transform3D(Basis(), Vector3(0, 1.08, 0)), Vector3(1.0, 1, 0.8))
+	part(pelvis, pel_xf, cyl(0.14, 0.44, 0.56, poncho, 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, 1.12, 0)), Vector3(1, 1, 0.85))
+	part(pelvis, pel_xf, cyl(0.1, 0.42, 0.04, poncho.darkened(0.3), 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, 0.86, 0)), Vector3(1.01, 1, 0.86))
+	part(pelvis, pel_xf, cyl(0.12, 0.15, 0.07, scarf, 8), Transform3D(Basis(), Vector3(0, 1.41, 0)))
+	part(pelvis, pel_xf, cyl(0.0, 0.07, 0.14, scarf, 4), Transform3D(Basis(Vector3.RIGHT, PI), Vector3(0, 1.35, -0.14)))
+
+	# Braços (aparecem só as mãos sob o poncho).
+	for s in [-1.0, 1.0]:
+		var sp := Vector3(s * 0.25, 1.32, 0)
+		var sh_xf := Transform3D(Basis(), sp)
+		var arm := piv(pelvis, pel_xf, sh_xf)
+		var ad := Vector3(s * 0.15, -1, -0.05)
+		part(arm, sh_xf, capsule(0.06, 0.5, poncho.darkened(0.2)), Rig.along(sp + ad.normalized() * 0.22, ad))
+		part(arm, sh_xf, sphere(0.065, 0.12, skin, 8), Transform3D(Basis(), sp + ad.normalized() * 0.48))
+		arms.append(arm)
+
+	# Cabeça de sapo.
+	var neck_p := Vector3(0, 1.44, 0)
+	var head_xf := Transform3D(Basis(), neck_p)
+	head = piv(pelvis, pel_xf, head_xf)
+	part(head, head_xf, sphere(0.25, 0.34, skin, 14), Transform3D(Basis(), Vector3(0, 1.57, -0.03)), Vector3(1.18, 1, 1.05))
+	part(head, head_xf, sphere(0.2, 0.2, skin.lightened(0.25), 12), Transform3D(Basis(), Vector3(0, 1.5, -0.1)), Vector3(1.2, 0.7, 1.0))
+	part(head, head_xf, box(Vector3(0.3, 0.014, 0.02), Color(0.1, 0.15, 0.06)), Transform3D(Basis(), Vector3(0, 1.525, -0.29)))
+	for s in [-1.0, 1.0]:
+		part(head, head_xf, sphere(0.085, 0.17, skin, 10), Transform3D(Basis(), Vector3(s * 0.12, 1.66, -0.14)))
+		part(head, head_xf, sphere(0.06, 0.12, Color(0.97, 0.95, 0.85), 10), Transform3D(Basis(), Vector3(s * 0.12, 1.675, -0.19)))
+		part(head, head_xf, sphere(0.03, 0.06, Color(0.03, 0.03, 0.02), 8), Transform3D(Basis(), Vector3(s * 0.12, 1.68, -0.245)))
+	# Chapéu de aba larga.
+	var tilt := Basis(Vector3.RIGHT, _rng.randf_range(-0.12, 0.05)) * Basis(Vector3.FORWARD, _rng.randf_range(-0.06, 0.06))
+	part(head, head_xf, cyl(0.36, 0.36, 0.025, hat, 16), Transform3D(tilt, Vector3(0, 1.76, 0.0)))
+	part(head, head_xf, cyl(0.13, 0.16, 0.17, hat, 12), Transform3D(tilt, Vector3(0, 1.85, 0.02)))
+	part(head, head_xf, cyl(0.162, 0.162, 0.035, Color(0.12, 0.08, 0.05), 12), Transform3D(tilt, Vector3(0, 1.79, 0.02)))
+
+	# Lampião na mão direita.
+	var hand_pos := Vector3(0.25, 1.32, 0) + Vector3(0.15, -1, -0.05).normalized() * 0.5
+	var lamp_xf := Transform3D(Basis(), hand_pos)
+	var lamp := piv(arms[1], Transform3D(Basis(), Vector3(0.25, 1.32, 0)), lamp_xf)
+	lantern_mesh = part(lamp, lamp_xf, box(Vector3(0.1, 0.15, 0.1), Color(1.0, 0.75, 0.4)), Transform3D(Basis(), hand_pos + Vector3(0, -0.12, 0)))
+	lantern_mesh.mesh = lantern_mesh.mesh.duplicate()
+	(lantern_mesh.mesh as BoxMesh).material = mat(Color(1.0, 0.72, 0.35), 0.5, 3.0)
+	lantern_light = OmniLight3D.new()
+	lantern_light.light_color = Color(1.0, 0.68, 0.35)
+	lantern_light.light_energy = 1.3
+	lantern_light.omni_range = 9.0
+	lantern_light.distance_fade_enabled = true
+	lantern_light.distance_fade_begin = 80.0
+	lantern_light.distance_fade_length = 30.0
+	lantern_light.position = lantern_mesh.position
+	lamp.add_child(lantern_light)
+	set_lantern(false)
+
+	bubble = Label3D.new()
+	bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	bubble.font_size = 44
+	bubble.pixel_size = 0.0035
+	bubble.outline_size = 14
+	bubble.modulate = Color(1.0, 0.95, 0.85)
+	bubble.outline_modulate = Color(0.08, 0.05, 0.03, 0.9)
+	bubble.position = Vector3(0, 2.25, 0)
+	bubble.width = 600.0
+	bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bubble.visible = false
+	add_child(bubble)
+
+
+func set_lantern(on: bool) -> void:
+	lantern_mesh.visible = on
+	lantern_light.visible = on
+
+
+func set_riding(on: bool = true) -> void:
+	riding = on
+	if not on:
+		_reset_pose()
+		return
+	hips[0].rotation = Vector3(1.25, 0, -0.38)
+	hips[1].rotation = Vector3(1.25, 0, 0.38)
+	knees[0].rotation.x = -1.35
+	knees[1].rotation.x = -1.35
+	arms[0].rotation.x = 0.5
+	arms[1].rotation.x = 0.5
+	bubble.position.y = 2.15
+
+
+## Sentado num tronco junto ao fogo, com as mãos estendidas para o calor.
+func set_sitting(on: bool) -> void:
+	sitting = on
+	if not on:
+		_reset_pose()
+		return
+	hips[0].rotation = Vector3(1.35, 0, -0.12)
+	hips[1].rotation = Vector3(1.35, 0, 0.12)
+	knees[0].rotation.x = -1.3
+	knees[1].rotation.x = -1.3
+	arms[0].rotation = Vector3(0.75, 0, 0.1)
+	arms[1].rotation = Vector3(0.75, 0, -0.1)
+	pelvis.position.y = HIP_Y - 0.38
+	pelvis.rotation = Vector3.ZERO
+	bubble.position.y = 1.85
+
+
+func _reset_pose() -> void:
+	for k in 2:
+		hips[k].rotation = Vector3.ZERO
+		knees[k].rotation = Vector3.ZERO
+		arms[k].rotation = Vector3.ZERO
+	pelvis.position = Vector3(0, HIP_Y, 0)
+	pelvis.rotation = Vector3.ZERO
+	bubble.position.y = 2.25
+
+
+func say(text: String, seconds: float = 4.5) -> void:
+	bubble.text = text
+	bubble.visible = true
+	bubble.modulate.a = 0.0
+	bubble.outline_modulate.a = 0.0
+	if _bubble_tw:
+		_bubble_tw.kill()
+	_bubble_tw = create_tween()
+	_bubble_tw.set_parallel(true)
+	_bubble_tw.tween_property(bubble, "modulate:a", 1.0, 0.3)
+	_bubble_tw.tween_property(bubble, "outline_modulate:a", 0.9, 0.3)
+	_bubble_tw.chain().tween_interval(seconds)
+	_bubble_tw.chain().tween_property(bubble, "modulate:a", 0.0, 0.6)
+	_bubble_tw.parallel().tween_property(bubble, "outline_modulate:a", 0.0, 0.6)
+	_bubble_tw.chain().tween_callback(func() -> void: bubble.visible = false)
+
+
+func is_speaking() -> bool:
+	return bubble.visible
+
+
+## Faz a cabeça acompanhar um ponto (em coordenadas do mundo), com limite.
+func look_at_world(p: Vector3, active: bool) -> void:
+	if not active:
+		_look_target = 0.0
+		return
+	var local := global_transform.affine_inverse() * p
+	_look_target = clampf(atan2(-local.x, -local.z), -1.1, 1.1)
+
+
+func animate(dist: float, dt: float, detail: bool) -> void:
+	_t += dt
+	var moving := clampf(dist / maxf(dt, 0.0001) / 1.1, 0.0, 1.0)
+	_move = lerpf(_move, moving, clampf(dt * 5.0, 0.0, 1.0))
+	advance(dist, STRIDE)
+	_look_yaw = lerpf(_look_yaw, _look_target, clampf(dt * 3.0, 0.0, 1.0))
+	if not detail:
+		return
+	head.rotation.y = _look_yaw
+	head.rotation.x = sin(_t * 0.8) * 0.03
+	if riding:
+		return
+	if sitting:
+		# Respira devagar e de vez em quando esfrega as mãos no fogo.
+		pelvis.position.y = HIP_Y - 0.38 + sin(_t * 1.1) * 0.006
+		arms[0].rotation.x = 0.75 + sin(_t * 2.3) * 0.08 * maxf(0.0, sin(_t * 0.35))
+		arms[1].rotation.x = 0.75 - sin(_t * 2.3) * 0.08 * maxf(0.0, sin(_t * 0.35))
+		return
+	for k in 2:
+		var p := phase + (0.0 if k == 0 else PI)
+		hips[k].rotation.x = sin(p) * 0.5 * _move
+		knees[k].rotation.x = -maxf(0.0, sin(p + 1.3)) * 0.75 * _move
+		arms[k].rotation.x = -sin(p) * 0.3 * _move
+	pelvis.position.y = HIP_Y + (absf(sin(phase)) * 0.035 - 0.015) * _move
+	pelvis.rotation.y = sin(phase) * 0.06 * _move
+	pelvis.rotation.z = sin(_t * 0.6) * 0.015 * (1.0 - _move)
+
+
+## Chamado pela mula: o cavaleiro balança junto com o passo dela.
+func animate_riding(move: float, mule_phase: float, dt: float) -> void:
+	_t += dt
+	pelvis.position.y = HIP_Y + sin(mule_phase * 2.0 + 0.4) * 0.025 * move
+	pelvis.rotation.x = sin(mule_phase * 2.0) * 0.04 * move
+	_look_yaw = lerpf(_look_yaw, _look_target, clampf(dt * 3.0, 0.0, 1.0))
+	head.rotation.y = _look_yaw

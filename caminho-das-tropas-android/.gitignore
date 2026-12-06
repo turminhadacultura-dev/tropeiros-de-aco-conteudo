@@ -1,0 +1,15 @@
+# Cache e pasta de import do Godot (reconstrói sozinho)
+.godot/
+*.translation
+
+# O EXE gerado e o APK (100+ MB cada; o GerarEXE.bat refaz)
+build/
+*.tpz
+
+# Python (ferramentas da oficina e do gerador de EXE)
+__pycache__/
+*.pyc
+
+# Fontes do Blender e desenhos de referência (têm .gdignore, mas ficam fora do git também)
+art/blender/
+art/desenhos/
