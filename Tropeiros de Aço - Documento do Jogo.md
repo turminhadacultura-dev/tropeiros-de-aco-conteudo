@@ -29,7 +29,7 @@ documento discordarem, o documento ganha (e a gente arruma o código).
 | **Plataformas** | Windows (PC) e Android (celular) |
 | **Motor** | Godot 4.7 (GDScript + shaders), quase tudo gerado por código |
 | **Duração de um dia no jogo** | 40 minutos reais (1 hora do jogo = 100 segundos) |
-| **Ilustrações** | 10 pinturas da viagem dos tropeiros (Turminha da Cultura), uma por fase |
+| **Ilustrações** | 10 pinturas da viagem dos tropeiros (Turminha da Cultura), hoje usadas nas 10 páginas de todas as fases. **Cada fase terá as suas próprias imagens** (10 por fase) — feito depois, na Etapa 21 |
 
 **Resumo em uma frase:** o Bando do Corvo sequestra o velho tropeiro Joaquim e usa a
 **Máquina do Tempo de Dunkfield Jones** para reescrever a linha do tempo; Chico Léguas
@@ -45,19 +45,19 @@ a sua paleta e o seu clima.
 
 ## 2. A mudança de DNA (o que muda e o que fica)
 
-O jogo anterior é a **Fase 2** do novo ("Caminho de Viamão — Era dos Tropeiros"). Nada
+O jogo anterior é a **Fase 1** do novo ("Caminho de Viamão — Era dos Tropeiros"). Nada
 do que foi construído é jogado fora. A tabela abaixo é o mapa da herança:
 
 | O que já existe | Onde vive no jogo novo |
 |---|---|
-| O vale de 2,5 km, a estrada, o vau do Iapó, os 4 pousos | **Fase 2** (o mundo atual, íntegro) |
-| As 10 tocas do bando e os 10 desafios | As **10 fases** — uma toca = uma fase |
+| O vale de 2,5 km, a estrada, o vau do Iapó, os 4 pousos | **Fase 1** (o mundo atual, íntegro) |
+| As 10 tocas do bando e os 10 desafios | **Em todas as fases**: cada fase tem as suas 10 tocas e os seus 10 desafios ao longo da trilha de 2,5 km |
 | A carta do Joaquim e as 10 páginas do diário | A **trilha de pistas** que atravessa as fases |
-| As 10 pinturas | A **ilustração de cada página** do diário |
+| As 10 pinturas | A **ilustração de cada página** do diário (por enquanto em todas as fases; cada fase ganha as suas imagens na Etapa 21) |
 | Os bichos, a onça, os vigias, os salteadores | Os **habitantes de cada fase** (a onça vira fera de uma fase; os vigias, guarda do Corvo) |
-| A mula, as tropas do Seu Bento e da Dona Firmina, a cheia do Iapó | As **três Eras dos Tropeiros** (fases 2, 5 e 6) |
+| A mula, as tropas do Seu Bento e da Dona Firmina, a cheia do Iapó | As **três Eras dos Tropeiros** (fases 1, 5 e 6) |
 | O corvo de sabiá, a curucaca, o quero-quero, a jararaca, o marimbondo | O **caderno de campo**, que agora acompanha o jogador entre as eras |
-| A resolução do Joaquim amarrado e a escolta | A **Fase 2** termina com o resgate de Joaquim — o que dá à Fase 3 o motivo de ela existir |
+| A resolução do Joaquim amarrado e a escolta | A **Fase 1** termina com o resgate de Joaquim — o que dá à Fase 2 o motivo de ela existir |
 
 **O que é novo:**
 
@@ -128,11 +128,18 @@ de código, comendo parâmetros de fase.
 Cada fase tem: cenário, época, clima, o que é preciso fazer, a pista de Joaquim, o
 chefão e (em 5 delas) uma fenda oculta.
 
+**O tamanho de uma fase (decisão do usuário, 07/12/2026):** cada fase é um mundo inteiro
+de **2,5 km**, com a sua trilha e as suas **10 tocas, uma com um desafio cada**. O
+jogador percorre a trilha toda vencendo os 10 desafios; ao vencer os 10, chega ao fim da
+fase e salta para a próxima, onde recomeça com **mais 10 desafios** em outros 2,5 km.
+São 10 fases × 10 desafios = **100 desafios** no jogo inteiro. Uma toca **não** é uma
+fase: é um dos 10 passos de uma fase.
+
 | # | Cenário | Época / Dimensão | Clima & desafio | Pista de Joaquim | Chefão |
 |---|---|---|---|---|---|
-| 1 | **Caminho de Peabiru** | Passado ancestral (pré-colonial) | Mata fechada, trilhas de grama baixa, neblina densa, ruínas antigas | Lenço rasgado num galho de araucária | Guardião de Pedra do Peabiru (golem) |
-| 2 | **Caminho de Viamão** | Era dos tropeiros (XVIII–XIX) | Poeira vermelha, pousos, estradas de terra, emboscadas | Ferradura marcada a ferro + bilhete rabiscado | Zé Espora (batedor montado em mula blindada) |
-| 3 | **Caminho dos Trilhos** | Era ferroviária / steampunk (virada do XX) | Vapor, ferro, pontes metálicas, locomotivas, sucata a vapor | Relógio de bolso quebrado, parado na hora do próximo salto | Maquinista Caldeira (engenheiro rebelde) |
+| 1 | **Caminho de Viamão** | Era dos tropeiros (XVIII–XIX) | Poeira vermelha, pousos, estradas de terra, emboscadas | Ferradura marcada a ferro + bilhete rabiscado | Zé Espora (batedor montado em mula blindada) |
+| 2 | **Caminho dos Trilhos** | Era ferroviária / steampunk (virada do XX) | Vapor, ferro, pontes metálicas, locomotivas, sucata a vapor | Relógio de bolso quebrado, parado na hora do próximo salto | Maquinista Caldeira (engenheiro rebelde) |
+| 3 | **Caminho de Peabiru** | Passado ancestral (pré-colonial) | Mata fechada, trilhas de grama baixa, neblina densa, ruínas antigas | Lenço rasgado num galho de araucária | Guardião de Pedra do Peabiru (golem) |
 | 4 | **Furnas do Espelho** | Dimensão alternativa (reflexo invertido) | Gravidade oscila, cachoeiras sobem, cristais refletem ecos | Cantil de metal amassado flutuando | O Reflexo de Aço (cópia sombria de Chico) |
 | 5 | **Corredeiras do Rio Iapó** | Retorno / convergência fluvial | Águas revoltas, pedras escorregadias, relâmpagos temporais | Berrante de Joaquim | A Balsa de Ferro (embarcação armada) |
 | 6 | **Muros de Capão Alto** | Era das grandes fazendas (XVIII) | Taipa de pilão, mangueiras de pedra, lampiões a querosene, madrugada | Estribo de ferro marcado com o sinal da tropa | Capataz Sombra (tenente com chicote de correntes) |
@@ -146,10 +153,12 @@ chefão e (em 5 delas) uma fenda oculta.
 Toda fase tem **a mesma espinha dorsal**, para o motor não ter 10 casos especiais:
 
 1. **Chegada** — o jogador entra na fase num ponto de entrada; a máquina dispara.
-2. **Trilha** — a pista de Joaquim (a mesma gramática de marcos, fitas, passos) leva ao
-   ponto de ação da fase.
-3. **Desafio** — o que a fase tem de específico (ver §5.4). Pode reaproveitar os
-   desafios já existentes (achar objetos, pegadas, animais, sons, marcos, céu).
+2. **Trilha** — os 2,5 km da fase. A pista de Joaquim (a mesma gramática de marcos,
+   fitas, passos) leva de uma toca à seguinte.
+3. **As 10 tocas e os 10 desafios** — cada toca tem um desafio; vencer um libera a
+   pista da próxima. Os desafios reaproveitam os tipos que já existem (achar objetos,
+   pegadas, animais, sons, marcos, céu, ordenar) com o tema da época, e o **desafio da
+   era** (ver §5.4) entra no meio deles.
 4. **Fenda (opcional)** — em 5 fases, escondida no cenário (§6).
 5. **Chefão** — o combate (§7).
 6. **Pista final** — o objeto que Joaquim deixou, que dispara o salto (§5).
@@ -159,9 +168,9 @@ Toda fase tem **a mesma espinha dorsal**, para o motor não ter 10 casos especia
 
 | Fase | O que já existe que entra nela |
 |---|---|
-| 1 | O motor de mundo (nova semente), as araucárias, a neblina, o mato fechado, a toca com fita e marcas de facão |
-| 2 | **O jogo inteiro, como está** |
-| 3 | O trilho do caminho (marcos), o céu sintético do `day_cycle`, o ferro e o metal (novos materiais) |
+| 1 | **O jogo inteiro, como está** |
+| 2 | O trilho do caminho (marcos), o céu sintético do `day_cycle`, o ferro e o metal (novos materiais) |
+| 3 | O motor de mundo (nova semente), as araucárias, a neblina, o mato fechado, a toca com fita e marcas de facão |
 | 4 | O `worldgen` com gravidade alterada (novo parâmetro), os cristais (novos props) |
 | 5 | **A cheia do Iapó** (o ciclo já existe!), as corredeiras, o vau |
 | 6 | **Os pousos de pau a pique** (passeio já modelado), o lampião a querosene |
@@ -190,8 +199,9 @@ no fim de cada fase é arrastado pelo rastro energético da máquina para a pró
 4. **A fase se monta** — o mundo é gerado de novo (nova semente) e o jogador entra.
 
 **Exemplos de frase** (do roteiro):
-- Fim da Fase 1: *"Essa fenda tá quente... o velho passou por aqui faz pouco. Segura o chapéu, Chico!"*
-- Fim da Fase 3: *"A água tá subindo pro teto... essa máquina do Dunkfield Jones virou os Campos Gerais do avesso!"*
+- Fim da Fase 1: *"O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!"*
+- Fim da Fase 2: *"A água tá subindo pro teto... essa máquina do Dunkfield Jones virou os Campos Gerais do avesso!"*
+- Fim da Fase 3: *"Essa fenda tá quente... o velho passou por aqui faz pouco. Segura o chapéu, Chico!"*
 - Fim da Fase 6: *"O vento aqui corta até aço... mas eu conheço essas pedras de longe. Segura firme, Joaquim!"*
 - Fim da Fase 9: *"O céu rasgou em cima do Guartelá. Acabou a corrida, Bando do Corvo — dessa vez ninguém foge!"*
 
@@ -208,11 +218,16 @@ no fim de cada fase é arrastado pelo rastro energético da máquina para a pró
 
 ### 5.4 O que cada fase tem de desafio
 
-- **Fase 1 (Peabiru)**: os objetos do mundo pré-colonial (marcas de mão na pedra, o
-  caminho de pedras) — reaproveita o desafio "achar objetos".
-- **Fase 2 (Viamão)**: os desafios já prontos, um por toca.
-- **Fase 3 (Trilhos)**: o desafio é **tempo** — achar o momento em que a locomotiva
+Toda fase tem os seus **10 desafios, um por toca** (§4). O que muda de fase para fase é
+o **desafio da era**: uma mecânica própria da época que tempera os 10 — aparece em uma ou
+mais tocas e no caminho entre elas. Quantas tocas usam o desafio da era é decisão de
+design de cada fase (passa pelo usuário).
+
+- **Fase 1 (Viamão)**: os 10 desafios já prontos, um por toca (não tem desafio da era à parte).
+- **Fase 2 (Trilhos)**: o desafio é **tempo** — achar o momento em que a locomotiva
   passa (um desafio de "observar e agir", como o de olhar o céu).
+- **Fase 3 (Peabiru)**: os objetos do mundo pré-colonial (marcas de mão na pedra, o
+  caminho de pedras) — reaproveita o desafio "achar objetos".
 - **Fase 4 (Furnas)**: o desafio é **orientação com gravidade mudando**.
 - **Fase 5 (Iapó)**: o desafio é **nadar/atravessiar na cheia** — a cheia do Iapó já
   existe e pode virar o obstáculo principal da fase.
@@ -222,7 +237,7 @@ no fim de cada fase é arrastado pelo rastro energético da máquina para a pró
 - **Fase 9 (Geada Negra)**: o desafio é **não escorregar** (o gelo).
 - **Fase 10 (Guartelá)**: o desafio é **a luta final**.
 
-**Regra de ouro:** cada fase usa **um** mecanismo que já existe no jogo, tweakado. Nenhuma
+**Regra de ouro:** o desafio da era de cada fase é **um** mecanismo que já existe no jogo, tweakado. Nenhuma
 fase inventa uma mecânica nova do zero — só reaproveita e combina.
 
 ---
@@ -248,8 +263,8 @@ fragmentos de mapas antigos. Resolver o enigma devolve Chico à fase com:
 
 | Fase | 3 possíveis esconderijos | Enigma | Dica | Curiosidade histórica |
 |---|---|---|---|---|
-| 1 | Atrás de uma imbuia oca; sob cortina de cipós; círculo de pedras na clareira | **Trilha das Pedras** — girar peças de rocha para reconectar um caminho ancestral | Atalho seguro antes do primeiro confronto | O Peabiru: rede de caminhos indígenas pré-colombianos do litoral aos Andes |
-| 2 | Capão de mato atrás de fogueira apagada; carroça quebrada na picada; cocho de sal abandonado | **Equilíbrio da Bruaca** — distribuir sal, charque e ferramentas igualmente na cangalha | Momento exato de esquivar do Zé Espora | O Caminho de Viamão: rota de tropas entre o Sul e Sorocaba |
+| 1 | Capão de mato atrás de fogueira apagada; carroça quebrada na picada; cocho de sal abandonado | **Equilíbrio da Bruaca** — distribuir sal, charque e ferramentas igualmente na cangalha | Momento exato de esquivar do Zé Espora | O Caminho de Viamão: rota de tropas entre o Sul e Sorocaba |
+| 3 | Atrás de uma imbuia oca; sob cortina de cipós; círculo de pedras na clareira | **Trilha das Pedras** — girar peças de rocha para reconectar um caminho ancestral | Atalho seguro antes do primeiro confronto | O Peabiru: rede de caminhos indígenas pré-colombianos do litoral aos Andes |
 | 5 | Atrás de queda d'água na mata ciliar; sob raízes de figueira; gruta atrás de juncos | **Pedras da Correnteza** — sequência de sons e brilhos para acalmar o redemoinho | Plataformas que não afundam | A travessia do Iapó e o nascimento de Castro |
 | 7 | Fresta entre dois arenitos; sob pinheiro solitário; atrás de moita de caraguatá | **Sombras de Pedra** — posicionar espelhos para projetar a silhueta na parede | Ponto fraco das armas a vapor | Os arenitos de Vila Velha, esculpidos por milhões de anos |
 | 9 | Tronco de araucária caído; monte de pinhas congeladas; toca de pedra na cerração | **O Relógio Congelado** — engrenagens de latão na ordem certa | Padrão secreto da batalha final | As geadas moldaram a araucária, o pinhão e o modo de vida tropeiro |
@@ -286,9 +301,9 @@ um coração e um tombo).
 
 | Fase | Chefão | Forma | Como se vence |
 |---|---|---|---|
-| 1 | Guardião de Pedra do Peabiru | Golem de pedra que protege as ruínas | Usar as ruínas: pular os pilares e derrubá-lo com a fenda |
-| 2 | Zé Espora | Batedo montado em mula blindada | Achar o ponto fraco (a fita da sela) e usar a mula contra ele |
-| 3 | Maquinista Caldeira | Engenheiro numa locomotiva armada | Fechar a válvula de vapor / desviar do trilho |
+| 1 | Zé Espora | Batedo montado em mula blindada | Achar o ponto fraco (a fita da sela) e usar a mula contra ele |
+| 2 | Maquinista Caldeira | Engenheiro numa locomotiva armada | Fechar a válvula de vapor / desviar do trilho |
+| 3 | Guardião de Pedra do Peabiru | Golem de pedra que protege as ruínas | Usar as ruínas: pular os pilares e derrubá-lo com a fenda |
 | 4 | O Reflexo de Aço | Cópia sombria do jogador, com os movimentos do jogador | Usar a gravidade invertida contra ele |
 | 5 | A Balsa de Ferro | Barco armado do Corvo | A cheia: cortar a amarra e deixar a correnteza levar |
 | 6 | Capataz Sombra | Tenente com chicote de correntes | Furtividade: abrir o portão e deixá-lo passar |
@@ -311,12 +326,12 @@ com chefão.
 |---|---|---|
 | **Pistas** | Marcos, fitas, marcas de facão, bússola, Sol, Cruzeiro do Sul | O mesmo, **em todas as fases** (com marcos de pedra que mudam de aparência por época) |
 | **Diário** | Páginas, pinturas, conquistas, caderno de campo | Páginas + pinturas + **cartões de curiosidade** das fendas + **dicas** |
-| **Desafios** | 10 tipos (achar objetos, pegadas, animais, observar, sons, marcos, céu, ordenar) | Reaproveitados; cada fase escolhe um |
+| **Desafios** | 10 tipos (achar objetos, pegadas, animais, observar, sons, marcos, céu, ordenar) | Reaproveitados: 10 por fase (um por toca), com o tema da época, mais o desafio da era |
 | **Vida** | 5 corações, desmaio → pouso mais próximo | Igual, e ganha **vida de chefe** separada |
 | **Furtividade** | Agachar, lanterna, correr (barulho) | Igual, e vira a mecânica principal da Fase 6 |
 | **Bichos** | 6 no caderno de campo | Os mesmos + **bichos de cada época** (o lobo da cerração, o corvo-de-aço) |
 | **Tropas** | Duas na estrada, pousos, cheia | As três fases de época dos tropeiros |
-| **Mula** | Montar, galopar, assobiar | A **Fase 2** e a **Fase 3** (steampunk: uma locomotiva no lugar da mula?) |
+| **Mula** | Montar, galopar, assobiar | A **Fase 1** e a **Fase 2** (steampunk: uma locomotiva no lugar da mula?) |
 | **Salvar** | A cada descoberta e a cada 30 s | Igual, mais a fase atual e as fendas abertas |
 
 ---
@@ -372,7 +387,7 @@ para. Ela está chamando alguém.
 
 O jogo continua misturando aventura e conteúdo educativo, sempre dentro da história.
 
-**Páginas educativas** (uma por fase, como hoje) — as 10 que já existem na Fase 2
+**Páginas educativas** (uma por fase, como hoje) — as 10 que já existem na Fase 1
 (Caminho de Viamão, leitura de rastro, Santana do Iapó, pinhão, orientação pelo Sol,
 janta tropeira, alarme da floresta, marcos de pedra, Cruzeiro do Sul, pousos que viraram
 cidades) e **10 novas**, uma por fase nova.
@@ -410,17 +425,23 @@ Cada etapa é um **commit + uma tag** no repositório do jogo (ver `CLAUDE.md`).
 | Etapa | O quê | Tamanho | Por que nessa ordem |
 |---|---|---|---|
 | **12** | **Re-branding**: nome do jogo, protagonista (Chico Léguas), carta do Joaquim, texto da abertura, HUD, diário. | pequeno | Muda o nome em todo lugar; é o que o jogador vê primeiro |
-| **13** | **Estrutura de fase**: `data/fases.json`, o gerador de fase, a **Fase 2 vira a Fase 2 de verdade** (o mundo atual ganha semente, paleta e clima por dados). | médio | É o alicerce: sem isso, nada de era nova |
+| **13** | **Estrutura de fase**: `data/fases.json`, o gerador de fase, a **Fase 1 vira a Fase 1 de verdade** (o mundo atual ganha semente, paleta e clima por dados). | médio | É o alicerce: sem isso, nada de era nova |
 | **14** | **O salto temporal**: a cena de transição, o pulso, as frases, o contador. | pequeno | É o **coração do conceito**; visível e barato |
-| **15** | **A Fase 1 (Peabiru)** como primeira era de verdade: paleta de mata fechada, neblina, ruínas, o golem simples. | médio | Prova que o motor de era funciona |
-| **16** | **As fendas + a Dimensão dos Puzzles** (5 enigmas). | grande | É o sistema de segredo; dá o motivo de voltar ao cenário |
-| **17** | **Combate**: ataque do jogador, vida de chefe, 3 padrões de golpe, o primeiro chefão (Zé Espora, na Fase 2). | grande | A parte mais cara; melhor ter o sistema antes das 10 fases |
-| **18** | **As fases 3 a 10**, uma por etapa, cada uma com sua época e seu chefão. | muito grande | Agora é repetição: o motor já existe |
-| **19** | **Final secreto + Novo Jogo+**. | pequeno | Fecha o arco |
+| **15** | **A renomeação das fases**: o jogo começa no Caminho de Viamão (que era a Fase 2), a Fase 2 passa a ser o Caminho dos Trilhos e o Peabiru desce para a Fase 3. | pequeno | A ordem das fases é decisão do jogador; o motor de fase já aguentava a troca |
+| **16** | **A Fase 2 (Trilhos)** como a segunda era de verdade: o trilho de ferro, a locomotiva, a chuva, a sucata. | médio | Prova que o motor de era funciona numa era nova |
+| **16b** | **O desafio do trem** em 2 ou 3 das 10 tocas da Fase 2: o relógio de bolso, o quadro de horários das estações e a travessia na janela certa entre dois trens. | médio | Decisão do usuário (07/12/2026): o trem é fatal, o trilho fica no lugar da estrada e os pousos viram estações (feito na 16) |
+| **17** | **As fendas + a Dimensão dos Puzzles** (5 enigmas). | grande | É o sistema de segredo; dá o motivo de voltar ao cenário |
+| **18** | **Combate**: ataque do jogador, vida de chefe, 3 padrões de golpe, o primeiro chefão (Zé Espora, na Fase 1). | grande | A parte mais cara; melhor ter o sistema antes das 10 fases |
+| **19** | **As fases 3 a 10**, uma por etapa, cada uma com sua época e seu chefão. | muito grande | Agora é repetição: o motor já existe |
+| **20** | **Final secreto + Novo Jogo+**. | pequeno | Fecha o arco |
+| **21** | **As imagens de cada fase**: cada fase ganha as suas próprias 10 ilustrações para as páginas do diário (hoje as 10 pinturas da Fase 1 se repetem em todas). | grande | Decisão do usuário (07/12/2026): só depois de todas as fases e os seus desafios estarem jogáveis |
 
 **Ordem alternativa possível:** se o usuário preferir ver o jogo novo logo, a Etapa 13+14
-podem ser puladas adiante e a Fase 1 (nova, impressionante) vir antes. Mas o
+podem ser puladas adiante e a Fase 2 (nova, impressionante) vir antes. Mas o
 recomendado é construir o alicerce primeiro.
+
+**O espelho Android é sincronizado só no fim**, quando as 10 fases estiverem jogáveis
+(decisão do usuário, 07/12/2026).
 
 ---
 
