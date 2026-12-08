@@ -31,8 +31,11 @@ function Roda-Godot {
 	$godot = Get-Godot
 	if (-not $godot) { return @("", "Godot nao encontrado neste PC", 3) }
 	$saida = Join-Path $env:TEMP ("teste3060-" + [guid]::NewGuid().ToString("N") + ".txt")
-	$args = @("--path", $Jogo, "--", "--$Modo")
-	if ($Modo -eq "selftest") { $args = @("--headless", "--path", $Jogo, "--", "--selftest") }
+	# O Start-Process do PowerShell 5.1 nao poe aspas nos argumentos: o caminho do
+	# jogo tem espaco ("Tropeiros de Aco"), entao as aspas vao aqui, na mao.
+	$jogoArg = "`"$Jogo`""
+	$args = @("--path", $jogoArg, "--", "--$Modo")
+	if ($Modo -eq "selftest") { $args = @("--headless", "--path", $jogoArg, "--", "--selftest") }
 	else {
 		# O bench precisa da GPU: usa o executavel normal (com janela) e nao o console.
 		$godot = Get-GodotExec
