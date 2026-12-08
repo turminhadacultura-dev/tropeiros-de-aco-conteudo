@@ -34,6 +34,12 @@ function Roda-Godot {
 	# O Start-Process do PowerShell 5.1 nao poe aspas nos argumentos: o caminho do
 	# jogo tem espaco ("Tropeiros de Aco"), entao as aspas vao aqui, na mao.
 	$jogoArg = "`"$Jogo`""
+	# O import antes de tudo: um script novo (com class_name) so e reconhecido
+	# depois do --import, que reescreve o cache de classes globais. Sem isso o
+	# autoteste quebra com "Could not find type ..." quando o OneDrive traz
+	# scripts novos para este PC.
+	Start-Process -FilePath $godot -ArgumentList @("--headless", "--path", $jogoArg, "--import") `
+		-WorkingDirectory $Jogo -Wait -WindowStyle Hidden | Out-Null
 	$args = @("--path", $jogoArg, "--", "--$Modo")
 	if ($Modo -eq "selftest") { $args = @("--headless", "--path", $jogoArg, "--", "--selftest") }
 	else {

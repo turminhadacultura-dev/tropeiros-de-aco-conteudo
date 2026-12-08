@@ -582,3 +582,25 @@ func mask_image() -> Image:
 		bytes[o + 2] = int(clampf(forest[id], 0.0, 1.0) * 255.0)
 		bytes[o + 3] = 255
 	return Image.create_from_data(NX, NZ, false, Image.FORMAT_RGBA8, bytes)
+
+
+## Leito do trem além das pontas da trilha (Fase 2): tira a mata de cima e
+## marca o chão batido, para o trem não atravessar árvore ao sair do túnel.
+func abrir_leito(pts: PackedVector3Array) -> void:
+	var rc := 4
+	for p in pts:
+		var ci := int(round((p.x + HALF_X) / RES))
+		var cj := int(round((p.z + HALF_Z) / RES))
+		for dj in range(-rc, rc + 1):
+			var j := cj + dj
+			if j < 0 or j >= NZ:
+				continue
+			for di in range(-rc, rc + 1):
+				var i := ci + di
+				if i < 0 or i >= NX:
+					continue
+				var d := Vector2(gx(i) - p.x, gz(j) - p.z).length()
+				var id := j * NX + i
+				forest[id] *= smoothstep(3.0, 8.0, d)
+				trail_mask[id] = maxf(trail_mask[id], 1.0 - smoothstep(1.4, 2.9, d))
+				trail_dist[id] = minf(trail_dist[id], d)

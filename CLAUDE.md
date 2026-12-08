@@ -160,15 +160,14 @@ reinicie a sessão.
 
 ## Estado do repositório (08/12/2026)
 
-- `Tropeiros de Aço/` tem 30 commits e 26 tags (`etapa0`…`etapa13`, `etapa15`, `etapa16`,
-  `etapa16b`, `etapa17`, `etapa17b`, `etapa18d`, `etapa18e`, `etapa19`, `etapa19c`), no HEAD
-  `729b319` (a trilha sonora). **A Etapa 19 (a Fase 4, as Furnas do Espelho) está fechada**:
-  commit `1cafbae` e tag `etapa19` (08/12/2026) — e a Etapa 19c (a trilha sonora) veio em
-  seguida, no commit `729b319` e na tag `etapa19c`.
-  **O `main` está 7 commits à frente do `origin`** (que está na Etapa 17, `c8fc34d`): o push
-  é do usuário (`git push origin main --tags`, de dentro de `Tropeiros de Aço/`).
-  Atenção: isso publica também os desenhos do usuário e os `.blend` — se o repositório
-  for público, a arte original fica pública.
+- `Tropeiros de Aço/` está no HEAD `fba78a1`, com a tag `etapa19b`. **A Etapa 19
+  (a Fase 4, as Furnas do Espelho) está fechada** no commit `1cafbae`, com a tag
+  `etapa19`; a trilha sonora está no commit `729b319`, com a tag `etapa19c`.
+- **GitHub:** no estado atual, o `main` local da pasta do jogo coincide com `origin/main`;
+  não há novo `push` pendente desta Etapa 19b. O último commit publicado localmente é
+  `fba78a1` (`Etapa 19b: o Reflexo de Aco e a correcao do salto temporal`). Atenção:
+  o push publica também os desenhos do usuário e os `.blend`; se o repositório for público,
+  a arte original fica pública.
 - **Etapa 19 (08/12/2026) — a Fase 4 "Furnas do Espelho", sem o chefão**: a gravidade que
   oscila (ar leve/pesado num ciclo de 45 s), a **cascata que sobe** (o desafio da era, em 4
   tocas), os cristais, os 12 objetos novos, os 10 acampamentos da fase
@@ -184,9 +183,9 @@ reinicie a sessão.
   cascata) saiu da última toca (`[1,4,6,9]` → `[1,4,6,8]`), que agora é a arena do chefão.
   Como a Fase 5 ainda não está pronta, a vitória fecha a jornada com o certificado
   "Tropeiro do Espelho" (virará o salto temporal quando a Fase 5 existir).
-  **Atenção**: a Etapa 19b está **feita mas não commitada** — a pasta do jogo tem o
-  `chefe_reflexo.gd` (novo, sem commit) e o `main.gd`, o `combate.gd`, o `data/*.json` e o
-  `CLAUDE.md` modificados. Ela ficou esperando o número oficial da 3060.
+  **Estado atual**: a Etapa 19b está concluída e commitada no commit `fba78a1`, com a
+  tag `etapa19b`. O `main` está limpo e coincide com `origin/main`; não há arquivos
+  pendentes desta etapa no repositório do jogo.
 - **Etapa 19d (08/12/2026) — a correção do salto temporal**: o usuário viu que, **depois
   de vencer o chefão e passar de fase, o jogador era teleportado para o FIM do caminho**
   da era nova (deveria entrar pelo começo). A causa: cada fase tem o seu mundo (semente
@@ -200,6 +199,33 @@ reinicie a sessão.
   e com a Etapa 19b: **234 OK, 7 FALHAS** — exatamente o **baseline** (vigia 2, salteador 1,
   onça 3, desmaio 1), nenhuma das 7 checagens novas do salto falhando. **Bench na 3060**:
   115,3 FPS médio. (O guarda da 3060 **estava** de pé nessa hora.)
+- **Etapas 20 a 23 (08/12/2026) — as Fases 5 a 8 em construção (pasta do jogo, ainda
+  SEM commit)**: o usuário escreveu, em outra sessão, o pacote inicial de cada fase —
+  a Fase 5 (Corredeiras do Rio Iapó, com a **Balsa de Ferro**), a Fase 6 (Muros de Capão
+  Alto, com o **Capataz Sombra**), a Fase 7 (Arenitos de Vila Velha, com o **Corvo-de-Aço**)
+  e a Fase 8 (Vila Nova de Castro, com os **Irmãos Gatilho**): `data/fases.json` com as
+  fases prontas, `data/historia_faseN.json`, os chefões novos (`scripts/chefe_*.gd`) e os
+  testes `--so=iapo|capao|arenitos|vila_nova|balsa|capataz|corvoaco|irmaos_gatilho`.
+  **Esta sessão cuidou da integração** (08/12/2026): a entrada e o rastro das Fases 5–7 no
+  `props.gd`, a chave `"titulo"` dos chefões 5–8 no `chefes.json` (a barra saía sem
+  subtítulo), o typo `FERRO_ESCuro`, e um **erro que impedia o jogo de compilar**
+  (`props.gd`: a peça `jornal_circulado` da Fase 8 usava a variável `k` fora do laço).
+  **A mecânica da era da Fase 5 foi trocada** — decisão do usuário: **nadar contra a
+  correnteza** (a variante do pacote inicial era "a pedra firme quando o rio baixa"):
+  o canal é cavado no terreno (`worldgen.abrir_corredeira`), o corpo boia
+  (`player.nado`), a correnteza empurra (`player.correnteza`) e a travessia só vale
+  nadando (`scripts/corredeira.gd`, teste `--so=correnteza --fase=5`, 12 checagens).
+  **As Fases 6 e 7 ainda não têm a revisão do usuário**.
+  **O número oficial foi medido na RTX 3060** (08/12/2026): o autoteste completo deu
+  **337 OK, 7 FALHAS** — exatamente o **baseline** (vigia 2, salteador 1, onça 3,
+  desmaio 1), sem nenhuma falha nova. No notebook, fase por fase: Fase 5 — 293 OK /
+  6 falhas, Fase 6 — 291 OK / 8, Fase 7 — 286 OK / 13; são sempre os testes que
+  dependem do ritmo do laço (vigia, salteador, onça, desmaio) e o **Guardião de
+  Pedra** (que falha em bloco de 7 com a máquina ocupada).
+  **Armadilha**: o `/tmp/full_fN.log` é compartilhado com a outra sessão — quando os
+  dois Godot rodam ao mesmo tempo, as corridas ficam coladas no mesmo arquivo e
+  appears falhas que já foram corrigidas. Leia só a **primeira** corrida (até o
+  primeiro `RESULTADO`).
 - **A revisão do GDScript achou um bug sério na Etapa 19** (o eco do cristal ressoava de
   pé no alto da coluna de água, sem subir no platô: o desafio era contornável) e mais
   alguns; **corrigido antes de fechar a tag**. O detalhe está na seção da Etapa 19 do

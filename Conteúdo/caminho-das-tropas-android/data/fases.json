@@ -6,6 +6,17 @@
   "ano": 1771,
   "frase_salto": "O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!",
   "desafio": "Os desafios já prontos, um por toca",
+  "proxima": 2,
+  "pronta": true,
+  "pistas": {
+   "entrada": "fita",
+   "entrada_nome": "uma fita vermelha na beira da trilha",
+   "entrada_curta": "a fita vermelha",
+   "entrada_chave": "fita",
+   "rastro": "marca_facao",
+   "rastro_nome": "as marcas de facão nos mourões",
+   "rastro_curto": "as marcas de facão"
+  },
   "chefao": "Zé Espora (batedor montado em mula blindada)",
   "pista": "Ferradura marcada a ferro + bilhete rabiscado",
   "fenda": true,
@@ -98,6 +109,21 @@
   "ano": 1901,
   "frase_salto": "A água tá subindo pro teto... essa máquina do Dunkfield Jones virou os Campos Gerais do avesso!",
   "desafio": "Tempo — achar o momento em que a locomotiva passa",
+  "proxima": 3,
+  "pronta": true,
+  "pistas": {
+   "entrada": "fita",
+   "entrada_nome": "uma fita vermelha na beira da trilha",
+   "entrada_curta": "a fita vermelha",
+   "entrada_chave": "fita",
+   "rastro": "marca_facao",
+   "rastro_nome": "as marcas de facão nos mourões",
+   "rastro_curto": "as marcas de facão"
+  },
+  "desafio_era": {
+   "tipo": "travessia",
+   "tocas": [1, 5, 8]
+  },
   "chefao": "Maquinista Caldeira (engenheiro rebelde)",
   "pista": "Relógio de bolso quebrado, parado na hora do próximo salto",
   "fenda": false,
@@ -145,8 +171,29 @@
   "ano": 1701,
   "frase_salto": "Essa fenda tá quente... o velho passou por aqui faz pouco. Segura o chapéu, Chico!",
   "desafio": "Reaproveita o desafio \"achar objetos\"",
+  "proxima": 4,
+  "pronta": true,
+  "destino": "o litoral",
+  "pistas": {
+   "entrada": "marca_mao",
+   "entrada_nome": "uma pedra com a marca de uma mão, na beira da trilha",
+   "entrada_curta": "a pedra da mão",
+   "entrada_chave": "mão",
+   "rastro": "pedra_caminho",
+   "rastro_nome": "o caminho de pedras",
+   "rastro_curto": "o caminho de pedras",
+   "vau_antes": "antes do vau do ribeiro",
+   "vau_depois": "depois do vau do ribeiro"
+  },
+  "desafio_era": {
+   "tipo": "achar_objetos",
+   "tocas": [0, 2, 4, 6, 8],
+   "quantos": 3
+  },
+  "trilha": "grama",
   "chefao": "Guardião de Pedra do Peabiru (golem)",
   "pista": "Lenço rasgado num galho de araucária",
+  "pista_final": "lenco_arvore",
   "fenda": true,
   "semente": 1701,
   "paleta": {
@@ -189,9 +236,27 @@
   "titulo": "Furnas do Espelho",
   "epoca": "Dimensão alternativa (reflexo invertido)",
   "ano": 1884,
+  "frase_salto": "O ar trocou de peso e o tempo virou do avesso... agora a água sobe e a pedra flutua. Vem, Joaquim!",
   "desafio": "Orientação com gravidade mudando",
+  "proxima": 5,
+  "pronta": true,
+  "resgate": false,
+  "pistas": {
+   "entrada": "marca_espelho",
+   "entrada_nome": "um espelho pequeno amarrado numa estaca",
+   "entrada_curta": "o espelho na estaca",
+   "entrada_chave": "espelho",
+   "rastro": "rastro_cristal",
+   "rastro_nome": "as lascas de cristal cravadas no chão",
+   "rastro_curto": "as lascas de cristal"
+  },
+  "desafio_era": {
+   "tipo": "cascata",
+   "tocas": [1, 4, 6, 9]
+  },
   "chefao": "O Reflexo de Aço (cópia sombria de Chico)",
   "pista": "Cantil de metal amassado flutuando",
+  "pista_final": "cantil_metal",
   "fenda": false,
   "semente": 1884,
   "paleta": {
@@ -227,7 +292,12 @@
   },
   "props": [
    "cristais"
-  ]
+  ],
+  "gravidade": {
+   "periodo": 45,
+   "leve": 0.35,
+   "pesada": 1.5
+  }
  },
  {
   "id": 5,
@@ -235,6 +305,8 @@
   "epoca": "Retorno / convergência fluvial",
   "ano": 1935,
   "desafio": "Atravessiar na cheia — a cheia do Iapó já existe",
+  "proxima": 6,
+  "pronta": false,
   "chefao": "A Balsa de Ferro (embarcação armada)",
   "pista": "Berrante de Joaquim",
   "fenda": true,
@@ -281,6 +353,8 @@
   "ano": 1760,
   "frase_salto": "O vento aqui corta até aço... mas eu conheço essas pedras de longe. Segura firme, Joaquim!",
   "desafio": "Furtividade em área construída (os muros)",
+  "proxima": 7,
+  "pronta": false,
   "chefao": "Capataz Sombra (tenente com chicote de correntes)",
   "pista": "Estribo de ferro marcado com o sinal da tropa",
   "fenda": false,
@@ -327,6 +401,8 @@
   "epoca": "Passado geológico / weird west",
   "ano": 1820,
   "desafio": "Escalar / trepar",
+  "proxima": 8,
+  "pronta": false,
   "chefao": "Corvo-de-Aço (autômato voador)",
   "pista": "Croqui a carvão na base de um arenito",
   "fenda": true,
@@ -372,6 +448,8 @@
   "epoca": "Virada do XIX para XX",
   "ano": 1899,
   "desafio": "Andar de telhado em telhado",
+  "proxima": 9,
+  "pronta": false,
   "chefao": "Os Irmãos Gatilho (pistoleiros em sincronia)",
   "pista": "Folha de jornal antigo com letras circuladas",
   "fenda": false,
@@ -419,6 +497,8 @@
   "ano": 1953,
   "frase_salto": "O céu rasgou em cima do Guartelá. Acabou a corrida, Bando do Corvo — dessa vez ninguém foge!",
   "desafio": "Não escorregar (o gelo)",
+  "proxima": 10,
+  "pronta": false,
   "chefao": "O Lobo da Cerração (fera corrompida)",
   "pista": "Poncho de lã rasgado em galhos altos",
   "fenda": true,
@@ -464,6 +544,8 @@
   "epoca": "Clímax — convergência de eras",
   "ano": 1871,
   "desafio": "A luta final",
+  "proxima": 0,
+  "pronta": false,
   "chefao": "Comandante Corvo",
   "pista": "O próprio Joaquim, refém",
   "fenda": false,

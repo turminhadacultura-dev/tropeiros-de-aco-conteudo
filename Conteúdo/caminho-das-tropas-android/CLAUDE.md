@@ -15,7 +15,7 @@ O Godot vem do winget (`winget install GodotEngine.GodotEngine`). O console fica
 
 ## Git (desde 06/12/2026)
 
-Esta pasta é um repositório git próprio (remoto: `github.com/turminhadacultura-dev/caminho-das-tropas.git`).
+Esta pasta é um repositório git próprio (remoto: `github.com/turminhadacultura-dev/tropeiros-de-aco.git`).
 
 - **Uma etapa = um commit + uma tag.** As cópias de pasta em `..\backups\` são arquivo morto:
   o histórico agora são as tags `etapa0` … `etapa10b` (13 etapas reconstruídas a partir dos
@@ -30,7 +30,8 @@ Esta pasta é um repositório git próprio (remoto: `github.com/turminhadacultur
 - A pasta `caminho-das-tropas/caminho-das-tropas/` é um clone aninhado acidental (só tem um
   `.gitattributes`); está ignorada e pode ser apagada.
 - O espelho `..\caminho-das-tropas-android` **não é** um repositório: é gerado por
-  `mobile/sincronizar.py`. Não se edita lá.
+  `mobile/sincronizar.py`. Não se edita lá. **Está congelado** (decisão do usuário,
+  07/12/2026): só é sincronizado no fim do projeto, quando as 10 fases estiverem jogáveis.
 - O mapa do workspace inteiro (docs, backups, Android) está em `..\CLAUDE.md`.
 
 ## Direção do jogo (decidida com o usuário)
@@ -286,13 +287,13 @@ mostrava só cartões de texto. Sobravam código morto e uma mensagem errada.
       (a página aberta). As duas conferidas.
 - [x] autoteste: as mesmas **7 falhas do baseline** (vigia 2, salteador 1, onça 3, desmaio 1),
       nenhuma nova. Bench 62.0 médio / 47.8 no 1% pior (faixa normal do notebook).
-- **Os textos do diário e a página do HTML** (`..\Caminho das Tropas - Documento do Jogo.md`)
+- **Os textos do diário e a página do HTML** (`..\Conteúdo\Caminho das Tropas - Documento do Jogo.md`)
       ainda podem falar de "achar a pintura na toca" — vale conferir e ajustar, para a história
       do jogo e o texto do diário contarem a mesma coisa.
 
 ## Etapa 12 (06-07/12/2026 — re-branding: Tropeiros de Aço)
 O jogo agora se chama **Tropeiros de Aço: O Caminho das Tropas**. A marca e o texto novo
-estão em `..\roteiro_tropeiros_de_aço.md`, que manda no que o jogador lê.
+estão em `..\Conteúdo\roteiro_tropeiros_de_aço.md`, que manda no que o jogador lê.
 - [x] **Marca no código**: `project.godot` (nome e descrição), `export_presets.cfg` (produto,
       empresa, descrição e caminho do EXE), `gerar_exe.py` (`TropeirosDeAco.exe` /
       `TropeirosDeAcoBasico.exe`), `LEIAME.md`, `mobile/sincronizar.py` (nome do APK) e o
@@ -445,14 +446,714 @@ certificado** — o "Tropeiro de Aço" passa a ser o final da Fase 10 (Etapa 18/
   `_sfx_salto`) — senão o clarão e o som do pulso morriam junto com o mundo velho.
 - **Cuidado**: no autoteste o salto **não** refaz o mundo (`_args.has("selftest")`), senão o
   teste derrubaria o mundo no meio da corrida.
-- **O que ainda é da Fase 2**: as 10 tocas, os desafios, o resgate e a escolta se repetem em
+- **O que ainda é da Fase 1**: as 10 tocas, os desafios, o resgate e a escolta se repetem em
   cada fase; o que muda por fase é o **mundo** (semente, paleta, clima, densidade, placas).
   O conteúdo próprio de cada fase (o trilho, a locomotiva, o chefão) vem na Etapa 18.
 - **O contador de páginas do diário zera a cada salto** (cada fase recomeça suas 10 páginas).
   Quando cada fase tiver a sua própria página, o contador passa a ser acumulado.
 - **Para a próxima etapa**: as fases 4, 5, 7, 8 e 10 ainda não têm frase de salto escrita
-  (o jogo mostra uma frase genérica); e a Etapa 15 (a Fase 1, Peabiru, como primeira era de
-  verdade) vai precisar do `FASE_ATUAL` virando "a primeira fase", não a 2.
+  (o jogo mostra uma frase genérica); e a Etapa 15 (a Fase 2, Trilhos, como a segunda era
+  de verdade) vai precisar do conteúdo próprio da fase (trilho, locomotiva, sucata).
+
+## Etapa 15 (07/12/2026 — a renomeação das fases: Viamão é a Fase 1)
+**Decisão do usuário**: o jogo começa no **Caminho de Viamão** (que era a Fase 2) e a
+**Fase 2 passa a ser o Caminho dos Trilhos**. O **Peabiru desce para a Fase 3**; as
+fases 4–10 (Furnas, Iapó, Capão Alto, Arenitos, Vila Nova, Geada Negra, Guartelá) ficam
+com os mesmos números. Só a renomeação — o conteúdo da Fase 2 (Trilhos) vem na Etapa 18.
+- [x] **`data/fases.json` renumerado**: Viamão = 1, Trilhos = 2, Peabiru = 3. Cada fase
+      guarda seus próprios dados (semente, paleta, clima, props) — nada se perdeu, só a
+      ordem. A paleta da Fase 1 continua byte a byte igual à antiga Fase 2.
+- [x] **`scripts/main.gd`**: `FASE_ATUAL` = 1 (era 2), `FASE_SALTO` = 2 (era 3 — o primeiro
+      salto agora leva aos Trilhos) e `SAVE_VERSION` = 4 (o salvamento antigo apontava a
+      fase errada: o `progresso.fase` guardava o número).
+- [x] **`scripts/fase.gd`**: o `id_atual` padrão virou 1 (era 2); os comentários que
+      falavam da "Fase 2" e da "Fase 3" foram acertados.
+- [x] **Documentos**: `Tropeiros de Aço - Documento do Jogo.md` e
+      `roteiro_tropeiros_de_aço.md` — as 4 tabelas de fases (as dez fases, o que entra em
+      cada fase, as cinco fendas, os challenges e os chefões) foram renumeradas e
+      reordenadas; o texto corrido ("Fase 2", "Fase 3"), as frases de salto do Chico e o
+      exemplo da bússola foram acertados. A Etapa 15 do plano do Documento do Jogo agora
+      é "a Fase 2 (Trilhos) como a segunda era de verdade".
+- [x] **Capturas conferidas**: o diário mostra "Fase 1 de 10 · Caminho de Viamão · Era dos
+      tropeiros"; a tela do salto mostra a frase do Chico e o contador girando; a Fase 2
+      já nasce com a chuva e a névoa da paleta dos Trilhos.
+- [x] **Autoteste: 108 OK, 1 falha** — a mesma da onça que já era o baseline da Etapa 14.
+      Nenhuma regressão.
+- **O número de falhas do autoteste varia com a máquina** (medido no mesmo notebook,
+  no mesmo dia): **1 falha** com a máquina livre e **7 falhas** (o baseline antigo:
+  vigia 2, salteador 1, onça 3, desmaio 1) com o OneDrive sincronizando e a GPU
+  ocupada. São os testes que dependem do **ritmo do laço headless** (quantos sorteios
+  por segundo a IA faz) — já está anotado na Etapa 14. Por isso o **limite do hook é
+  7** (o pior caso) e o autoteste **passa a rodar no desktop RTX 3060**: lá o número
+  é estável e é o mesmo que vale.
+- [x] **Bench**: 165,8 e 161,0 (médio) contra 167,9 e 163,9 da versão antiga, medido
+      alternando a ordem com a GPU livre. Sem perda real.
+- [x] **Corrigido um bug que fazia o `--shot` deixar a janela aberta**: o bloco de
+      depuração do `_run_shot` chamava `Camera3D.is_position_visible`, que **não existe no
+      Godot 4** (é `is_position_in_frustum`). O erro de script abortava a função antes do
+      `get_tree().quit()`, e cada captura deixava uma janela órfã comendo a GPU — foi o
+      que falseou o primeiro bench (32 FPS em vez de ~165). Agora a captura encerra sozinha.
+- **O espelho Android NÃO foi sincronizado** (decisão do usuário, 07/12/2026): ele só será
+  sincronizado **no fim do projeto**, quando o jogo tiver as 10 fases jogáveis. O espelho
+  está na Etapa 14.
+- **Para a próxima etapa**: a Etapa 16 (o conteúdo da Fase 2 — o trilho de ferro, a
+  locomotiva, a sucata e o desafio do relógio); e as fases 4, 5, 7, 8 e 10 ainda sem frase
+  de salto escrita.
+
+## Etapa 16 (07/12/2026 — a Fase 2, Caminho dos Trilhos: o trilho, o trem, as estações e a sucata)
+**Decisões do usuário** (07/12/2026): o trilho é assentado **no lugar da estrada** (a trilha de
+2,5 km vira o leito do trem); o trem é **fatal** (pegou na linha, desmaia e acorda na estação
+mais perto); os **pousos viram estações**, sobra **uma tropa só** (o trem está acabando com o
+ofício) e a mula continua; o desafio do trem entra em **2 ou 3 das 10 tocas** — isso é a
+**Etapa 16b**, ainda não feita. Tudo liga pelo prop `"trilho"` (e `"sucata"`) do `fases.json`:
+a Fase 1 não mudou nada.
+- [x] **`scripts/ferrovia.gd` (novo, `class_name Ferrovia`)**: a linha é a trilha inteira mais
+      85 m retos além de cada ponta (`linha_de`). Brita (seção trapezoidal), dormentes a cada
+      0,7 m e trilhos de bitola métrica, em pedaços de 40 pontos com `visibility_range` de 700 m.
+      **Ponte de treliça de ferro** sobre o vau (`_achar_ponte`: de um barranco seco ao outro,
+      tabuleiro com colisão — dá para atravessar a pé; pilares de pedra). **Boca de túnel** de
+      pedra nas duas pontas (`_tunel`, com colisão: o jogador não entra): dentro do túnel a linha
+      fica reta na altura da boca e não tem trilho à vista. **Sucata a vapor** (`espalhar_sucata`:
+      caldeira, rodas, pilha de trilhos, vagão tombado, engrenagem), longe dos pousos, das tocas
+      e do vau. API: `ponto(s)`, `direcao(s)`, `s_perto(p)`, `s_da_trilha(k)`, `boca(sul)`.
+- [x] **`scripts/locomotiva.gd` (novo, `class_name Locomotiva`)**: locomotiva a vapor (caldeira
+      preta com cintas de latão, chaminé de sino, cabine verde, limpa-trilhos), tênder e dois
+      vagões com janelas acesas. **O horário é fixo** (`PARTIDAS`): rumo a Sorocaba às 6, 10, 14 e
+      18 h; rumo a Viamão às 8, 12, 16 e 20 h; 16 m/s, 1,62 h de boca a boca (cabe entre duas
+      partidas: linha singela). **A posição é uma conta da hora** (`atualizar(hora, ...)`), então
+      o desmaio (que pula 3 h) e o salvamento não desencontram o trem do quadro. Avisos: apito ao
+      sair do túnel, a 260 m de quem está perto da linha e de novo a 90 m se o jogador está em cima
+      dela; resfolegar em loop (`Ambience.make_chuff_loop`, novo em `audio.gd`); fumaça (a
+      `plume` das fogueiras, solta no mundo); farol aceso à noite. `atinge(p)` (o corpo do trem),
+      `hora_de_passagem(partida, s)`, `passagens_em(s)`, `quadro(s)`.
+- [x] **`scripts/rancho.gd`**: `build(nome, semente, estacao, trilho_y)`. A **estação** (1901):
+      casa de tábuas encostada na plataforma, beiral de zinco sobre as pranchas (2,6 m acima
+      delas), plataforma com rampas a 2 m do eixo, caixa d'água da locomotiva e o **quadro de
+      horários** na parede (`set_quadro`, o texto sai do `Locomotiva.quadro`). A porta de dormir
+      agora é `porta_local` (na estação ela fica nos fundos, virada para o terreiro).
+- [x] **`scripts/main.gd`**: `ESTACOES` (Ponta Grossa, **Castro** — Santana do Iapó já se chamava
+      Castro desde 1857 —, Piraí, Jaguariaíva); `_tem_trilho()`, `_build_ferrovia()`,
+      `_update_trem()` (tira a mula da linha; pega o jogador → `_desmaio(motivo)`). O
+      `_desmaio` ganhou o motivo e diz "uns ferroviários te acharam e te trouxeram para a
+      Estação de ...". Na Fase 2 sobra a Tropa do Seu Bento, andando a 4,4 m do eixo
+      (`Caravan.lane`, antes a constante `LANE`). `worldgen.gd abrir_leito()` tira a mata dos
+      trechos além das pontas (fora dos túneis).
+- [x] **Capturas novas** (Fase 2): `--trem` (com `--trail`, `--longe`, `--lado`, `--partida`),
+      `--ponte`, `--tunel=0|1`, `--quadro=i`. Conferidas: a linha de dia, o trem chegando com a
+      fumaça por cima das araucárias, a ponte de treliça, a boca do túnel, a estação com a caixa
+      d'água, o quadro de horários legível, a tropa na beira da linha e o trem à noite.
+- [x] **Autoteste**: `_test_trem` (também `--so=trem`) monta a linha e o trem em cima da trilha da
+      Fase 1 e confere: a linha é a trilha, a ponte passa por cima do vau, a sucata, a viagem cabe
+      entre duas partidas, o trem está onde o quadro diz, pega quem está na linha e não quem está
+      a 4 m, some fora do horário e de madrugada, o quadro lista as 8 passagens e o desmaio.
+      Resultado: **113 OK e as mesmas 7 falhas do baseline** (vigia 2, salteador 1, onça 3,
+      desmaio 1), nenhuma nova (antes: 102 OK + as 7).
+- [x] **Bench**: desktop RTX 3060, 1600×900 — **Fase 2: 149,0 / 146,6 médio** (1% pior 107,7 / 105,8);
+      **Fase 1: 116,1 / 115,5** (1% pior 87,0). A versão anterior (worktree do HEAD, mesmo PC, mesma
+      hora) deu **116,5 / 114,9** na Fase 1: nenhuma perda. (Os ~165 da Etapa 15 foram outra condição
+      da máquina; comparar sempre lado a lado.)
+- **Cuidado**: o trem não tem colisão física — ele só "pega" (`atinge`) e desmaia. A tropa
+  fica fora da linha pela `lane`; o salteador e as rodas de espera do vau não sabem do trem
+  (se um deles ficar em cima da linha, o trem passa por dentro).
+- **Cuidado**: as falas e o diário da Fase 2 ainda são os da Fase 1 ("pouso", "tropeiros");
+  só o desmaio sabe da estação.
+- **Para a próxima etapa (16b)**: o **desafio do trem em 2 ou 3 tocas** (o relógio de bolso, o
+  quadro de horários e a travessia na janela certa entre dois trens). O que já existe para ele:
+  `trem.hora_de_passagem`, `trem.passagens_em`, `trem.vem_vindo(p)` e o quadro em cada estação.
+
+## Etapa 16b (07/12/2026 — o desafio da era da Fase 2: a travessia da linha)
+**Decisões do usuário** (07/12/2026): o desafio da era entra em **3 das 10 tocas**; a mecânica é
+a **travessia na janela certa** (o cruzamento com tabuado, o relógio de bolso e o quadro de
+horários); se o jogador errar o momento, **o trem o pega e ele desmaia** (perde 3 h de relógio e
+acorda na estação mais próxima); e o **relógio de bolso é um item que o jogador acha na estação**
+(não é o relógio do HUD). A "regra de ouro" (reaproveitar, não inventar) foi respeitada: a
+travessia reaproveita o trem fatal, o quadro de horários, o `[E]` e a lista de objetivos.
+- [x] **Os dados** (`data/fases.json`, Fase 2): `"desafio_era": {"tipo": "travessia", "tocas": [1, 5, 8]}`.
+      Os índices são do jogo (base 0). As 3 tocas foram escolhidas depois de medir o mundo:
+      a toca de índice 2 fica **em cima da ponte de ferro** (fora), e as escolhidas vêm **depois**
+      de uma estação (para o relógio estar ao alcance) e bem espalhadas na linha
+      (s = 453, 1461 e 2256 m de 2668). `fase.gd desafio_era(id)`.
+- [x] **`props.gd relogio()`**: o relógio de bolso do mestre de estação — latão polido, mostrador
+      branco com os ponteiros parados nas 14h24, coroa de corda, argolinha e corrente no chão.
+- [x] **`props.gd cruzamento()`**: o cruzamento da linha — tabuado de 7 tábuas **atirado sobre os
+      trilhos** (7 cm acima do lastro, para se ver de longe), coxins de ferro nas cabeceiras, a
+      **cruzinha de madeira branca** (as pranchas giram em Z: o X aparece para quem vem no trem,
+      como numa cruzinha de verdade) e o **sino do guarda** no seu poste. Os dois postes vão até
+      o chão e a cruzinha fica longe do sino: na primeira versão as peças flutuavam no ar.
+- [x] **`rancho.gd`**: a **mesa do mestre de estação** (caixa de ferramentas na plataforma) e
+      `relogio_local`, onde o relógio fica.
+- [x] **`main.gd`**: `_build_era_desafio()` (monta os cruzamentos no ponto da linha onde o caminho
+      da toca entra na mata, virados para o lado da toca, e põe o relógio em cada estação);
+      o foco novo **"travessia"** e **"relogio"** (com o `[E]`); `_atravessar()` (o jogador cruza o
+      tabuado em 1,5 s — **se o trem passar no meio, o desmaio corta a travessia** e ela não conta);
+      `_pegar_relogio()`; `_proximo_trem_texto()` (a hora do próximo trem **onde o jogador está**);
+      a linha de objetivo "☐ Atravesse a linha no cruzamento, na janela entre dois trens"; e a
+      **página da toca só sai depois da travessia**.
+- [x] **`game_ui.gd`**: a linha do HUD "Próximo trem: 14h50 (rumo a Sorocaba)" (só com o relógio
+      no bolso) e as capturas novas `--cruzamento=i` (com `--dist` e `--lado`, que desloca a câmera na
+      diagonal) e `--relogio`. Conferidas: o tabuado atirado sobre os trilhos, a cruzinha virada
+      para o trem, o sino no seu poste, a estação ao lado e o relógio na mesa do mestre.
+- [x] **Autoteste**: `_test_travessia` (também `--so=travessia`) monta uma linha e um trem de
+      mentira, confere o foco do cruzamento, o aviso (com e sem o relógio), o foco do relógio, o
+      "próximo trem", a travessia (o jogador muda de lado) e a marcação. **Teste isolado: 11 OK, 0 falhas**;
+      autoteste completo no notebook: **128 OK, 1 FALHA** (a da onça — a de linha de base quando a máquina
+      está carregada; antes eram 119 OK / 1 FALHA: +9 checagens e nenhuma regressão).
+      **Na RTX 3060 (o PC de teste): 122 OK, 7 FALHAS — as mesmas 7 do baseline** (vigia 2,
+      salteador 1, onça 3, desmaio 1): nenhuma nova. Os 9 testes da travessia passam lá também.
+- [x] **Bench**: notebook RTX 3050, 1600×900 — **Fase 2: 189,4 (16b) contra 189,4 (Etapa 16)**;
+      **Fase 1: 161,1 contra 161,3**: empate, nenhuma perda. Duas rodadas alternadas (a atual primeiro e a
+      antiga primeiro), porque o barulho de uma rodada para a outra é de ±2,5% — maior do que
+      qualquer diferença entre as duas árvores.
+- [x] **Correções da revisão** (revistoor de GDScript, 07/12/2026): o **save** guarda o estado da era
+      (`relogio` e `cruzamentos` no `progresso` do `ConfigFile`, restaurados em `_load_progress()` — sem isso
+      o relógio sumia ao continuar o jogo e a travessia voltava a ficar pendente); o jogador fica
+      **`frozen`** durante a travessia (`player.gd`) para a física não brigar com o tween; o texto do próximo
+      trem é calculado **uma vez por quadro** (`_proximo_trem_cache`); o relógio só aparece nas fases que têm
+      o desafio da travessia; a linha do HUD ficou **ao lado do relógio do canto** (abaixo dele ficava o painel do
+      objetivo); e o foco do cruzamento não aparece **montado na mula** (o `[E]` atravessaria em vez de desmontar).
+- **Cuidado**: o cruzamento **não tem colisão** — o tabuado é visual; o jogador anda por cima dele
+      (a travessia do `[E]` é um movimento de 1,5 s, não uma física).
+- **Cuidado**: a travessia só conta se for feita **no cruzamento marcado**; quem atravessa os
+      trilhos por cima tem de voltar para o cruzamento (a linha de objetivo avisa).
+- **Cuidado**: `_travessia_feita(i)` devolve **verdadeiro** para as tocas **sem** cruzamento — é o
+  que deixa a página delas sair. (Na primeira versão devolvia falso e travava a entrega da página
+  de todas as tocas: o autoteste pegou em 4 testes.)
+- [x] **Fechada em 07/12/2026, separada da Fase 3.** Quando a etapa foi fechada, a pasta já
+      tinha o começo da Fase 3 (ruínas, vestígios, trilha de grama, `historia_faseN.json`)
+      misturado nos mesmos arquivos. O commit da 16b leva **só a 16b**: `challenge.gd` e
+      `terrain.gdshader` ficaram de fora, e `main.gd`, `props.gd`, `fase.gd` e `fases.json`
+      entraram sem as partes da Fase 3 (no commit, `_era_cumprida` ainda se chama
+      `_travessia_feita`). A versão do commit foi testada sozinha, numa cópia (HEAD + 16b), na
+      RTX 3060: **125 OK, 7 FALHAS — as do baseline**. A Fase 3 continua na pasta, sem commit.
+- [x] **A pasta do jogo mudou de nome** (07/12/2026): `PROJETO\caminho-das-tropas` →
+      `PROJETO\Tropeiros de Aço`; os documentos foram para `PROJETO\Conteúdo\`. O remoto é
+      `github.com/turminhadacultura-dev/tropeiros-de-aco`.
+- **Cuidado**: o **desmaio** durante a travessia é o do trem fatal (o jogador acorda na estação);
+      a `_travessia_tween` é morta no `_desmaio` para o jogador não voltar para o tabuado.
+- **Para a próxima etapa (17)**: as **fendas + a Dimensão dos Puzzles** (5 enigmas).
+
+## Etapa 17 (08/12/2026 — a Fase 3, Caminho de Peabiru: o mundo, a gramática da pista e os 10 acampamentos)
+**Onde a Etapa 16b parou**: o código da Fase 3 já estava na pasta (sem commit) e o autoteste
+falhava em **1 teste**: *"a história da Fase 3 traz os 10 acampamentos dela"* — o arquivo
+`data/historia_fase3.json` **não existia**. Era o "erro" que travou a etapa.
+- [x] **`data/historia_fase3.json` (novo)**: a história da era do Peabiru (1701) — os **10
+      acampamentos** (A Clareira do Peabiru, O Muro Caído, A Imbuia Oca, O Círculo de Pedras,
+      O Altar de Pedra, A Vasilha Quebrada, A Cortina de Cipós, As Pedras do Caminho,
+      A Noite no Peabiru, A Última Clareira), cada um com o **desafio** (um por tipo, como na
+      Fase 1), o texto de chegada, a **medalha** e a **página educativa** (10 textos de
+      história do Peabiru, escritos com cuidado e sem inventar); mais os **rumores**, o
+      **bordo**, o **resgate** e o **fim** da fase, todos da era. O `main.gd _load_story(fase_id)`
+      lê o arquivo da fase por cima da história base (que continua valendo o que a fase não
+      traz). `data/historia.json` não foi tocado.
+- [x] **A gramática da pista é da fase** (`fases.json`, "pistas"): a entrada é a **marca da mão**
+      na pedra (e não a fita vermelha) e o rastro é o **caminho de pedras** (e não a marca de
+      facão). `fase.gd pistas(id)` + `PISTAS_PADRAO` (a dos tropeiros). O texto do diário, do
+      HUD, do aviso de busca e o `_test_clues` passam a conferir a palavra da fase.
+- [x] **O desafio da era** (`fases.json`, "desafio_era"): `{"tipo": "achar_objetos", "tocas":
+      [0,2,4,6,8], "quantos": 3}` — os **vestígios dos antigos** (a pedra lavrada com o pedaço
+      do lenço rasgado amarrado, a marca do bando). São **15** no mundo (3 em cada uma das 5
+      tocas): o `[E]` "Pegar o vestígio dos antigos" e a linha de objetivo. **A página do
+      diário só sai depois do vestígio** (`_era_cumprida`, que substitui a `_travessia_feita`
+      da Fase 2 — vale para as duas).
+- [x] **As ruínas** (`props.gd`, `main.gd _build_ruinas`): 16 peças pela mata fechada (muro de
+      pedra, círculo de pedras, laje caída, altar) + a **imbuia oca** (tronco vazio com raiz e
+      boca escura), em chão plano (`_lugar_plano`).
+- [x] **A trilha de grama pisada** (`shaders/terrain.gdshader`, uniform `trilha_grama`): a
+      trilha da Fase 3 é capim pisado, e não terra batida.
+- [x] **O salto encadeado** (`fases.json`, "proxima"/"pronta"): a Fase 1 vai para a 2, a 2 para
+      a 3, a 3 para a 4. **A fase que não está pronta (`"pronta": false`) não é destino de
+      salto**: a jornada acaba nela e a última tela é o **certificado da fase** (o "Tropeiro
+      de Aço" fica para a Fase 10). `_iniciar_salto` e `_recomecar_cena` leem o arquivo; o
+      `FASE_SALTO` (constante) foi guardado.
+- [x] **O vocabulário da era**: o **vau** ("antes do vau do ribeiro", e não do Iapó), o
+      **destino da bússola** ("o litoral — 9 léguas", e não Jaguariaíva) e o **objetivo da
+      escolta** saem de `fases.json` ("destino" e "pistas.vau_antes/vau_depois").
+- [x] **As peças novas** (`props.gd`): `marca_mao` (a pedra com a mão de ocre), `pedra_caminho`
+      (a pedra chata do rastro), `vestigio`, `cabaca`, `pedra_de_figura`, `fibra_trancada`,
+      `tijolo_bolado`, `ceramica_fragmento`, `pedra_de_lava`, `raiz`, `lenco_arvore` (a pista
+      final) e as 4 ruínas + a imbuia.
+- [x] **Autoteste**: novo `_test_peabiru` (`--so=peabiru`), que confere o salto encadeado, as
+      fases prontas, a gramática da pista, os 10 acampamentos, os 15 vestígios e a pista de cada
+      pouso falando da língua da era. O teste do **final** ficou **consciente da fase**: onde a
+      era seguinte está pronta, ele confere o salto (e o ano/título vem do arquivo); onde não
+      está, confere o **certificado da fase**.
+- [x] **Capturas novas**: `--peabiru=ruina|imbuia|entrada|rastro|vestigio|lenco` (com `--dist`
+      e `--ang`). Conferidas: o muro quebrado, a imbuia de pé em chão plano, a mão de ocre na
+      pedra, o vestígio (com o `[E]` na tela), o lenço no galho, a trilha de grama e o painel do
+      HUD falando do Peabiru.
+- [x] **Autoteste**: **Fase 3 — 130 OK, 0 falhas** (notebook). **Fase 1 — 131 OK, 1 falha** (a
+      da onça, a do baseline quando a máquina está ocupada). **Fase 2 — 120 OK, 10 falhas**: são
+      **pré-existentes** (medido com o código antigo: 119 OK, 11 falhas) — a Fase 2 nunca foi
+      testada de ponta a ponta e o vau do Iapó cai longe do pouso no mundo da fase. A mudança
+      só resolveu uma delas (as garças).
+      **Atualizado em 08/12/2026**: Fase 2 — **154 OK, 17 falhas**. As 4 primeiras são as
+      pré-existentes do Iapó (na Fase 2 o rancho se chama "Estação de Castro", e o `main.gd`
+      procura "Iapó" pelo nome: as rodas de espera do vau não nascem). As outras 13 são o
+      baseline de ritmo (vigia, salteador, onça, desmaio) **e o Guardião** (que é da Fase 3 e
+      não se dá bem na Fase 2). **A correção do Iapó da Fase 2 fica para uma etapa própria** —
+      é um problema de conteúdo (a cheia do Iapó na era do ferro), não de código solto.
+- [x] **Bench** (notebook RTX 3050, 1600×900, ordem alternada): **Fase 3 — 129,9 / 122,9**
+      (1% pior 56,8 / 53,6) contra **Fase 1 — 127,6 / 125,5** (1% pior 56,0 / 55,2): dentro do
+      barulho da máquina (±2,5%), **sem perda**.
+- **Cuidado**: o `data/historia_fase3.json` é novo e **não versionado ainda** — sem ele a Fase 3
+  abre com a história da Fase 1 (as tocas e as pistas da era dos tropeiros).
+- **Cuidado**: a `_load_story` **mescla** o arquivo da fase por cima da história base; o que a
+  fase não traz (a carta, as obras) continua valendo.
+- **Cuidado**: `props.gd` chama `b.tube(...)` com raios variedos (o tronco da imbuia) — o
+  `tube` do `MeshBuf` (`pts, radii, sides, ao_base, v_scale`) e o do `props.gd`
+  (`pts, raio, cor, lados`) são diferentes; o de raio fixo é o wrapper.
+- **Cuidado**: as peças da Fase 3 são **código**, não modelos do Blender ainda (`art/modelos/
+  objetos/` não tem `marca_mao`, `vestigio`, `ruina_*`). O `Props.make` cai no código quando o
+  `.glb` não existe.
+- **Para a próxima etapa (17b)**: as **fendas + a Dimensão dos Puzzles** (5 enigmas; a Fase 3
+  tem a fenda "Trilha das Pedras", atrás da imbuia oca), o **chefão** (Guardião de Pedra do
+  Peabiru) e a **Fase 4** (Furnas do Espelho), que ainda não está pronta.
+
+## Etapa 17b (08/12/2026 — a fenda oculta e a Dimensão dos Puzzles: o Equilíbrio da Bruaca)
+**De onde veio**: o usuário deixou na área de trabalho a pasta `Desktop\tropeiros-etapa17`, que
+é a **base da Etapa 16b mais o mecanismo da fenda** (fenda.gd, dimensao.gd, enigma_bruaca.gd,
+fendas.json e a fiação no main.gd). Como essa base **não tem a Etapa 17** (Fase 3, Peabiru), o
+mecanismo foi **portado** para a pasta atual em vez de a pasta ser trocada: entraram os 3
+scripts novos e os 3 pontos de fação no `main.gd` (sem apagar nada da Etapa 17).
+- [x] **`scripts/fenda.gd` (novo, `class_name Fenda`)**: o rasgo no tempo. Fica escondida em
+      **1 de 3 lugares** possíveis (sorteado pela semente da fase, então é sempre o mesmo
+      entre partidas), e **só se vê de perto**: o tique-taque abafado (`som_tique_taque`, um
+      relógio que não está ali), as faíscas azuladas e os vaga-lumes voando de ré. O shader do
+      rasgo é um `QuadMesh` que vira para quem olha (só no eixo Y), com borda dourada e miolo
+      azul. `lugares()` escolhe os 3 esconderijos (longe da trilha, longe das tocas e dos
+      pousos, em terra seca e plana) e abre uma clareirinha em cada um (`world._stamp_clearing`).
+      `esconderijo(tipo)` monta a peça: se houver `.glb` em `art/modelos/objetos/`, vale; senão
+      o código (`_fogueira_apagada`, `_carroca_quebrada`, `_cocho_de_sal`).
+- [x] **`scripts/dimensao.gd` (novo, `class_name Dimensao`)**: a Dimensão dos Puzzles — o
+      espaço suspenso entre eras (bem no alto, em `ONDE = (0, 6000, 0)`, com a câmera e o céu
+      dela): engrenagens de latão flutuando, neblina dourada, fragmentos de mapas antigos e
+      poeira no ar. O **tempo da fase fica parado** lá dentro; a volta é no mesmo lugar e na
+      mesma hora.
+- [x] **`scripts/enigma_bruaca.gd` (novo, `class_name EnigmaBruaca`)**: o enigma da Fase 1, o
+      **Equilíbrio da Bruaca**. A cangalha num cavalete, uma bruaca de couro de cada lado, as
+      7 cargas no couro (sal, charque, ferramentas, panela, rapadura). O peso **não aparece**:
+      a cangalha pende para o lado mais pesado (5,5 cm por arroba de diferença) e é olhando
+      para ela que o jogador acerta. Toque numa carga para pegar, toque numa bruaca para pôr.
+      Resolvido = carga igual dos dois lados.
+- [x] **`data/fendas.json` (novo)**: a fenda de cada fase (3 esconderijos, enigma, título,
+      dica e cartão de curiosidade). **Só a Fase 1 tem "pronto": true** — a fenda de uma fase
+      só existe se o enigma dela estiver pronto (`Fenda.existe`).
+- [x] **`main.gd`**: o estado `FENDA` (o tempo da fase para), o `_build_fenda()` (as peças e
+      o rasgo), o `[E]` "Atravessar a fenda", o clarão dourado (`_clarao`), o
+      `_congelar_mundo()` (os bichos, os perigos, as tropas e o trem param), a entrada do
+      `State.FENDA` no `_input` (o clique vai para o enigma; o **Esc** volta), o **cartão de
+      curiosidade** no Bordo do diário e a **dica extra** nas Pistas, o `_fenda_resolvida` /
+      `_fendas_resolvidas` (a flag `fenda_<fase>` fica salva com o resto).
+- [x] **Autoteste**: `_test_fenda` (também `--so=fenda`) — 21 checagens: os 3 esconderijos em
+      terra seca e longe das tocas, a fenda em 1 deles só, a regra da bruaca (tudo de um lado
+      não resolve; a divisão igual resolve), o `[E]`, a câmera da Dimensão, o tempo parado, a
+      volta no mesmo lugar e na mesma hora, o cartão no Bordo, a dica nas Pistas e o salvamento.
+      **Teste isolado: 23 OK, 0 falhas.** Autoteste completo: **152 OK, 1 falha** — a mesma da
+      onça que já era o baseline (nenhuma regressão; antes eram 131 OK / 1 falha).
+      **A Fase 3: 130 OK, 0 falhas** — o teste da fenda avisa que a fase ainda não tem enigma
+      pronto, e nada acontece (a fenda da Fase 3 é a "Trilha das Pedras", da Etapa 17c).
+- [x] **Capturas conferidas**: `--fenda` (o rasgo à beira do cocho de sal, na mata), `--esconderijo=0`
+      (a fogueira apagada) e `--bruaca=meio` (a Dimensão: o cavalete, a cangalha pendida, as
+      duas bruacas e as cargas no couro, com o título e a instrução em cima).
+- [x] **Bench**: notebook RTX 3050, 1600×900 — **129,3 médio / 70,0 no 1% pior** (a Fase 1
+      estava em 127,6 / 56,0 na Etapa 17): dentro do barulho da máquina, **sem perda**.
+- **Cuidado**: a fenda só existe na fase se `Fenda.existe()` — ou seja, **dados com "pronto":
+      true E o enigma implementado** (`Dimensao.tem_enigma`). Hoje só a Fase 1 tem.
+- **Cuidado**: o `State.FENDA` congela o mundo (`_congelar_mundo`) e o `_process` sai
+  cedo — mas a **câmera do jogador** volta a ser a atual (`player.camera.make_current()`).
+- **Cuidado**: o `main.gd` da pasta da área de trabalho era da **Etapa 16b** (sem a Etapa 17):
+      ele **não** substitui o `main.gd` atual. Só os 3 scripts e o `fendas.json` vieram de lá;
+      a fiação foi reescrita para a base atual (`_era_cumprida` no lugar de `_travessia_feita`,
+      `_entradas` no lugar de `_fitas`).
+- **Cuidado (bug corrigido no port)**: a fenda resolvida **tem de ser conferida depois das
+      flags**, e não na hora de montar o mundo: `_build_fenda()` roda **antes** de
+      `_load_progress()`, então a checagem foi posta lá dentro (o rasgo é fechado ao
+      recarregar). Sem isso, o jogador voltava ao jogo e a fenda estava aberta de novo.
+- **Cuidado (bug corrigido no port)**: o `Esc` durante a animação da solução saía da Dimensão
+      **sem fechar a fenda** (a flag já estava posta, mas o rasgo ficava). Agora `_sair_fenda`
+      fecha a fenda se ela já foi resolvida, mesmo saindo sem resolver.
+- **Cuidado (bug corrigido no port)**: apertar `[E]` duas vezes durante o clarão abria
+      **duas Dimensões**. A trava `_fenda_movendo` cobre a entrada e a saída.
+- **Cuidado (bug pré-existente corrigido)**: o caso `"relogio"` do `_interact()` **não tinha
+      `return`** — o `[E]` do relógio de bolso caía no código do acampamento logo abaixo.
+- **Cuidado**: os enigmas das outras 4 fases ainda não existem — a `fendas.json` já traz os
+      dados ("trilha_pedras", "pedras_correnteza", "sombras_pedra", "relogio_congelado"), com
+      `"pronto": false`, e `Dimensao.tem_enigma` só conhece a "bruaca".
+- **Para a próxima etapa (17c)**: o **chefão** (Guardião de Pedra do Peabiru), a **Fase 4**
+      (Furnas do Espelho), que ainda não está pronta, e os **4 enigmas que faltam** (a fenda da
+      Fase 3 é a "Trilha das Pedras", atrás da imbuia oca).
+
+## Etapa 18 (08/12/2026 — o combate: o Zé Espora, chefão da Fase 1)
+Feita **em paralelo** às fases (que o notebook faz), num worktree próprio: ramo `etapa18`, pasta
+`C:\dev\tropeiros-etapa18`, fora do OneDrive — como a Etapa 17. O combate vive em arquivos
+próprios; no `main.gd` só entram os ganchos.
+**Decisões do usuário** (07–08/12/2026): o golpe é o **clique esquerdo** ou o **[Q]** (o `F` já é a
+lanterna); o golpe **sempre tira vida** do chefe (o ponto fraco tira mais); os 3 ataques do Zé Espora
+são **investida, laço e coice**; vence-se atraindo a **investida para um mourão** (a mula fica tonta e a
+fita da sela fica à mostra; 3 fitas rompidas, a sela cai); a **arena fica na última toca**; o chefão
+**é o 10º desafio** — só sai para a luta depois dos **9 desafios** anteriores — e **vencê-lo dispara o
+salto** para a fase seguinte (nas fases com chefão, o resgate e a escolta do Joaquim não acontecem).
+- [x] **`data/chefoes.json` (novo)**: os chefões por fase (como o `fendas.json`, num arquivo próprio
+      para não disputar o `fases.json` com o notebook): nome, vida (12), fitas (3), dano do golpe (1) e
+      da fita (3), a apresentação, a vitória, as falas e, por ataque, o tempo de aviso e a recarga.
+      **Textos são rascunho do Claude**, para o usuário revisar.
+- [x] **`scripts/combate.gd` (novo, `class_name Combate`)**: o sistema genérico. `existe(fase)`,
+      `lugar(world)` (o centro da arena fica 12 m da barraca da última toca, rumo à trilha),
+      `abrir_arena(world)` (clareira de 18 m, antes de a mata nascer), os **3 mourões** (um à frente,
+      dois nos flancos, com colisão), a **barra do chefe** (nome, vida, as fitas da sela e a recarga de
+      cada ataque, que fica vermelha com "⚠" no aviso), o **rebenque** na mão (só na luta), o golpe
+      (`golpear()`: alcance 2,4 m no corpo da mula, à frente), os **corações piscando** durante a
+      invulnerabilidade (2,5 s), a lentidão do laço, as dicas na primeira vez de cada coisa e os sons
+      sintetizados (zunido, ferro, fita estourando, baque no mourão). Se o jogador foge (ou desmaia e é
+      levado ao pouso), a luta pausa e recomeça quando ele volta — sem perder as fitas já rompidas.
+- [x] **`scripts/chefe_ze_espora.gd` (novo, `class_name ChefeZeEspora`)**: a mula de sela com **chapas
+      de ferro rebitadas** (lados, peitoral, testeira), as **3 fitas vermelhas** da cilha, o Zé montado
+      (o `Tropeiro`, de poncho e chapéu pretos) e os ataques, cada um com aviso visível:
+      **investida** (a mula raspa o chão, faixa vermelha no chão, poeira; a mira segue o jogador até 70%
+      do aviso e trava — quem pula para o lado escapa; bater num mourão → **tonta** 3,6 s, estrelinhas,
+      cabeça baixa e as fitas acesas); **laço** (o laço gira sobre o chapéu e um círculo vermelho marca o
+      chão; quem fica dentro de pé é laçado e fica lento; agachado escapa); **coice** (só para quem está
+      atrás da mula: a garupa levanta antes). Derrotado: as chapas caem, o Zé cai e foge a pé, a mula fica.
+- [x] **`main.gd`** (ganchos): `_combate`; a arena é aberta em `_gerar_mundo` (antes da vegetação) e
+      montada em `_build_combate`; a ação `golpe` (Q + clique esquerdo) em `_setup_input`/`_input`; a
+      chegada à última toca é do Combate (`_tem_chefe()`); a história `"chefe"` começa a luta;
+      `_ferir_chefe` (−1 coração e invulnerabilidade, mesmo com os perigos do mato desligados); na luta os
+      vigias param (`perigos` desligado) e o painel de objetivo mostra o que fazer; a vitória
+      (`_on_chefe_vencido`) marca `chefe_N` no salvamento, entrega a 10ª página/medalha e, ao fechar,
+      `_check_ending` dispara o salto; um jogo carregado com o chefe vencido volta direto ao salto.
+- [x] **Autoteste**: `_test_chefe` (também `--so=chefe`), 19 checagens: a arena na última toca, os
+      mourões, a clareira; com 8 desafios ele só guarda; com 9 ele sai; o golpe de longe erra e de perto
+      tira vida; a investida no mourão deixa a mula tonta; com ela tonta o golpe rompe a fita; investida,
+      laço e coice ferem; a invulnerabilidade; agachado o laço passa; três fitas → vitória → salvamento
+      → salto. **Fora do teste próprio, o Combate fica desligado no autoteste** (os testes antigos levam
+      o jogador à última toca e esperam o fluxo de antes — resgate e escolta).
+      **RTX 3060: 144 OK, 7 FALHAS — as do baseline** (vigia 2, salteador 1, onça 3, desmaio 1).
+      Antes: 125 OK. +19 checagens, nenhuma regressão.
+- [x] **Bench** (RTX 3060, alternado): HEAD sem o combate 115,9 e 115,8 / com o combate 115,2 (médio);
+      1% pior 86,1 e 86,9 / 87,0. Empate.
+- [x] **Capturas** `--chefe=guarda|luta|investida|laco|coice|tonto|vitoria|arena` (com `--dist`,
+      `--ang`, `--alto`, `--espera`; o aviso do ataque fica parado no ar para a foto). Conferidas: a
+      clareira com os 3 mourões e a toca do Corvo atrás; a barra do chefe; a faixa da investida; o
+      círculo e o laço; o coice; a mula tonta; e a vitória (chapas no chão, a mula sossegada).
+- **Cuidado**: o `_update_dangers` reescreve o `player.speed_mult` a cada quadro (o veneno); a
+      lentidão do laço é reaplicada pelo Combate depois dele (é filho do `main`, roda depois).
+- **Cuidado**: no modo sem janela, vários quadros de física passam num quadro de tela: testes que
+      esperam o `_process` do Combate têm de esperar `process_frame`, não `physics_frame`.
+- **Cuidado**: o 10º desafio normal da última toca (`challenges[9]`) continua montado, mas não é
+      ativado nas fases com chefão.
+- **Para juntar no `main`**: o `main.gd` do notebook (Fase 3) mexe em outras partes; os ganchos daqui
+      estão em blocos pequenos (procure "Etapa 18" e `_combate`). Depois da junção, rodar `--so=chefe`.
+- **Decisões para o usuário revisar**: os textos do `chefoes.json`; o equilíbrio (vida 12, fita −3,
+      golpe −1: dá para vencer só no rebenque, com 12 golpes na mula — "tira vida sempre"); e se o
+      resgate e a escolta do Joaquim (que saíram das fases com chefão) devem voltar em algum lugar.
+
+### Etapa 18b (08/12/2026 — o Maquinista Caldeira, chefão da Fase 2)
+**Decisões do usuário** (08/12/2026): a arena é um **ramal na última toca** (uma linha reta de 28 m
+cruzando a clareira e, saindo dela na diagonal, um **desvio morto** de 9 m que acaba num
+**para-choque**, com a **chave de desvio** ao lado); os 3 ataques são **arrancada, vapor e sucata**;
+vence-se no **"desvio e válvula"**: com a chave puxada [E], a arrancada que sai da ponta A entra no
+ramal e bate no para-choque; travada (4,5 s), a máquina deixa as **3 válvulas** à mostra e o golpe
+fecha uma. O golpe na chapa também tira vida (−1), como no Zé. Mesmo esquema do Zé: 10º desafio,
+depois dos 9, e a vitória dispara o salto.
+- [x] **`scripts/chefe.gd` (novo, `class_name Chefe`)**: a base dos chefões — o que o Combate espera de
+      qualquer um (`build`, `recolher`, `comecar`, `forcar`, `alvo_do_golpe` → "ponto_fraco"/"corpo"/"",
+      `vulneravel`, `pontos_restantes`, `acertar_ponto_fraco`, `derrotar`, `foco`/`interagir` para um [E]
+      do chefe) e os sinais `acertou`, **`travou`** (era `bateu_tronco`) e `falou`. O `ChefeZeEspora`
+      passou a herdar dela (`fitas_restantes` → `pontos_restantes`, `romper_fita` → `acertar_ponto_fraco`).
+- [x] **`combate.gd` genérico**: escolhe a classe pelo `id` do JSON (os mourões só na arena do Zé); a
+      barra, o objetivo (`{total}`/`{faltam}`) e as **dicas** vêm do `chefoes.json` de cada chefe
+      (`ponto_fraco_nome`, `objetivo`, `dicas`, `ataques.<a>.lento`); `foco()`/`interagir()` repassam o
+      [E] ao chefe.
+- [x] **`scripts/chefe_caldeira.gd` (novo, `class_name ChefeCaldeira`)**: o ramal (lastro, dormentes e
+      trilhos seguindo o chão; para-choque listrado), a **alavanca** com o disco do sinal (branco normal,
+      vermelho puxada), a **locomotiva do trem da Fase 2** (`Locomotiva._loco`, escala 0,75) com chapas
+      laterais rebitadas, aríete, **3 válvulas de latão** (acendem em vermelho quando travada) e um
+      **estribo de trás** onde o Caldeira fica de pé; fumaça na chaminé, vapor. Ataques com aviso:
+      **arrancada** (apito, faixa vermelha no trilho mostrando o caminho — com a chave puxada, o ramal;
+      ~10 m/s até a outra ponta; atropela quem fica no trilho), **vapor** (chiado, retângulos vermelhos
+      dos dois lados; o jato pega quem está até 5,5 m do lado), **sucata** (3 círculos, peças de ferro
+      caem). Depois de uma válvula, a máquina dá ré até a ponta A e a chave volta ao normal. Derrotado:
+      vapor e fumaça param, o Caldeira pula do estribo e foge a pé.
+- [x] **`main.gd`**: o foco `"chefe"` (o [E] da alavanca, texto do chefe); o vigia da última toca sai
+      de cena quando há chefão (é o chefão quem guarda a toca) — antes ele ficava colado na máquina.
+- [x] **`chefoes.json`**: a entrada `"2"` (Caldeira) e os textos do Zé que estavam no código (dicas,
+      objetivo) foram para o JSON. **Textos são rascunho do Claude**, para o usuário revisar.
+- [x] **Autoteste**: `_test_caldeira` (também `--so=caldeira`), 19 checagens — no autoteste normal
+      (Fase 1) a arena do Caldeira é montada só para o teste; com `--fase=2` usa a de verdade (passa
+      nas duas). **RTX 3060: 163 OK, 7 FALHAS — as do baseline**. +19, nenhuma regressão.
+- [x] **Bench** (RTX 3060): Fase 1 115,9 e 115,0 / 1% pior 87,6 e 87,0 (empate com antes); Fase 2 145,0.
+- [x] **Capturas** `--fase=2 --chefe=arena|luta|arrancada|vapor|sucata|travado|vitoria [--chave]`.
+      Conferidas: o ramal com a chave e o para-choque; a faixa da arrancada entrando no desvio; os dois
+      lados do vapor; os círculos da sucata; as válvulas acesas no para-choque; a vitória (sem fumaça).
+- **Decisões para o usuário revisar**: os textos do Caldeira; o que o jogador acha na cabine (o
+      rascunho diz "um relógio de bolso quebrado" — ligar ao objeto da Fase 2?); o equilíbrio (igual ao
+      do Zé: vida 12, válvula −3, golpe −1).
+
+### Etapa 18c (08/12/2026 — o Guardião de Pedra, chefão da Fase 3)
+**Decisões do usuário** (08/12/2026): a arena é uma **clareira simples** na última toca (4 pilares
+antigos de tambores de pedra, a 8 m do centro, e alguns blocos caídos de enfeite); os 3 ataques são
+**tremor, raízes e pedra**; vence-se com o **pilar que cai nele**: junto de um pilar, o golem vem e
+soca o pilar; quem sai na hora H não leva, e o pilar tomba em cima dele — atordoado (4,5 s), de
+joelhos, as **3 runas das costas** à mostra; o golpe apaga uma. Depois os tambores voltam para o
+lugar (a ruína se refaz: os pilares nunca acabam).
+- [x] **`scripts/chefe_guardiao.gd` (novo, `class_name ChefeGuardiao`)**: o golem (~3,3 m, blocos de
+      pedra com musgo, olhos e runas verde-água acesos; braços e pernas com pivô, anda devagar, 1,9 m/s,
+      sem sair da clareira), os pilares (com colisão; ao cair, a colisão desliga), a fala num `Label3D`
+      (ele não é um `Tropeiro`) e o som de estrondo sintetizado. Ataques com aviso: **tremor** (ergue os
+      punhos, soca o chão, um anel corre a 8 m/s até 15 m: pega quem está no chão — **pular passa**);
+      **raízes** (marcas vermelhas em linha até o jogador, seguindo-o até 60% do aviso; as raízes brotam
+      uma atrás da outra; quem é pego fica enredado, lento 1,4 s); **pedra** (arranca um bloco e
+      arremessa; a mira trava aos 70% do aviso). O **soco no pilar** não aparece na barra (não é um
+      ataque, é a chance do jogador). Derrotado: desmorona em blocos.
+- [x] **`chefoes.json`**: a entrada `"3"` (`guardiao`). **Textos são rascunho do Claude** — a vitória
+      entrega o **lenço rasgado do Joaquim num galho de araucária** (o objeto da Fase 3 na especificação).
+- [x] **`main.gd`**: a arena de teste virou função (`_combate_de_teste(f)` / `_desfazer_combate_de_teste`),
+      usada pelo Caldeira e pelo Guardião; `_test_guardiao` (também `--so=guardiao`), 20 checagens;
+      capturas `--chefe=tremor|raizes|pedra|soco|atordoado` e **`--chefe_fase=n`** (monta a arena do
+      chefe da fase n no mundo atual — o mundo da Fase 3 ainda não existe neste ramo).
+- [x] **Autoteste** (RTX 3060): **183 OK, 7 FALHAS — as do baseline**. +20, nenhuma regressão.
+- [x] **Bench**: 147,5 / 1% pior 107,5 (a Fase 1 não monta o Guardião; a diferença para os 115 de antes
+      é a carga da máquina).
+- [x] **Capturas** conferidas (`--chefe_fase=3`): a clareira com os 4 pilares; a barra ("Runas:"); o
+      anel do tremor; a linha das raízes; o anel do soco no pilar; o golem atordoado com o pilar por
+      cima e as runas acesas; a vitória (os blocos no chão).
+- **Depois da junção com o `main`** (onde está a Fase 3): rodar `--so=guardiao --fase=3` e as capturas
+      com `--fase=3`, e conferir se a clareira dos pilares não briga com as ruínas da Fase 3.
+- **Decisões para o usuário revisar**: os textos; se o golem deve falar (hoje fala pouco, em frases
+      curtas); o equilíbrio (igual aos outros: vida 12, runa −3, golpe −1).
+
+### Etapa 18d (08/12/2026 — a junção dos chefões com o `main`: um chefão por fase)
+**Decisão do usuário** (08/12/2026): **cada chefão é de uma fase, e é o motor do salto** — vencê-lo
+teleporta o jogador para a fase seguinte. Fase 1 → **Zé Espora**, Fase 2 → **Maquinista Caldeira**,
+Fase 3 → **Guardião de Pedra** (`data/chefoes.json`, chaves `"1"`, `"2"`, `"3"`).
+- [x] **Junção**: o `main` (`c8fc34d`, a Fase 3 do notebook) entrou no ramo `etapa18`, no worktree
+      `C:\dev\tropeiros-etapa18`. Conflitos só no `main.gd` (o `match` do [E]: `"chefe"` e `"vestigio"`
+      lado a lado; o `--so=`: `chefe|caldeira|guardiao|peabiru`) e no `CLAUDE.md` (as duas seções).
+      De quebra, o `"relogio"` voltou a ter o `return` dele (os dois ramos o tinham perdido).
+- [x] **A arena não briga com a Fase 3**: `_na_arena(p, folga)` — as **ruínas** não nascem dentro da
+      clareira do chefão (raio 15 m + 2), e a **araucária do lenço** (`PistaFinal`), se cair dentro, vai
+      para a beira de fora (18 m do centro) — é lá que a vitória do Guardião aponta ("na beira da
+      clareira"). Os vestígios não tocam a arena (tocas 1, 3, 5, 7, 9; o chefão é a 10ª).
+- [x] **O salto nos testes**: `_check_salto_do_chefe()` — a regra do `_iniciar_salto`: se a fase
+      seguinte está pronta, a vitória teleporta; se não (a Fase 4, hoje), vem o certificado. Usada pelos
+      três testes de chefão. O `_test_chefe` (Zé) roda só na Fase 1.
+- [x] **Autoteste** (RTX 3060), Fase 1: **183 OK, 7 FALHAS — as do baseline**. `--so=guardiao --fase=3`,
+      `--so=peabiru --fase=3`, `--so=chefe`, `--so=caldeira --fase=2`: tudo OK. Fase 3 completa (`--fase=3`):
+      **168 OK, 1 FALHA** — a das moitas ("moitas tapam a visão dos vigias"): na mata fechada da Fase 3
+      não há moita isolada perto da toca 5. **Já falhava no `main` puro** (`c8fc34d`: 129 OK, a mesma 1).
+- [x] **Junção com as fendas** (`fafce99`, Etapa 17b do notebook): conflitos só de "os dois
+      acrescentaram no mesmo lugar" (a clareira da arena e as das fendas, antes da mata; o [E] do
+      `"chefe"` e da `"fenda"`; o `--so=guardiao|fenda`). As fendas ficam a ≥ 45 m de cada toca
+      (`Fenda.LONGE_DE`) e a arena vai até 27 m da última: não se cruzam.
+      Autoteste (RTX 3060): Fase 1 **204 OK, 7 FALHAS — as do baseline**; Fase 3 **168 OK, 1 FALHA**
+      (a das moitas, que já falhava antes).
+- **Fim dos worktrees** (decisão do usuário, 08/12/2026): todo o trabalho fica na pasta do
+      OneDrive. O `C:\dev` (worktrees `etapa17` e `etapa18`) é apagado depois desta junção.
+
+## Etapa 19 (08/12/2026 — a Fase 4: Furnas do Espelho, sem o chefão)
+**Decisões do usuário** (08/12/2026): a mecânica da era é a **gravidade que oscila** (o ar fica
+**leve** e depois **pesado**, num ciclo de 45 s: leve → o pulo vai ~2 m e a cascata chega no alto;
+pesado → o pulo é curtinho e a cascata baixa); o **desafio da era é a cachoeira que sobe** (a
+água da parede forma o degrau do platô justamente quando o ar está leve); o **chefão da fase
+(O Reflexo de Aço) fica para a Etapa 19b**.
+- [x] **`data/fases.json`**: a Fase 4 ficou **pronta** (o salto 3 → 4 passou a existir), com a
+      frase do salto, o **vocabulário da pista da era** (a entrada é o espelho amarrado na estaca,
+      o rastro são as lascas de cristal cravadas no chão), o bloco **`gravidade`** (período 45 s,
+      leve 0,35, pesada 1,5), o `desafio_era` (tipo **"cascata"**, tocas 1, 4, 6 e 9), a
+      `pista_final` (**o cantil de metal amassado flutuando**) e `"resgate": false` (a fase não
+      tem o resgate do Joaquim: ele só é resgatado no fim da jornada, na Fase 10).
+- [x] **`scripts/gravidade.gd` (novo, `class_name Gravidade`)**: o ciclo em 4 fatias (leve,
+      descendo, pesada, subindo); põe o peso do ar no corpo do jogador (`Player.gravity_mult`),
+      mexe na altura da água das cascatas e avisa quando o ar vira (sinal `mudou`).
+      `forcar("leve"|"pesada")` para o autoteste e as capturas.
+- [x] **`scripts/cascata.gd` (novo, `class_name Cascata`)**: a parede de água que sobe e desce
+      (0,35 → 1,8 m, com a espuma em cima), o **paredão de pedra** (três blocos empilhados, para
+      não ser uma laje lisa) e o **platô** a 2,9 m com o cristal do eco. A coluna tem colisão (o
+      topo dela é o degrau) e o platô também.
+- [x] **`scripts/player.gd`**: `gravity_mult` (o peso do ar no corpo).
+- [x] **`scripts/main.gd`**: `_build_gravidade()`; o ramo "cascata" do `_build_era_desafio()`
+      (a cascata fica a 4,5 m da trilha, de frente para quem chega); `_cascata_da_toca()`; o foco
+      **"cascata"** ([E] "Ouvir o eco do cristal" — **só de cima do platô**); `_pegar_eco()`; a
+      linha do painel de objetivo; o indicador do ar no HUD; os **cristais espalhados na mata**
+      (`_build_cristais()`, prop "cristais", 22 deles); o fim da fase **sem resgate** (vira salto).
+- [x] **`scripts/props.gd`**: 12 peças novas (o cristal e o cristal azul, o espelho quebrado, a
+      moldura de ouro, a bússola cravada, o frasco de eco, o cantil amassado, a chave torta, a
+      ampulheta, o **cantil de metal flutuando**, a marca do espelho e o rastro de cristal) e os
+      nomes delas no `challenge.gd`.
+- [x] **`scripts/audio.gd`**: o sino de cristal do ar leve e o baque fundo do ar pesado.
+- [x] **`scripts/game_ui.gd`**: o indicador do ar no canto (com os segundos que faltam para virar).
+- [x] **`data/historia_fase4.json` (novo)**: os 10 acampamentos das Furnas (narrativa, desafio,
+      emblema, página educativa e diário), os 12 rumores, o bordo e o certificado.
+- [x] **Autoteste**: `_test_furnas` (também `--so=furnas --fase=4`), **28 checagens**: o arquivo
+      da fase (pronta, bloco da gravidade, pista da era, desafio, pista final, sem resgate), o
+      ciclo (leve 0,35 / pesada 1,5 no corpo do jogador), o **pulo** (2,02 m com o ar leve e
+      0,51 m com o ar pesado), as 4 cascatas (sobem e descem com o ciclo), o platô alto demais
+      para um pulo só, o eco (não ressoa de baixo, ressoa de cima, o [E] pega) e o fim do
+      desafio da era, os 22 cristais na mata e o cantil de metal flutuando (1,3 m).
+- [x] **Autoteste (notebook, 08/12/2026)**: rodado **numa cópia isolada da etapa** (um worktree
+      com o código da Etapa 19 e o cache `.godot` copiado), para o número não depender de outra
+      sessão mexendo na pasta ao mesmo tempo. Fase 1 (autoteste completo) — **1 FALHA: a da onça**
+      (o baseline do notebook; o número oficial é o da RTX 3060, **que não está de guarda desde
+      04:46** — o desktop precisa abrir o `TESTES-3060.bat`). Fase 4 (`--fase=4 --so=furnas`):
+      **28 OK, TUDO OK**. Fase 4 (autoteste completo, no mundo das Furnas): **6 falhas, todas de
+      ritmo** (vigia 2, salteador 1, onça 2, desmaio 1 — a mesma família do baseline da 3060;
+      nenhuma falha de conteúdo).
+- **Atenção (08/12/2026)**: outra sessão (a **trilha sonora**, "Etapa 19c") estava mexendo na
+  **mesma pasta** durante o fechamento. O trabalho dela ficou **fora** do índice desta etapa:
+  o `scripts/main.gd` foi pôdo no índice **sem** o código da música (só a Etapa 19), e
+  `scripts/perigos.gd`, `scripts/musica.gd` e a pasta `audio/` **não** foram commitados — são
+  da outra etapa, que o dono fecha no seu tempo.
+- [x] **Bench (notebook, RTX 3050, na cópia isolada, com a máquina livre)**: Fase 1
+      **148,8 FPS médio / 78,7 no 1% pior**; Fase 4 **101,0 médio / 44,8 no 1% pior** (a Fase 4
+      pesa mais: os 22 cristais e a paleta violeta, mas roda folgada). Repetir na RTX 3060
+      antes de comparar com o baseline do desktop.
+- [x] **Capturas**: `--furnas=cascata|cascata_alta|plato|cristal|cantil` (com `--dist`, `--alto`).
+      Conferidas: a cascata com a água baixa e com a água em cima (o foam e o degrau), o platô
+      com o cristal do eco, os cristais na mata e o cantil flutuando.
+- **A convenção dos acampamentos**: o gerador de mundo põe o **3º acampamento perto do rio**
+  (`gen_sites`: o esconderijo 3 fica rio acima, com a água por perto) — e é onde as fases 1 e 3
+  põem o **desafio dos bichos** (`find_animals`). A história da Fase 4 segue a mesma convenção
+  (bichos no 3º, marcos no 5º). O teste do autoteste agora acha a toca pelo **tipo** do
+  desafio, e conta as pegadas **como a fase pede** (`required_count`).
+- **Dois testes do autoteste foram generalizados** (a Fase 4 tem a história dos acampamentos
+  em outra ordem): o teste dos **5 pegadas na trilha** e o da **água perto do acampamento dos
+  bichos** agora acham a toca pelo **tipo** do desafio (`find_tracks`, `find_animals`), em vez de
+  fixar os acampamentos 2 e 3. E o `_test_final` ficou com dois caminhos: fase **com** resgate
+  (a escolta do Joaquim, como nas fases 1 a 3) e fase **sem** resgate (a Fase 4: o fim da fase
+  é o salto ou o certificado).
+- **Cuidado**: a colisão da cascata **não é a coluna inteira**, e sim uma laje fina de 0,25 m na
+  superfície da água (o degrau). Se fosse a coluna sólida, a água que sobe empurraria quem
+  estivesse de pé ao lado dela.
+- **Cuidado**: o `--furnas=plato` enquadra de frente (o `+Z` local do nó); usar `--furnas=plato`,
+  sem acento.
+- **Cuidado**: `_check_ending` agora pergunta à fase se ela tem resgate (`"resgate": false` →
+  salto) — as fases 1 a 3 não mudam (têm chefão).
+- **Correções depois da revisão do GDScript** (o revisor rodou na Etapa 19; o que
+  era bug foi corrigido, o resto ficou anotado aqui):
+  - **O eco do cristal ressoava de mais lugares**: a checagem comparava a **câmera**
+    (1,6 m acima dos pés) com o topo do platô, então dava para pegar o eco **de pé no
+    alto da coluna de água** (1,8 m), sem subir no platô — o desafio era contornável.
+    Agora `eco_ao_alcance()` recebe a posição dos **pés** e exige o platô
+    (`pes.y >= topo_y - 0,2`). O autoteste ganhou a checagem *"no alto da coluna de
+    água o eco ainda não ressoa"*.
+  - **A colisão do paredão** era uma laje lisa de 4,4 × 4,6 m, e o desenho são três
+    blocos com degrau: dava para andar 0,2 m dentro da pedra e o jogador batia numa
+    parede invisível nas laterais de cima. Agora há **um shape por bloco**, com a mesma
+    geometria do desenho.
+  - **O degrau da água é um `AnimatableBody3D`** (`sync_to_physics`): quem estiver em
+    cima é levado junto com a água, em vez de a laje empurrar o jogador para os lados.
+  - **O `ending_seen` não trava mais o fim da fase**: ele marca o fim da *jornada* (o
+    certificado), não o fim desta fase. Quem terminasse a Fase 4 sem chefão (fim no
+    certificado) não conseguiria terminá-la de novo — e a Etapa 19b encontraria o
+    salvamento envenenado.
+  - **O salvamento não vaza mais o desafio da era**: `vestigios`, `cruzamentos`,
+    `relogio` e `cascatas` são zerados no salto (antes os ecos da Fase 4 já valeriam
+    como cumpridos na Fase 5).
+  - **O rótulo do ar no canto** só é reescrito quando muda (o texto muda uma vez por
+    segundo, e cada escrita recriava a cor do tema do rótulo), e a água só recompõe a
+    malha quando o nível muda de verdade (o nível fica parado em 80% do ciclo).
+  - **O ciclo do ar só anda no jogo**: no diário, na narração e na pausa o ar não
+    muda (o degrau não some enquanto o jogador lê uma página).
+  - A `_pegar_eco()` (e a `_pegar_vestigio()`) conferem se o jogo continua em jogo
+    depois da pausa de 0,6 s, antes de completar a toca.
+  - **Ficou para depois** (não é bug): o `_test_furnas` é grande demais (vira quatro
+    funções na próxima etapa); as fatias do ciclo são strings soltas (viram `enum`);
+    as duas listas de cascatas (`main._cascatas` e `gravidade.cascatas`) guardam a mesma
+    coisa; e a entrada `cantil_metal` no `challenge.gd` não é usada como alvo de
+    desafio (só como pista final).
+- **Para a Etapa 19b**: o chefão da Fase 4 (O Reflexo de Aço) — a entrada `chefoes.json` ("4"),
+  a arena e a luta. **Sem chefão, a fase 4 termina no certificado** (a Fase 5 ainda não está
+  pronta); com o chefão, o fim da fase vira o salto, como nas fases 1 a 3.
+- **Decisões para o usuário revisar**: os textos do `historia_fase4.json` (10 acampamentos,
+  emblemas e páginas educativas — **rascunho**, com pontos `[Revisar: ...]` dentro dos
+  textos); a frase do salto da Fase 4; o equilíbrio (ciclo de 45 s, 0,35 e 1,5, platô a
+  2,9 m); e se a página educativa da fase 4 repete a lição das fases 1 e 3 (rastro, céu,
+  sons e marcas).
+- **O certificado "Tropeiro do Espelho"** (o `final_completion` da fase 4) é o que o jogador
+  vê se terminar a fase 4 **sem** chefão — como o "Tropeiro do Peabiru" foi o da fase 3
+  enquanto ela não tinha chefão. **Com o chefão da Etapa 19b, ele deixa de aparecer** (assim
+  como o do Peabiru).
+
+## Etapa 19c (08/12/2026 — a trilha sonora das fases 1 a 4)
+**Decisão do usuário** (08/12/2026): ligar a proposta de `..\Conteúdo\musicas\PROPOSTA-TRILHA-SONORA.md`
+nas fases 1 a 4 ("liga a proposta das fases 1 a 4 no jogo"). Antes o jogo não tocava música
+nenhuma: só o som sintetizado do `audio.gd`, que continua por cima.
+- [x] **`audio/musica/` (novo)**: 24 faixas em **OGG Vorbis** (69 MB; as MP3 originais dariam
+      ~87 MB), com nomes sem acento. O `LEIAME.md` da pasta diz de que MP3 veio cada uma. A
+      conversão foi feita fora do Godot (Python: `miniaudio` decodifica, `soundfile` grava o OGG
+      — **escrevendo em pedaços**: gravar o arquivo de uma vez derruba o libsndfile).
+- [x] **`scripts/musica.gd` (novo, `class_name Musica`)**: dois players com **fade cruzado** (2 s);
+      `pedir(momento, fase, abafar, delta)` a cada quadro; `GERAIS` (título, abertura, perigo,
+      fenda, final, vitória) e `POR_FASE` (exploração com 2 faixas alternando, pouso, noite,
+      chefe). Momento que a fase não tem cai na exploração. Um pedido comum só troca a música
+      depois de **3 s firme** (para não ficar pulando ao passar na beira de um pouso); chefe,
+      perigo, fenda, título, final e o silêncio do salto entram **na hora**; o perigo **segura
+      6 s** depois de passar. Volume −9 dB (abaixo do som do mundo); **baixa mais 7 dB** durante
+      narração, diário, recompensa, pausa e desafio ativo. `fanfarra("vitoria", 15)` na vitória
+      sobre o chefão. As faixas terminam em fade: no fim de uma, entra a outra da lista.
+- [x] **`main.gd`**: `musica` criada no `_ready` (desligada no autoteste, nas capturas e com
+      `--sem_musica`); `_momento_musica()` (a ordem é a prioridade: título/abertura, salto =
+      silêncio, fenda, final, carta, **chefe** (`_combate.estado` intro/luta), **perigo**, noite
+      (`day.night > 0.5`), pouso (a 22 m de um rancho/estação), exploração); `_atualizar_musica()`
+      no começo do `_process` (antes da saída da fenda).
+- [x] **`perigos.gd`**: `ameaca()` — vigia desconfiando (`detect > 0.35`), enxame atacando ou
+      onça na espreita/no bote.
+- [x] **Autoteste**: `_test_musica` (também `--so=musica`): as faixas de todos os momentos das
+      fases 1–4 existem, a fase sem pouso cai na exploração, o salto é silêncio, de noite toca a
+      da noite. Isolado no notebook: **TUDO OK**. Não toca som (a música fica desligada no teste).
+      **Autoteste completo (notebook, máquina livre, 08/12/2026): 217 OK, 1 FALHA** — a da onça,
+      o baseline do notebook (antes: 212 OK; +5 da música, nenhuma regressão). A RTX 3060 não
+      estava de guarda (batimento de 04:46): o número oficial fica para quando ela estiver.
+- **Os commits**: a Etapa 19 (Fase 4) já estava no índice, separada por outra sessão (o
+      `main.gd` no índice não tem a música). A 19c entra num commit próprio, depois dela.
+- [x] **Bench** (notebook, com outro Godot rodando na máquina — números de comparação, não de
+      referência): Fase 1, alternando sem/com música: **35,8 / 35,9 e 35,8 / 35,9** médio. Empate.
+- [x] **Conferido no log** (`Música: <momento> (fase N) -> <faixa>`): Fase 1 de noite → `f1_noite`;
+      Fase 2 de dia → `f2_exploracao_1`; Fase 4 de dia → `f4_exploracao_2`.
+- **Não conferido de ouvido** (o Claude não escuta): o volume da música contra o vento e os
+      bichos, o fade, e se alguma faixa tem voz cantada. **O usuário precisa jogar e ouvir.**
+- **Cuidado**: o salto faz `reload_current_scene()` — a música morre junto e a cena nova começa
+      a dela. Durante o salto o momento é "silencio" (o relógio acelerado e o apito ficam sozinhos).
+- **O que ficou de fora da proposta**: `Emboscada na Selva` (pasta `puzzle/`) — não há desafio
+      com tempo no jogo para ela; o `16-Bit Retro Mix` (estava com "?"); o som da `cachoeira-1`
+      nas cascatas da Fase 4 (seria som 3D no lugar, não música). A `f4_chefe` está ligada, mas só
+      toca quando a luta do Reflexo de Aço existir (Etapa 19b).
+- **Para o usuário decidir**: as lacunas da proposta (vinheta do salto, vinheta do desmaio,
+      faixa de ferro/vapor da Fase 2) e os dois conflitos (Duelo na Fronteira, Noite das Lanternas).
+
+## Conferência da pasta depois da junção (08/12/2026 — notebook)
+**O que estava errado**: o `main` da pasta do OneDrive tinha ficado na **Etapa 17b** (`fafce99`):
+a junção com os chefões existia só no ramo `etapa18` (commit `a02a15a`), que ninguém tinha
+juntado ao `main` — e a pasta é a fonte única da verdade. O jogo **rodava sem os chefões** (não
+havia `scripts/combate.gd`, `scripts/chefe*.gd` nem `data/chefoes.json` na pasta).
+- **Corrigido**: `git merge --ff-only etapa18` (fast-forward, sem conflito — `a02a15a` já tinha
+  os dois lados) e `git worktree prune` (os worktrees `C:\dev\tropeiros-etapa17` e
+  `C:\dev\tropeiros-etapa18` não existem mais; as branches `etapa17` e `etapa18` ficaram).
+  O `main` está em `a02a15a`, com **4 commits à frente** do `origin` (que está na Etapa 17).
+- **Cuidado (novo)**: depois de um merge que traz **scripts novos com `class_name`** (o
+  `Combate`, o `Chefe`, etc.), o cache de classes do Godot (`res://.godot/`) fica velho e o
+  autoteste quebra com `Could not find type "Combate" in the current scope`. **Rode
+  `godot_console --headless --path . --import` antes de testar.** O `Jogar.bat` já faz isso;
+  o guarda de testes da RTX 3060 (`..\.claude\testes\trabalhador.ps1`) **não** — foi corrigido
+  para rodar o `--import` antes do autoteste.
+- **Autoteste (notebook, máquina livre)**: Fase 1 **212 OK, 1 FALHA** (a da onça, a do baseline);
+  Fase 3 (`--fase=3`) **169 OK, 0 falhas — TUDO OK**.
+- **As 7 falhas do Guardião são de ritmo, não de código**: com o autoteste completo rodando
+  **junto** de outras coisas, o `--so=guardiao` falha em 7 checagens (todas em cascata a partir
+  de "junto de um pilar, o golem vem"). Sozinho, ou com a máquina livre, passa. A IA do golem
+  roda em `_process` (não em `_physics_process`), e o teste espera por `physics_frame`: quando a
+  CPU está dividida, o golem não chega ao pilar dentro dos 15 s de relógio do teste. **Não rodar
+  dois autotestes ao mesmo tempo** — é o mesmo problema das 7 falhas do baseline.
+  **Causa mais comum**: outra sessão do Claude Code rodando teste na **mesma máquina** (o
+  usuário trabalha em duas sessões ao mesmo tempo). Checar com `tasklist | findstr Godot`
+  antes de conferir o número de falhas.
+- **Corrigido um crash que engolia o resto do teste** (`main.gd`, `_test_caminho`): o `esperas[0]`
+  estourava o array na Fase 2 (lá o rancho do Iapó se chama "Estação de Castro", e as rodas de
+  espera do vau não nascem) e **abortava a função**, sumindo com as checagens seguintes. Agora
+  há uma guarda (`esperas.is_empty()`). A Fase 2 subiu de **81 OK para 154 OK** — as 4 falhas
+  do Iapó continuam (é conteúdo, fica para uma etapa própria).
+- **Autoteste final** (notebook, com a correção): Fase 1 **212 OK, 1 FALHA** (a da onça, o
+  baseline). Bench: **125,9 médio / 55,8 no 1% pior** (faixa normal do notebook).
 
 ## Problema "a tela pisca e trava ao virar o mouse" (notebook, 04/12/2026)
 - Não reproduzido: bench normal 59/44 FPS; `--bench --giro` (gira a câmera como o mouse) 54/38, pior

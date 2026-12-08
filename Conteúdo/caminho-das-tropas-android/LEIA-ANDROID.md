@@ -8,7 +8,7 @@ Tudo o que for copiado da principal é sobrescrito na próxima sincronização.
 
 | Arquivo | Para quê |
 |---|---|
-| `mobile/mobile.gd` | Autoload "Mobile": joystick, arrasto para olhar, botões (Pular, Ação, Correr, Diário, Lanterna, Assobio, pausa, Voltar), botão "voltar" do Android e qualidade gráfica menor no celular. Não altera nenhum script do jogo: aperta as mesmas ações do teclado. |
+| `mobile/mobile.gd` | Autoload "Mobile": joystick, arrasto para olhar, botões (Pular, Ação, Correr, Diário, Lanterna, Assobio, pausa, Voltar; Golpe só durante a luta com um chefão), botão "voltar" do Android e qualidade gráfica menor no celular. Não altera nenhum script do jogo: aperta as mesmas ações do teclado. |
 | `mobile/projeto_extra.godot` | Configurações juntadas ao `project.godot` (renderizador Mobile, texturas ETC2/ASTC, paisagem, sombras menores). |
 | `mobile/sincronizar.py` | Copia a pasta principal para cá e refaz o `project.godot`. Com `--apk`, roda o autoteste e gera o APK. Avisa se o jogo ganhou uma ação nova sem botão de toque. |
 | `mobile/vigiar.py` | Avisa quando a pasta principal muda e fica 3 min parada. |
@@ -25,7 +25,10 @@ Ferramentas, já instaladas **neste PC**:
 - Android SDK: `C:\Users\eabri\AndroidTools\sdk`
 - modelos do Godot 4.7.2 e chave de debug: `%APPDATA%\Godot`
 
-Para gerar no outro PC, seria preciso instalar lá as mesmas ferramentas.
+No **notebook** (RTX 3050), instalado em 08/12/2026:
+- JDK 21: `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot`
+- Android SDK: `C:\Users\E.Brizola\AndroidTools\sdk` (platform-tools, build-tools 35.0.1, android-35)
+- modelos do Godot 4.7.2 e chave de debug: `%APPDATA%\Godot`
 
 ## Instalar no celular
 

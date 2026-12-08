@@ -10,6 +10,8 @@ extends Node3D
 
 const STEP := 0.25
 const LANE := 1.5
+## A "mão" da tropa: na Fase 2 ela anda na beira da linha do trem, longe dos trilhos.
+var lane := LANE
 const LOOK := 3.5
 const TURN_RATE := 0.9         # rad/s
 const ANIM_DIST := 160.0
@@ -222,7 +224,7 @@ func _carrot(s: float) -> Vector2:
 	if t.length() < 0.001:
 		return p
 	t = t.normalized()
-	return p + Vector2(-t.y, t.x) * LANE
+	return p + Vector2(-t.y, t.x) * lane
 
 
 func _hist_at(D: float) -> Vector2:

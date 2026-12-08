@@ -7,6 +7,20 @@ extends RefCounted
 
 const CAMINHO := "res://data/fases.json"
 
+## O vocabulário da pista quando a fase não traz o dela (a era dos tropeiros:
+## a fita vermelha na beira da trilha e a marca de facão no mourão).
+const PISTAS_PADRAO := {
+	"entrada": "fita",
+	"entrada_nome": "uma fita vermelha na beira da trilha",
+	"entrada_curta": "a fita vermelha",
+	"entrada_chave": "fita",
+	"rastro": "marca_facao",
+	"rastro_nome": "as marcas de facão nos mourões",
+	"rastro_curto": "as marcas de facão",
+	"vau_antes": "antes do vau do Iapó",
+	"vau_depois": "depois do vau do Iapó",
+}
+
 ## Para onde o salto temporal está levando (0 = nenhum salto pendente).
 ## Vive na classe, e não no `Main`, porque o salto recria a cena: o destino
 ## precisa sobreviver à recriação (é a cena nova que já acorda na era nova).
@@ -72,6 +86,37 @@ func fase(id: int) -> Dictionary:
 		if int(d.get("id", 0)) == id:
 			return d
 	return {}
+
+
+## O desafio da era da fase (a mecânica própria da época que tempera os
+## desafios das tocas). Vazio quando a fase não tem: {"tipo", "tocas"}.
+func desafio_era(id: int) -> Dictionary:
+	return fase(id).get("desafio_era", {}) as Dictionary
+
+
+## O vocabulário da pista da fase: como a era chama a marca da entrada da
+## picada e o rastro que leva ao esconderijo. Vem de `data/fases.json`
+## ("pistas"); sem isso, vale o da era dos tropeiros (a fita vermelha e a
+## marca de facão), que é o que a Fase 1 e a Fase 2 falam.
+func pistas(id: int) -> Dictionary:
+	var d := fase(id).get("pistas", {}) as Dictionary
+	if d.is_empty():
+		return PISTAS_PADRAO
+	return d
+
+
+## Para onde o salto temporal leva ao fim desta fase (0 = a jornada acaba
+## aqui). Vem de `data/fases.json` ("proxima"): a Fase 1 vai para a 2, a
+## Fase 2 para a 3, a 3 para a 4.
+func proxima_da(id: int) -> int:
+	return int(fase(id).get("proxima", 0))
+
+
+## A fase já tem conteúdo para o jogador? (cenário, história e desafios
+## prontos). Uma fase que ainda não está pronta não é destino de salto: o
+## jogo para a jornada nela, em vez de levar o jogador a um mundo vazio.
+func pronta(id: int) -> bool:
+	return bool(fase(id).get("pronta", false))
 
 
 ## A fase que o jogo está mostrando agora.
@@ -182,6 +227,17 @@ func densidade(chave: String, padrao: float = 1.0) -> float:
 func num(bloco: String, chave: String, padrao: float) -> float:
 	var b := atual().get(bloco, {}) as Dictionary
 	return float(b.get(chave, padrao))
+
+
+## A trilha da fase é de grama pisada (o Peabiru), e não terra batida.
+func trilha_grama() -> bool:
+	return str(atual().get("trilha", "")) == "grama"
+
+
+## O destino que a bússola mostra: o lugar para onde a trilha leva na era
+## desta fase. Vem do arquivo da fase ("destino"); sem isso, Jaguariaíva.
+func destino_da(id: int) -> String:
+	return str(fase(id).get("destino", "Jaguariaíva"))
 
 
 ## A fase tem esta peça de cenário? (os props são os contenidos da era).

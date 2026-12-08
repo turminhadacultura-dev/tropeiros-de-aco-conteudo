@@ -1,0 +1,230 @@
+{
+	"1": {
+		"id": "ze_espora",
+		"pronto": true,
+		"nome": "Zé Espora",
+		"titulo": "o batedor do Corvo",
+		"vida": 12,
+		"fitas": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"intro": {
+			"titulo": "Zé Espora, o batedor do Corvo",
+			"texto": "Um tropel cresce no mato. Da sombra da toca sai uma mula coberta de chapas de ferro, e em cima dela vem o Zé Espora, o batedor do bando do Corvo, girando o laço por cima do chapéu. \"Tu leu as nove tocas, piá. A décima não vais ler.\" A sela dele está presa só por uma fita de couro trançado.",
+			"desafio": "Vencer o Zé Espora",
+			"instrucao": "Golpeie com o rebenque [clique esquerdo] ou [Q]. Fuja da investida para o lado e faça a mula bater num mourão: tonta, ela deixa a fita da sela à mostra. Golpeie a fita três vezes. Agache [C] quando ele girar o laço e não fique atrás da mula: ela escoiceia."
+		},
+		"vitoria": {
+			"titulo": "A sela do Zé Espora caiu",
+			"texto": "A última fita estoura, a sela escorrega e o Zé Espora vai ao chão. Ele levanta, sacode o poncho e some no mato, a pé, xingando o Corvo. A mula blindada fica: sem o peso das chapas, ela é só uma mula de tropa, e uma mula de tropa conhece o assobio de um tropeiro. Debaixo da sela caída, alguma coisa brilha: a ferradura marcada a ferro do Joaquim.",
+			"proximo": "A ferradura está quente, e o tempo começa a pulsar..."
+		},
+		"falas": {
+			"guarda": [
+				"Volta pro caminho, piá. Aqui é do Corvo.",
+				"Tu ainda não leu tudo. Volta quando souber o caminho.",
+				"Essa toca tem dono."
+			],
+			"luta": [
+				"Segura essa!",
+				"Tu é ligeiro, hein?",
+				"O Corvo paga bem pela tua cabeça!",
+				"Eia, mula!"
+			],
+			"tonto": [
+				"Mula burra!",
+				"Ôa, ôa!"
+			],
+			"fita": [
+				"A minha sela!",
+				"Larga essa fita!"
+			]
+		},
+		"ataques": {
+			"investida": {
+				"nome": "Investida",
+				"aviso": 1.2,
+				"recarga": 4.5
+			},
+			"laco": {
+				"nome": "Laço",
+				"aviso": 1.4,
+				"recarga": 6.0,
+				"lento": 1.6
+			},
+			"coice": {
+				"nome": "Coice",
+				"aviso": 0.6,
+				"recarga": 2.5
+			}
+		},
+		"pontos": 3,
+		"ponto_fraco_nome": "Fitas da sela:",
+		"objetivo": [
+			"☐  Vença o Zé Espora: rompa as {total} fitas da sela (faltam {faltam})",
+			"Atraia a investida para um mourão; com a mula tonta, golpeie a fita.",
+			"Golpe: clique esquerdo ou [Q]  ·  Agache [C] no laço  ·  Longe da garupa"
+		],
+		"dicas": {
+			"golpe": "O rebenque bate no ferro da mula e tira pouco.\nO ponto fraco é a fita da sela: faça a mula bater num mourão.",
+			"ponto_fraco": "Uma fita estourou! A sela já balança.\nFaça a mula bater no mourão de novo.",
+			"travou": "A mula bateu no mourão e está tonta!\nCorra e golpeie a fita vermelha da sela, antes que ela acorde.",
+			"investida": "A investida! Quando a faixa vermelha aparecer no chão, pule para o lado.\nMelhor ainda: fique na frente de um mourão e saia na hora H.",
+			"laco": "Laçado! Quando ele girar o laço, saia do círculo ou agache [C].",
+			"coice": "Coice! Não fique atrás da mula."
+		}
+	},
+	"2": {
+		"id": "caldeira",
+		"pronto": true,
+		"nome": "Maquinista Caldeira",
+		"titulo": "o engenheiro rebelde",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Válvulas:",
+		"intro": {
+			"titulo": "Maquinista Caldeira, o engenheiro rebelde",
+			"texto": "Um apito rasga a mata. Na clareira da última toca o bando assentou um ramal de trilho, e em cima dele bufa uma locomotiva coberta de chapas, com um aríete de ferro no nariz. Da cabine, o Maquinista Caldeira limpa os óculos de solda: \"Tu cruzou a linha nove vezes, tropeiro. A décima, cruza debaixo da minha máquina.\" No fim do ramal tem um para-choque, e ao lado da linha, uma chave de desvio.",
+			"desafio": "Vencer o Maquinista Caldeira",
+			"instrucao": "Saia de cima do trilho quando a faixa vermelha aparecer: é a arrancada. Quando a máquina estiver na ponta de lá, puxe a chave de desvio [E]: na arrancada seguinte ela entra no ramal morto e bate no para-choque. Travada, golpeie as válvulas da caldeira [clique esquerdo ou Q]. Três válvulas fechadas, ela apaga. Longe dos lados quando as válvulas chiarem; e fora dos círculos da sucata."
+		},
+		"vitoria": {
+			"titulo": "A caldeira apagou",
+			"texto": "A última válvula fecha com um gemido de ferro, o vapor some e a máquina do Corvo fica fria no ramal, como um bicho dormindo. O Caldeira pula da cabine e some no mato, jurando vingança. No chão da cabine, entre a sucata, você acha um relógio de bolso quebrado: os ponteiros estão parados, e não numa hora qualquer.",
+			"proximo": "O relógio parado começa a tiquetaquear sozinho..."
+		},
+		"falas": {
+			"guarda": [
+				"Esta linha é do Corvo, tropeiro.",
+				"Ainda não é a tua hora. Volta quando souber ler a linha.",
+				"Nem chega perto da minha máquina."
+			],
+			"luta": [
+				"Ferro não cansa, tropeiro!",
+				"Sai da linha!",
+				"Mais carvão, mais carvão!",
+				"Isso aqui é o progresso!"
+			],
+			"travado": [
+				"Quem mexeu na chave?!",
+				"Desvio maldito!"
+			],
+			"valvula": [
+				"Larga a minha válvula!",
+				"Tá perdendo pressão!"
+			]
+		},
+		"ataques": {
+			"arrancada": {
+				"nome": "Arrancada",
+				"aviso": 1.5,
+				"recarga": 5.0
+			},
+			"vapor": {
+				"nome": "Vapor",
+				"aviso": 1.1,
+				"recarga": 4.0
+			},
+			"sucata": {
+				"nome": "Sucata",
+				"aviso": 1.4,
+				"recarga": 5.0
+			}
+		},
+		"objetivo": [
+			"☐  Vença o Maquinista Caldeira: feche as {total} válvulas (faltam {faltam})",
+			"Com a máquina na outra ponta, puxe a chave de desvio [E]: ela bate no para-choque.",
+			"Golpe: clique esquerdo ou [Q]  ·  Fora do trilho, dos lados e dos círculos"
+		],
+		"dicas": {
+			"golpe": "O rebenque bate na chapa e tira pouco.\nO ponto fraco são as válvulas: faça a máquina bater no para-choque do ramal.",
+			"ponto_fraco": "Uma válvula fechou! A caldeira perde pressão.\nPuxe a chave de novo e espere a próxima arrancada.",
+			"travou": "A máquina entrou no ramal e bateu no para-choque!\nSuba perto e golpeie as válvulas que brilham em cima da caldeira.",
+			"arrancada": "A arrancada! Quando o apito soar e a faixa vermelha aparecer, saia de cima do trilho.",
+			"vapor": "Vapor escaldante! Quando as válvulas chiarem, saia dos lados da máquina.",
+			"sucata": "Sucata na cabeça! Saia dos círculos vermelhos antes que as peças caiam."
+		}
+	},
+	"3": {
+		"id": "guardiao",
+		"pronto": true,
+		"nome": "Guardião de Pedra",
+		"titulo": "o vigia das ruínas do Peabiru",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Runas:",
+		"intro": {
+			"titulo": "O Guardião de Pedra do Peabiru",
+			"texto": "A neblina se abre na clareira da última toca. Restam de pé quatro pilares antigos, de pedras empilhadas, gastos pela chuva de mil anos. No meio deles, um monte de pedras cobertas de musgo se mexe, se levanta e abre dois olhos de luz verde-água. O Guardião do caminho antigo não fala a nossa língua, mas a voz dele ronca dentro do peito: quem pisa no Peabiru tem de provar que sabe por onde anda.",
+			"desafio": "Vencer o Guardião de Pedra",
+			"instrucao": "Pule [Espaço] quando a onda do tremor passar. Saia da linha vermelha antes que as raízes brotem, e do círculo onde a pedra vai cair. Fique junto de um pilar: o Guardião vem socá-lo. Saia na hora H e o pilar cai em cima dele. Atordoado, de joelhos, ele mostra as runas das costas: golpeie [clique esquerdo ou Q]. Três runas apagadas, ele desmorona."
+		},
+		"vitoria": {
+			"titulo": "O Guardião descansa",
+			"texto": "A última runa se apaga e o Guardião desmorona devagar, pedra por pedra, até voltar a ser só um monte de musgo no meio dos pilares. A neblina baixa. Num galho de araucária, na beira da clareira, um pano balança ao vento: o lenço do Joaquim, rasgado, preso de propósito para você achar.",
+			"proximo": "O lenço ainda está morno, e o ar em volta começa a tremer..."
+		},
+		"falas": {
+			"guarda": [
+				"...quem pisa o caminho antigo?",
+				"Volte. As pedras ainda não te conhecem.",
+				"O caminho guarda os seus."
+			],
+			"luta": [
+				"O caminho é antigo. Você é novo.",
+				"Grrrom...",
+				"As pedras lembram de tudo."
+			],
+			"soco": [
+				"Grrrom!"
+			],
+			"atordoado": [
+				"...a pedra cai.",
+				"Hrrm..."
+			],
+			"runa": [
+				"A luz... se apaga...",
+				"Hrrm!"
+			],
+			"derrota": [
+				"...passe, então."
+			]
+		},
+		"ataques": {
+			"tremor": {
+				"nome": "Tremor",
+				"aviso": 1.2,
+				"recarga": 5.0
+			},
+			"raizes": {
+				"nome": "Raízes",
+				"aviso": 1.4,
+				"recarga": 6.0,
+				"lento": 1.4
+			},
+			"pedra": {
+				"nome": "Pedra",
+				"aviso": 1.3,
+				"recarga": 5.0
+			}
+		},
+		"objetivo": [
+			"☐  Vença o Guardião de Pedra: apague as {total} runas (faltam {faltam})",
+			"Fique junto de um pilar e saia na hora H: o pilar cai em cima dele.",
+			"Golpe: clique esquerdo ou [Q]  ·  Pule [Espaço] o tremor  ·  Fora das linhas e dos círculos"
+		],
+		"dicas": {
+			"golpe": "O rebenque bate na pedra e tira pouco.\nAs runas das costas são o ponto fraco: faça um pilar cair em cima dele.",
+			"ponto_fraco": "Uma runa se apagou! Fique junto de outro pilar e espere o soco.",
+			"travou": "O pilar caiu em cima do Guardião!\nDe joelhos, ele mostra as runas das costas: golpeie!",
+			"tremor": "O tremor! Quando a onda vier pelo chão, pule [Espaço].",
+			"raizes": "Enredado nas raízes! Quando a linha vermelha correr até você, saia de lado.",
+			"pedra": "A pedra! Saia do círculo vermelho antes que ela caia.",
+			"soco": "O pilar caiu em você! Fique junto dele, mas saia quando o Guardião erguer os punhos."
+		}
+	}
+}

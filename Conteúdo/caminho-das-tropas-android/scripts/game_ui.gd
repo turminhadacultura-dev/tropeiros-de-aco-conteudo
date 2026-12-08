@@ -37,7 +37,11 @@ var hud: Control
 var compass: Compass
 var counter: Label
 var clock: Label
+## A hora do próximo trem (Fase 2, com o relógio de bolso).
+var relogio: Label
 var prompt: Label
+## O estado do ciclo da gravidade (a Fase 4): "ar leve" ou "ar pesado".
+var grav_label: Label
 var toast: Label
 var viewer: Control
 var viewer_tex: TextureRect
@@ -353,6 +357,13 @@ func _build_hud() -> void:
 	clock.offset_top = 28
 	clock.offset_right = 300
 	hud.add_child(clock)
+	# O relógio de bolso: a hora do próximo trem (Fase 2).
+	relogio = _label("", 16, Color(0.83, 0.74, 0.48), HORIZONTAL_ALIGNMENT_LEFT)
+	# Ao lado do relógio do canto (abaixo dele fica o painel do objetivo).
+	relogio.offset_left = 100
+	relogio.offset_top = 32
+	relogio.offset_right = 560
+	hud.add_child(relogio)
 	prompt = _label("", 26, INK)
 	prompt.anchor_left = 0.5
 	prompt.anchor_right = 0.5
@@ -362,6 +373,18 @@ func _build_hud() -> void:
 	prompt.offset_right = 400
 	prompt.offset_top = -170
 	hud.add_child(prompt)
+	# O ciclo da gravidade (a Fase 4): no canto, embaixo.
+	grav_label = _label("", 20, Color(0.85, 0.8, 0.7), HORIZONTAL_ALIGNMENT_LEFT)
+	grav_label.anchor_top = 1.0
+	grav_label.anchor_bottom = 1.0
+	grav_label.offset_left = 30
+	grav_label.offset_right = 520
+	grav_label.offset_top = -48
+	grav_label.offset_bottom = -20
+	grav_label.add_theme_constant_override("outline_size", 6)
+	grav_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	grav_label.visible = false
+	hud.add_child(grav_label)
 	toast = _label("", 28, ACCENT)
 	toast.anchor_left = 0.5
 	toast.anchor_right = 0.5
@@ -467,6 +490,14 @@ func set_objective(title_text: String, lines: Array[String]) -> void:
 	_obj_title.text = title_text
 	_obj_title.visible = title_text != ""
 	_obj_lines.text = "\n".join(PackedStringArray(lines))
+
+
+## O estado do ciclo da gravidade (a Fase 4): o texto e a cor do ar.
+func set_gravidade(texto: String, cor: Color) -> void:
+	grav_label.text = texto
+	grav_label.visible = texto != ""
+	if texto != "":
+		grav_label.add_theme_color_override("font_color", cor)
 
 
 func set_vida(v: int, max_v: int) -> void:

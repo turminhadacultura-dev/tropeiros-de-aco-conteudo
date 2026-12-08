@@ -28,6 +28,19 @@ const NAMES := {
 	"vento": "O vento", "grilo": "O grilo", "passaro": "O pássaro",
 	"pedra_empilhada": "Pedras empilhadas", "marco_antigo": "Marco antigo",
 	"lua": "A Lua", "cruzeiro_do_sul": "O Cruzeiro do Sul", "vaga_lume": "Vaga-lumes",
+	# Fase 3 (o Peabiru): as ruinas e os objetos dos antigos.
+	"cabaca": "Cabaça", "pedra_de_figura": "Pedra de figura",
+	"fibra_trancada": "Fibra trançada", "tijolo_bolado": "Tijolo boleado",
+	"ceramica_fragmento": "Caco de cerâmica", "pedra_de_lava": "Pedra de lava",
+	"raiz": "Raiz", "vestigio": "Vestígio",
+	"ruina_muro": "Muro de pedra", "ruina_circulo": "Círculo de pedras",
+	"ruina_laje": "Laje caída", "ruina_altar": "Altar de pedra",
+	# Fase 4 (as Furnas do Espelho): os cristais e as peças do reflexo.
+	"cristal": "Cristal", "cristal_azul": "Cristal azul",
+	"espelho_quebrado": "Espelho quebrado", "moldura_ouro": "Moldura de ouro",
+	"bussola_cravada": "Bússola cravada", "frasco_de_eco": "Frasco de eco",
+	"cantil_pequeno": "Cantil amassado", "chave_torta": "Chave torta",
+	"ampulheta": "Ampulheta", "cantil_metal": "Cantil de metal",
 }
 
 ## Dicas de onde olhar, mostradas na lista enquanto o alvo não foi achado.

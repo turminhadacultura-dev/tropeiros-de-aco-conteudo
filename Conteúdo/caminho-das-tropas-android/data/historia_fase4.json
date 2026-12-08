@@ -1,0 +1,393 @@
+{
+ "fase": 4,
+ "titulo": "Furnas do Espelho",
+ "epoca": "1884",
+ "rumores": [
+  "O chão aqui é o mesmo dos Campos Gerais, mas virado num espelho. Tu juras que a trilha de terra é a de sempre, e não é.",
+  "O ar muda de peso sem aviso. Agora é leve: dá pra dar um salto de três metros. Daqui a pouco ele pesa e o pulo é curtinho.",
+  "Dizem que os cristais violeta daqui guardam eco. Fala uma frase na pedra e a frase volta de dentro, com a voz meio trocada.",
+  "A cachoeira sobe pelo paredão conforme o ciclo. Quando a água está alta, ela vira degrau e dá para subir até o platô de pedra.",
+  "Quando a água baixa, o paredão é parede lisa. Não há como subir. É só esperar a água voltar.",
+  "O bando do Corvo anda por aqui atrás do Joaquim. Vem ele, vem o bando, vem o reflexo de cada um.",
+  "O Joaquim passou por aqui e deixou um cantil de metal amassado flutuando no ar. Flutuando. Quem viu, viu mesmo.",
+  "Há uma bússola cravada na pedra, com a agulha virada para baixo. Não aponta o norte: aponta para o outro lado.",
+  "Frasco de eco, ampulheta, chave torta: o Joaquim deixou essas coisas espalhadas pelo caminho, de propósito.",
+  "A libélula voa de trás para frente. O sapo pula e fica no ar um instante antes de cair.",
+  "Quem came o sapo aqui passa fome. A comida deste lado do espelho não sustenta quem anda.",
+  "Tem uma moldura de ouro com o espelho quebrado, largada no mato. Quem achou, não entendeu: espelho partido não é espelho."
+ ],
+ "bordo": [
+  {
+   "titulo": "Bordo — 1884, o primeiro dia",
+   "quando": "carta",
+   "texto": "A fenda me virou do avesso outra vez. O vale é o mesmo dos Campos Gerais, mas tudo está do lado errado: a água sobe, o ar engorda e o peso muda. O Joaquim deixou um cantil de metal amassado flutuando no ar, bem na minha frente. O bando do Corvo vem atrás. Vou atrás dos dois."
+  },
+  {
+   "titulo": "Bordo — os cristais",
+   "quando": "paginas:1",
+   "texto": "Primeira página. Os cristais daqui são violeta e lilás e refletem eco: fale perto de um e a frase volta de dentro. O Joaquim deixou um cristal quebrado e um espelho rachado. Ele não atira mais: ele sinaliza."
+  },
+  {
+   "titulo": "Bordo — o ar que engorda",
+   "quando": "paginas:2",
+   "texto": "Duas páginas. O ar desta vez está pesado: dei um pulo e subi meio palmo. Quando o ar fica leve eu vou alto, mas aí não dá para correr. O ciclo é que manda, e o ciclo não avisa."
+  },
+  {
+   "titulo": "Bordo — a cachoeira que sobe",
+   "quando": "paginas:3",
+   "texto": "Três páginas. A cachoeira sobe pelo paredão conforme o ciclo. Com a água alta ela vira degrau e dá acesso ao platô de pedra; com a água baixa é parede lisa e não há caminho. O Joaquim me esperou do outro lado. Sabe que eu sei esperar."
+  },
+  {
+   "titulo": "Bordo — as pegadas que andam sozinhas",
+   "quando": "paginas:4",
+   "texto": "Quatro páginas. Achei pegadas na lama e nenhuma delas combinava com a outra: uma vai para frente, outra vai para trás. Quem andou por aqui caminhou em duas direções ao mesmo tempo. O Joaquim deixou isso como aviso, eu acho."
+  },
+  {
+   "titulo": "Bordo — o que anda por aqui",
+   "quando": "paginas:5",
+   "texto": "Cinco páginas. Um sapo que fica no ar antes de cair e uma libélula que voa de trás para frente. O Joaquim riu quando viu: \"isto aqui é o mundo do avesso, Chico. Tu vira ele também.\""
+  },
+  {
+   "titulo": "Bordo — o céu invertido",
+   "quando": "paginas:6",
+   "texto": "Seis páginas. O Sol e a nuvem estão no lugar de sempre, mas a sombra do chão cai para o lado oposto. Quem se orienta pelo sol aqui se perde — a bússola do Joaquim está cravada de cabeça para baixo."
+  },
+  {
+   "titulo": "Bordo — a noite violeta",
+   "quando": "paginas:7",
+   "texto": "Sete páginas. A noite é roxa e a lua vem invertida, com a marca de dentro. Juntei os vaga-lumes para não perder o caminho. O bando do Corvo anda por aqui à noite e gosta de luz."
+  },
+  {
+   "titulo": "Bordo — o que o Joaquim deixou",
+   "quando": "paginas:8",
+   "texto": "Oito páginas. Um cantil pequeno, uma chave torta e uma ampulheta, espalhados de propósito. A ampulheta ainda tinha areia. A chave não abre porta nenhuma deste lado. Serve para marcar: chave torta é do Joaquim."
+  },
+  {
+   "titulo": "Bordo — o platô e o cantil",
+   "quando": "paginas:9",
+   "texto": "Nove páginas. A água subiu e o degrau apareceu; subi pro platô. Achei o cantil de metal amassado flutuando a um palmo do chão, batendo devagar, como se chamasse. O Joaquim está do outro lado da ravina. Vou buscar."
+  }
+ ],
+ "resgate": {
+  "titulo": "Joaquim, no Platô das Furnas",
+  "texto": "No platô de pedra, do outro lado da ravina que a água cavou, um velho de chapéu desabado está amarrado a um poste de madeira escura, os pulsos na altura do peito. Ele levanta a cabeça e sorri.\n\n\"Sabia que tu vinhas. Tu sempre esperou a água subir.\" Você corta as cordas.\n\n\"O Corvo me pegou na subida\", diz o Joaquim, esfregando os pulsos. \"E o pior não foi ele: foi o reflexo. Este lado tem um reflexo de cada um que passa, e o reflexo do Corvo é mais bravo que o Corvo. A máquina nos trocou de era no meio da fuga, e eu caí aqui, num vale virado.\"\n\nEle olha para o cantil de metal amassado que flutua a um palmo do chão, girando devagar.\n\n\"Isto aqui é o teu recado, Chico. Eu amarrei o cantil no alto e deixei a chave torta e a ampulheta marcando o caminho, porque o reflexo copia o que tu faz — mas não inventa o que tu deixas. Leva o cantil. E não olha muito tempo para o teu próprio reflexo: ele acena antes de tu.\"\n\n\"Agora me tira daqui. E se o bando atravessar o espelho antes de nós, não vai ser o bando que vai chegar: vai ser o bando do outro lado. Aquele anda mais devagar, mas não dorme.\"",
+  "objetivo": "Leve o Joaquim de volta para o nosso tempo — e leve o cantil de metal amassado que flutua."
+ },
+ "final_completion": {
+  "title": "Tropeiro do Espelho",
+  "message": "O platô fica em silêncio. A água desce pelo paredão, devagar, e o degrau some — de novo é parede lisa. O cantil de metal amassado, girando no ar, para e desce até a mão do Chico como se tivesse esperado por ele.\n\n\"Tu andou por um vale que é o teu, do avesso\", diz o Joaquim. \"E não foi sorte esperar a água: foi leitura. Tu aprendeste a ler o ciclo, e o ciclo não mente.\"\n\nDe volta no nosso tempo, a máquina está fria. O cantil fica na bolsa, amassado, batendo contra o couro a cada passo da mula — e o Joaquim diz que batida de metal é sinal de que o caminho está lido.\n\nNo bolso do Chico, uma lasca de cristal violeta que ainda guarda um eco: a própria voz, meio invertida, dizendo o nome dele.\n\nA folha de rota ganha uma linha nova, com a mão do Chico: TROPEIRO DE AÇO — FURNAS DO ESPELHO.",
+  "rewards": []
+ },
+ "acampamentos": [
+  {
+   "id": 1,
+   "title": "A Clareira do Espelho",
+   "narration": "O vale é o mesmo dos Campos Gerais, mas virado num espelho: as coxilhas descidas ao contrário, o céu do lado de cá e o chão do lado de lá. A mata fecha num círculo de clareira, e no meio dela, largados como quem não soube o que faz, estão três coisas que brilham: um cristal azul, um espelho quebrado e uma moldura de ouro. O ar está leve: qualquer passo seu sai mais alto do que devia.",
+   "challenge": {
+    "title": "As Três Coisas do Outro Lado",
+    "instruction": "O bando do Corvo revirou o que o Joaquim deixou e largou o que não soube levar. Recupere o cristal azul, o espelho quebrado e a moldura de ouro.",
+    "type": "find_objects",
+    "required_items": [
+     "cristal_azul",
+     "espelho_quebrado",
+     "moldura_ouro"
+    ],
+    "required_count": 3
+   },
+   "completion_text": "O espelho quebrado mostra a clareira ao contrário: o céu no chão, a mata para baixo. E no reflexo, atrás de ti, há uma figura parada que não é a tua. O cristal azul, ao lado, está morno e vibra sozinho, como se devolvesse um eco de alguém que passou há pouco.",
+   "reward": {
+    "badge": {
+     "id": "olho_de_cristal",
+     "title": "Olho de Cristal",
+     "icon": "💎"
+    },
+    "educational_page": {
+     "title": "Furnas: quando o chão ferve",
+     "text": "Furnas são depressões do chão por onde aflora água quente. É por isso que a região do rio Paranapanema, no oeste de São Paulo, é conhecida pelas suas termas: nascentes e poços de água quente, já conhecidos dos tropeiros que cruzavam o interior.\n\nA fase em que você está agora é ficção: o vale virado num espelho, a gravidade mudando, a cachoeira que sobe — nada disso existiu. O fato real é o das furnas: buracos de água quente no chão do oeste paulista, que os viajantes usavam como marco de caminho.\n\n[Revisar: conferir se o autor do jogo prefere citar alguma terma específica da região, ou manter o texto genérico como está.]"
+    }
+   },
+   "diario": {
+    "titulo": "O vale virado",
+    "texto": "Cheguei num círculo de clareira que não é do nosso vale. As coxilhas estão de cabeça para baixo e o céu está onde devia estar o chão. O ar está leve: dei um passo e quase subi.\n\nO bando do Corvo já passou por aqui e não entendeu nada: deixou um cristal azul, um espelho quebrado e uma moldura de ouro largados no chão. Quem leva pano e ouro no mato não sabe o que é espelho.\n\nO Joaquim passou por aqui antes. Ele deixou essas coisas de propósito — porque o reflexo copia o que tu faz, mas não inventa o que tu deixas.\n\n{pista}"
+   }
+  },
+  {
+   "id": 2,
+   "title": "A Mata de Cristal",
+   "narration": "A mata aqui é da cor errada: as folhas são lilás e o chão brilha fraco por baixo. Crescem cristais azuis entre as raízes, aperados no musgo, e cada um devolve o som de um jeito diferente. O ar continua leve; dá para colhê-los sem tocar o chão, o que é exatamente o que o Joaquim fez.",
+   "challenge": {
+    "title": "Cristais Azuis",
+    "instruction": "Os cristais azuis estão espalhados pela mata, entre as raízes. Junte 5 para ter luz de guia até o platô.",
+    "type": "collect_items",
+    "item": "cristal_azul",
+    "required_count": 5
+   },
+   "completion_text": "Cinco cristais azuis. Cada um deles guarda um eco: você bate de leve no primeiro e ouve a sua própria voz, meio de lado, com o tempo errado. O Joaquim diz que é assim que se conversa com este lado do vale — batendo, e esperando a resposta voltar torta.",
+   "reward": {
+    "badge": {
+     "id": "coleitor_de_cristais",
+     "title": "Coleitor de Cristais",
+     "icon": "🔮"
+    },
+    "educational_page": {
+     "title": "As minas do Peabiru",
+     "text": "No século XVIII, a região do Peabiru — o mesmo vale do oeste de São Paulo onde ficam as termas — foi procurada por ouro. Bandeirantes e tropeiros garimpeiros entraram na mata atrás do metal, e a região chegou a ser chamada de \"minas do Peabiru\". Havia ali trabalho de mina, ferramenta, fogo e gente que vivia e trabalhava.\n\nO vale virado do espelho é ficção da fase. O fato real é o da corrida pelo ouro no interior paulista, que mudou o mapa e a vida de muita gente na região.\n\n[Revisar: o texto pode ser ajustado se o autor preferir dar mais contexto sobre o garimpo e as condições de vida na mina.]"
+    }
+   },
+   "diario": {
+    "titulo": "Bater e esperar",
+    "texto": "Cinco cristais azuis na bolsa. Bati num e a minha voz voltou de dentro, meia volta, atrasada. É o jeito de se falar com este lado.\n\nO Joaquim me explicou uma regra: o reflexo copia o que tu faz, mas não inventa o que tu deixas. Por isso ele marca o caminho com objetos, e não com gestos.\n\nO ar daqui ainda tá leve. Vou guardar o cristal mais grosso para a noite — ele brilha.\n\n{pista}"
+   }
+  },
+  {
+   "id": 3,
+   "title": "O Bicho que Não Cai",
+   "narration": "A mata lilás respira como a de sempre, e quase é a mesma: um sapo no musgo, uma libélula no vão das árvores. Mas o sapo salta e fica parado no ar um instante antes de descer, e a libélula voa de trás para frente, batendo as asas na ordem errada.",
+   "challenge": {
+    "title": "Os Bichos do Avesso",
+    "instruction": "Confirme que a mata é a mesma de sempre: ache o sapo na folhagem e a libélula no vão das árvores.",
+    "type": "find_animals",
+    "required_animals": [
+     "sapo",
+     "libelula"
+    ]
+   },
+   "completion_text": "O sapo que fica no ar antes de cair e a libélula que voa ao contrário: dois bichos, e nenhum deles errado — só trocados de lado. O Joaquim riu alto quando viu. \"Istso é o mundo do avesso, Chico. Tu vira ele também.\" E é o que acontece: quanto mais tempo tu passa aqui, menos tu sabe qual de ti é o teu.",
+   "reward": {
+    "badge": {
+     "id": "amigo_do_avesso",
+     "title": "Amigo do Avesso",
+     "icon": "🦋"
+    },
+    "educational_page": {
+     "title": "A mata que sustenta a caça",
+     "text": "O mato do interior paulista tem caça: a caça-d'água, que aparece nas áreas alagadas do oeste de São Paulo, o veado, o cateto. No fim do século XIX a caça esportiva nesses terrenos passou a ser regulada por lei, e a caça deixou de ser só um jeito de comer.\n\nOs bichos invertidos da fase são ficção. O fato real é o do mato do oeste paulista e da caça nele: uma mata que os tropeiros atravessavam e que servia de sustentação a quem vivia do lado de fora da fazenda.\n\n[Revisar: o autor do jogo deve conferir a frase sobre a caça esportiva ser regulada por lei no fim do século XIX, e a lista de animais, antes de aprovar.]"
+    }
+   },
+   "diario": {
+    "titulo": "O sapo que para no ar",
+    "texto": "Achei o sapo e a libélula. O sapo pula e fica parado no ar antes de cair, e a libélula voa de trás pra frente.\n\nO Joaquim riu: \"Istso é o mundo do avesso, Chico. Tu vira ele também.\" E é verdade — quanto mais tempo eu passo aqui, mais difícil fica saber qual de mim é o meu.\n\n{pista}"
+   }
+  },
+  {
+   "id": 4,
+   "title": "O Rastro na Barranca",
+   "narration": "A barranca guarda tudo o que passa por cima dela. Na lama do fundo há pegadas — e nenhuma combina com a outra: um par vai para a frente, outro par vai para trás, com o mesmo tamanho de bota. Quem andou por aqui caminhou em duas direções ao mesmo tempo.",
+   "challenge": {
+    "title": "Pegadas em Dois Sentidos",
+    "instruction": "Na lama da barranca, ache as 4 pegadas. Elas dizem quantos passaram e em que direção.",
+    "type": "find_tracks",
+    "required_count": 4
+   },
+   "completion_text": "Duas direções ao mesmo tempo. Isso é a assinatura do espelho: o reflexo do Joaquim também andou, e o reflexo não deixa pegada — a pegada é do bando do Corvo, e o bando veio andando para trás, de frente para o caminho que o Joaquim tomou.",
+   "reward": {
+    "badge": {
+     "id": "rastreador_do_espelho",
+     "title": "Rastreador do Espelho",
+     "icon": "👣"
+    },
+    "educational_page": {
+     "title": "Ler o rastro",
+     "text": "Rastrear era um saber prático de quem vivia do mato: pela profundidade da marca se estima o peso de quem passou; pela distância entre os passos, se andava ou corria; pela borda da terra, se a marca é fresca ou antiga. Em terra de cor viva, como a dos Campos Gerais, o rastro fica legível por vários dias.\n\nO rastro de duas direções é da fase e não existe no mundo real. O fato real é o do caminho de terra batida: as trilhas do interior guardavam o rastro de quem passava, e era assim que se seguia a pista de um bando.\n\n[Revisar: conferir com o autor se vale comparar este texto com o da Fase 1 (\"Ler o rastro\"), para não repetir a mesma aula com palavras diferentes.]"
+    }
+   },
+   "diario": {
+    "titulo": "Dois sentidos",
+    "texto": "Quatro pegadas na lama da barranca. Duas vão pra frente, duas voltam pra trás. Mesmo tamanho de bota, mesma pressa.\n\nÉ o espelho: o reflexo do Joaquim também andou por aqui. E o bando do Corvo veio de frente pro caminho que o Joaquim tomou — por isso andavam ao contrário.\n\n{pista}"
+   }
+  },
+  {
+   "id": 5,
+   "title": "Os Três Marcos do Refletido",
+   "narration": "Onde a trilha vira, há três marcos que ninguém colocou: um cristal grande cravado na pedra, uma bússola de latão com a agulha virada para baixo e cravada no chão, e um frasco de vidro soprado, cheio de um eco que não se cala. O Joaquim chamava tudo isso de \"a cartilha do avesso\".",
+   "challenge": {
+    "title": "A Cartilha do Avesso",
+    "instruction": "Encontre o cristal cravado, a bússola cravada e o frasco de eco. Os três juntos dizem como se orienta quem anda por um vale do avesso.",
+    "type": "find_landmarks",
+    "required_landmarks": [
+     "cristal",
+     "bussola_cravada",
+     "frasco_de_eco"
+    ]
+   },
+   "completion_text": "A bússola cravada aponta para o lado errado de propósito: ela marca o sul do nosso lado. E o frasco de eco repete o que tu falares, meio de lado. Cruzando os dois, tu descobre o caminho sem bússola — o que o Joaquim já sabia e nunca disse.",
+   "reward": {
+    "badge": {
+     "id": "guia_do_reflexo",
+     "title": "Guia do Reflexo",
+     "icon": "🧭"
+    },
+    "educational_page": {
+     "title": "A bússola e a rota",
+     "text": "A bússola de agulha serve para apontar o norte. Mas nos mapas antigos o norte era também uma convenção de rota: o Cruzeiro do Sul, a estrela que os tropeiros usavam quando não havia bússola. Quem conhecia o caminho orientava-se por marcos, por estrelas e por gente do lugar.\n\nO vale do espelho é ficção. O fato real é o das trilhas do interior paulista, que ligavam o oeste ao litoral e eram contadas em passos e em marcos de pedra.\n\n[Revisar: conferir o registro do texto; o trecho sobre a agulha magnética pode ser simplificado se ficar técnico demais para a idade do público.]"
+    }
+   },
+   "diario": {
+    "titulo": "A cartilha do avesso",
+    "texto": "Três marcos: cristal na pedra, bússola cravada com a agulha pra baixo, e um frasco que não se cala. O Joaquim chamava de cartilha do avesso.\n\nA bússola aponta pro sul do nosso lado. E o frasco devolve a tua frase torta. Junta os dois e tu sabe o caminho sem bússola nenhuma. Ele me disse uma vez: \"o avesso não te perde, ele só te faz ler duas vezes.\"\n\n{pista}"
+   }
+  },
+  {
+   "id": 6,
+   "title": "O Sol do Outro Lado",
+   "narration": "O céu aqui é lilás, com o Sol alto e as nuvens de branco sujo. Mas a sombra das árvores cai do lado errado, e o Sol passa do lado de cá do mesmo jeito que passa do lado de lá. Quem se orienta pelo Sol aqui não se orienta: se perde com muita confiança.",
+   "challenge": {
+    "title": "Ler o Céu Avesso",
+    "instruction": "Encontre o Sol e a nuvem no céu. Eles dizem onde fica o lado de cá — e onde fica o lado de lá.",
+    "type": "observe_objects",
+    "required_targets": [
+     "sol",
+     "nuvem"
+    ]
+   },
+   "completion_text": "O Sol é o mesmo Sol. A sombra é que mente: ela cai do lado errado. O Joaquim olha para o céu e diz: \"o céu não muda, Chico. Quem muda é o chão. Aprende a olhar o céu pelo lado de cá, e não pelo lado de lá.\"",
+   "reward": {
+    "badge": {
+     "id": "leitor_do_ceu_avesso",
+     "title": "Leitor do Céu Avesso",
+     "icon": "☀️"
+    },
+    "educational_page": {
+     "title": "O céu como bússola",
+     "text": "Sem bússola, quem viajava se orientava pelo céu: o Sol nasce a leste e se põe a oeste, o Cruzeiro do Sul aponta o sul, e as estrelas do norte marcam o caminho da volta. Os tropeiros do interior atravessavam a mata de noite e usavam o céu para não passar do ponto.\n\nO céu invertido da fase é ficção. O fato real é o de sempre: o céu é a única coisa que não se muda quando o chão muda — e foi por isso que o Joaquim te ensinou a olhar para cima antes de olhar para baixo.\n\n[Revisar: o texto repete o conteúdo do céu da Fase 1 e da Fase 3; ver se o autor prefere manter a repetição (a mesma lição em cada era) ou variar a página.]"
+    }
+   },
+   "diario": {
+    "titulo": "A sombra do lado errado",
+    "texto": "O Sol é o mesmo Sol e a nuvem é a mesma nuvem. Só a sombra cai do lado errado.\n\nO Joaquim olhou pro céu e disse: \"o céu não muda, Chico. Quem muda é o chão. Aprende a olhar o céu pelo lado de cá.\" Quem se orienta pelo Sol aqui não se orienta: se perde com muita confiança.\n\n{pista}"
+   }
+  },
+  {
+   "id": 7,
+   "title": "A Escuta ao Contrário",
+   "narration": "Ficar quieto aqui é um jeito de se orientar. O vento passa pelas copas de trás para frente, o grilo canta de uma vez só e o pássaro grita a nota que viria depois. O Joaquim diz que o avesso não muda o que se ouve, só a ordem.",
+   "challenge": {
+    "title": "Ouvido de Tropeiro",
+    "instruction": "Fique quieto e localize os três sons: o vento nas copas, o grilo e o pássaro.",
+    "type": "identify_sounds",
+    "required_sounds": [
+     "vento",
+     "grilo",
+     "passaro"
+    ]
+   },
+   "completion_text": "Vento, grilo, pássaro. Os mesmos três sons de sempre, na ordem trocada. O Joaquim chamava isso de \"contar os pés da mata ao contrário\": quem sabe ouvir sabe onde está, mesmo num vale virado, porque o som não mente — ele só chega fora de hora.",
+   "reward": {
+    "badge": {
+     "id": "ouvido_do_avesso",
+     "title": "Ouvido do Avesso",
+     "icon": "👂"
+    },
+    "educational_page": {
+     "title": "O alarme da mata",
+     "text": "Muitos animais se calam de repente quando percebem predador ou pessoa se aproximando. Caçadores, indígenas e tropeiros aprendiam a ler esse silêncio como aviso: um alarme natural da floresta.\n\nA fase do espelho inverte a ordem dos sons, e isso é ficção. O fato real é o de sempre: o silêncio repentino de um bicho é a informação mais confiável que existe na mata, e mais confiável do que o que os olhos dizem.\n\n[Revisar: a página repete o conteúdo de som da Fase 1 e da Fase 3 — ver com o autor se vale deixar a mesma lição em cada era ou trocar esta por outro assunto do Paranapanema.]"
+    }
+   },
+   "diario": {
+    "titulo": "Contar os pés da mata ao contrário",
+    "texto": "Vento, grilo, pássaro. Os mesmos três de sempre, mas fora de ordem: o vento vem de trás pra frente, o grilo canta de uma vez só.\n\nO Joaquim: \"o avesso não muda o que se ouve, só a ordem. Quem sabe ouvir sabe onde está.\" O som não mente — ele só chega fora de hora.\n\n{pista}"
+   }
+  },
+  {
+   "id": 8,
+   "title": "A Noite Violeta",
+   "narration": "A noite aqui é roxa, do mesmo violeta dos cristais, e a lua vem de dentro para fora, com a mancha virada do lado errado. No chão da clareira os vaga-lumes piscam em fila, como se apontassem o caminho. O bando do Corvo gosta de luz — e a luz daqui é toda violeta.",
+   "challenge": {
+    "title": "A Lua Invertida",
+    "instruction": "Encontre a Lua no céu violeta e junte 3 vaga-lumes. De dia a gente se orienta pelo Sol; de noite, pela Lua.",
+    "type": "find_night_elements",
+    "required_targets": [
+     "lua"
+    ],
+    "required_fireflies": 3
+   },
+   "completion_text": "A lua virada não muda o caminho: muda a hora. Os três vaga-lumes acenderam na sequência do caminho do Joaquim, e o reflexo do bando do Corvo acendeu junto, um quadro atrasado. É o jeito mais fácil de ver um espelheiro: ele sempre atrasa.",
+   "reward": {
+    "badge": {
+     "id": "vigia_da_noite_violeta",
+     "title": "Vigia da Noite Violeta",
+     "icon": "🌙"
+    },
+    "educational_page": {
+     "title": "As noites no interior",
+     "text": "As noites do interior antigo eram de trabalho e de vigia: lampião aceso dentro do rancho de sapé, fogo baixo, e o vigia acordado no escuro, contando as horas pela Lua e pelo Cruzeiro. O lampião era caro e não se gastava à toa — e de noite ele valia mais que qualquer coisa levada na carga.\n\nA noite violeta é ficção da fase. O fato real é o do lampião como único ponto de luz do caminho: quem viajava de noite dependia de quem ficava acordado.\n\n[Revisar: conferir se vale citar o lampião de carbureto e a dificuldade de mantê-lo aceso como detalhe concreto.]"
+    }
+   },
+   "diario": {
+    "titulo": "O espelho atrasa",
+    "texto": "A Lua vem de dentro pra fora, com a mancha do lado errado. Juntei três vaga-lumes e eles acenderam na ordem do caminho do Joaquim.\n\nO reflexo do bando do Corvo acendeu junto — um quadro atrasado. É o jeito mais fácil de ver um espelheiro: ele sempre atrasa.\n\n{pista}"
+   }
+  },
+  {
+   "id": 9,
+   "title": "As Coisas do Joaquim",
+   "narration": "Numa laje plana, longe da trilha, estão três objetos que nenhum tropeiro deixaria: um cantil pequeno de metal amassado, uma chave torta de ferro e uma ampulheta com areia no fundo. Nada ali está valendo por si. Tudo ali está marcado por um homem que sabia ser lido por quem viesse depois.",
+   "challenge": {
+    "title": "Os Três Objetos do Avesso",
+    "instruction": "O Joaquim deixou o que sabia que era útil: um cantil pequeno, uma chave torta e uma ampulheta. Ache os três.",
+    "type": "find_objects",
+    "required_items": [
+     "cantil_pequeno",
+     "chave_torta",
+     "ampulheta"
+    ],
+    "required_count": 3
+   },
+   "completion_text": "A chave torta não abre nada deste lado do vale: as portas aqui são espelhos. A ampulheta ainda tem areia seca no fundo. E o cantil pequeno está amassado de um jeito que só o trabalho da mão faz. São as três coisas que o Joaquim escolheu para dizer: eu passei aqui, e a chave era minha.",
+   "reward": {
+    "badge": {
+     "id": "leitor_de_marcas",
+     "title": "Leitor de Marcas",
+     "icon": "🔑"
+    },
+    "educational_page": {
+     "title": "O objeto que denuncia quem passou",
+     "text": "No caminho, o que denunciava uma parada não era a fogueira apagada: era o que ficava para trás. Um pano rasgado amarrado num galho, uma cuia com as iniciais gravadas, um objeto deixado em posição que só quem passou por ali notaria. Marcar assim era a forma de dizer ao de trás: eu estive aqui, e eu não preciso voltar.\n\nOs três objetos do avesso são ficção. O fato real é o do gesto de marcar: deixar um objeto de propósito é a mensagem mais barata e mais durável que existe.\n\n[Revisar: o texto se repete com o da Fase 3 (as marcas dos antigos) — ver se o autor quer manter a repetição por era ou se prefere outro assunto para esta página.]"
+    }
+   },
+   "diario": {
+    "titulo": "Chave torta é do Joaquim",
+    "texto": "Cantil pequeno, chave torta, ampulheta com areia seca. Nenhum vale por si só — a chave não abre porta nenhuma deste lado.\n\nMas o Joaquim me ensinou que objeto torto é marca de gente: marca de quem foi lido por quem viesse depois. Chave torta é do Joaquim.\n\n{pista}"
+   }
+  },
+  {
+   "id": 10,
+   "title": "O Platô das Furnas",
+   "narration": "O ciclo chegou: a cachoeira subiu pelo paredão e a água, em vez de cair, forma um degrau de pedra molhada que sobe até um platô largo. No platô, uma ravina separa o caminho do outro lado, e do outro lado há um velho amarrado. Em volta, os degraus de pedra fumegam: as furnas. O bando do Corvo já está perto, e logo vai aparecer o reflexo deles.",
+   "challenge": {
+    "title": "A Rota das Furnas",
+    "instruction": "Organize os pontos do caminho na ordem da viagem. Só quem percorreu o vale inteiro sabe a sequência certa, e é ela que revela o platô.",
+    "type": "sort_images",
+    "required_order": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "completion_text": "A sequência se fecha e o platô aparece: a clareira do espelho, os cristais, a cartilha, a barranca, os bichos, o céu, os sons, a noite, os objetos do Joaquim e, por último, a cachoeira subindo. O degrau só existe na hora certa — e tu aprendeste a esperar a água, que é a primeira coisa que um tropeiro de verdade aprende na vida.",
+   "reward": {
+    "badge": {
+     "id": "tropeiro_do_espelho",
+     "title": "Tropeiro do Espelho",
+     "icon": "🪞"
+    },
+    "certificate_unlock": true,
+    "educational_page": {
+     "title": "O rio que separa",
+     "text": "O rio Paranapanema é, por boa parte da sua extensão, a fronteira natural entre o estado de São Paulo e o do Paraná: quem o atravessava passava de um lado para outro do oeste paulista. Foi por causa dessa barreira que o interior foi demorando a ser ligado ao litoral pelas trilhas — e por causa dela também que muita rota, muita povoação e muita história do interior ficaram separadas.\n\nO platô, o degrau de água subindo e os buracos de água quente fumegando são a ficção da fase. O fato real é o das furnas do Paranapanema, na região do oeste paulista, e o do rio como fronteira.\n\n[Revisar: a página fecha a fase: confirmar se o autor quer que ela cite explicitamente o espelho como ficção também, ou se prefere deixar a ficção só na página anterior.]"
+    }
+   },
+   "diario": {
+    "titulo": "O degrau da água",
+    "texto": "A cachoeira subiu e o paredão virou degrau. Subi pro platô. As furnas fumegam nas fendas da pedra — buracos de água quente, como o nome diz.\n\nDo outro lado da ravina, o Joaquim, amarrado. E o cantil de metal amassado flutuando a um palmo do chão, girando devagar, como se chamasse.\n\nO ciclo não avisa. Só obedece. Vê a água subir, Chico.\n\n{pista}"
+   }
+  }
+ ]
+}

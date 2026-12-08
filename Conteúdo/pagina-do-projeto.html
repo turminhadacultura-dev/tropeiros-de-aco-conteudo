@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tropeiros de Aço</title>
-<meta name="claude:search" content="Página de projeto de um jogo de aventura em primeira pessoa feito em Godot, sobre tropeiros dos Campos Gerais do Paraná e viagem no tempo. Mostra a rota das dez fases como um mapa de tropa, o estado de cada etapa de construção, o elenco e a ficha técnica. Lembra um folheto de rota ou um roadmap de desenvolvimento de jogo.">
+<meta name="claude:search" content="Página de projeto de um jogo de aventura em primeira pessoa feito em Godot, sobre tropeiros dos Campos Gerais do Paraná e viagem no tempo. Mostra a rota das dez fases como um mapa de tropa, o estado de cada etapa de construção, os chefões, as fendas ocultas, o elenco e a ficha técnica. Lembra um folheto de rota ou um roadmap de desenvolvimento de jogo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,24 +54,28 @@ footer{color:var(--mut);font-size:14px}
 <header class="band hero"><div class="in row">
 <div><h1>Tropeiros de Aço</h1>
 <p>Aventura em primeira pessoa para jovens de 12+. O Bando do Corvo sequestrou o velho Joaquim e usa a máquina do tempo de Dunkfield Jones. Chico Léguas segue os rastros dele por dez épocas dos Campos Gerais até o Cânion Guartelá.</p></div>
-<div class="figs"><div><b>2 de 10</b><span>fases construídas</span></div><div><b>Etapa 16</b><span>última concluída</span></div><div><b>Godot 4.7</b><span>PC e Android</span></div></div>
+<div class="figs"><div><b>3 de 10</b><span>fases jogáveis</span></div><div><b>Etapa 18</b><span>última concluída</span></div><div><b>3</b><span>chefões jogáveis</span></div><div><b>Godot 4.7</b><span>PC e Android</span></div></div>
 </div></header>
 
 <section class="fig" aria-label="Mapa de rota das dez fases"><svg id="rota"></svg></section>
-<div class="band" style="padding-block:14px 0"><div class="in leg"><span><i style="background:var(--grn)"></i>Jogável</span><span><i style="background:var(--brs)"></i>Em obra</span><span><i style="background:var(--rule);border:1px solid var(--mut)"></i>Planejada</span><span>Fendas ocultas nas fases 1, 3, 5, 7 e 9 (◆)</span></div></div>
+<div class="band" style="padding-block:14px 0"><div class="in leg"><span><i style="background:var(--grn)"></i>Jogável</span><span><i style="background:var(--brs)"></i>Próxima</span><span><i style="background:var(--rule);border:1px solid var(--mut)"></i>Planejada</span><span>Fendas ocultas nas fases 1, 3, 5, 7 e 9 (◆) — só a da Fase 1 tem enigma pronto</span></div></div>
 
 <section class="band"><div class="in grid">
 <div><h2>Onde estamos</h2>
 <p>A Fase 1, o Caminho de Viamão, está inteira: o vale de 2,5 km, o vau do Iapó com a cheia, os quatro pousos, as tocas do bando, os bichos, a onça, os vigias e o resgate do Joaquim. Por cima dela já funcionam a estrutura de fases (<code>data/fases.json</code>) e o salto temporal, com o clarão, a frase do Chico e o contador de anos.</p>
-<p>A Fase 2, o Caminho dos Trilhos, já existe: o trilho foi assentado no lugar da estrada, com ponte de treliça sobre o vau, túneis nas pontas e sucata a vapor. O trem anda num horário fixo e é fatal, e os pousos viraram estações com quadro de horários. Sobrou uma tropa só, porque o trem está acabando com o ofício. Falta o desafio do trem em 2 ou 3 tocas (Etapa 16b).</p></div>
+<p>A Fase 2, o Caminho dos Trilhos, já existe: o trilho foi assentado no lugar da estrada, com ponte de treliça sobre o vau, túneis nas pontas e sucata a vapor. O trem anda num horário fixo e é fatal, e os pousos viraram estações com quadro de horários. Sobrou uma tropa só, porque o trem está acabando com o ofício. Em 3 das 10 tocas o desafio é atravessar a linha no cruzamento, na janela entre dois trens: o relógio de bolso, achado na mesa do mestre de estação, mostra a hora do próximo trem. Quem erra o momento é pego e acorda na estação mais perto.</p><p>A Fase 3, o Caminho de Peabiru (1701), também está pronta: ruínas de pedra e uma imbuia oca na mata fechada, a trilha de capim pisado, a marca da mão em ocre no lugar da fita vermelha e o caminho de pedras no lugar das marcas de facão. São 10 acampamentos com página educativa sobre o Peabiru, e em 5 deles o jogador precisa achar os vestígios dos antigos. Agora o salto encadeia as fases 1, 2 e 3.</p>
+<p>Por cima das três fases já estão os dois sistemas grandes: a <b>fenda oculta</b> com a <b>Dimensão dos Puzzles</b> (o rasgo escondido no mato, o tique-taque de um relógio que não está ali, e o espaço suspenso entre eras onde o tempo para — o primeiro enigma é o Equilíbrio da Bruaca, na Fase 1) e o <b>combate</b>, com o golpe no rebenque ([Q] ou o botão esquerdo), a barra de vida e o ponto fraco de cada chefe. Cada fase tem o seu chefão, e vencê-lo é o que dispara o salto: o <b>Zé Espora</b> na mula blindada (Fase 1), o <b>Maquinista Caldeira</b> na locomotiva do ramal (Fase 2) e o <b>Guardião de Pedra</b>, o golem do Peabiru (Fase 3). Faltam os outros 4 enigmas e a Fase 4.</p><p>Cada fase tem 10 tocas e 10 desafios ao longo de 2,5 km de trilha: são 100 desafios no jogo inteiro.</p></div>
 <div><h2>A voz do jogo</h2>
 <blockquote>“O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!”</blockquote>
-<p style="color:var(--mut);font-size:15px">Chico Léguas, no salto do fim da Fase 1.</p></div>
+<p style="color:var(--mut);font-size:15px">Chico Léguas, no salto do fim da Fase 1.</p>
+<blockquote style="margin-top:18px">“Tu leu as nove tocas, piá. A décima não vais ler.”</blockquote>
+<p style="color:var(--mut);font-size:15px">Zé Espora, o batedor do Corvo, na última toca da Fase 1.</p></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in">
 <h2>As dez fases</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Cenário</th><th>Época</th><th>Pista de Joaquim</th><th>Chefão</th><th>Estado</th></tr></thead><tbody id="fases"></tbody></table></div>
+<p style="color:var(--mut);font-size:15px">◆ fenda oculta · ✓ chefão já jogável (hoje são três: um por fase, e vencê-lo dispara o salto).</p>
 </div></section>
 
 <section class="band" style="background:var(--pan)"><div class="in grid">
@@ -80,29 +84,30 @@ footer{color:var(--mut);font-size:14px}
 </div></section>
 
 <section class="band"><div class="in grid">
-<div class="card"><h3>Motor</h3><p>Godot 4.7, GDScript e shaders. O mundo nasce de uma semente e de uma configuração de era: relevo, araucárias, capim com vento e pisadas, céu do hemisfério sul.</p></div>
-<div class="card"><h3>Arte e som</h3><p>Modelos do Blender a partir dos desenhos do autor, 10 pinturas da Turminha da Cultura e sons sintetizados: cincerro, cascos, aves, relógio e apito de trem.</p></div>
+<div class="card"><h3>Motor</h3><p>Godot 4.7, GDScript e shaders. O mundo nasce de uma semente e de uma configuração de era: relevo, araucárias, capim com vento e pisadas, céu do hemisfério sul. As fendas, a Dimensão dos Puzzles e o combate são sistemas próprios, ligados ao laço principal.</p></div>
+<div class="card"><h3>Arte e som</h3><p>Modelos do Blender a partir dos desenhos do autor, 10 pinturas da Turminha da Cultura e sons sintetizados: cincerro, cascos, aves, relógio, apito de trem, ferrão e estrondo de pedra.</p></div>
 <div class="card"><h3>Como se trabalha</h3><p>Uma etapa vira um commit e uma tag no git. Depois de cada mudança rodam o autoteste, o bench de desempenho e as capturas. O espelho Android só é sincronizado com as 10 fases prontas.</p></div>
 </div></section>
 
-<footer class="band" style="padding-top:0"><div class="in">Tropeiros de Aço: O Caminho das Tropas · estado de 7 de dezembro de 2026</div></footer>
+<footer class="band" style="padding-top:0"><div class="in">Tropeiros de Aço: O Caminho das Tropas · estado de 8 de dezembro de 2026</div></footer>
 
 <script>{
 const F=[
 [1,"Caminho de Viamão","Era dos tropeiros","Ferradura marcada a ferro","Zé Espora",1,1],
-[2,"Caminho dos Trilhos","Era ferroviária","Relógio de bolso parado","Maquinista Caldeira",2,0],
-[3,"Caminho de Peabiru","Pré-colonial","Lenço num galho de araucária","Guardião de Pedra",3,1],
-[4,"Furnas do Espelho","Dimensão invertida","Cantil flutuando","O Reflexo de Aço",3,0],
+[2,"Caminho dos Trilhos","Era ferroviária","Relógio de bolso parado","Maquinista Caldeira",1,0],
+[3,"Caminho de Peabiru","Pré-colonial","Lenço num galho de araucária","Guardião de Pedra",1,1],
+[4,"Furnas do Espelho","Dimensão invertida","Cantil flutuando","O Reflexo de Aço",2,0],
 [5,"Corredeiras do Iapó","Convergência fluvial","Berrante de Joaquim","A Balsa de Ferro",3,1],
 [6,"Muros de Capão Alto","Grandes fazendas","Estribo com o sinal da tropa","Capataz Sombra",3,0],
 [7,"Arenitos de Vila Velha","Passado geológico","Croqui a carvão","Corvo-de-Aço",3,1],
 [8,"Noite em Vila Nova de Castro","Virada do século XX","Jornal com letras circuladas","Irmãos Gatilho",3,0],
 [9,"Bosque da Geada Negra","Inverno anômalo","Poncho de lã rasgado","Lobo da Cerração",3,1],
 [10,"Cânion Guartelá","Convergência de eras","O próprio Joaquim","Comandante Corvo",3,0]];
-const SN=["","Jogável","Em obra","Planejada"];
+const SN=["","Jogável","Próxima","Planejada"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-document.getElementById("fases").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td><b>${esc(f[1])}</b>${f[6]?" ◆":""}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${esc(f[4])}</td><td><span class="st s${f[5]}">${SN[f[5]]}</span></td></tr>`).join("");
-const P=[["0–11","Vale, tropas, mula, bichos, perigos, modelos do Blender",1],["12","Re-branding: Chico Léguas, carta, HUD, diário",1],["13","Estrutura de fase por dados",1],["14–15","Salto temporal e renumeração das fases",1],["16","Fase 2: trilho, trem com horário, estações, ponte, túneis e sucata",1],["16b","Fase 2: o desafio do trem nas tocas",2],["Depois","Fendas e a Dimensão dos Puzzles",3],["Depois","Combate e o primeiro chefão",3],["Depois","Fases 3 a 10, uma por etapa",3],["Fim","Final secreto e Novo Jogo+",3]];
+const CHEFE_OK={1:1,2:1,3:1};
+document.getElementById("fases").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td><b>${esc(f[1])}</b>${f[6]?" ◆":""}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${esc(f[4])}${CHEFE_OK[f[0]]?" ✓":""}</td><td><span class="st s${f[5]}">${SN[f[5]]}</span></td></tr>`).join("");
+const P=[["0–11","Vale, tropas, mula, bichos, perigos, modelos do Blender",1],["12","Re-branding: Chico Léguas, carta, HUD, diário",1],["13","Estrutura de fase por dados",1],["14–15","Salto temporal e renumeração das fases",1],["16","Fase 2: trilho, trem com horário, estações, ponte, túneis e sucata",1],["16b","Fase 2: a travessia da linha em 3 tocas",1],["17","Fase 3: Peabiru, ruínas, vestígios e 10 acampamentos",1],["17b","Fendas e a Dimensão dos Puzzles (1 enigma pronto)",1],["18","Combate: Zé Espora, Maquinista Caldeira e Guardião de Pedra",1],["19","Os 4 enigmas que faltam e a Fase 4 (Furnas do Espelho)",2],["20","Fases 4 a 10, uma por etapa",3],["21","Final secreto e Novo Jogo+",3],["22","As 10 imagens próprias de cada fase",3]];
 document.getElementById("plano").innerHTML=P.map(p=>`<li><b>${p[0]}</b><span>${esc(p[1])}</span><span class="st s${p[2]}">${p[2]==1?"Feito":p[2]==2?"Agora":"A fazer"}</span></li>`).join("");
 const E=[["Chico Léguas","O jogador. Rastreador dos Tropeiros de Aço; nunca vemos o rosto dele."],["Velho Joaquim","Mestre tropeiro e refém. Deixa marcas e cartas pelo caminho."],["Bando do Corvo","Os vilões, com a máquina do tempo. Vigias e salteadores viram guardas de cada era."],["Dunkfield Jones","O dono da máquina. Só aparece no final secreto."]];
 document.getElementById("elenco").innerHTML=E.map(e=>`<div class="card"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join("");

@@ -921,6 +921,20 @@ func _process(dt: float) -> void:
 	_oncas(dt, pp)
 
 
+## Há perigo em cima do jogador agora? (Para a trilha sonora: um vigia
+## desconfiando, um enxame atrás dele ou a onça na espreita.)
+func ameaca() -> bool:
+	if detect > 0.35:
+		return true
+	for w in ninhos:
+		if w["state"] == "ataque":
+			return true
+	for o in oncas:
+		if o["state"] == "espreita" or o["state"] == "bote":
+			return true
+	return false
+
+
 ## Depois de um desmaio ou de ser pego: enxames voltam, vigias se acalmam.
 func calm_down() -> void:
 	for w in ninhos:

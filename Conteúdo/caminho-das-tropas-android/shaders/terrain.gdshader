@@ -5,6 +5,8 @@ render_mode diffuse_burley;
 
 uniform sampler2D noise_tex : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform float water_level = 0.0;
+// 1 = a trilha e de grama pisada (o Peabiru), e nao terra batida.
+uniform float trilha_grama = 0.0;
 
 varying vec3 wpos;
 varying vec3 wnorm;
@@ -41,6 +43,8 @@ void fragment() {
 
 	float trail = smoothstep(0.25, 0.75, COLOR.r + (n2 - 0.5) * 0.45 + (n4 - 0.5) * 0.2);
 	vec3 trail_col = dirt * (0.75 + 0.35 * n3) * (0.9 + 0.2 * n4);
+	// A trilha de grama pisada: o capim do caminho, pisado e mais seco.
+	trail_col = mix(trail_col, grass_gold * 0.72 * (0.85 + 0.3 * n3) * (0.9 + 0.2 * n4), trilha_grama);
 	col = mix(col, trail_col, trail);
 
 	// Margens dos lagos: lama escura e úmida.

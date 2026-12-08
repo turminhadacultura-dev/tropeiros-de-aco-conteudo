@@ -20,6 +20,7 @@ const MARGIN := 36.0
 const KNOWN_ACTIONS := [
 	"move_forward", "move_back", "move_left", "move_right",
 	"jump", "sprint", "interact", "journal", "lantern", "pause", "whistle", "crouch",
+	"golpe",
 ]
 
 var _active := false
@@ -71,6 +72,8 @@ func _build_ui() -> void:
 	_add_button("correr", "Correr", "sprint", "toggle", true, BTN * 0.95)
 	# O jogo alterna o agachar a cada toque (is_action_just_pressed).
 	_add_button("agachar", "Agachar", "crouch", "hold", true, BTN * 0.95)
+	# O rebenque [Q]: só aparece durante a luta com um chefão (ver _em_luta).
+	_add_button("golpe", "Golpe", "golpe", "tap", true, BTN * 1.15)
 	# Em cima à direita: os menos usados.
 	_add_button("diario", "Diário", "journal", "tap", true, BTN * 0.8)
 	_add_button("lanterna", "Lanterna", "lantern", "tap", true, BTN * 0.8)
@@ -122,6 +125,7 @@ func _layout() -> void:
 	_place("acao", Vector2(right - BTN * 2.5, bottom - BTN * 1.0))
 	_place("correr", Vector2(right - BTN * 1.05, bottom - BTN * 2.5))
 	_place("agachar", Vector2(right - BTN * 2.35, bottom - BTN * 2.3))
+	_place("golpe", Vector2(right - BTN * 3.75, bottom - BTN * 1.6))
 	_place("pausa", Vector2(right - BTN * 0.7, top))
 	_place("diario", Vector2(right - BTN * 1.7, top))
 	_place("lanterna", Vector2(right - BTN * 2.6, top))
@@ -142,6 +146,16 @@ func _player() -> Node:
 		return null
 	var p: Variant = _main.get("player")
 	return p if p is Node and is_instance_valid(p) else null
+
+
+## Está lutando com um chefão? (o botão de golpe só aparece aí)
+func _em_luta() -> bool:
+	if OS.get_cmdline_user_args().has("--touch-preview"):
+		return true  # captura de tela: mostra todos os botões
+	if _main == null or not is_instance_valid(_main):
+		return false
+	var c: Variant = _main.get("_combate")
+	return c is Object and is_instance_valid(c) and (c as Object).has_method("em_luta") and bool((c as Object).call("em_luta"))
 
 
 ## 0 = carregando/título (sem controles), 1 = andando, 2 = num menu.
@@ -169,6 +183,8 @@ func _process(_delta: float) -> void:
 	for id: String in _buttons:
 		var b: Dictionary = _buttons[id]
 		(b["panel"] as Panel).visible = (mode == 1 and b["play"]) or (mode == 2 and not b["play"])
+	if mode == 1 and not _em_luta():
+		(_buttons["golpe"]["panel"] as Panel).visible = false
 	var p := _player()
 	if p != null:
 		# O dedo gira a câmera; o mouse emulado pelo toque não deve girar junto.

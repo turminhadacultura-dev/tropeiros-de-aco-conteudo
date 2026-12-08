@@ -1,0 +1,58 @@
+{
+ "_leia": "As fendas ocultas (Documento do Jogo §6). Uma por fase com \"fenda\": true no fases.json. 'esconderijos' sao os 3 lugares possiveis (a fenda aparece em 1 deles, sorteado pela semente da fase); 'enigma' e o puzzle da Dimensao; 'pronto' diz se o enigma ja foi feito (sem ele a fenda nao aparece no mundo). 'dica' entra nas Pistas do diario e 'cartao' no Bordo.",
+ "1": {
+  "pronto": true,
+  "esconderijos": ["fogueira_apagada", "carroca_quebrada", "cocho_de_sal"],
+  "enigma": "bruaca",
+  "titulo": "Equilíbrio da Bruaca",
+  "dica": "O Zé Espora crava a espora antes de investir: quando a mula dele bufa e baixa a cabeça, é a hora de pular de lado.",
+  "cartao": {
+   "titulo": "O Caminho de Viamão",
+   "texto": "Aberto na década de 1730, o Caminho de Viamão ligava os campos do Sul à feira de Sorocaba, em São Paulo. Por ele subiam, durante meses, tropas de mulas e de gado. A carga ia em duas bruacas de couro cru, penduradas na cangalha — e tinha de ir igual dos dois lados: carga torta machucava o lombo da mula e atrasava a tropa inteira."
+  }
+ },
+ "3": {
+  "pronto": false,
+  "esconderijos": ["imbuia_oca", "cortina_de_cipos", "circulo_de_pedras"],
+  "enigma": "trilha_pedras",
+  "titulo": "Trilha das Pedras",
+  "dica": "Antes do primeiro confronto, há um atalho seguro pelas pedras grandes do lado do rio.",
+  "cartao": {
+   "titulo": "O Peabiru",
+   "texto": "Muito antes dos tropeiros, os povos indígenas abriram o Peabiru: uma rede de caminhos que ia do litoral do Atlântico até os Andes, passando pelo Paraná. Era um caminho de grama baixa, pisado por séculos."
+  }
+ },
+ "5": {
+  "pronto": false,
+  "esconderijos": ["queda_dagua", "raizes_de_figueira", "gruta_de_juncos"],
+  "enigma": "pedras_correnteza",
+  "titulo": "Pedras da Correnteza",
+  "dica": "Na cheia, as pedras escuras afundam; as claras, cobertas de limo seco, aguentam o peso.",
+  "cartao": {
+   "titulo": "A travessia do Iapó",
+   "texto": "O vau do rio Iapó era parada obrigada das tropas. Na cheia, ninguém passava: os tropeiros esperavam no pouso, e o pouso virou povoado — foi assim que nasceu Castro."
+  }
+ },
+ "7": {
+  "pronto": false,
+  "esconderijos": ["fresta_de_arenito", "pinheiro_solitario", "moita_de_caraguata"],
+  "enigma": "sombras_pedra",
+  "titulo": "Sombras de Pedra",
+  "dica": "As armas a vapor têm um ponto fraco: a válvula de alívio, atrás, que chia antes de cada disparo.",
+  "cartao": {
+   "titulo": "Os arenitos de Vila Velha",
+   "texto": "As torres de pedra de Vila Velha são arenitos esculpidos pelo vento e pela chuva durante milhões de anos. Os tropeiros passavam por elas e davam nome às formas: a taça, o camelo, a bota."
+  }
+ },
+ "9": {
+  "pronto": false,
+  "esconderijos": ["araucaria_caida", "monte_de_pinhas", "toca_de_pedra"],
+  "enigma": "relogio_congelado",
+  "titulo": "O Relógio Congelado",
+  "dica": "Na batalha final, o Corvo repete o mesmo padrão: três golpes, uma pausa, e a máquina chia.",
+  "cartao": {
+   "titulo": "As geadas dos Campos Gerais",
+   "texto": "As geadas fortes moldaram a vida no planalto: a araucária resiste ao frio, o pinhão alimentava gente e bicho no inverno, e o tropeiro aprendeu a viajar com o poncho e o fogo de chão."
+  }
+ }
+}

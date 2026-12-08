@@ -182,6 +182,35 @@ voltam a vigiar durante a escolta. No pouso há uma roda da tropa da Dona Firmin
 o Joaquim avisa e vem o certificado com o desfecho (o bando cai na armadilha, e o moço do bando
 vira tropeiro aprendiz). Um jogo salvo no meio da escolta volta com o Joaquim ao lado.
 
+## A fenda oculta
+
+Em cinco fases o Corvo deixa para trás um **rasgo no tempo**: uma fenda que só se
+vê de perto (`scripts/fenda.gd`). Ela fica escondida em **um de três lugares
+possíveis** — sorteado pela semente da fase, então é sempre o mesmo entre
+partidas — e só aparece quando o jogador chega perto e olha. De longe ela se
+denuncia por pistas sutis: um **tique-taque abafado** (um relógio que não está
+ali), faíscas azuladas na folhagem e vaga-lumes voando de ré.
+
+A fenda só existe na fase se o **enigma** dela já estiver pronto
+(`data/fendas.json`, campo "pronto"): hoje é a **Fase 1 (Caminho de Viamão)**,
+com o *Equilíbrio da Bruaca*.
+
+O **[E]** na fenda leva à **Dimensão dos Puzzles** (`scripts/dimensao.gd`): um
+espaço suspenso entre eras, com engrenagens de latão flutuando, neblina dourada
+e fragmentos de mapas antigos. **O tempo da fase fica parado** lá dentro, e a
+volta é no mesmo lugar e na mesma hora.
+
+O enigma da Fase 1 é o **Equilíbrio da Bruaca** (`scripts/enigma_bruaca.gd`): a
+cangalha está num cavalete e funciona como balança, com uma bruaca de couro de
+cada lado. No couro estendido estão as cargas (sal, charque, ferramentas, a
+panela, a rapadura). Toque numa carga para pegar e toque numa bruaca para pôr.
+O peso **não aparece**: a cangalha pende para o lado mais pesado, e é olhando
+para ela que se acerta — a carga tem de ir **igual dos dois lados**, senão a
+mula manca.
+
+Resolvido, o rasgo se fecha e o jogador ganha um **cartão de curiosidade** (que
+vai para o Bordo do diário) e uma **dica extra** (que vai para as Pistas).
+
 ## O Corvo
 
 O chefe do bando se faz sentir sem aparecer:
@@ -318,6 +347,10 @@ O console do Godot fica em `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GodotEngine
 ```
 # Autoteste (anda, colide, descobre obra, salva) – sem janela
 godot_console --headless --path . -- --selftest
+godot_console --headless --path . -- --selftest --so=chefe   # só o teste do combate (Etapa 18)
+godot_console --headless --path . -- --selftest --so=caldeira [--fase=2]   # só o teste do Maquinista Caldeira (Etapa 18b)
+godot_console --headless --path . -- --selftest --so=guardiao [--fase=3]   # só o teste do Guardião de Pedra (Etapa 18c)
+godot_console --headless --path . -- --selftest --so=furnas --fase=4   # só o teste das Furnas do Espelho (Etapa 19)
 
 # Captura de tela de qualquer situação
 godot_console --path . -- --shot=C:/temp/foto.png --hour=18.5 --site=3 [--reveal] [--lantern]
@@ -328,6 +361,9 @@ godot_console --path . -- --shot=C:/temp/trilha.png --trail=0.5      # fração 
 godot_console --path . -- --shot=C:/temp/vau.png --stream            # travessia do riacho
 godot_console --path . -- --shot=C:/temp/tropa.png --hour=16.5 --tropa=0 --member=1 --dist=5
 godot_console --path . -- --shot=C:/temp/sapo.png --target=2,0       # alvo 0 do desafio 3
+godot_console --path . -- --shot=C:/temp/chefe.png --chefe=tonto --ang=80 --dist=4   # o Zé Espora (guarda|luta|investida|laco|coice|tonto|vitoria|arena)
+godot_console --path . -- --fase=2 --shot=C:/temp/caldeira.png --chefe=arrancada --chave   # o Caldeira (arena|luta|arrancada|vapor|sucata|travado|vitoria)
+godot_console --path . -- --chefe_fase=3 --shot=C:/temp/guardiao.png --chefe=atordoado --dist=9 --alto=2.5   # o Guardião (arena|luta|tremor|raizes|pedra|soco|atordoado|vitoria)
 godot_console --path . -- --shot=C:/temp/narr.png --site=2 --story=2 # também --reward=i, --sorter, --cert
 godot_console --path . -- --shot=C:/temp/fita.png --gate=3 --back=8   # da trilha, olhando a entrada
 godot_console --path . -- --shot=C:/temp/rastro.png --picada=1       # da fita, rastro adentro (marcas de facão)
@@ -346,6 +382,17 @@ godot_console --path . -- --shot=C:/temp/escolta.png --escolta   # o Joaquim sol
 godot_console --path . -- --shot=C:/temp/bilhete.png --bilhete=3 --dist=1.4  # bilhete do Corvo (3, 5 ou 7)
 godot_console --path . -- --shot=C:/temp/salto.png --salto --espera=2.4  # a tela do salto temporal (--espera = segundos até a foto)
 godot_console --path . -- --shot=C:/temp/salto_era.png --salto --saltoera --espera=3  # a era nova que o salto deixou (a cena se refaz)
+godot_console --path . -- --fase=2 --shot=C:/temp/trem.png --trail=0.4 --trem --longe=35 --lado=7   # Fase 2: o trem chegando (--partida=0..7)
+godot_console --path . -- --fase=2 --shot=C:/temp/ponte.png --ponte --hour=11     # Fase 2: a ponte de ferro sobre o vau
+godot_console --path . -- --fase=2 --shot=C:/temp/tunel.png --tunel=0 --hour=11   # Fase 2: a boca do túnel (0 = sul, 1 = norte)
+godot_console --path . -- --fase=2 --shot=C:/temp/quadro.png --quadro=1 --hour=11 # Fase 2: o quadro de horários da estação 2
+godot_console --path . -- --fase=2 --shot=C:/temp/cruzamento.png --cruzamento=0 --hour=11 --dist=5  # Fase 2: o cruzamento da linha (0, 1 ou 2); --lado desloca a câmera na diagonal
+godot_console --path . -- --fase=2 --shot=C:/temp/relogio.png --relogio --hour=11   # Fase 2: o relógio de bolso na mesa do mestre de estação
+godot_console --path . -- --fase=3 --shot=C:/temp/peabiru.png --peabiru=entrada --hour=11  # Fase 3: as peças do Peabiru (ruina, imbuia, entrada, rastro, vestigio, lenco; --dist, --ang)
+godot_console --path . -- --fase=4 --shot=C:/temp/furnas.png --furnas=cascata --hour=11   # Fase 4: as Furnas do Espelho (cascata, cascata_alta, plato, cristal, cantil; --dist, --alto)
+godot_console --path . -- --shot=C:/temp/fenda.png --fenda --hour=11   # a fenda oculta, vista de perto (--dist, --lado)
+godot_console --path . -- --shot=C:/temp/escond.png --esconderijo=0 --hour=11  # um dos esconderijos possíveis da fenda (0, 1 ou 2)
+godot_console --path . -- --shot=C:/temp/bruaca.png --bruaca=meio  # a Dimensão dos Puzzles: o Equilíbrio da Bruaca (meio, torta, ok)
 # também curucaca, queroquero, ninho, jararaca, marimbondo, vigia, salteador, onca (--onca=dorme|espreita, --lantern, --n=i, --ang, --hud=vida, --perigo liga os perigos)
 godot_console --path . -- --bench --sem=fauna,perigos,obs   # desempenho sem os sistemas novos (para comparar)
 ```

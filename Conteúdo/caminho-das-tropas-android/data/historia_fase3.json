@@ -1,0 +1,274 @@
+{
+ "fase": 3,
+ "titulo": "Caminho de Peabiru",
+ "epoca": "1701",
+ "rumores": [
+  "Aqui ninguém usa ferradura, Chico. Aqui a marca é de mão, na pedra.",
+  "O caminho de pedras é o caminho de verdade. Quem pisa fora dele, se perde.",
+  "Cabaça, cerâmica, pedra de mo: os antigos deixavam tudo isso no caminho. Alguém leva há dias.",
+  "Dizem que tem pedra de basalto polida na beira da trilha. Brilha como espelho de dentro do mato.",
+  "O Joaquim passou por aqui e deixou a mão na pedra. O bando do Corvo veio atrás.",
+  "A marca da mão tem tinta vermelha de ocre. Os antigos pintavam assim.",
+  "Cipós por cima da trilha é onde o caminho some. Cuidado com a cortina.",
+  "Pé de bota ferrada no barro vermelho: não é gente do mato. É gente que tem cavalo.",
+  "A erva-mate cresceu por aqui. Se o vento trae cheiro de erva, o caminho antigo está perto.",
+  "Circulo de pedras no meio da clareira é marco dos antigos. Nunca pisa no meio dele.",
+  "Quem bebe água de arroio fundo, seque a boca com folha, não com a mão.",
+  "Ficaram ruínas de pedra no Peabiru. Quem morava aqui era gente que construía."
+ ],
+ "bordo": [
+  {"titulo": "Bordo — 1701, o primeiro dia", "quando": "carta", "texto": "A fenda me virou do avesso. Deu num caminho que não é de tropeiro: é chão de pedra, mato fechado, e um ar que eu nunca senti. O Joaquim deixou uma mão pintada na primeira pedra. O bando do Corvo vai atrás dele. Vou atrás dos dois."},
+  {"titulo": "Bordo — as mãos na pedra", "quando": "paginas:1", "texto": "Primeira página. A marca de mão na pedra é do caminho, não do bando: o Joaquim aprendeu com quem morava aqui. O bando do Corvo não sabe ler pedra, e é por isso que eu vou na frente."},
+  {"titulo": "Bordo — o caminho de pedras", "quando": "paginas:3", "texto": "Três páginas. O caminho antigo é de laje e cascalho, com as pedras do meio já gastas pelo uso de quem passou mil vezes. O Joaquim deixou o lenço rasgado num galho de araucária. O Corvo ainda não chegou lá."},
+  {"titulo": "Bordo — o muro e a araucária", "quando": "paginas:5", "texto": "Cinco páginas. Achei muro de pedra engolido pela mata e um altar de pedra lascada. Isto aqui foi terra de gente que morava. O Joaquim diz que o caminho é o do Peabiru: do litoral aos andes, mil e poucos anos antes de nós."},
+  {"titulo": "Bordo — a noite no Peabiru", "quando": "paginas:7", "texto": "Sete páginas. Sem bússola, quem nasce aqui usa o Cruzeiro do Sul. O Joaquim sempre disse: olhe para o céu antes de olhar para o chão. Agora sei por quê."},
+  {"titulo": "Bordo — a última clareira", "quando": "paginas:9", "texto": "Nove páginas. A última clareira tem o círculo de pedras no meio. O Joaquim amarrou o lenço no galho. Se o Corvo chegar antes, o lenço vira pano de bandido — e o caminho perde o nome. Falta uma: a que diz onde o Joaquim escondeu a ferradura."}
+ ],
+ "resgate": {
+  "titulo": "Joaquim, no Peabiru",
+  "texto": "Atrás do círculo de pedras, amarrado a uma araucária, um velho de chapéu desabado levanta a cabeça e sorri. \"Sabia que tu vinhas.\" Você corta as cordas.\n\n\"O Corvo me pegou na descida da coxilha e veio atrás\", diz o Joaquim, esfregando os pulsos. \"Só que a máquina nos trocou de era no meio da fuga: eu caí neste caminho de pedra há três noites, e ele caiu logo atrás. Aprendi com quem é daqui a marcar o caminho. Mão na pedra, pedra no caminho.\"\n\nEle olha para o lenço rasgado amarrado no galho. \"A ferradura se marca a ferro, Chico. Mas aqui não há ferro: há pedra de basalto, polida até brilhar. Marca-se com ela. E a marca fica para o outro achar.\"\n\n\"Agora me leva de volta pro nosso tempo. E leva a cuia também: tem erva-mate dentro, e ela é mais velha que nós dois.\"",
+  "objetivo": "Leve o Joaquim de volta para o nosso tempo — e descubra onde a ferradura ficou."
+ },
+ "final_completion": {
+  "title": "Tropeiro do Peabiru",
+  "message": "O círculo de stones fica em silêncio. O lenço rasgado desce do galho junto com a última folha, e o Joaquim o enrola na mão como quem enrola um mapa.\n\n\"Olha o que tu fez\", ele diz. \"Tu andou por um caminho de três mil anos com um bando de bandido atrás de ti, e o caminho continua inteiro. Isso não é sorte. Tu leu a pedra.\"\n\nDe volta no nosso tempo, a máquina está fria e a ferradura tem a marca a ferro de um lado só. Do outro, tu marca a tua com o basalto polido do Peabiru — para que quem vier depois saiba que este caminho já foi lido.\n\nO Joaquim aponta o sul, para a serra. \"Tem mais fenda aberta. E tem mais caminho por ler.\"\n\nA folha de rota ganha uma linha nova, com a mão do Chico: TROPEIRO DE AÇO — CAMINHO DE PEABIRU.",
+  "rewards": []
+ },
+ "acampamentos": [
+  {
+   "id": 1,
+   "title": "A Clareira do Peabiru",
+   "narration": "O mato fecha-se atrás de ti e abre de novo, de repente, numa clareira redonda. Não há fogueira — o bando apaga o fogo antes de dormir — mas há coisas largadas no chão: uma cabaça de casca, uma pedra lavrada com o rosto de alguém, um cordão de fibra trançada. São coisas de quem mora aqui. O bando do Corvo já passou por aqui e não soube para que serviam.",
+   "challenge": {
+    "title": "As Coisas dos Antigos",
+    "instruction": "O bando revirou as coisas dos antigos e largou o que não soube levar. Recupere a cabaça, a pedra de figura e a fibra trançada.",
+    "type": "find_objects",
+    "required_items": ["cabaca", "pedra_de_figura", "fibra_trancada"],
+    "required_count": 3
+   },
+   "completion_text": "A fibra está trançada num jeito que nenhum tropeiro faz: três cordões que se cruzam e se apertam. O Joaquim passou por aqui antes de ti e disse uma coisa que tu lembras: \"Os antigos desta terra marcavam o caminho nas pedras. Se tu vir marca de mão, não é o bando. É o caminho.\"",
+   "reward": {
+    "badge": {"id": "olho_de_pedra", "title": "Olho de Pedra", "icon": "🧿"},
+    "educational_page": {
+     "title": "O Peabiru",
+     "text": "O caminho do Peabiru era uma rede de trilhas antigas que cruzava o Sul do Brasil, do litoral do Paraná e de Santa Catarina até as terras altas do interior. Os povos indígenas — guaranis, caingangs e outros — usavam essas trilhas para trocar erva-mate, pinhão, mel e sal. Parte da rede passava pelos campos e pelas matas de araucária, e há quem argue que alcançava até os Andes. A extensão exata de cada trecho e a data da rede ainda são debatidas pelos pesquisadores."
+    }
+   },
+   "diario": {
+    "titulo": "A primeira mão",
+    "texto": "Caiu no mato fechado e saiu numa clareira que não parece mato: o chão é de pedra, batida, e as pedras do meio já estão gastas de tanto pisar. O bando do Corvo me deixou um recado: largaram as coisas dos antigos no chão, sem saber o que valiam.\n\nO Joaquim passou por aqui. E o que me espanta não é a mata: é que a trilha é feita de pedra lavrada, e ninguém, em toda a vida dele, ouviu falar de um caminho assim.\n\n{pista}"
+   }
+  },
+  {
+   "id": 2,
+   "title": "O Muro Caído",
+   "narration": "Um muro de pedra, meio engolido pela mata: fiadas de blocos escuros, com o topo quebrado. Morava gente aqui. E na lama da encosta, umas pegadas de bota ferrada — o bando não anda descalço nem por caminho de pedra.",
+   "challenge": {
+    "title": "Bota Ferrada",
+    "instruction": "Na lama da encosta, perto do muro, ache as 5 pegadas de bota ferrada. Elas dizem quantos vieram e por onde desceram.",
+    "type": "find_tracks",
+    "required_count": 5
+   },
+   "completion_text": "As pegadas não combinam entre si: são pelo menos dois, e um deles arrasta o pé. Entre elas, marcas menores e desencontradas — alguém sendo puxado. O Joaquim.",
+   "reward": {
+    "badge": {"id": "leitor_de_pegadas", "title": "Leitor de Pegadas", "icon": "👣"},
+    "educational_page": {
+     "title": "O chão de pedra",
+     "text": "As trilhas antigas não eram só rastro: eram obra. O barro era cavado, as lajes assentadas à mão e o cascalho rolado formava um calçamento natural, com valetas de drenagem dos dois lados. Por isso, depois de séculos sem uso, ainda se reconhecem trechos — uma fileira de pedras na encosta, um paredão de barro vermelho, uma curva que não faz sentido no relevo mas faz na rota."
+    }
+   },
+   "diario": {
+    "titulo": "Gente que construía",
+    "texto": "Achei um muro. Pedra de fiada, com fiadas feitas de propósito — e o topo quebrado, como se alguém tivesse dado de encontro e a parede tivesse caído para dentro.\n\nAqui morava gente que levantava parede. O bando do Corvo veio e passou por cima. Na lama, as pegadas ferradas deles; e o Joaquim, arrastado.\n\n{pista}"
+   }
+  },
+  {
+   "id": 3,
+   "title": "A Imbuia Oca",
+   "narration": "O tronco de uma imbuia está vazio por dentro, largo o bastante para um homem deitar. É o esconderijo de quem morava aqui. Ao redor, a mata respira: o sapo na folhagem podre, a libélula no vão das árvores, o canto fino de um pássaro que tu nunca ouviste.",
+   "challenge": {
+    "title": "Os Bichos da Mata",
+    "instruction": "Confirme que a mata é a mesma de sempre: ache o sapo na folhagem, a libélula no vão das árvores e o pássaro que canta.",
+    "type": "find_animals",
+    "required_animals": ["sapo", "libelula", "passaro"]
+   },
+   "completion_text": "O pássaro que canta no vão das árvores não é de nenhum lado do caminho que tu conhece. É de lá de baixo, do tempo em que este mato era casa de gente. O Joaquim tinha razão: tu não está num lugar perdido, está num lugar antigo.",
+   "reward": {
+    "badge": {"id": "voz_da_mata", "title": "Voz da Mata", "icon": "🌿"},
+    "educational_page": {
+     "title": "A palavra Peabiru",
+     "text": "\"Peabiru\" vem do tupi-guarani: peia, a pedra chata, o caminho de laje; e bu, a terra quebrada, o chão rugoso. Um caminho de pedra, um caminho lavrado à mão. Não foi uma estrada que a terra deixou: foi uma obra, cuidada e consertada por gente que morava ali. Foi por isso que, quando a ocupação colonial fechou as trilhas e a mata cobriu o caminho, perdeu-se junto com ele a memória de muita coisa do interior."
+    }
+   },
+   "diario": {
+    "titulo": "O pássaro que eu não conheço",
+    "texto": "Achei uma imbuia oca, oco de gente. Deitei dentro e escutei: um pássaro cantando num tom que não é de nenhum pássaro que eu conheço.\n\nO Joaquim diz que a mata daqui é mais velha que o nome de qualquer cidade do caminho. E que as coisas que a gente joga fora — cabaça, vasilha, pedra de mo — os antigos levavam na cintura.\n\n{pista}"
+   }
+  },
+  {
+   "id": 4,
+   "title": "O Círculo de Pedras",
+   "narration": "Nove pedras deitadas em círculo, e duas no meio, caídas. Não é curral de gado: é marco. No chão ao redor, terra revolvida — e raízes escavadas, das que se comem na viagem.",
+   "challenge": {
+    "title": "Comida da Mata",
+    "instruction": "Os mantimentos acabaram e o próximo abrigo é longe. Junte 5 raízes escavadas para aguentar a busca.",
+    "type": "collect_items",
+    "item": "raiz",
+    "required_count": 5
+   },
+   "completion_text": "As raízes são do jeito que os antigos faziam: escavadas com a ponta de um burro de pau, não arrancadas. Quem cavou isso conhecia o ponto exato onde a raiz está. E o círculo de pedras no meio da clareira é o marco: ninguém pisa no meio.",
+   "reward": {
+    "badge": {"id": "raiz_fina", "title": "Raiz Fina", "icon": "🥕"},
+    "educational_page": {
+     "title": "A araucária",
+     "text": "A araucária-do-paraná (Araucaria angustifolia) é a árvore mais alta do Brasil, e a semente dela — o pinhão — sustentou os povos do Sul durante o inverno, quando nada mais dava fruto. A madeira, dura e de anéis de crescimento marcados, virou assoalho, caixote e dormente de linha férrea: por isso ela ainda aparece de pé ao lado dos trilhos. O pinhão e a araucária eram parte do que se trocava pelo caminho do interior."
+    }
+   },
+   "diario": {
+    "titulo": "O marco do círculo",
+    "texto": "Círculo de pedras no meio da clareira. Nove de pé, duas caídas dentro. Não é curral: é marco, e ninguém pisa no meio.\n\nAchei as raízes que os antigos comiam. Cavaram com burro de pau, no ponto certo. Quem fazia isso morava aqui, e não de passagem.\n\n{pista}"
+   }
+  },
+  {
+   "id": 5,
+   "title": "O Altar de Pedra",
+   "narration": "Uma plataforma de lajes, lascada, com o topo escurecido. Parece um altar: as pedras foram postas de propósito, com a face polida para cima. Em volta, nada — nem muro, nem cinza. Só o céu.",
+   "challenge": {
+    "title": "Ler o Céu",
+    "instruction": "Os três pontos que os antigos usavam para se orientar daqui: a nuvem, o Sol e a araucária gigante. Ache os três e olhe.",
+    "type": "observe_objects",
+    "required_targets": ["nuvem", "sol", "araucaria_gigante"]
+   },
+   "completion_text": "O Joaquim olha para o céu e ri baixo: \"É o mesmo céu. Eu achava que era outro, por causa do chão.\" E é verdade: o céu não mudou. Quem mudou foi o mundo que olhava para ele.",
+   "reward": {
+    "badge": {"id": "leitor_do_ceu", "title": "Leitor do Céu", "icon": "☀️"},
+    "educational_page": {
+     "title": "A erva-mate",
+     "text": "A erva-mate (Ilex paraguariensis) é uma árvore da mata do Sul, cujo chá foi preparado e guardado durante séculos em cuias de cabaça. Os povos da região secavam a folha no fogo e levavam a erva até o litoral, onde ela era trocada por sal do mar. É por isso que o caminho do interior até a costa importava: o que se levava de um lado era o sal do outro."
+    }
+   },
+   "diario": {
+    "titulo": "O mesmo céu",
+    "texto": "Achei um altar de pedra. Alguém pôs as lajes de propósito, com a face polida para cima, e não deixou fogueira, não deixou osso, não deixou nada. Só a pedra.\n\nO Joaquim disse uma coisa que eu quero guardar: o céu é o mesmo. O que muda é o chão, e o que a gente aprendeu nele. Tu aprendes a ler o chão onde tu nasce, e por isso achas que o teu é o único.\n\n{pista}"
+   }
+  },
+  {
+   "id": 6,
+   "title": "A Vasilha Quebrada",
+   "narration": "O bando revirou um canto de vasilha velha. Cacos no chão, com a pintura vermelha e o desenho riscado que os antigos faziam. E perto, um tijolo de barro polido pelas mãos, e uma pedra de lava de basalto com a cara lustrosa de espelho — a pedra de mo.",
+   "challenge": {
+    "title": "Vasilha e Pedra de Mo",
+    "instruction": "O bando não soube o que era isso. Ache o tijolo boleado, o caco de cerâmica e a pedra de lava.",
+    "type": "find_objects",
+    "required_items": ["tijolo_bolado", "ceramica_fragmento", "pedra_de_lava"],
+    "required_count": 3
+   },
+   "completion_text": "O caco tem desenho geométrico riscado e pintado de vermelho e preto. O tijolo de barro está polido pelas mãos de quem fez a comida. E a pedra de basalto brilha de dentro: polida pelo uso, durante anos de moer milho. Nenhum dos três serve para nada agora — e é exatamente por isso que o bando os deixou.",
+   "reward": {
+    "badge": {"id": "olho_de_antigo", "title": "Olho de Antigo", "icon": "🏺"},
+    "educational_page": {
+     "title": "O barro e a vasilha",
+     "text": "Cada povo tinha seu jeito de fazer vasilha. Entre os guaranis, a cerâmica era polida, com desenho geométrico riscado e pintado de vermelho e preto. Fragmentos desses cacos aparecem em todo o interior: em fundo de cova, em muro de casa velha, na beira de caminho de pedra. Um caco no meio da mata não é pouco: é prova de que ali morou gente — e de que o caminho passava por ali antes de ser caminho."
+    }
+   },
+   "diario": {
+    "titulo": "O que o bando não soube levar",
+    "texto": "Vasilha dos antigos, toda quebrada. Tijolo de barro liso de mão. E uma pedra de basalto com a cara de espelho — pedra de mo, pra moer o milho.\n\nO bando do Corvo entrou aqui e não viu nada que valesse. Levou pano, ouro, cavalo; deixou a vasilha, o tijolo e a pedra de mo. Vão aprender a ler a pedra depois de mim.\n\n{pista}"
+   }
+  },
+  {
+   "id": 7,
+   "title": "A Cortina de Cipós",
+   "narration": "Uma cortina de cipós fecha a trilha: por cima passa-se o braço, por baixo não se passa o corpo. O caminho dos antigos é mais fundo, mais adiante — e o bando não achou. Ainda.",
+   "challenge": {
+    "title": "Ouvido de Tropeiro",
+    "instruction": "Fique quieto e localize os três sons da mata fechada: o vento nas copas, o grilo e o pássaro.",
+    "type": "identify_sounds",
+    "required_sounds": ["vento", "grilo", "passaro"]
+   },
+   "completion_text": "O som não mente como a vista mente. O vento nas copas, o grilo no chão e o pássaro longe: quem sabe ouvir sabe onde está, mesmo com a mata fechada. O Joaquim chamava isso de \"contar os pés da mata\".",
+   "reward": {
+    "badge": {"id": "ouvido_fino", "title": "Ouvido Fino", "icon": "👂"},
+    "educational_page": {
+     "title": "A pedra de mo",
+     "text": "Antes do ferro, o milho, o mandioca e o trigo eram moídos em pedra: a pedra de mo fixa, com um \"mano\" de pedra que se empurrava contra ela. O basalto polido pelo uso ganha brilho de espelho nas faces, e é uma das peças mais antigas que se encontra no chão do mato. Quem achou uma pedra assim está onde havia casa, e onde havia casa havia caminho."
+    }
+   },
+   "diario": {
+    "titulo": "Contando os pés da mata",
+    "texto": "Cortina de cipós no caminho. Passa-se o braço, não passa o corpo. O caminho dos antigos está mais fundo e o bando não achou.\n\nParado no silêncio, ouvi três coisas: o vento lá em cima, o grilo no chão, e um pássaro longe, de um jeito que eu não conheço. O Joaquim diz que quem sabe ouvir não se perde — a vista engana, o som não.\n\n{pista}"
+   }
+  },
+  {
+   "id": 8,
+   "title": "As Pedras do Caminho",
+   "narration": "Aqui o caminho antigo se impõe: pilhas de pedra de marca e um marco de pedra fincado, gasto pelo uso de quem passou mil vezes. O Joaquim chamava os marcos de pedra de \"o único mapa que não se perde\".",
+   "challenge": {
+    "title": "Marcas da Estrada",
+    "instruction": "Encontre as duas pilhas de pedra e o marco antigo. Juntos, eles mostram o rumo do caminho.",
+    "type": "find_landmarks",
+    "required_landmarks": ["pedra_empilhada_1", "pedra_empilhada_2", "marco_antigo"]
+   },
+   "completion_text": "As pilhas e o marco não marcam distância: marcam direção. Quem passa por aqui há mil anos deixava o mesmo aviso que tu deixas agora — \"o caminho segue em frente\". E é o que o Joaquim aprendeu com eles: a contagem de pernas que ele te ensinou veio desses marcos.",
+   "reward": {
+    "badge": {"id": "mestre_das_pedras", "title": "Mestre das Pedras", "icon": "🪨"},
+    "educational_page": {
+     "title": "A marca da mão",
+     "text": "Deixar marca é a forma mais antiga de dizer \"eu estive aqui\". Nas trilhas do interior há pedras com sinais gravados e pintados de ocre — mãos, figuras, círculos — e há quem acredite que também marcavam a rota. Ninguém sabe com certeza o que cada signo queria dizer; sabe-se apenas que quem passava achava que valia a pena deixar um."
+    }
+   },
+   "diario": {
+    "titulo": "O único mapa que não se perde",
+    "texto": "Pilhas de pedra e um marco de pedra, gastos de tanto pisar. Não contam légua: contam rumo. \"O caminho segue em frente.\"\n\nO Joaquim me disse que a contagem de pernas que ele me ensinou veio daqui, dos marcos dos antigos. E que ele nunca tinha acreditado nisso até ver com os próprios olhos um marco de pedra de mão lavrada.\n\n{pista}"
+   }
+  },
+  {
+   "id": 9,
+   "title": "A Noite no Peabiru",
+   "narration": "A noite aqui é fechada e sem lua. Sem bússola e sem marco à vista, quem não conhece o céu se perde na terceira volta. Os antigos que subiam para o norte olhavam para o Cruzeiro do Sul; os que desciam para o sul, olhavam para o cruzeiro e contavam até o fim.",
+   "challenge": {
+    "title": "O Céu do Sul",
+    "instruction": "Encontre a Lua e o Cruzeiro do Sul no céu e junte 5 vaga-lumes. Com o Cruzeiro você descobre onde fica o sul, mesmo sem bússola.",
+    "type": "find_night_elements",
+    "required_targets": ["lua", "cruzeiro_do_sul"],
+    "required_fireflies": 5
+   },
+   "completion_text": "O Cruzeiro do Sul não mudou de lugar em mil anos. É o que os antigos do Peabiru usavam para descer do planalto até o mar — e é o que o Joaquim acabou de usar para me mostrar que o caminho de volta não era longe: era só para o lado.",
+   "reward": {
+    "badge": {"id": "estrela_do_sul", "title": "Estrela do Sul", "icon": "⭐"},
+    "educational_page": {
+     "title": "Os nomes do caminho",
+     "text": "Muitos topônimos do Sul do Brasil ainda carregam a marca tupi-guarani: a água, a pedra, a araucária, o caminho. Nem sempre dá para ler a rota antiga pelo nome do lugar — mas o nome costuma ser o resto mais fiel que sobrou dela. Foi também pelos nomes que os tropeiros da rota de Viamão aprenderam a se entender com quem vivia no interior."
+    }
+   },
+   "diario": {
+    "titulo": "O Cruzeiro",
+    "texto": "Noite fechada, sem lua. Achei o Cruzeiro do Sul e ele não tinha mudado de lugar em mil anos.\n\nO Joaquim, que passou a vida contando marcos de pedra, olhou para o céu e disse: \"Istso é mais firme que marco.\" Ele tem razão: o céu não anda. O chão anda, a mata fecha, o marco cai — o Cruzeiro fica.\n\n{pista}"
+   }
+  },
+  {
+   "id": 10,
+   "title": "A Última Clareira",
+   "narration": "A última clareira é a maior: o círculo de pedras no meio, a araucária mais grossa ao lado, e o muro de pedra que a cerca pela metade. O bando acendeu fogo aqui, e o Joaquim deixou o lenço rasgado amarrado no galho. Agora é preciso ordenar o caminho inteiro — só quem o percorreu sabe a sequência, e é ela que revela onde a ferradura ficou.",
+   "challenge": {
+    "title": "A Rota do Peabiru",
+    "instruction": "Organize as clareiras na ordem da viagem. Só quem fez o caminho inteiro sabe a sequência certa, e é ela que revela o segredo.",
+    "type": "sort_images",
+    "required_order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+   },
+   "completion_text": "A sequência se fecha e o segredo sai: a ferradura não foi escondida em lugar nenhum do mato. Foi marcada na pedra de basalto do altar, e a marca ficou do lado certo do mourão. Quem passar por aqui daqui a mil anos vai saber que passou por um caminho lido.",
+   "reward": {
+    "badge": {"id": "sabio_do_caminho", "title": "Sábio do Caminho", "icon": "🧭"},
+    "certificate_unlock": true,
+    "educational_page": {
+     "title": "O caminho esquecido",
+     "text": "Quando as trilhas foram fechadas pela ocupação colonial, os caminhos antigos foram abandonados e a mata os cobriu. Perdeu-se junto com eles a memória de muita coisa do interior: o caminho das águas, a erva, a pedra de mo, o lugar de onde vinham as histórias. Por isso, quando se encontra um vestígio desses, ele não é só um objeto: é a prova de que o caminho existiu — e de que alguém, antes de nós, soube ler a pedra."
+    }
+   },
+   "diario": {
+    "titulo": "O lenço no galho",
+    "texto": "O lenço rasgado do Joaquim está amarrado no galho da araucária grossa, no meio da última clareira. E o círculo de pedras no centro. E o muro pela metade.\n\nNão foi o bando que marcou este lugar. Foi o Joaquim. A fenda o jogou aqui no meio da fuga — e ele aprendeu com quem é daqui a marcar o caminho.\n\n{pista}"
+   }
+  }
+ ]
+}
