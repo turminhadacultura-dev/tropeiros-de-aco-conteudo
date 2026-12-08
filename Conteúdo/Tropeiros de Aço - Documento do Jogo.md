@@ -29,7 +29,7 @@ documento discordarem, o documento ganha (e a gente arruma o código).
 | **Plataformas** | Windows (PC) e Android (celular) |
 | **Motor** | Godot 4.7 (GDScript + shaders), quase tudo gerado por código |
 | **Duração de um dia no jogo** | 40 minutos reais (1 hora do jogo = 100 segundos) |
-| **Ilustrações** | 10 pinturas da viagem dos tropeiros (Turminha da Cultura), hoje usadas nas 10 páginas de todas as fases. **Cada fase terá as suas próprias imagens** (10 por fase) — feito depois, na Etapa 21 |
+| **Ilustrações** | 10 pinturas da viagem dos tropeiros (Turminha da Cultura), hoje usadas nas 10 páginas de todas as fases. **Cada fase terá as suas próprias imagens** (10 por fase) — feito depois, na Etapa 22 |
 
 **Resumo em uma frase:** o Bando do Corvo sequestra o velho tropeiro Joaquim e usa a
 **Máquina do Tempo de Dunkfield Jones** para reescrever a linha do tempo; Chico Léguas
@@ -53,7 +53,7 @@ do que foi construído é jogado fora. A tabela abaixo é o mapa da herança:
 | O vale de 2,5 km, a estrada, o vau do Iapó, os 4 pousos | **Fase 1** (o mundo atual, íntegro) |
 | As 10 tocas do bando e os 10 desafios | **Em todas as fases**: cada fase tem as suas 10 tocas e os seus 10 desafios ao longo da trilha de 2,5 km |
 | A carta do Joaquim e as 10 páginas do diário | A **trilha de pistas** que atravessa as fases |
-| As 10 pinturas | A **ilustração de cada página** do diário (por enquanto em todas as fases; cada fase ganha as suas imagens na Etapa 21) |
+| As 10 pinturas | A **ilustração de cada página** do diário (por enquanto em todas as fases; cada fase ganha as suas imagens na Etapa 22) |
 | Os bichos, a onça, os vigias, os salteadores | Os **habitantes de cada fase** (a onça vira fera de uma fase; os vigias, guarda do Corvo) |
 | A mula, as tropas do Seu Bento e da Dona Firmina, a cheia do Iapó | As **três Eras dos Tropeiros** (fases 1, 5 e 6) |
 | O corvo de sabiá, a curucaca, o quero-quero, a jararaca, o marimbondo | O **caderno de campo**, que agora acompanha o jogador entre as eras |
@@ -291,7 +291,7 @@ um coração e um tombo).
 
 | Sistema | Descrição |
 |---|---|
-| **Ataque do jogador** | Tecla nova (ex.: botão esquerdo do mouse ou `F`? — **decidir**) que golpeia à frente num raio curto. O jogo não é de combate: o golpe serve para empurrar, abrir e atordoar. |
+| **Ataque do jogador** | **Clique esquerdo ou `Q`** (decidido em 07/12/2026; o `F` é a lanterna): o rebenque golpeia à frente num raio curto e **sempre tira vida** do chefe; o ponto fraco de cada chefe tira mais. (Etapa 19) |
 | **Vida de chefe** | Barra de vida na tela, com nome do chefe. |
 | **Ataques de chefe** | Cada chefe tem 2–3 padrões, com tempo de recarga visível (para o jogador aprender). |
 | **Acerto e esquiva** | O jogador leva −1 coração por golpe e tem **2–3 s de invulnerabilidade** (pisca), como nos jogos de aventura. |
@@ -430,15 +430,22 @@ Cada etapa é um **commit + uma tag** no repositório do jogo (ver `CLAUDE.md`).
 | **15** | **A renomeação das fases**: o jogo começa no Caminho de Viamão (que era a Fase 2), a Fase 2 passa a ser o Caminho dos Trilhos e o Peabiru desce para a Fase 3. | pequeno | A ordem das fases é decisão do jogador; o motor de fase já aguentava a troca |
 | **16** | **A Fase 2 (Trilhos)** como a segunda era de verdade: o trilho de ferro, a locomotiva, a chuva, a sucata. | médio | Prova que o motor de era funciona numa era nova |
 | **16b** | **O desafio do trem** em 3 das 10 tocas da Fase 2 (as tocas 2, 6 e 9): o relógio de bolso, o quadro de horários das estações e a travessia na janela certa entre dois trens. | médio | Decisões do usuário (07/12/2026): o trem é fatal, o trilho fica no lugar da estrada e os pousos viram estações (feito na 16); a travessia entra em **3 tocas**; se o jogador errar o momento, **o trem o pega e ele desmaia** (perde 3 h de relógio e acorda na estação mais próxima); e o **relógio de bolso é um item que o jogador acha na estação** (não é o do HUD) |
-| **17** | **As fendas + a Dimensão dos Puzzles** (5 enigmas). | grande | É o sistema de segredo; dá o motivo de voltar ao cenário |
-| **18** | **Combate**: ataque do jogador, vida de chefe, 3 padrões de golpe, o primeiro chefão (Zé Espora, na Fase 1). | grande | A parte mais cara; melhor ter o sistema antes das 10 fases |
-| **19** | **As fases 3 a 10**, uma por etapa, cada uma com sua época e seu chefão. | muito grande | Agora é repetição: o motor já existe |
-| **20** | **Final secreto + Novo Jogo+**. | pequeno | Fecha o arco |
-| **21** | **As imagens de cada fase**: cada fase ganha as suas próprias 10 ilustrações para as páginas do diário (hoje as 10 pinturas da Fase 1 se repetem em todas). | grande | Decisão do usuário (07/12/2026): só depois de todas as fases e os seus desafios estarem jogáveis |
+| **17** | **A Fase 3 (Peabiru)**: as ruínas e a imbuia oca, a gramática da pista da era (a marca da mão e o caminho de pedras), os vestígios dos antigos em 5 tocas, os 10 acampamentos com as páginas educativas e o salto encadeado (1 → 2 → 3). | médio | Feita em 08/12/2026, antes das fendas: a terceira era prova que o motor aguenta uma era sem trilho |
+| **18** | **As fendas + a Dimensão dos Puzzles** (5 enigmas). | grande | É o sistema de segredo; dá o motivo de voltar ao cenário |
+| **19** | **Combate**: ataque do jogador, vida de chefe, 3 padrões de golpe, o primeiro chefão (Zé Espora, na Fase 1). | grande | A parte mais cara; melhor ter o sistema antes das 10 fases |
+| **20** | **As fases 4 a 10**, uma por etapa, cada uma com sua época e seu chefão. | muito grande | Agora é repetição: o motor já existe |
+| **21** | **Final secreto + Novo Jogo+**. | pequeno | Fecha o arco |
+| **22** | **As imagens de cada fase**: cada fase ganha as suas próprias 10 ilustrações para as páginas do diário (hoje as 10 pinturas da Fase 1 se repetem em todas). | grande | Decisão do usuário (07/12/2026): só depois de todas as fases e os seus desafios estarem jogáveis |
 
 **Ordem alternativa possível:** se o usuário preferir ver o jogo novo logo, a Etapa 13+14
 podem ser puladas adiante e a Fase 2 (nova, impressionante) vir antes. Mas o
 recomendado é construir o alicerce primeiro.
+
+**A numeração aqui e a numeração das tags do jogo não são as mesmas** (o `CLAUDE.md` do
+jogo é a verdade). O combate — que aqui é a Etapa 19 — foi feito na **Etapa 18** do jogo
+(as 18, 18b, 18c e 18d). A **Fase 4 (Furnas do Espelho)**, que aqui entra na Etapa 20, foi
+a **Etapa 19** do jogo (08/12/2026): a gravidade que oscila, a cachoeira que sobe, os
+cristais e os 10 acampamentos — **sem o chefão**, que ficou para a Etapa 19b.
 
 **O espelho Android é sincronizado só no fim**, quando as 10 fases estiverem jogáveis
 (decisão do usuário, 07/12/2026).

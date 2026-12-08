@@ -158,16 +158,40 @@ reinicie a sessão.
 
 ---
 
-## Estado do repositório (07/12/2026)
+## Estado do repositório (08/12/2026)
 
-- `Tropeiros de Aço/` tem 21 commits e 17 tags (`etapa0`…`etapa13`, `etapa15`, `etapa16`),
-  no HEAD `751f602` (Etapa 16: a Fase 2, Caminho dos Trilhos). A **Etapa 16b** (o desafio
-  da era da Fase 2 — a travessia da linha em 3 das 10 tocas, com o relógio de bolso achado
-  na estação) está **no código, ainda sem commit**: o usuário é quem commita e tagueia.
-  **O push está em dia** (07/12/2026): o `origin` está em `751f602`, com as 19 tags.
-  Para publicar o que vier depois: `git push origin main --tags` (de dentro de `Tropeiros de Aço/`).
+- `Tropeiros de Aço/` tem 30 commits e 26 tags (`etapa0`…`etapa13`, `etapa15`, `etapa16`,
+  `etapa16b`, `etapa17`, `etapa17b`, `etapa18d`, `etapa18e`, `etapa19`, `etapa19c`), no HEAD
+  `729b319` (a trilha sonora). **A Etapa 19 (a Fase 4, as Furnas do Espelho) está fechada**:
+  commit `1cafbae` e tag `etapa19` (08/12/2026) — e a Etapa 19c (a trilha sonora) veio em
+  seguida, no commit `729b319` e na tag `etapa19c`.
+  **O `main` está 7 commits à frente do `origin`** (que está na Etapa 17, `c8fc34d`): o push
+  é do usuário (`git push origin main --tags`, de dentro de `Tropeiros de Aço/`).
   Atenção: isso publica também os desenhos do usuário e os `.blend` — se o repositório
   for público, a arte original fica pública.
+- **Etapa 19 (08/12/2026) — a Fase 4 "Furnas do Espelho", sem o chefão**: a gravidade que
+  oscila (ar leve/pesado num ciclo de 45 s), a **cascata que sobe** (o desafio da era, em 4
+  tocas), os cristais, os 12 objetos novos, os 10 acampamentos da fase
+  (`data/historia_fase4.json`) e o fim da fase sem o resgate do Joaquim. A Fase 4 ficou
+  **pronta**, então o salto 3 → 4 existe; o **chefão (O Reflexo de Aço) fica para a Etapa 19b**.
+  Autoteste da fase 4 (`--fase=4 --so=furnas`): **29 OK, TUDO OK** (rodado numa cópia
+  isolada da etapa, para o número não depender de outra sessão na mesma máquina).
+- **A revisão do GDScript achou um bug sério na Etapa 19** (o eco do cristal ressoava de
+  pé no alto da coluna de água, sem subir no platô: o desafio era contornável) e mais
+  alguns; **corrigido antes de fechar a tag**. O detalhe está na seção da Etapa 19 do
+  `CLAUDE.md` do jogo.
+- **Duas sessões no mesmo dia**: a outra (a trilha sonora) commiteou a Etapa 19 e a 19c
+  juntas, às 11:01 — os dois commits e as duas tags estão certainos (`etapa19` = a Fase 4,
+  `etapa19c` = a música), e o `main.gd` da tag `etapa19` **não** tem o código da música.
+- **A Etapa 18 (o combate) e a 18d (a junção) estavam no repositório, mas não na pasta**: o
+  `main` da pasta do OneDrive tinha ficado na Etapa 17b e o jogo rodava **sem os chefões**.
+  Corrigido em 08/12/2026 com `git merge --ff-only etapa18` (fast-forward, sem conflito).
+  **Cuidado**: depois de um merge que traz scripts novos com `class_name`, o cache de classes
+  do Godot fica velho e o autoteste quebra com `Could not find type "Combate"` — **rode
+  `godot_console --headless --path . --import` antes de testar** (o `Jogar.bat` já faz; o
+  guarda de testes da 3060 foi corrigido para fazer também).
+- **Não rodar dois autotestes ao mesmo tempo**: os testes que dependem do ritmo do laço
+  headless (o Guardião de Pedra entre eles) falham quando a CPU está dividida.
 - Este repositório (`PROJETO/`) guarda o **workspace**: documentos, espelho Android e a
   pasta `.claude/`. A pasta do jogo é versionada no repositório dela (é um repositório
   aninhado, e o `.gitignore` da raiz a exclui).
@@ -175,6 +199,17 @@ reinicie a sessão.
   desmaio 1): nenhuma regressão depois da reconstrução do histórico. No notebook com a
   máquina livre são **1–5 falhas** (o número depende da carga: ver a Etapa 14 no
   `CLAUDE.md` do jogo). **O número que vale é o da RTX 3060.**
+  **Em 08/12/2026 (Etapa 19) o autoteste no notebook deu 1 falha (a da onça)** — o baseline
+  do notebook. **O guarda da RTX 3060 não estava de pé** (batimento de 04:46): para o
+  número oficial, abrir o `TESTES-3060.bat` no desktop e pedir o teste.
+- **A Fase 3 tem autoteste próprio** (`--so=peabiru`): no notebook ela dá **130 OK, 0
+  falhas**; a Fase 1 dá 131 OK e 1 falha (a da onça, a do baseline com a máquina
+  ocupada). **A Fase 2 tem 10 falhas pré-existentes** (medido com o código antigo: 11) —
+  o vau do Iapó cai longe do pouso no mundo da Fase 2, que nunca foi testada de ponta a
+  ponta. A correção fica para uma etapa própria.
+  **Atualizado em 08/12/2026** (com os chefões): Fase 2 — **154 OK, 17 falhas** (as 4 do
+  Iapó, que na Fase 2 se chama "Castro"; o resto é o baseline de ritmo). **Fase 3
+  (`--fase=3`) — 169 OK, 0 falhas (TUDO OK)**; **Fase 1 — 212 OK, 1 falha** (a da onça).
 - **Este notebook fica lento quando o OneDrive sincroniza** (o autoteste foi de 40 s
   para 394 s durante uma sincronização do `.git`). Se o jogo parecer travado, olhe o
   OneDrive antes de caçar bug no código.
