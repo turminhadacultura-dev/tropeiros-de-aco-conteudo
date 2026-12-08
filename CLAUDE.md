@@ -31,8 +31,8 @@ Dentro de `Conteúdo/`:
 ## Git: a memória do projeto
 
 São **dois** repositórios:
-- **O jogo** (`Tropeiros de Aço/.git`) → `https://github.com/turminhadacultura-dev/caminhodastropas.git`.
-- **O workspace** (`PROJETO/.git`, sem a pasta do jogo) → `https://github.com/turminhadacultura-dev/caminho-das-tropas.git`.
+- **O jogo** (`Tropeiros de Aço/.git`) → `https://github.com/turminhadacultura-dev/tropeiros-de-aco.git` (era `caminhodastropas`, renomeado em 07/12/2026).
+- **O workspace** (`PROJETO/.git`, sem a pasta do jogo) → `https://github.com/turminhadacultura-dev/tropeiros-de-aco-conteudo.git` (era `caminho-das-tropas`, renomeado em 07/12/2026).
 
 - **Uma etapa = um commit + uma tag.** Não se copia a pasta para backups.
 - Histórico reconstruído: `etapa0` … `etapa10b` (13 etapas) + `etapa10` (estado atual).
@@ -164,8 +164,8 @@ reinicie a sessão.
   no HEAD `751f602` (Etapa 16: a Fase 2, Caminho dos Trilhos). A **Etapa 16b** (o desafio
   da era da Fase 2 — a travessia da linha em 3 das 10 tocas, com o relógio de bolso achado
   na estação) está **no código, ainda sem commit**: o usuário é quem commita e tagueia.
-  **O push ainda não foi feito**: o `origin` está só em `6a34fed`.
-  Para publicar: `git push origin main --tags` (de dentro de `Tropeiros de Aço/`).
+  **O push está em dia** (07/12/2026): o `origin` está em `751f602`, com as 19 tags.
+  Para publicar o que vier depois: `git push origin main --tags` (de dentro de `Tropeiros de Aço/`).
   Atenção: isso publica também os desenhos do usuário e os `.blend` — se o repositório
   for público, a arte original fica pública.
 - Este repositório (`PROJETO/`) guarda o **workspace**: documentos, espelho Android e a
