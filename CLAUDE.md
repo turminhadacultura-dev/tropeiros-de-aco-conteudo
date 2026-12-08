@@ -176,6 +176,30 @@ reinicie a sessão.
   **pronta**, então o salto 3 → 4 existe; o **chefão (O Reflexo de Aço) fica para a Etapa 19b**.
   Autoteste da fase 4 (`--fase=4 --so=furnas`): **29 OK, TUDO OK** (rodado numa cópia
   isolada da etapa, para o número não depender de outra sessão na mesma máquina).
+- **Etapa 19b (08/12/2026) — o chefão da Fase 4, "O Reflexo de Aço"**: a cópia sombria do
+  Chico, que **copia o pulo do jogador**; as 3 rachaduras do peito de espelho só abrem
+  enquanto ele está no alto, e o rebenque só alcança o peito se o jogador também estiver
+  no alto (o que só acontece quando **o ar está leve**, a gravidade que oscila na era).
+  Os 3 ataques: **Cópia**, **Estilhaço** e **Flutuação**. O desafio da era da Fase 4 (a
+  cascata) saiu da última toca (`[1,4,6,9]` → `[1,4,6,8]`), que agora é a arena do chefão.
+  Como a Fase 5 ainda não está pronta, a vitória fecha a jornada com o certificado
+  "Tropeiro do Espelho" (virará o salto temporal quando a Fase 5 existir).
+  **Atenção**: a Etapa 19b está **feita mas não commitada** — a pasta do jogo tem o
+  `chefe_reflexo.gd` (novo, sem commit) e o `main.gd`, o `combate.gd`, o `data/*.json` e o
+  `CLAUDE.md` modificados. Ela ficou esperando o número oficial da 3060.
+- **Etapa 19d (08/12/2026) — a correção do salto temporal**: o usuário viu que, **depois
+  de vencer o chefão e passar de fase, o jogador era teleportado para o FIM do caminho**
+  da era nova (deveria entrar pelo começo). A causa: cada fase tem o seu mundo (semente
+  própria), e o `_salvar_para_salto()` deixava no salvamento a `posicao`/`rumo` da fase
+  anterior (a arena do chefão, no fim da trilha velha), que o `_load_progress()` restaurava
+  na cena nova. Agora o salvamento guarda **de que fase é a posição** (`"posicao_fase"`) e
+  a posição só é restaurada quando essa fase é a que está carregando — inclusive nos
+  salvamentos antigos (sem a chave), que são reconhecidos pela seção `"fase_anterior"`.
+  O autoteste ganhou a `_test_salto()` (7 checagens).
+- **O número oficial (RTX 3060, 08/12/2026)**: o autoteste completo rodou lá com a correção
+  e com a Etapa 19b: **234 OK, 7 FALHAS** — exatamente o **baseline** (vigia 2, salteador 1,
+  onça 3, desmaio 1), nenhuma das 7 checagens novas do salto falhando. **Bench na 3060**:
+  115,3 FPS médio. (O guarda da 3060 **estava** de pé nessa hora.)
 - **A revisão do GDScript achou um bug sério na Etapa 19** (o eco do cristal ressoava de
   pé no alto da coluna de água, sem subir no platô: o desafio era contornável) e mais
   alguns; **corrigido antes de fechar a tag**. O detalhe está na seção da Etapa 19 do
