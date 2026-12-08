@@ -29,8 +29,8 @@
           {
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/rodar-teste.ps1\"",
-            "timeout": 300,
-            "statusMessage": "Rodando o autoteste do jogo"
+            "timeout": 1800,
+            "statusMessage": "Rodando o autoteste do jogo (na RTX 3060)"
           }
         ]
       }

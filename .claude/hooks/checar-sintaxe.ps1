@@ -1,4 +1,4 @@
-# Hook PostToolUse: confere a sintaxe de qualquer .gd editado, na hora.
+﻿# Hook PostToolUse: confere a sintaxe de qualquer .gd editado, na hora.
 # O Godot faz o parse em 0,2 s — bem mais rápido que rodar o jogo inteiro.
 # Se o arquivo não compilar, sai com código 2 e o erro vai para o Claude.
 $ErrorActionPreference = "Continue"
@@ -20,7 +20,7 @@ try { $alvos = @($env:CLAUDE_FILE_PATHS | ConvertFrom-Json) } catch { }
 $alvos = $alvos | Where-Object { $_ -like "*.gd" }
 if (-not $alvos) { exit 0 }
 
-$jogo = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) "caminho-das-tropas"
+$jogo = Join-Path (Split-Path $PSScriptRoot -Parent | Split-Path -Parent) ("Tropeiros de A" + [char]0xE7 + "o")
 $godot = acha-godot
 if (-not $godot) { exit 0 }
 

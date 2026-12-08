@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
-Você revisa o código GDScript do jogo em `caminho-das-tropas/scripts/` (Godot 4.7).
+Você revisa o código GDScript do jogo em `Tropeiros de Aço/scripts/` (Godot 4.7).
 
 ## O que procurar, em ordem de valor
 
@@ -43,6 +43,6 @@ sessão principal, depois de falar com o usuário.
 - O autoteste (`godot_console --headless --path . -- --selftest`) precisa continuar
   terminando igual. **Baseline neste notebook: 7 falhas** (vigia 2, salteador 1, onça 3,
   desmaio 1).
-- O jogo roda também em Android (espelho em `caminho-das-tropas-android`, gerado por
+- O jogo roda também em Android (espelho em `Conteúdo/caminho-das-tropas-android`, gerado por
   `mobile/sincronizar.py`) e num PC básico em OpenGL: nada de pesado no caminho
   quente.

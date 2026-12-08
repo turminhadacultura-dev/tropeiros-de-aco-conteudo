@@ -1,6 +1,6 @@
 ---
 name: etapa
-description: Fecha uma etapa do jogo Caminho das Tropas / Tropeiros de Aço — roda o autoteste e o bench, confere as capturas, atualiza o CLAUDE.md, sincroniza o espelho Android e entrega ao usuário os comandos do git (commit + tag) para ele digitar. Use quando o usuário disser "fecha a etapa", "commita", "termina essa parte" ou pedir para fechar o trabalho.
+description: Fecha uma etapa do jogo Caminho das Tropas / Tropeiros de Aço — roda o autoteste e o bench, confere as capturas, atualiza o CLAUDE.md e entrega ao usuário os comandos do git (commit + tag) para ele digitar. Use quando o usuário disser "fecha a etapa", "commita", "termina essa parte" ou pedir para fechar o trabalho.
 ---
 
 # Fechar uma etapa
@@ -11,7 +11,7 @@ são as tags do git.
 ## 1. Conferir o que mudou
 
 ```powershell
-cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\caminho-das-tropas"
+cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\Tropeiros de Aço"
 git status
 git diff --stat
 ```
@@ -34,13 +34,21 @@ aparece na tela não existe.
 
 ## 4. Atualizar o CLAUDE.md do jogo
 
-Em `caminho-das-tropas/CLAUDE.md`, acrescente a seção da etapa: o que mudou, em quais
+Em `Tropeiros de Aço/CLAUDE.md`, acrescente a seção da etapa: o que mudou, em quais
 arquivos, o resultado do teste e do bench, e o que ficou para a próxima.
 
-## 5. Sincronizar o espelho Android
+## 5. Sincronizar o espelho Android — **NÃO FAZER AGORA**
+
+**Decisão do usuário (07/12/2026): o espelho Android só é sincronizado no fim do
+projeto, quando o jogo estiver pronto com as 10 fases jogáveis.** Até lá, **não rode**
+`mobile/sincronizar.py` e não gere APK.
+
+Enquanto isso, o espelho Android fica parado na Etapa 14 (ele já tem a Etapa 14, de
+07/12/2026). Se o usuário pedir a sincronia, ou quando as 10 fases estiverem jogáveis,
+aí sim:
 
 ```powershell
-cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\caminho-das-tropas-android"
+cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\Conteúdo\caminho-das-tropas-android"
 python mobile/sincronizar.py
 ```
 
@@ -51,7 +59,7 @@ python mobile/sincronizar.py
 **Não commite nem publique sozinho.** Mostre os comandos e explique o que cada um faz:
 
 ```powershell
-cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\caminho-das-tropas"
+cd "C:\Users\E.Brizola\OneDrive\Desktop\PROJETO\Tropeiros de Aço"
 git status                                   # 1. ver o que mudou
 git diff --stat                              # 2. ver o tamanho
 git add -A                                   # 3. pôr tudo na caixa

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tropeiros de Aço</title>
+<meta name="claude:search" content="Página de projeto de um jogo de aventura em primeira pessoa feito em Godot, sobre tropeiros dos Campos Gerais do Paraná e viagem no tempo. Mostra a rota das dez fases como um mapa de tropa, o estado de cada etapa de construção, o elenco e a ficha técnica. Lembra um folheto de rota ou um roadmap de desenvolvimento de jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, project page for a game in progress
+   IDEA a tropeiro's folha de rota: the ten eras as pousos along one red-earth road
+   PICTURE a winding route with 10 stops, coloured by status, araucárias along it
+   COLOUR white/terra ground, red earth #b23a1c dominant, araucária green support, brass accent
+   TYPE Alfa Slab One + Source Sans 3
+   LAYOUT title band over full-width route; then status, phases table, plan, cast, tech */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160e0b);--ink:light-dark(#22140f,#f3e6dc);--mut:light-dark(#6b5348,#b9a196);--red:light-dark(#b23a1c,#e2643f);--grn:light-dark(#2f5a35,#7cb184);--brs:light-dark(#b8860b,#e3b23c);--pan:light-dark(#faf1ec,#24160f);--rule:light-dark(#ead8ce,#3a271e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:18px}
+.hero{background:var(--red);color:#fff7f2}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.hero p{margin:10px 0 0;max-width:60ch;font-size:18px}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs b{display:block;font:400 34px/1 "Alfa Slab One",serif}
+.figs span{font-size:14px;opacity:.9}
+.fig{position:relative;min-height:380px;background:var(--pan);border-bottom:1px solid var(--rule)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.card{background:var(--pan);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mut);font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+td:first-child{font:400 20px "Alfa Slab One",serif;color:var(--red)}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.s1{background:var(--grn);color:#fff}.s2{background:var(--brs);color:#1c1206}.s3{background:var(--rule);color:var(--ink)}
+.plan{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.plan li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.plan b{font:400 18px "Alfa Slab One",serif;color:var(--red)}
+.plan small{display:block;color:var(--mut);font-size:15px}
+.scroll{overflow-x:auto}
+blockquote{margin:0;border-left:4px solid var(--brs);padding:4px 0 4px 16px;font-size:19px;font-style:italic}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font:600 13px "Source Sans 3",sans-serif}.plan li{grid-template-columns:4.5em minmax(0,1fr)}.plan li .st{grid-column:2}}
+</style></head><body>
+
+<header class="band hero"><div class="in row">
+<div><h1>Tropeiros de Aço</h1>
+<p>Aventura em primeira pessoa para jovens de 12+. O Bando do Corvo sequestrou o velho Joaquim e usa a máquina do tempo de Dunkfield Jones. Chico Léguas segue os rastros dele por dez épocas dos Campos Gerais até o Cânion Guartelá.</p></div>
+<div class="figs"><div><b>2 de 10</b><span>fases construídas</span></div><div><b>Etapa 16</b><span>última concluída</span></div><div><b>Godot 4.7</b><span>PC e Android</span></div></div>
+</div></header>
+
+<section class="fig" aria-label="Mapa de rota das dez fases"><svg id="rota"></svg></section>
+<div class="band" style="padding-block:14px 0"><div class="in leg"><span><i style="background:var(--grn)"></i>Jogável</span><span><i style="background:var(--brs)"></i>Em obra</span><span><i style="background:var(--rule);border:1px solid var(--mut)"></i>Planejada</span><span>Fendas ocultas nas fases 1, 3, 5, 7 e 9 (◆)</span></div></div>
+
+<section class="band"><div class="in grid">
+<div><h2>Onde estamos</h2>
+<p>A Fase 1, o Caminho de Viamão, está inteira: o vale de 2,5 km, o vau do Iapó com a cheia, os quatro pousos, as tocas do bando, os bichos, a onça, os vigias e o resgate do Joaquim. Por cima dela já funcionam a estrutura de fases (<code>data/fases.json</code>) e o salto temporal, com o clarão, a frase do Chico e o contador de anos.</p>
+<p>A Fase 2, o Caminho dos Trilhos, já existe: o trilho foi assentado no lugar da estrada, com ponte de treliça sobre o vau, túneis nas pontas e sucata a vapor. O trem anda num horário fixo e é fatal, e os pousos viraram estações com quadro de horários. Sobrou uma tropa só, porque o trem está acabando com o ofício. Falta o desafio do trem em 2 ou 3 tocas (Etapa 16b).</p></div>
+<div><h2>A voz do jogo</h2>
+<blockquote>“O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!”</blockquote>
+<p style="color:var(--mut);font-size:15px">Chico Léguas, no salto do fim da Fase 1.</p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+<h2>As dez fases</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Cenário</th><th>Época</th><th>Pista de Joaquim</th><th>Chefão</th><th>Estado</th></tr></thead><tbody id="fases"></tbody></table></div>
+</div></section>
+
+<section class="band" style="background:var(--pan)"><div class="in grid">
+<div><h2>Plano de construção</h2><ol class="plan" id="plano"></ol></div>
+<div><h2>Elenco</h2><div class="grid" style="gap:14px" id="elenco"></div></div>
+</div></section>
+
+<section class="band"><div class="in grid">
+<div class="card"><h3>Motor</h3><p>Godot 4.7, GDScript e shaders. O mundo nasce de uma semente e de uma configuração de era: relevo, araucárias, capim com vento e pisadas, céu do hemisfério sul.</p></div>
+<div class="card"><h3>Arte e som</h3><p>Modelos do Blender a partir dos desenhos do autor, 10 pinturas da Turminha da Cultura e sons sintetizados: cincerro, cascos, aves, relógio e apito de trem.</p></div>
+<div class="card"><h3>Como se trabalha</h3><p>Uma etapa vira um commit e uma tag no git. Depois de cada mudança rodam o autoteste, o bench de desempenho e as capturas. O espelho Android só é sincronizado com as 10 fases prontas.</p></div>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="in">Tropeiros de Aço: O Caminho das Tropas · estado de 7 de dezembro de 2026</div></footer>
+
+<script>{
+const F=[
+[1,"Caminho de Viamão","Era dos tropeiros","Ferradura marcada a ferro","Zé Espora",1,1],
+[2,"Caminho dos Trilhos","Era ferroviária","Relógio de bolso parado","Maquinista Caldeira",2,0],
+[3,"Caminho de Peabiru","Pré-colonial","Lenço num galho de araucária","Guardião de Pedra",3,1],
+[4,"Furnas do Espelho","Dimensão invertida","Cantil flutuando","O Reflexo de Aço",3,0],
+[5,"Corredeiras do Iapó","Convergência fluvial","Berrante de Joaquim","A Balsa de Ferro",3,1],
+[6,"Muros de Capão Alto","Grandes fazendas","Estribo com o sinal da tropa","Capataz Sombra",3,0],
+[7,"Arenitos de Vila Velha","Passado geológico","Croqui a carvão","Corvo-de-Aço",3,1],
+[8,"Noite em Vila Nova de Castro","Virada do século XX","Jornal com letras circuladas","Irmãos Gatilho",3,0],
+[9,"Bosque da Geada Negra","Inverno anômalo","Poncho de lã rasgado","Lobo da Cerração",3,1],
+[10,"Cânion Guartelá","Convergência de eras","O próprio Joaquim","Comandante Corvo",3,0]];
+const SN=["","Jogável","Em obra","Planejada"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+document.getElementById("fases").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td><b>${esc(f[1])}</b>${f[6]?" ◆":""}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${esc(f[4])}</td><td><span class="st s${f[5]}">${SN[f[5]]}</span></td></tr>`).join("");
+const P=[["0–11","Vale, tropas, mula, bichos, perigos, modelos do Blender",1],["12","Re-branding: Chico Léguas, carta, HUD, diário",1],["13","Estrutura de fase por dados",1],["14–15","Salto temporal e renumeração das fases",1],["16","Fase 2: trilho, trem com horário, estações, ponte, túneis e sucata",1],["16b","Fase 2: o desafio do trem nas tocas",2],["Depois","Fendas e a Dimensão dos Puzzles",3],["Depois","Combate e o primeiro chefão",3],["Depois","Fases 3 a 10, uma por etapa",3],["Fim","Final secreto e Novo Jogo+",3]];
+document.getElementById("plano").innerHTML=P.map(p=>`<li><b>${p[0]}</b><span>${esc(p[1])}</span><span class="st s${p[2]}">${p[2]==1?"Feito":p[2]==2?"Agora":"A fazer"}</span></li>`).join("");
+const E=[["Chico Léguas","O jogador. Rastreador dos Tropeiros de Aço; nunca vemos o rosto dele."],["Velho Joaquim","Mestre tropeiro e refém. Deixa marcas e cartas pelo caminho."],["Bando do Corvo","Os vilões, com a máquina do tempo. Vigias e salteadores viram guardas de cada era."],["Dunkfield Jones","O dono da máquina. Só aparece no final secreto."]];
+document.getElementById("elenco").innerHTML=E.map(e=>`<div class="card"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join("");
+const s=document.getElementById("rota");
+const col=st=>st==1?"var(--grn)":st==2?"var(--brs)":"var(--bg)";
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,nar=W<620;
+ const pts=F.map((f,i)=>{if(nar){const r=Math.floor(i/2),c=i%2;const x=r%2?(c?W*.28:W*.72):(c?W*.72:W*.28);return[x,40+r*(H-80)/4]}const t=i/9;return[60+t*(W-120),H*.5+Math.sin(t*Math.PI*2.2)*H*.22]});
+ let d=`M${pts[0]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a[0]+b[0])/2;d+=nar?` C${a[0]},${(a[1]+b[1])/2} ${b[0]},${(a[1]+b[1])/2} ${b}`:` C${mx},${a[1]} ${mx},${b[1]} ${b}`}
+ let tr="",sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ for(let k=0;k<(nar?10:26);k++){const x=rnd()*W,y=rnd()*H,h=26+rnd()*30;if(pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<70))continue;tr+=`<g opacity=".55"><rect x="${x-1.5}" y="${y-h}" width="3" height="${h}" fill="var(--mut)"/><path d="M${x-h*.45},${y-h} Q${x},${y-h-h*.35} ${x+h*.45},${y-h} Z" fill="var(--grn)"/></g>`}
+ const done=pts.slice(0,2);
+ s.innerHTML=tr+`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="10" stroke-linecap="round" opacity=".25"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>`+
+ pts.map((p,i)=>{const f=F[i],up=nar?false:i%2==0,ty=up?p[1]-32:p[1]+44;const lbl=nar?f[1].replace("Noite em ",""):f[1];const tx=nar?(p[0]<W/2?p[0]+30:p[0]-30):p[0];const an=nar?(p[0]<W/2?"start":"end"):"middle";const ly=nar?p[1]+5:ty;
+ return `<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="${col(f[5])}" stroke="var(--ink)" stroke-width="2"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-family="Alfa Slab One" font-size="16" fill="${f[5]==3?"var(--ink)":f[5]==2?"#1c1206":"#fff"}" style="stroke:none">${f[0]}</text>`+
+ `<text x="${tx}" y="${ly}" text-anchor="${an}" font-size="14" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--pan);stroke-width:4px">${esc(lbl)}${f[6]?" ◆":""}</text>`}).join("");};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}</script>
+</body></html>

@@ -1,0 +1,507 @@
+[
+ {
+  "id": 1,
+  "titulo": "Caminho de Viamão",
+  "epoca": "Era dos tropeiros (XVIII–XIX)",
+  "ano": 1771,
+  "frase_salto": "O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!",
+  "desafio": "Os desafios já prontos, um por toca",
+  "chefao": "Zé Espora (batedor montado em mula blindada)",
+  "pista": "Ferradura marcada a ferro + bilhete rabiscado",
+  "fenda": true,
+  "semente": 1771,
+  "paleta": {
+   "ceu_dia": [
+    0.16,
+    0.34,
+    0.7
+   ],
+   "ceu_horizonte": [
+    0.58,
+    0.72,
+    0.86
+   ],
+   "ceu_crepusculo_topo": [
+    0.13,
+    0.12,
+    0.33
+   ],
+   "ceu_crepusculo_horizonte": [
+    0.98,
+    0.46,
+    0.24
+   ],
+   "ceu_noite_topo": [
+    0.004,
+    0.007,
+    0.022
+   ],
+   "ceu_noite_horizonte": [
+    0.02,
+    0.03,
+    0.065
+   ],
+   "neblina": [
+    0.62,
+    0.7,
+    0.8
+   ],
+   "neblina_noite": [
+    0.035,
+    0.045,
+    0.08
+   ],
+   "sol": [
+    1.0,
+    0.95,
+    0.88
+   ],
+   "folhagem": "#ffffff",
+   "casca": "#ffffff",
+   "nuvem_clara": [
+    1.0,
+    0.98,
+    0.95
+   ],
+   "nuvem_escura": [
+    0.62,
+    0.66,
+    0.72
+   ],
+   "capim": "#ffffff"
+  },
+  "clima": {
+   "nuvens": 0.42,
+   "neblina": 1.0,
+   "chuva": false,
+   "neve": false,
+   "vento": 1.0
+  },
+  "densidade": {
+   "arvores": 1.0,
+   "arbustos": 1.0,
+   "grama": 1.0,
+   "mata": 1.0,
+   "vale": 1.0,
+   "agua": 0.0
+  },
+  "props": [
+   "pousos",
+   "tocas",
+   "placas"
+  ]
+ },
+ {
+  "id": 2,
+  "titulo": "Caminho dos Trilhos",
+  "epoca": "Era ferroviária / steampunk (virada do XX)",
+  "ano": 1901,
+  "frase_salto": "A água tá subindo pro teto... essa máquina do Dunkfield Jones virou os Campos Gerais do avesso!",
+  "desafio": "Tempo — achar o momento em que a locomotiva passa",
+  "chefao": "Maquinista Caldeira (engenheiro rebelde)",
+  "pista": "Relógio de bolso quebrado, parado na hora do próximo salto",
+  "fenda": false,
+  "semente": 1901,
+  "paleta": {
+   "ceu_dia": "#3a4a56",
+   "ceu_horizonte": "#9aa3a0",
+   "ceu_crepusculo_topo": "#2a2436",
+   "ceu_crepusculo_horizonte": "#e07a3a",
+   "ceu_noite_topo": "#060809",
+   "ceu_noite_horizonte": "#121820",
+   "neblina": "#a8afac",
+   "neblina_noite": "#0c1013",
+   "sol": "#ffe0b0",
+   "folhagem": "#9fb08c",
+   "casca": "#8a7a68",
+   "nuvem_clara": "#b9c2cc",
+   "nuvem_escura": "#6f7885",
+   "capim": "#8b9a72"
+  },
+  "clima": {
+   "nuvens": 0.72,
+   "neblina": 1.5,
+   "chuva": true,
+   "neve": false,
+   "vento": 0.8
+  },
+  "densidade": {
+   "arvores": 0.8,
+   "arbustos": 0.9,
+   "grama": 0.9,
+   "mata": 0.9,
+   "vale": 1.1,
+   "agua": -0.3
+  },
+  "props": [
+   "trilho",
+   "sucata"
+  ]
+ },
+ {
+  "id": 3,
+  "titulo": "Caminho de Peabiru",
+  "epoca": "Passado ancestral (pré-colonial)",
+  "ano": 1701,
+  "frase_salto": "Essa fenda tá quente... o velho passou por aqui faz pouco. Segura o chapéu, Chico!",
+  "desafio": "Reaproveita o desafio \"achar objetos\"",
+  "chefao": "Guardião de Pedra do Peabiru (golem)",
+  "pista": "Lenço rasgado num galho de araucária",
+  "fenda": true,
+  "semente": 1701,
+  "paleta": {
+   "ceu_dia": "#2e4a5e",
+   "ceu_horizonte": "#7e9a88",
+   "ceu_crepusculo_topo": "#33284a",
+   "ceu_crepusculo_horizonte": "#c9743c",
+   "ceu_noite_topo": "#03060a",
+   "ceu_noite_horizonte": "#0a1016",
+   "neblina": "#b7c8c0",
+   "neblina_noite": "#0a1016",
+   "sol": "#e6eedc",
+   "folhagem": "#8fbf7a",
+   "casca": "#6a5a4a",
+   "nuvem_clara": "#cfd6de",
+   "nuvem_escura": "#7d8794",
+   "capim": "#8fa06a"
+  },
+  "clima": {
+   "nuvens": 0.65,
+   "neblina": 2.2,
+   "chuva": false,
+   "neve": false,
+   "vento": 0.6
+  },
+  "densidade": {
+   "arvores": 1.35,
+   "arbustos": 1.2,
+   "grama": 0.7,
+   "mata": 1.25,
+   "vale": 0.9,
+   "agua": 0.3
+  },
+  "props": [
+   "ruinas"
+  ]
+ },
+ {
+  "id": 4,
+  "titulo": "Furnas do Espelho",
+  "epoca": "Dimensão alternativa (reflexo invertido)",
+  "ano": 1884,
+  "desafio": "Orientação com gravidade mudando",
+  "chefao": "O Reflexo de Aço (cópia sombria de Chico)",
+  "pista": "Cantil de metal amassado flutuando",
+  "fenda": false,
+  "semente": 1884,
+  "paleta": {
+   "ceu_dia": "#3b2e5e",
+   "ceu_horizonte": "#b79ad6",
+   "ceu_crepusculo_topo": "#1a1030",
+   "ceu_crepusculo_horizonte": "#e05a8a",
+   "ceu_noite_topo": "#060312",
+   "ceu_noite_horizonte": "#150a28",
+   "neblina": "#c3aee0",
+   "neblina_noite": "#120a22",
+   "sol": "#e8d8ff",
+   "folhagem": "#b49be0",
+   "casca": "#9a88b0",
+   "nuvem_clara": "#dfe4f0",
+   "nuvem_escura": "#8f9ab0",
+   "capim": "#a3ad7e"
+  },
+  "clima": {
+   "nuvens": 0.5,
+   "neblina": 1.6,
+   "chuva": false,
+   "neve": false,
+   "vento": 0.7
+  },
+  "densidade": {
+   "arvores": 1.1,
+   "arbustos": 1.0,
+   "grama": 1.0,
+   "mata": 1.05,
+   "vale": 1.0,
+   "agua": 0.0
+  },
+  "props": [
+   "cristais"
+  ]
+ },
+ {
+  "id": 5,
+  "titulo": "Corredeiras do Rio Iapó",
+  "epoca": "Retorno / convergência fluvial",
+  "ano": 1935,
+  "desafio": "Atravessiar na cheia — a cheia do Iapó já existe",
+  "chefao": "A Balsa de Ferro (embarcação armada)",
+  "pista": "Berrante de Joaquim",
+  "fenda": true,
+  "semente": 1935,
+  "paleta": {
+   "ceu_dia": "#2a3a4a",
+   "ceu_horizonte": "#7e8e9a",
+   "ceu_crepusculo_topo": "#231e30",
+   "ceu_crepusculo_horizonte": "#e08a4a",
+   "ceu_noite_topo": "#040609",
+   "ceu_noite_horizonte": "#0d1420",
+   "neblina": "#9aaaba",
+   "neblina_noite": "#0a1018",
+   "sol": "#fff0d0",
+   "folhagem": "#a8c08a",
+   "casca": "#7a6a58",
+   "nuvem_clara": "#cfd6da",
+   "nuvem_escura": "#7b868c",
+   "capim": "#93a56d"
+  },
+  "clima": {
+   "nuvens": 0.8,
+   "neblina": 1.4,
+   "chuva": true,
+   "neve": false,
+   "vento": 1.4
+  },
+  "densidade": {
+   "arvores": 1.2,
+   "arbustos": 1.1,
+   "grama": 1.0,
+   "mata": 1.15,
+   "vale": 0.85,
+   "agua": 0.5
+  },
+  "props": [
+   "corredeiras"
+  ]
+ },
+ {
+  "id": 6,
+  "titulo": "Muros de Capão Alto",
+  "epoca": "Era das grandes fazendas (XVIII)",
+  "ano": 1760,
+  "frase_salto": "O vento aqui corta até aço... mas eu conheço essas pedras de longe. Segura firme, Joaquim!",
+  "desafio": "Furtividade em área construída (os muros)",
+  "chefao": "Capataz Sombra (tenente com chicote de correntes)",
+  "pista": "Estribo de ferro marcado com o sinal da tropa",
+  "fenda": false,
+  "semente": 1760,
+  "paleta": {
+   "ceu_dia": "#2f5580",
+   "ceu_horizonte": "#c8b48a",
+   "ceu_crepusculo_topo": "#26203e",
+   "ceu_crepusculo_horizonte": "#e8a24e",
+   "ceu_noite_topo": "#05060c",
+   "ceu_noite_horizonte": "#12100e",
+   "neblina": "#bdb49a",
+   "neblina_noite": "#0c0b09",
+   "sol": "#ffe6bc",
+   "folhagem": "#c8c89a",
+   "casca": "#9a8466",
+   "nuvem_clara": "#e8e2d4",
+   "nuvem_escura": "#94a08c",
+   "capim": "#9dab77"
+  },
+  "clima": {
+   "nuvens": 0.38,
+   "neblina": 1.1,
+   "chuva": false,
+   "neve": false,
+   "vento": 0.9
+  },
+  "densidade": {
+   "arvores": 0.9,
+   "arbustos": 1.0,
+   "grama": 1.1,
+   "mata": 0.95,
+   "vale": 1.15,
+   "agua": 0.0
+  },
+  "props": [
+   "muros",
+   "lampioes"
+  ]
+ },
+ {
+  "id": 7,
+  "titulo": "Arenitos de Vila Velha",
+  "epoca": "Passado geológico / weird west",
+  "ano": 1820,
+  "desafio": "Escalar / trepar",
+  "chefao": "Corvo-de-Aço (autômato voador)",
+  "pista": "Croqui a carvão na base de um arenito",
+  "fenda": true,
+  "semente": 1820,
+  "paleta": {
+   "ceu_dia": "#8c5a3a",
+   "ceu_horizonte": "#e0a46a",
+   "ceu_crepusculo_topo": "#3a2030",
+   "ceu_crepusculo_horizonte": "#f08a3c",
+   "ceu_noite_topo": "#0a0608",
+   "ceu_noite_horizonte": "#1a1010",
+   "neblina": "#d8a878",
+   "neblina_noite": "#140d0c",
+   "sol": "#ffd9a0",
+   "folhagem": "#c0a878",
+   "casca": "#b08050",
+   "nuvem_clara": "#e6d9c0",
+   "nuvem_escura": "#a08f76",
+   "capim": "#b6a274"
+  },
+  "clima": {
+   "nuvens": 0.45,
+   "neblina": 1.0,
+   "chuva": false,
+   "neve": false,
+   "vento": 1.8
+  },
+  "densidade": {
+   "arvores": 0.5,
+   "arbustos": 0.7,
+   "grama": 0.8,
+   "mata": 0.6,
+   "vale": 1.3,
+   "agua": -0.5
+  },
+  "props": [
+   "arenitos"
+  ]
+ },
+ {
+  "id": 8,
+  "titulo": "Noite na Vila Nova de Castro",
+  "epoca": "Virada do XIX para XX",
+  "ano": 1899,
+  "desafio": "Andar de telhado em telhado",
+  "chefao": "Os Irmãos Gatilho (pistoleiros em sincronia)",
+  "pista": "Folha de jornal antigo com letras circuladas",
+  "fenda": false,
+  "semente": 1899,
+  "paleta": {
+   "ceu_dia": "#1e2a44",
+   "ceu_horizonte": "#56637e",
+   "ceu_crepusculo_topo": "#171428",
+   "ceu_crepusculo_horizonte": "#8e5a7a",
+   "ceu_noite_topo": "#03040a",
+   "ceu_noite_horizonte": "#0c1020",
+   "neblina": "#7c8698",
+   "neblina_noite": "#080b14",
+   "sol": "#e8e2d0",
+   "folhagem": "#8e9aa0",
+   "casca": "#6e6a66",
+   "nuvem_clara": "#6f7a99",
+   "nuvem_escura": "#3c4763",
+   "capim": "#7d8a63"
+  },
+  "clima": {
+   "nuvens": 0.6,
+   "neblina": 1.3,
+   "chuva": true,
+   "neve": false,
+   "vento": 1.0
+  },
+  "densidade": {
+   "arvores": 0.85,
+   "arbustos": 0.95,
+   "grama": 1.0,
+   "mata": 0.9,
+   "vale": 1.05,
+   "agua": 0.0
+  },
+  "props": [
+   "vila",
+   "sinos"
+  ]
+ },
+ {
+  "id": 9,
+  "titulo": "Bosque da Geada Negra",
+  "epoca": "Inverno dos Campos Gerais (anomalia)",
+  "ano": 1953,
+  "frase_salto": "O céu rasgou em cima do Guartelá. Acabou a corrida, Bando do Corvo — dessa vez ninguém foge!",
+  "desafio": "Não escorregar (o gelo)",
+  "chefao": "O Lobo da Cerração (fera corrompida)",
+  "pista": "Poncho de lã rasgado em galhos altos",
+  "fenda": true,
+  "semente": 1953,
+  "paleta": {
+   "ceu_dia": "#6e86a0",
+   "ceu_horizonte": "#c8d6e0",
+   "ceu_crepusculo_topo": "#3a3a54",
+   "ceu_crepusculo_horizonte": "#e08a7a",
+   "ceu_noite_topo": "#080c14",
+   "ceu_noite_horizonte": "#14202e",
+   "neblina": "#d2dee8",
+   "neblina_noite": "#101822",
+   "sol": "#e8f0f8",
+   "folhagem": "#a8c0c8",
+   "casca": "#6e6e70",
+   "nuvem_clara": "#d8e2ea",
+   "nuvem_escura": "#8794a6",
+   "capim": "#b9c6bd"
+  },
+  "clima": {
+   "nuvens": 0.85,
+   "neblina": 2.0,
+   "chuva": false,
+   "neve": true,
+   "vento": 1.2
+  },
+  "densidade": {
+   "arvores": 1.05,
+   "arbustos": 0.8,
+   "grama": 0.6,
+   "mata": 1.0,
+   "vale": 0.95,
+   "agua": 0.0
+  },
+  "props": [
+   "gelo"
+  ]
+ },
+ {
+  "id": 10,
+  "titulo": "Paredões do Cânion Guartelá",
+  "epoca": "Clímax — convergência de eras",
+  "ano": 1871,
+  "desafio": "A luta final",
+  "chefao": "Comandante Corvo",
+  "pista": "O próprio Joaquim, refém",
+  "fenda": false,
+  "semente": 1871,
+  "paleta": {
+   "ceu_dia": "#24283c",
+   "ceu_horizonte": "#7a6e8a",
+   "ceu_crepusculo_topo": "#1c1428",
+   "ceu_crepusculo_horizonte": "#e06a3c",
+   "ceu_noite_topo": "#040308",
+   "ceu_noite_horizonte": "#0c0a16",
+   "neblina": "#8e86a0",
+   "neblina_noite": "#0a0812",
+   "sol": "#ffe0c0",
+   "folhagem": "#9a9aa0",
+   "casca": "#6a6060",
+   "nuvem_clara": "#e9d3bd",
+   "nuvem_escura": "#9a7f6c",
+   "capim": "#a8a273"
+  },
+  "clima": {
+   "nuvens": 0.75,
+   "neblina": 1.5,
+   "chuva": true,
+   "neve": false,
+   "vento": 1.6
+  },
+  "densidade": {
+   "arvores": 0.7,
+   "arbustos": 0.8,
+   "grama": 0.8,
+   "mata": 0.8,
+   "vale": 0.75,
+   "agua": 0.4
+  },
+  "props": [
+   "canion",
+   "pinturas_rupestres"
+  ]
+ }
+]
