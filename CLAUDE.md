@@ -15,6 +15,7 @@ do Claude Code.
 | `Tropeiros de Aço/` | **O jogo** (era `caminho-das-tropas/`). Projeto Godot 4.7 (GDScript). Repositório git próprio, com remoto no GitHub. É a **fonte única da verdade**: todo o trabalho de código acontece aqui. |
 | `Conteúdo/` | **Todo o resto**: documentos, roteiro, músicas, fontes, ferramentas e o espelho Android (ver abaixo). |
 | `.claude/`, `TESTES-3060.bat` | Hooks, skill, revisor e a fila de testes do PC de teste. Ficam na raiz porque o Claude Code e o `.bat` procuram por eles aqui. |
+| `README.md` | A página de apresentação do workspace no GitHub (fotos do jogo em `Conteúdo/imagens/`). O do jogo fica em `Tropeiros de Aço/README.md`. |
 
 Dentro de `Conteúdo/`:
 
@@ -27,6 +28,7 @@ Dentro de `Conteúdo/`:
 | `pagina-do-projeto.html` | A página de apresentação do projeto. |
 | `Caminho das Tropas - …` (Documento, Análise Crítica) e `Criei o Caminho das Tropas, um.md` | Documentos do jogo **antigo**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
 | `_tools/` | Scripts e capturas soltas. |
+| `imagens/` | As fotos do jogo usadas no `README.md` do workspace (tiradas com o `--shot` do Godot). |
 
 ## Git: a memória do projeto
 
