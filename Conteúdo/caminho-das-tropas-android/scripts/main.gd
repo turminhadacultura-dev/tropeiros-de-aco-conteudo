@@ -8417,16 +8417,24 @@ func _test_perigos() -> bool:
 	# Onça-pintada: de noite segue por trás; encarada, desiste; de costas, dá o bote.
 	var on: Dictionary = perigos.oncas[0]
 	var onode: Node3D = on["n"]
+	var ohome: Vector3 = on["home"]
 	day.hour = 23.0
 	day.apply()
 	vida = VIDA_MAX
 	_invuln = 0.0
 	player.set_lantern(true)
-	var ohome: Vector3 = on["home"]
+	player.set_crouching(false)
+	# A IA da onça só age com o jogo em PLAYING, sem desmaio e com o jogador
+	# de pé; o teste espera o desmaio do vigia (do teste anterior) terminar.
+	var fg_timeout := Time.get_ticks_msec() + 15000
+	while _fainting and Time.get_ticks_msec() < fg_timeout:
+		await get_tree().process_frame
 	onode.global_position = ohome
 	on["state"] = "ronda"
 	on["calm"] = 0.0
-	_put_player(ohome + Vector3(14, 0, 0))
+	# Perto de uma fogueira a onça não caça ninguém: o jogador fica longe de
+	# todo fogo, a 14 m da toca, de costas.
+	_put_player(_ponto_sem_fogo(ohome, 14.0))
 	player.head.rotation.x = 0.0
 	var to_o := onode.global_position - player.global_position
 	player.rotation.y = atan2(to_o.x, to_o.z) # Fica de costas até a onça se aproximar.
@@ -8443,22 +8451,25 @@ func _test_perigos() -> bool:
 			if d_start - float(on["d"]) > 2.0:
 				break
 	var closer := stalk and float(on["d"]) < d_start
-	# Vira e encara.
+	# Vira e encara: a onça desiste depois de 1,2 s de olhar fixo. A espera é por
+	# tempo de verdade (a IA roda no _process), não por número de quadros.
 	to_o = onode.global_position - player.global_position
 	player.rotation.y = atan2(-to_o.x, -to_o.z)
-	for f in 300:
+	t_end = Time.get_ticks_msec() + 30000
+	while on["state"] != "foge" and Time.get_ticks_msec() < t_end:
 		await get_tree().process_frame
 		to_o = onode.global_position - player.global_position
 		player.rotation.y = atan2(-to_o.x, -to_o.z)
-		if on["state"] == "foge":
-			break
+	if not (stalk and closer and on["state"] == "foge" and vida == VIDA_MAX):
+		print("    onça: espreita=%s d=%.1f->%.1f estado=%s vida=%d" % [
+			str(stalk), d_start, float(on["d"]), str(on["state"]), vida])
 	ok = _check(stalk and closer and on["state"] == "foge" and vida == VIDA_MAX, "onça: de noite segue por trás e chega perto; encarada, foge") and ok
 	# De costas, sem olhar, leva o bote (2 corações).
 	on["calm"] = 0.0
 	on["state"] = "ronda"
 	onode.global_position = ohome
 	player.set_lantern(false)
-	_put_player(ohome + Vector3(-10, 0, 6))
+	_put_player(_ponto_sem_fogo(ohome, 11.0))
 	var bote := false
 	t_end = Time.get_ticks_msec() + 70000
 	while Time.get_ticks_msec() < t_end:
@@ -8473,12 +8484,24 @@ func _test_perigos() -> bool:
 	day.hour = 12.0
 	day.apply()
 	await _process_frames(30)
-	_put_player(onode.global_position + Vector3(8, 0, 0))
-	var day_timeout := Time.get_ticks_msec() + 40000
-	while on["state"] != "dorme" and on["state"] != "foge" \
-			and Time.get_ticks_msec() < day_timeout:
+	# De dia a onça larga a caça e volta para a toca. A toca fica onde ela está
+	# agora, para a volta ser curta e o teste não depender do tamanho da mata.
+	on["home"] = onode.global_position
+	on["calm"] = 0.0
+	_put_player(_ponto_sem_fogo(onode.global_position, 40.0))
+	var dorme_timeout := Time.get_ticks_msec() + 40000
+	while on["state"] != "dorme" and Time.get_ticks_msec() < dorme_timeout:
 		await get_tree().process_frame
-	ok = _check(on["state"] == "dorme" or on["state"] == "foge", "onça: de dia dorme e foge de gente (%s)" % on["state"]) and ok
+	var dormiu: bool = on["state"] == "dorme"
+	# Gente chega perto, de pé: a onça acorda e foge.
+	_put_player(onode.global_position + Vector3(6.0, 0, 0))
+	player.set_crouching(false)
+	var foge_timeout := Time.get_ticks_msec() + 30000
+	while on["state"] != "foge" and Time.get_ticks_msec() < foge_timeout:
+		await get_tree().process_frame
+	if not (dormiu and on["state"] == "foge"):
+		print("    onça de dia: dormiu=%s estado=%s" % [str(dormiu), str(on["state"])])
+	ok = _check(dormiu and on["state"] == "foge", "onça: de dia dorme e foge de gente (%s)" % on["state"]) and ok
 	# Desmaio: sem vida, acorda no rancho mais perto, com a vida cheia.
 	_invuln = 0.0
 	vida = 1
@@ -8707,6 +8730,30 @@ func _far_point(from: Vector3) -> Vector3:
 	var z := clampf(from.z + (700.0 if from.z < 0.0 else -700.0), -WorldGen.HALF_Z + 80.0, WorldGen.HALF_Z - 80.0)
 	var x := WorldGen.HALF_X - 30.0
 	return Vector3(x, world.height_at(x, z) + 0.2, z)
+
+
+## Um ponto perto de `base` que fica longe de todo fogo de acampamento. A
+## onça-pintada não caça ninguém a menos de 30 m de uma fogueira, então o teste
+## precisa de um lugar assim. Tenta o raio pedido e, se não houver, raio maior.
+func _ponto_sem_fogo(base: Vector3, raio: float) -> Vector3:
+	var melhor := base + Vector3(raio, 0, 0)
+	var melhor_dist := -1.0
+	for passo in 4:
+		var r := raio + float(passo) * 18.0
+		for k in 24:
+			var a := TAU * float(k) / 24.0
+			var p := base + Vector3(cos(a) * r, 0.0, sin(a) * r)
+			if world.height_at(p.x, p.z) < world.water_level + 0.2:
+				continue
+			var d := INF
+			for q in world.pouso_points:
+				d = minf(d, Vector2(q.x - p.x, q.z - p.z).length())
+			if d > 32.0:
+				return p
+			if d > melhor_dist:
+				melhor_dist = d
+				melhor = p
+	return melhor
 
 
 # ================================================================ capturas
