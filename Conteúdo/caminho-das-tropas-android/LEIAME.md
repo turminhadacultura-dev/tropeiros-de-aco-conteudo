@@ -351,6 +351,18 @@ godot_console --headless --path . -- --selftest --so=chefe   # só o teste do co
 godot_console --headless --path . -- --selftest --so=caldeira [--fase=2]   # só o teste do Maquinista Caldeira (Etapa 18b)
 godot_console --headless --path . -- --selftest --so=guardiao [--fase=3]   # só o teste do Guardião de Pedra (Etapa 18c)
 godot_console --headless --path . -- --selftest --so=furnas --fase=4   # só o teste das Furnas do Espelho (Etapa 19)
+godot_console --headless --path . -- --selftest --so=balsa --fase=5      # só o teste da Balsa de Ferro (Etapa 20)
+godot_console --headless --path . -- --selftest --so=correnteza --fase=5  # só o teste da corredeira (a natação e a correnteza)
+godot_console --headless --path . -- --selftest --so=capao --fase=6      # só o teste da Fase 6 (Etapa 21)
+godot_console --headless --path . -- --selftest --so=capataz --fase=6     # só o teste do Capataz Sombra
+godot_console --headless --path . -- --selftest --so=arenitos --fase=7    # só o teste dos Arenitos
+godot_console --headless --path . -- --selftest --so=corvoaco --fase=7     # só o teste do Corvo-de-Aço
+godot_console --headless --path . -- --selftest --so=vila_nova --fase=8    # só o teste da Fase 8
+godot_console --headless --path . -- --selftest --so=irmaos_gatilho --fase=8 # só o teste dos Gatilhos
+godot_console --headless --path . -- --selftest --so=geada --fase=9        # só o teste da Geada Negra
+godot_console --headless --path . -- --selftest --so=lobo_cerracao --fase=9 # só o teste do Lobo
+godot_console --headless --path . -- --selftest --so=guartela --fase=10    # só o teste do Guartelá
+godot_console --headless --path . -- --selftest --so=comandante_corvo --fase=10 # só o teste final
 
 # Captura de tela de qualquer situação
 godot_console --path . -- --shot=C:/temp/foto.png --hour=18.5 --site=3 [--reveal] [--lantern]
@@ -364,6 +376,10 @@ godot_console --path . -- --shot=C:/temp/sapo.png --target=2,0       # alvo 0 do
 godot_console --path . -- --shot=C:/temp/chefe.png --chefe=tonto --ang=80 --dist=4   # o Zé Espora (guarda|luta|investida|laco|coice|tonto|vitoria|arena)
 godot_console --path . -- --fase=2 --shot=C:/temp/caldeira.png --chefe=arrancada --chave   # o Caldeira (arena|luta|arrancada|vapor|sucata|travado|vitoria)
 godot_console --path . -- --chefe_fase=3 --shot=C:/temp/guardiao.png --chefe=atordoado --dist=9 --alto=2.5   # o Guardião (arena|luta|tremor|raizes|pedra|soco|atordoado|vitoria)
+godot_console --path . -- --fase=4 --shot=C:/temp/reflexo.png --chefe=aberto --dist=4.5 --alto=1.2   # o Reflexo de Aço (arena|luta|copia|estilhaco|flutuacao|aberto|vitoria)
+godot_console --path . -- --fase=5 --shot=C:/temp/balsa.png --chefe=travado --dist=5.0   # a Balsa de Ferro (arena|luta|correnteza|rede|redemoinho|travado|vitoria)
+godot_console --path . -- --fase=6 --shot=C:/temp/capataz.png --chefe=travado --dist=5.0   # o Capataz Sombra (arena|luta|chicote|luz|vigia|travado|vitoria)
+godot_console --path . -- --fase=7 --shot=C:/temp/corvoaco.png --chefe=travado --dist=5.0   # o Corvo-de-Aço (arena|luta|mergulho|plumas|turbina|travado|vitoria)
 godot_console --path . -- --shot=C:/temp/narr.png --site=2 --story=2 # também --reward=i, --sorter, --cert
 godot_console --path . -- --shot=C:/temp/fita.png --gate=3 --back=8   # da trilha, olhando a entrada
 godot_console --path . -- --shot=C:/temp/rastro.png --picada=1       # da fita, rastro adentro (marcas de facão)
@@ -390,6 +406,7 @@ godot_console --path . -- --fase=2 --shot=C:/temp/cruzamento.png --cruzamento=0 
 godot_console --path . -- --fase=2 --shot=C:/temp/relogio.png --relogio --hour=11   # Fase 2: o relógio de bolso na mesa do mestre de estação
 godot_console --path . -- --fase=3 --shot=C:/temp/peabiru.png --peabiru=entrada --hour=11  # Fase 3: as peças do Peabiru (ruina, imbuia, entrada, rastro, vestigio, lenco; --dist, --ang)
 godot_console --path . -- --fase=4 --shot=C:/temp/furnas.png --furnas=cascata --hour=11   # Fase 4: as Furnas do Espelho (cascata, cascata_alta, plato, cristal, cantil; --dist, --alto)
+godot_console --path . -- --fase=5 --shot=C:/temp/corredeira.png --corredeira=1 --hour=11   # Fase 5: a corredeira do Iapó (o canal e a correnteza; --dist, --alto)
 godot_console --path . -- --shot=C:/temp/fenda.png --fenda --hour=11   # a fenda oculta, vista de perto (--dist, --lado)
 godot_console --path . -- --shot=C:/temp/escond.png --esconderijo=0 --hour=11  # um dos esconderijos possíveis da fenda (0, 1 ou 2)
 godot_console --path . -- --shot=C:/temp/bruaca.png --bruaca=meio  # a Dimensão dos Puzzles: o Equilíbrio da Bruaca (meio, torta, ok)

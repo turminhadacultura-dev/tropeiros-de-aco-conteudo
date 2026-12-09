@@ -28,6 +28,8 @@ const PILAR_PERTO := 2.6
 ## Quem fica perto da base quando o pilar cai leva a pancada.
 const PILAR_QUEDA := 2.0
 const SOCO_DIST := 2.2
+## Quanto antes de `parar` o andar já conta como chegada (ver `_andar_para`).
+const CHEGOU_FOLGA := 0.02
 const PASSO_VEL := 1.9
 const ATORDOADO := 4.5
 const ONDA_VEL := 8.0
@@ -560,7 +562,10 @@ func _virar_para(p: Vector3) -> void:
 func _andar_para(alvo: Vector3, delta: float, parar: float) -> bool:
 	var d := alvo - global_position
 	d.y = 0.0
-	if d.length() <= parar:
+	# A folga de 2 cm: o último passo cai em cima de `parar`, e o arredondamento do
+	# float (as coordenadas do mundo passam de mil metros) pode deixá-lo um fio
+	# acima — sem ela o golem nunca "chegava" ao pilar e a luta travava.
+	if d.length() <= parar + CHEGOU_FOLGA:
 		return true
 	var passo := minf(PASSO_VEL * delta, d.length() - parar)
 	var novo := global_position + d.normalized() * passo

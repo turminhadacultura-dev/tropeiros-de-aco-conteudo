@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropeiros de Aço — Manual do Jogo</title>
+<style>
+  :root{
+    --papel:#f3ead6; --papel2:#e9dcbf; --tinta:#2b2118; --tinta2:#5a4632;
+    --terra:#a8432a; --terra2:#7d2f1c; --aco:#4a5a66; --musgo:#4f6b3a; --ouro:#b8862b;
+    --linha:#cdb98f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#d9c9a3;color:var(--tinta);
+    font:17px/1.6 Georgia,"Times New Roman",serif;}
+  .livro{max-width:980px;margin:0 auto;background:var(--papel);
+    box-shadow:0 0 40px rgba(60,40,20,.35);}
+  header.capa{position:relative;min-height:520px;color:#fff6e4;display:flex;
+    flex-direction:column;justify-content:flex-end;padding:48px 56px;overflow:hidden;
+    background:#2b2118 center/cover no-repeat;}
+  header.capa::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,14,8,.15) 0%,rgba(20,14,8,.85) 78%);}
+  header.capa > *{position:relative}
+  .selo{font:600 13px/1 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;
+    color:#f0c98a;margin-bottom:14px}
+  h1{font:900 clamp(48px,9vw,92px)/.92 Georgia,serif;margin:0;letter-spacing:.02em;
+    text-shadow:0 3px 0 #000,0 0 24px rgba(0,0,0,.5)}
+  h1 span{display:block;color:#e7b26a}
+  .sub{font-size:20px;margin:18px 0 0;max-width:640px;font-style:italic;color:#f3e3c4}
+  nav.sumario{padding:28px 56px;border-bottom:2px solid var(--linha);background:var(--papel2)}
+  nav.sumario h2{margin:0 0 10px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--terra2);font-family:system-ui,sans-serif}
+  nav.sumario ol{columns:2;column-gap:40px;margin:0;padding-left:22px}
+  nav.sumario a{color:var(--tinta);text-decoration:none;border-bottom:1px dotted var(--tinta2)}
+  nav.sumario a:hover{color:var(--terra)}
+  main{padding:8px 56px 40px}
+  section{padding:30px 0 10px;border-bottom:1px solid var(--linha)}
+  section:last-child{border-bottom:none}
+  h2{font-size:32px;margin:0 0 6px;color:var(--terra2);line-height:1.15}
+  h2 small{display:block;font:600 12px/1.6 system-ui,sans-serif;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--aco)}
+  h3{font-size:21px;margin:26px 0 6px;color:var(--tinta)}
+  p{margin:10px 0}
+  a{color:var(--terra)}
+  table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15.5px;background:#fbf6ea}
+  th,td{border:1px solid var(--linha);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--tinta);color:#f3e3c4;font:600 13px/1.4 system-ui,sans-serif;
+    letter-spacing:.06em;text-transform:uppercase}
+  tr:nth-child(even) td{background:#f5ecd8}
+  kbd{display:inline-block;min-width:26px;text-align:center;padding:1px 7px;margin:1px;
+    font:700 13px/1.6 ui-monospace,Consolas,monospace;color:var(--tinta);
+    background:linear-gradient(#fffaf0,#e6d8b8);border:1px solid #9c8762;border-bottom-width:3px;
+    border-radius:5px}
+  .teclado{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0}
+  .tecla{display:flex;gap:12px;align-items:center;background:#fbf6ea;border:1px solid var(--linha);
+    border-radius:8px;padding:10px 12px}
+  .tecla .k{flex:0 0 auto;min-width:92px}
+  .tecla .d{font-size:15.5px;line-height:1.35}
+  .nota{border-left:5px solid var(--ouro);background:#fbf1d8;padding:12px 16px;margin:16px 0;
+    border-radius:0 8px 8px 0}
+  .nota.perigo{border-color:var(--terra);background:#f9e4da}
+  .nota.dica{border-color:var(--musgo);background:#e9efdc}
+  .nota b:first-child{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase}
+  .citacao{font-style:italic;font-size:20px;color:var(--tinta2);text-align:center;
+    margin:22px 40px;line-height:1.45}
+  .citacao::before{content:"“"}.citacao::after{content:"”"}
+  figure{margin:20px 0;text-align:center}
+  figure img{max-width:100%;border:6px solid #fff8ea;box-shadow:0 4px 18px rgba(40,25,10,.35)}
+  figcaption{font-size:14px;color:var(--tinta2);font-style:italic;margin-top:6px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .fases{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin:16px 0}
+  .fase{background:#fbf6ea;border:1px solid var(--linha);border-top:6px solid var(--c,#a8432a);
+    border-radius:6px;padding:12px 14px 10px;font-size:15px;line-height:1.45}
+  .fase .n{font:800 12px/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--c,#a8432a)}
+  .fase h4{margin:4px 0 2px;font-size:19px}
+  .fase .era{font-style:italic;color:var(--tinta2);margin-bottom:6px}
+  .fase dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+  .fase dt{font:600 11px/1.9 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--aco)}
+  .fase dd{margin:0}
+  details{background:#efe3c8;border:1px dashed var(--tinta2);border-radius:8px;padding:10px 14px;margin:14px 0}
+  summary{cursor:pointer;font-weight:bold;color:var(--terra2)}
+  .coracoes{color:var(--terra);letter-spacing:2px}
+  footer{background:var(--tinta);color:#d8c7a4;padding:26px 56px;font-size:14px}
+  footer b{color:#f0c98a}
+  @media (max-width:720px){
+    header.capa,nav.sumario,main,footer{padding-left:20px;padding-right:20px}
+    nav.sumario ol{columns:1}.duas{grid-template-columns:1fr}.citacao{margin:18px 0}
+    table{font-size:14px}
+  }
+  @media print{
+    body{background:#fff}.livro{box-shadow:none;max-width:none}
+    section{break-inside:avoid-page}details{display:block}
+    header.capa{min-height:380px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="livro">
+
+<header class="capa" style="background-image:url('{{CAPA}}')">
+  <div class="selo">Manual do jogador · Campos Gerais do Paraná</div>
+  <h1>TROPEIROS<span>DE AÇO</span></h1>
+  <p class="sub">O Caminho das Tropas — uma aventura em primeira pessoa por dez eras dos
+  Campos Gerais, atrás do velho Joaquim e do Bando do Corvo. Para jogadores de 12 anos ou mais.</p>
+</header>
+
+<nav class="sumario">
+  <h2>Sumário</h2>
+  <ol>
+    <li><a href="#historia">A história</a></li>
+    <li><a href="#comecar">Começando a jogar</a></li>
+    <li><a href="#controles">Os controles</a></li>
+    <li><a href="#tela">O que aparece na tela</a></li>
+    <li><a href="#diario">O Diário de Tropeiro</a></li>
+    <li><a href="#tocas">Como achar as tocas do bando</a></li>
+    <li><a href="#desafios">Os desafios das tocas</a></li>
+    <li><a href="#mula">A mula</a></li>
+    <li><a href="#perigos">Bichos, perigos e a vida</a></li>
+    <li><a href="#caminho">A vida no caminho</a></li>
+    <li><a href="#chefoes">Os chefões e o combate</a></li>
+    <li><a href="#fases">As dez fases</a></li>
+    <li><a href="#fendas">As fendas e a Dimensão dos Puzzles</a></li>
+    <li><a href="#opcoes">Opções e computadores mais fracos</a></li>
+    <li><a href="#glossario">Glossário do tropeiro</a></li>
+    <li><a href="#dicas">Dez dicas de quem já fez o caminho</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================================================ -->
+<section id="historia">
+  <h2><small>Capítulo 1</small>A história</h2>
+  <p>Campos Gerais, <b>1871</b>. Pelo <b>Caminho de Viamão</b> — a estrada das tropas que ia dos
+  campos do Rio Grande do Sul até a feira de Sorocaba, em São Paulo — passam mulas carregadas,
+  tropeiros e boiadas, de pouso em pouso.</p>
+  <p>Até que o <b>Bando do Corvo</b> leva o velho tropeiro <b>Joaquim</b> e, com ele, a
+  <b>Máquina do Tempo de Dunkfield Jones</b>. A máquina é instável: a cada salto ela rasga o
+  tempo dos Campos Gerais, e o bando arrasta o Joaquim de era em era.</p>
+  <p>Você é <b>Chico Léguas</b>, 19 anos, tropeiro de segunda geração e aluno do Joaquim.
+  Ele não tem arma nenhuma no começo: tem um olho que lê rastro, um caderno de tropeiro e a
+  teimosia de família. Preso, o Joaquim deixa pelo caminho cartas, páginas de diário e pinturas
+  da viagem — e cada uma diz onde procurar a seguinte.</p>
+  <p class="citacao">Tropeiro bom não é o que conhece o caminho. É o que sabe o que fazer quando o caminho muda.</p>
+
+  <div class="duas">
+    <div>
+      <h3>Quem é quem</h3>
+      <p><b>Chico Léguas</b> — você. Fala pouco e fala curto. Mede tudo em léguas
+      (uma légua são uns 5,5 km), “inclusive o tempo”.</p>
+      <p><b>Joaquim</b> — o mestre, 62 anos. Refém do bando, usa a astúcia para deixar sinais.</p>
+      <p><b>O Corvo</b> — o chefe do bando. Quase nunca aparece: é um assobio na noite, um bilhete
+      pregado a faca num mourão. Na última fase, é o <b>Comandante Corvo</b>.</p>
+      <p><b>Os homens do Corvo</b> — vigias, salteadores de poncho vermelho e um chefão por era.</p>
+      <p><b>Dunkfield Jones</b> — o dono da máquina. Ninguém sabe onde ele está…</p>
+    </div>
+    <figure>
+      <img src="{{OBRA2}}" alt="Pintura da viagem do Joaquim">
+      <figcaption>Uma das dez pinturas da viagem que o Joaquim esconde nas tocas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="comecar">
+  <h2><small>Capítulo 2</small>Começando a jogar</h2>
+  <h3>Abrir o jogo</h3>
+  <p>No Windows, dê dois cliques em <b>TropeirosDeAco.exe</b> (ou em <b>Jogar.bat</b>, na pasta do
+  projeto). Também existe a versão para celular Android (<b>TropeirosDeAco.apk</b>). O jogo escolhe
+  sozinho a qualidade dos gráficos de acordo com o seu computador.</p>
+
+  <h3>A tela de título e a folha de rota</h3>
+  <p>A tela de título mostra só o nome do jogo. Clique em <b>Começar</b> e aparece a
+  <b>folha de rota</b> — o documento impresso que acompanha a tropa: quem leva, o que leva, para
+  onde (Jaguariaíva, nove léguas) e as observações do capitão. Leia com calma: é o começo da
+  história. Depois vem a <b>carta do Joaquim</b>, com a primeira pista.</p>
+
+  <h3>Salvar e continuar</h3>
+  <p>Você não precisa salvar: o jogo <b>salva sozinho</b> a cada descoberta e a cada 30 segundos
+  (inclusive onde a mula ficou e se você estava montado). Na próxima vez, a tela de título mostra
+  <i>“Clique para continuar a caminhada”</i>. Na pausa há <b>Salvar e sair</b>, e na tela de título,
+  <b>Recomeçar do início</b>.</p>
+  <div class="nota"><b>Novo Jogo+</b><br>
+  Quem termina o jogo inteiro, com o final secreto, libera o <b>Novo Jogo+ · A estrada continua</b>
+  na tela de título.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="controles">
+  <h2><small>Capítulo 3</small>Os controles</h2>
+  <p>O jogo é em primeira pessoa: o <b>mouse</b> olha em volta e o teclado move o Chico.</p>
+  <div class="teclado">
+    <div class="tecla"><div class="k"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div class="d">Andar (as setas também servem)</div></div>
+    <div class="tecla"><div class="k"><kbd>Shift</kbd></div><div class="d">Correr · na mula, galopar</div></div>
+    <div class="tecla"><div class="k"><kbd>Espaço</kbd></div><div class="d">Pular</div></div>
+    <div class="tecla"><div class="k"><kbd>C</kbd> ou <kbd>Ctrl</kbd></div><div class="d">Agachar / levantar — anda devagar e os vigias quase não veem</div></div>
+    <div class="tecla"><div class="k"><kbd>E</kbd></div><div class="d">Pegar, olhar, escutar, descobrir a pintura, descansar junto ao fogo, montar e descer da mula</div></div>
+    <div class="tecla"><div class="k"><kbd>F</kbd></div><div class="d">Acender / apagar a lanterna</div></div>
+    <div class="tecla"><div class="k"><kbd>R</kbd></div><div class="d">Assobiar para a mula vir</div></div>
+    <div class="tecla"><div class="k"><kbd>Tab</kbd> ou <kbd>J</kbd></div><div class="d">Abrir o Diário de Tropeiro</div></div>
+    <div class="tecla"><div class="k"><kbd>Clique</kbd> ou <kbd>Q</kbd></div><div class="d">Golpe de rebenque (só nas lutas com os chefões)</div></div>
+    <div class="tecla"><div class="k"><kbd>Esc</kbd></div><div class="d">Pausa: sensibilidade, volume, narração, gráficos, sair</div></div>
+  </div>
+  <div class="nota dica"><b>Olhar fixo</b><br>Muita coisa no jogo se faz só <b>olhando</b>:
+  encarar um bicho por 1,5 s anota ele no caderno de campo; encarar o Sol, uma nuvem ou a Lua
+  cumpre certos desafios; encarar uma onça faz ela desistir.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="tela">
+  <h2><small>Capítulo 4</small>O que aparece na tela</h2>
+  <p>A tela é limpa de propósito: quase tudo o que importa está no mundo, não em cima dele.</p>
+  <table>
+    <tr><th>Onde</th><th>O quê</th><th>Para que serve</th></tr>
+    <tr><td>Em cima, no meio</td><td><b>Bússola</b></td><td>Em cima, o destino e a distância em léguas
+      (por exemplo, “Jaguariaíva — 9 léguas”, contado pela trilha). Embaixo, a tira dos pontos cardeais:
+      <b>N</b>, <b>L</b> (leste), <b>S</b>, <b>O</b> (oeste). <b>Ela nunca aponta a toca</b> — isso é com você.</td></tr>
+    <tr><td>No canto</td><td><b>Painel do objetivo</b></td><td>Uma linha com o que fazer agora, no jeito da
+      nota do tropeiro: o verbo primeiro e a origem entre parênteses. A pista completa fica no diário.</td></tr>
+    <tr><td>Canto superior direito</td><td><b>Vida</b> <span class="coracoes">♥♥♥♥♥</span></td><td>Cinco corações. Veja <a href="#perigos">Bichos, perigos e a vida</a>.</td></tr>
+    <tr><td>Quando um vigia te nota</td><td><b>Olho de desconfiança</b> 👁</td><td>Enche enquanto o vigia desconfia. Cheio, ele te pega.</td></tr>
+    <tr><td>Nas lutas</td><td><b>Barra do chefão</b></td><td>A vida dele, os pontos fracos que faltam e a recarga de cada ataque.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="diario">
+  <h2><small>Capítulo 5</small>O Diário de Tropeiro <kbd>Tab</kbd></h2>
+  <p>O diário é o caderno do Chico. Tem cinco abas:</p>
+  <table>
+    <tr><th>Aba</th><th>O que tem</th></tr>
+    <tr><td><b>Bordo</b></td><td>As anotações do Chico, com data — uma a cada avanço. Os cartões de curiosidade das fendas também vêm para cá.</td></tr>
+    <tr><td><b>Cartas</b></td><td>As páginas do Joaquim: papel dobrado, tinta antiga, com a pintura da viagem e uma página sobre a história do lugar.</td></tr>
+    <tr><td><b>Pistas</b></td><td>Todas as direções que o Chico recebeu, cada uma com a fonte entre parênteses. <b>Leia aqui a pista inteira.</b></td></tr>
+    <tr><td><b>Campo</b></td><td>O caderno de campo: os bichos que você já observou.</td></tr>
+    <tr><td><b>Pinturas</b></td><td>As pinturas do Joaquim que você já encontrou.</td></tr>
+  </table>
+  <p>Os sinais das páginas: um <b style="color:#3f8a2e">!</b> verde marca a página que você ainda
+  não abriu; um <b style="color:#d9731f">*</b> laranja marca a página que traz a pista do próximo
+  esconderijo — e nela aparece, em laranja, <i>“Tem mais pra descer aqui.”</i></p>
+</section>
+
+<!-- ============================================================ -->
+<section id="tocas">
+  <h2><small>Capítulo 6</small>Como achar as tocas do bando</h2>
+  <p>Cada fase é uma trilha de uns <b>2,5 km</b> com <b>dez tocas</b> escondidas no mato. O jogo
+  <b>não</b> aponta o caminho: quem acha a toca é você, lendo a pista. Mas ninguém fica perdido
+  para sempre — às vezes só é preciso andar mais.</p>
+
+  <h3>Lendo a pista</h3>
+  <p>A carta do Joaquim dá a pista da primeira toca; a página achada em cada toca dá a da
+  seguinte. Uma pista diz:</p>
+  <ol>
+    <li><b>Entre quais marcos</b> de pedra fica a entrada (os marcos são numerados, a cada 100 m de
+    trilha, do lado direito de quem vai para o norte);</li>
+    <li><b>De que lado</b> da trilha: nascente (leste) ou poente (oeste); às vezes, antes ou depois do vau;</li>
+    <li><b>Para onde seguir</b> a partir da entrada e <b>quantos passos</b>.</li>
+  </ol>
+  <p>O jeito de dar o rumo muda conforme o Chico aprende: primeiro pela <b>bússola</b>; depois do
+  desafio <i>Ler o Céu</i>, pelo <b>Sol</b> (o Sol do meio-dia fica ao <b>norte</b>, aqui no
+  hemisfério sul, e nasce a leste); e no fim, pelo <b>Cruzeiro do Sul</b>, que aponta o sul.</p>
+
+  <h3>Os sinais no mundo</h3>
+  <table>
+    <tr><th>Sinal</th><th>O que quer dizer</th></tr>
+    <tr><td><b>Marcos de pedra</b></td><td>A régua da trilha. Conte por eles.</td></tr>
+    <tr><td><b>A entrada</b> (na Fase 1, uma fita vermelha)</td><td>Marca onde o rastro sai da trilha. <b>Cuidado:</b> o Corvo amarrou fitas falsas iguais às verdadeiras. Só a pista decide qual é a certa.</td></tr>
+    <tr><td><b>O rastro</b> (na Fase 1, marcas de facão)</td><td>Mourões com um X claro, a cada 7–12 m, da entrada até a toca. Só aparecem de perto. Das entradas falsas saem duas ou três marcas que não levam a nada.</td></tr>
+    <tr><td><b>Fumaça alta</b></td><td>Só sobe das tocas que você <b>já achou</b>. Serve de referência na volta.</td></tr>
+    <tr><td><b>Notícias dos tropeiros</b></td><td>Quanto mais tempo você procura a mesma toca, mais certeira fica a conversa: depois de 3 min dão o lado e o marco; depois de 7 min, também o rumo. Aos 10 min aparece um lembrete de como ler a pista.</td></tr>
+  </table>
+  <p>Cada era troca a entrada e o rastro por coisas da sua época — veja a tabela das
+  <a href="#fases">dez fases</a>. Na Fase 3, por exemplo, a entrada é uma pedra com a marca de uma
+  mão e o rastro é um caminho de pedras; na Fase 9, um pinhão preso no gelo e pegadas na geada.</p>
+  <div class="nota dica"><b>Dica</b><br>As tocas ficam fundo na mata, a 55–95 m da trilha, e antes
+  de achadas não têm chama, nem fumaça, nem luz. Ande devagar a partir da entrada e procure a
+  próxima marca do rastro: ela só aparece a menos de uns 22 m.</div>
+</section>
+
+<!-- ============================================================ -->
+<section id="desafios">
+  <h2><small>Capítulo 7</small>Os desafios das tocas</h2>
+  <p>Em cada toca há um <b>desafio</b>. Cumprido, você descobre a <b>pintura</b> no cavalete
+  e recupera uma <b>página do diário</b> do Joaquim, com a pista da próxima toca. São dez por fase,
+  cem no jogo todo. Os desafios da Fase 1, no Caminho de Viamão:</p>
+  <table>
+    <tr><th>#</th><th>Toca</th><th>Desafio</th><th>O que fazer</th></tr>
+    <tr><td>1</td><td>A Partida</td><td>Rastro do Saque</td><td>Achar a sela, a ferradura e o saco de mantimentos</td></tr>
+    <tr><td>2</td><td>Terra Vermelha</td><td>Rastro de Bota</td><td>Seguir 5 pegadas de bota perto da entrada do pouso</td></tr>
+    <tr><td>3</td><td>O Riacho</td><td>Água Boa</td><td>Observar o sapo na margem, a libélula e o peixe pulando</td></tr>
+    <tr><td>4</td><td>As Araucárias</td><td>Comida da Mata</td><td>Juntar 5 pinhões em volta do pouso</td></tr>
+    <tr><td>5</td><td>O Entardecer</td><td>Ler o Céu</td><td>Olhar fixo para uma nuvem, o Sol e a araucária gigante</td></tr>
+    <tr><td>6</td><td>A Fogueira</td><td>Objetos Esquecidos</td><td>Achar a cuia, o lampião e a panela</td></tr>
+    <tr><td>7</td><td>Mata Fechada</td><td>Ouvido de Tropeiro</td><td>Seguir o som do vento, do grilo e da gralha-azul</td></tr>
+    <tr><td>8</td><td>Sinais de Pedra</td><td>Sinais de Pedra</td><td>Achar 2 pilhas de pedras e um marco antigo</td></tr>
+    <tr><td>9</td><td>A Noite Chegou</td><td>O Céu do Sul</td><td>Olhar a Lua e o Cruzeiro do Sul e pegar 5 vaga-lumes</td></tr>
+    <tr><td>10</td><td>A Toca do Corvo</td><td>A Rota do Joaquim</td><td>Pôr as 10 pinturas na ordem da viagem, só pelas imagens</td></tr>
+  </table>
+  <div class="nota dica"><b>Quando travar</b><br>
+  Os objetos <b>não brilham</b>: é preciso observar. Mas se você passar uns 2 minutos e meio sem
+  achar nada, os que faltam ganham um <b>brilho dourado</b>. Se o desafio pede a noite (ou o Sol) e
+  não é a hora certa, <b>descanse junto ao fogo</b> <kbd>E</kbd> para passar o tempo.
+  Um dia inteiro no jogo dura 40 minutos.</div>
+  <p>Nas outras fases, os desafios mudam de tema e entra o <b>desafio da era</b> — a mecânica
+  própria daquela época (atravessar a linha do trem, nadar contra a correnteza, andar nos
+  telhados…). Ele aparece em algumas tocas e no caminho entre elas.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="mula">
+  <h2><small>Capítulo 8</small>A mula</h2>
+  <div class="duas">
+    <div>
+      <p>Depois do desafio do <b>3º acampamento</b> (O Riacho), os tropeiros emprestam uma mula
+      para a viagem. Ela aparece ao seu lado.</p>
+      <ul>
+        <li>Olhe para ela e aperte <kbd>E</kbd> para montar; montado, <kbd>E</kbd> desce.</li>
+        <li><kbd>W</kbd> anda, <kbd>A</kbd>/<kbd>D</kbd> viram (mula não anda de lado),
+        <kbd>S</kbd> dá ré devagar e <kbd>Shift</kbd> galopa.</li>
+        <li>Ela atravessa o riacho quase sem perder velocidade e sobe a ladeira.</li>
+        <li>Ficou para trás? <kbd>R</kbd> assobia e ela vem trotando.</li>
+      </ul>
+      <div class="nota"><b>Montado é mais seguro</b><br>A jararaca não ataca quem está montado e a
+      onça não chega perto. Mas um salteador derruba você da sela — e a mula foge uns 30 m.</div>
+    </div>
+    <figure>
+      <img src="{{OBRA5}}" alt="Pintura da viagem">
+      <figcaption>As pinturas do Joaquim contam a viagem da tropa.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="perigos">
+  <h2><small>Capítulo 9</small>Bichos, perigos e a vida</h2>
+  <h3>A vida</h3>
+  <p>Você tem <b>5 corações</b>. Eles voltam devagar sozinhos, depressa perto de um rancho de pouso
+  e de uma vez ao descansar junto ao fogo. Se acabarem, o Chico desmaia e acorda no rancho mais
+  perto, umas horas depois. <b>Você nunca perde o progresso.</b></p>
+
+  <h3>Quem mora no caminho</h3>
+  <table>
+    <tr><th>Bicho / perigo</th><th>Onde</th><th>O que faz — e como lidar</th></tr>
+    <tr><td>Garça-branca</td><td>No raso das lagoas e do riacho</td><td>Voa para a outra margem quando alguém chega. Agachado, dá para chegar mais perto.</td></tr>
+    <tr><td>Curucaca</td><td>Bandos de 3 no campo</td><td>O bando todo levanta voo gritando “curucacá”.</td></tr>
+    <tr><td>Quero-quero</td><td>Casais com ninho no capim</td><td>Grita quando você chega; perto do ninho dá rasantes — o primeiro só raspa, os outros bicam (−1 ♥). Desvie do ninho.</td></tr>
+    <tr><td>Jararaca</td><td>Capim e beira da mata</td><td>Levanta a cabeça e chia a 6 m. Chegando a menos de 2 m, dá o bote (−1 ♥ e você fica lento). Ouviu o chiado? Recue.</td></tr>
+    <tr><td>Marimbondo</td><td>Casas de papel em galhos secos</td><td>Chegue perto (ou passe correndo) e o enxame persegue e ferroa. Ele desiste depois de uns 14 s, longe da casa — ou se você pular na água.</td></tr>
+    <tr><td>Onça-pintada</td><td>Mata fechada</td><td>De dia dorme e foge de gente. De noite esturra e segue você por trás. <b>Encare a onça</b> por um segundo e ela desiste; se chegar às suas costas, dá o bote (−2 ♥). A lanterna acesa deixa ela mais lenta.</td></tr>
+    <tr><td>Vigia do Corvo</td><td>Rondando as tocas ainda não achadas</td><td>Vê num cone à frente: longe de dia, perto de noite — e muito longe se a sua lanterna estiver acesa. <b>Agachado, a metade.</b> Troncos e moitas tapam a visão. Se o 👁 encher, ele te pega (−1 ♥) e te larga na entrada.</td></tr>
+    <tr><td>Salteador (poncho vermelho)</td><td>Beira da estrada, depois do vau do Iapó</td><td>Vigia a estrada. Quem é pego leva um empurrão (−1 ♥). <b>Agachado na estrada, passa.</b> Some quando a toca seguinte é achada.</td></tr>
+  </table>
+
+  <h3>O caderno de campo</h3>
+  <p>Olhe fixo por 1,5 s para cada um dos seis bichos (garça, curucaca, quero-quero, jararaca,
+  marimbondo e onça) e ele vai para a aba <b>Campo</b> do diário, com um texto sobre ele.
+  Completo, dá a conquista <b>Naturalista</b> 🪶.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="caminho">
+  <h2><small>Capítulo 10</small>A vida no caminho</h2>
+  <ul>
+    <li><b>Ranchos de pouso</b> — casas de pau a pique com telhado de sapé, rancho para as cargas e
+    placa com o nome: Ponta Grossa, Santana do Iapó, Piraí e Jaguariaíva. À noite acendem a lamparina.
+    Perto deles a vida volta depressa.</li>
+    <li><b>As tropas</b> — duas tropas cruzam a trilha: a do Seu Bento e a da Dona Firmina. Todo
+    tropeiro que fala com você traz uma <b>notícia</b>: história do caminho, a cheia do rio ou
+    boatos do bando que às vezes guardam parte da pista. Quando a noite cai, as tropas acendem o
+    fogo e pousam — chegue, que o café está passando.</li>
+    <li><b>A enchente do Iapó</b> — de tempos em tempos o rio sobe barrento e, cheio, ninguém
+    atravessa o vau. Espere no pouso de Santana do Iapó, junto das rodas de tropeiros, até a água baixar.</li>
+    <li><b>O Corvo</b> — você vai sentir que ele está por perto: bilhetes pregados com faca perto
+    de algumas tocas, um assobio na mata à noite, e os tropeiros comentando que “o Corvo anda nervoso”.</li>
+  </ul>
+  <h3>O fim da Fase 1: a escolta</h3>
+  <p>Na Toca do Corvo, depois de montar a rota com as pinturas, você acha o Joaquim amarrado — e
+  precisa levá-lo até o Pouso de Jaguariaíva antes do bando. Ele segue você e comenta o caminho,
+  mas os salteadores voltam a vigiar a estrada. Vá agachado onde for preciso.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="chefoes">
+  <h2><small>Capítulo 11</small>Os chefões e o combate</h2>
+  <p>No fim de cada fase há um chefão. Na luta o Chico tira o <b>rebenque</b>: golpe com o
+  <kbd>clique esquerdo</kbd> ou <kbd>Q</kbd>. A regra de todos é a mesma:</p>
+  <div class="nota"><b>A regra das lutas</b><br>
+  Golpe no corpo do chefão quase não faz efeito. Cada chefão tem <b>um ponto fraco escondido</b>
+  (3 nas nove primeiras fases, 4 no Comandante Corvo). Para expor esse ponto você precisa usar o
+  <b>cenário</b> e ler os <b>três ataques</b> dele — e aí golpear rápido.</div>
+  <table>
+    <tr><th>Fase</th><th>Chefão</th><th>Ataques</th><th>Como vencer</th></tr>
+    <tr><td>1</td><td><b>Zé Espora</b><br><small>o batedor, na mula blindada</small></td><td>Investida, Laço, Coice</td>
+      <td>Fuja da investida para o lado e faça a mula bater num mourão: tonta, ela mostra a fita da sela. Golpeie a fita 3 vezes. Agache <kbd>C</kbd> no laço e não fique atrás da mula.</td></tr>
+    <tr><td>2</td><td><b>Maquinista Caldeira</b><br><small>o engenheiro rebelde</small></td><td>Arrancada, Vapor, Sucata</td>
+      <td>Saia do trilho quando aparecer a faixa vermelha. Com a máquina na outra ponta, puxe a chave de desvio <kbd>E</kbd>: ela bate no para-choque do ramal morto. Travada, feche as 3 válvulas.</td></tr>
+    <tr><td>3</td><td><b>Guardião de Pedra</b><br><small>o vigia das ruínas do Peabiru</small></td><td>Tremor, Raízes, Pedra</td>
+      <td>Pule <kbd>Espaço</kbd> a onda do tremor. Fique junto de um pilar e saia na hora H: o pilar cai em cima dele. De joelhos, ele mostra as runas das costas — apague as 3.</td></tr>
+    <tr><td>4</td><td><b>O Reflexo de Aço</b><br><small>a sua cópia sombria</small></td><td>Cópia, Estilhaço, Flutuação</td>
+      <td>Ele copia o seu pulo. O peito só abre quando ele está no alto, e você só alcança quando o <b>ar está leve</b>. Pule no ar leve e acerte as 3 rachaduras.</td></tr>
+    <tr><td>5</td><td><b>A Balsa de Ferro</b><br><small>a embarcação armada</small></td><td>Correnteza, Rede, Redemoinho</td>
+      <td>Fuja da correnteza marcada, da rede e dos redemoinhos. Quando a âncora pega no fundo, a balsa trava e abre uma válvula da hélice. Três válvulas.</td></tr>
+    <tr><td>6</td><td><b>Capataz Sombra</b><br><small>o tenente do chicote de correntes</small></td><td>Chicote, Círculo de Luz, Chamar Vigia</td>
+      <td>Agache, use muros e moitas, não corra diante dos vigias. Quando o portão abrir uma fresta, alcance o fecho. Três fechos.</td></tr>
+    <tr><td>7</td><td><b>Corvo-de-Aço</b><br><small>o autômato voador</small></td><td>Mergulho, Plumas de Metal, Turbinagem</td>
+      <td>Escale as plataformas e saia dos círculos de queda. Use os cristais quando ele passar pelas ripas douradas; aí golpeie as 3 válvulas.</td></tr>
+    <tr><td>8</td><td><b>Os Irmãos Gatilho</b><br><small>dois pistoleiros em sincronia</small></td><td>Tiro Sincronizado, Linha de Fogo, Reencontro</td>
+      <td>Use telhados e becos para separar os dois. Quando um perde o outro de vista, fica um cartucho exposto. Três cartuchos.</td></tr>
+    <tr><td>9</td><td><b>O Lobo da Cerração</b><br><small>a fera da geada</small></td><td>Investida no Gelo, Nevasca, Garras de Gelo</td>
+      <td>Não fique parado no gelo liso. Faça o lobo bater numa pedra ou cabana gelada e quebre os 3 cristais do peito.</td></tr>
+    <tr><td>10</td><td><b>Comandante Corvo</b><br><small>o chefe do bando</small></td><td>Fissura Temporal, Pulso da Máquina, Exército de Sombras</td>
+      <td>Saia das fissuras, salte os ciclos e use as pinturas e os padrões da máquina para expor os 4 núcleos.</td></tr>
+  </table>
+  <p>Vencido o chefão, você pega a <b>pista final</b> que o Joaquim deixou — e a máquina arrasta
+  o Chico para a próxima era: <b>o salto temporal</b>. A tela vibra, o tempo gira, e a nova fase se
+  monta. Você entra sempre pelo começo da trilha nova.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="fases">
+  <h2><small>Capítulo 12</small>As dez fases</h2>
+  <p>Cada fase é um mundo novo, com a sua época, o seu clima, os seus sinais e o seu desafio da era.</p>
+  <div class="fases">
+    <div class="fase" style="--c:#a8432a"><div class="n">FASE 1</div><h4>Caminho de Viamão</h4>
+      <div class="era">Era dos tropeiros · 1871</div>
+      <dl><dt>Clima</dt><dd>Poeira vermelha, pousos, estrada de terra</dd>
+      <dt>Sinais</dt><dd>Fita vermelha · marcas de facão</dd>
+      <dt>Era</dt><dd>Os dez desafios clássicos</dd>
+      <dt>Chefão</dt><dd>Zé Espora</dd></dl></div>
+    <div class="fase" style="--c:#4a5a66"><div class="n">FASE 2</div><h4>Caminho dos Trilhos</h4>
+      <div class="era">Era ferroviária · virada do século XX</div>
+      <dl><dt>Clima</dt><dd>Vapor, ferro, pontes, chuva</dd>
+      <dt>Sinais</dt><dd>Fita vermelha · marcas de facão</dd>
+      <dt>Era</dt><dd><b>Tempo:</b> atravessar a linha no momento certo, entre as passagens da locomotiva</dd>
+      <dt>Chefão</dt><dd>Maquinista Caldeira</dd></dl></div>
+    <div class="fase" style="--c:#4f6b3a"><div class="n">FASE 3</div><h4>Caminho de Peabiru</h4>
+      <div class="era">Passado ancestral, pré-colonial</div>
+      <dl><dt>Clima</dt><dd>Mata fechada, neblina densa, ruínas</dd>
+      <dt>Sinais</dt><dd>Pedra com a marca de uma mão · caminho de pedras</dd>
+      <dt>Era</dt><dd><b>Achar objetos</b> escondidos na mata</dd>
+      <dt>Chefão</dt><dd>Guardião de Pedra</dd></dl></div>
+    <div class="fase" style="--c:#6b4fa0"><div class="n">FASE 4</div><h4>Furnas do Espelho</h4>
+      <div class="era">Dimensão alternativa · reflexo invertido</div>
+      <dl><dt>Clima</dt><dd>A gravidade oscila: ar leve, ar pesado</dd>
+      <dt>Sinais</dt><dd>Espelho numa estaca · lascas de cristal</dd>
+      <dt>Era</dt><dd><b>A cascata que sobe:</b> no ar leve, você pula mais alto</dd>
+      <dt>Chefão</dt><dd>O Reflexo de Aço</dd></dl></div>
+    <div class="fase" style="--c:#2f6f86"><div class="n">FASE 5</div><h4>Corredeiras do Rio Iapó</h4>
+      <div class="era">Convergência fluvial</div>
+      <dl><dt>Clima</dt><dd>Águas revoltas, chuva, relâmpagos</dd>
+      <dt>Sinais</dt><dd>Folha de rota molhada · nós de corda</dd>
+      <dt>Era</dt><dd><b>Nadar contra a correnteza</b> para atravessar o rio</dd>
+      <dt>Chefão</dt><dd>A Balsa de Ferro</dd></dl></div>
+    <div class="fase" style="--c:#8a6a3a"><div class="n">FASE 6</div><h4>Muros de Capão Alto</h4>
+      <div class="era">Era das grandes fazendas</div>
+      <dl><dt>Clima</dt><dd>Taipa, pedra, lampiões, madrugada</dd>
+      <dt>Sinais</dt><dd>Lampião apagado no muro · marcas na taipa</dd>
+      <dt>Era</dt><dd><b>Furtividade</b> entre muros e vigias</dd>
+      <dt>Chefão</dt><dd>Capataz Sombra</dd></dl></div>
+    <div class="fase" style="--c:#c8642a"><div class="n">FASE 7</div><h4>Arenitos de Vila Velha</h4>
+      <div class="era">Passado geológico · velho oeste estranho</div>
+      <dl><dt>Clima</dt><dd>Rochas gigantes, céu laranja, vento forte</dd>
+      <dt>Sinais</dt><dd>Pena de metal numa pedra · riscos nos arenitos</dd>
+      <dt>Era</dt><dd><b>Escalar</b> as formações de rocha</dd>
+      <dt>Chefão</dt><dd>Corvo-de-Aço</dd></dl></div>
+    <div class="fase" style="--c:#3b3a5a"><div class="n">FASE 8</div><h4>Noite na Vila Nova de Castro</h4>
+      <div class="era">Virada do século XIX para o XX</div>
+      <dl><dt>Clima</dt><dd>Paralelepípedo, casarões, sinos fora de hora</dd>
+      <dt>Sinais</dt><dd>Lacre preto no calçamento · marcas nas telhas</dd>
+      <dt>Era</dt><dd><b>Andar de telhado em telhado</b></dd>
+      <dt>Chefão</dt><dd>Os Irmãos Gatilho</dd></dl></div>
+    <div class="fase" style="--c:#5d7d93"><div class="n">FASE 9</div><h4>Bosque da Geada Negra</h4>
+      <div class="era">Inverno dos Campos Gerais · anomalia</div>
+      <dl><dt>Clima</dt><dd>Araucárias com gelo, neve, cerração</dd>
+      <dt>Sinais</dt><dd>Pinhão preso no gelo · pegadas na geada</dd>
+      <dt>Era</dt><dd><b>Não escorregar</b> no chão gelado</dd>
+      <dt>Chefão</dt><dd>O Lobo da Cerração</dd></dl></div>
+    <div class="fase" style="--c:#7d2f1c"><div class="n">FASE 10</div><h4>Paredões do Cânion Guartelá</h4>
+      <div class="era">Clímax · todas as eras ao mesmo tempo</div>
+      <dl><dt>Clima</dt><dd>Raios temporais, pinturas rupestres, pontes</dd>
+      <dt>Pista</dt><dd>O próprio Joaquim, refém</dd>
+      <dt>Era</dt><dd><b>A luta final</b></dd>
+      <dt>Chefão</dt><dd>Comandante Corvo</dd></dl></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="fendas">
+  <h2><small>Capítulo 13</small>As fendas e a Dimensão dos Puzzles</h2>
+  <p>A máquina é instável: a cada salto, o Corvo deixa para trás um <b>rasgo no tempo</b>. Nas
+  fases <b>1, 3, 5, 7 e 9</b> há uma fenda escondida em um de três lugares possíveis — sempre o
+  mesmo lugar na mesma fase. Ela só aparece de perto, mas se denuncia de longe:</p>
+  <ul>
+    <li>um <b>tique-taque abafado</b>, de um relógio que não está ali;</li>
+    <li><b>faíscas azuladas</b> na folhagem;</li>
+    <li><b>vaga-lumes voando de ré</b>.</li>
+  </ul>
+  <p>Aperte <kbd>E</kbd> na fenda e o Chico vai para a <b>Dimensão dos Puzzles</b>: um espaço
+  entre as eras, com engrenagens de latão flutuando e neblina dourada. <b>O tempo da fase fica
+  parado</b> lá dentro, e você volta no mesmo lugar e na mesma hora.</p>
+  <table>
+    <tr><th>Fase</th><th>Enigma</th><th>A ideia</th></tr>
+    <tr><td>1</td><td>Equilíbrio da Bruaca</td><td>Distribuir as cargas nas duas bruacas da cangalha. O peso não aparece: olhe para onde ela pende. Carga torta, a mula manca.</td></tr>
+    <tr><td>3</td><td>Trilha das Pedras</td><td>Girar as pedras para religar o caminho antigo.</td></tr>
+    <tr><td>5</td><td>Pedras da Correnteza</td><td>Repetir a sequência de sons e brilhos para acalmar o redemoinho.</td></tr>
+    <tr><td>7</td><td>Sombras de Pedra</td><td>Posicionar espelhos para projetar a silhueta na parede.</td></tr>
+    <tr><td>9</td><td>O Relógio Congelado</td><td>Pôr as engrenagens de latão na ordem certa.</td></tr>
+  </table>
+  <p>Cada enigma resolvido dá um <b>cartão de curiosidade</b> histórica (vai para o Bordo) e uma
+  <b>dica extra</b> (vai para as Pistas) — um atalho, um segredo do cenário ou a fraqueza de um chefão.</p>
+  <details>
+    <summary>Spoiler: por que vale a pena achar as cinco?</summary>
+    <p>Quem resolve <b>as cinco fendas</b> antes de derrotar o Comandante Corvo vê o
+    <b>final secreto</b>: as cinco engrenagens são peças de um calibrador… e alguém sai da fenda
+    dourada. Ele também libera o <b>Novo Jogo+</b> e a galeria completa do diário.</p>
+  </details>
+</section>
+
+<!-- ============================================================ -->
+<section id="opcoes">
+  <h2><small>Capítulo 14</small>Opções e computadores mais fracos</h2>
+  <p>Na pausa <kbd>Esc</kbd> você ajusta:</p>
+  <ul>
+    <li><b>Sensibilidade do mouse</b> e <b>Volume</b>;</li>
+    <li><b>Narração em voz alta</b> — a voz do Windows em português lê os textos; dá para desligar;</li>
+    <li><b>Qualidade dos gráficos</b> — Auto, Baixa, Média ou Alta. A escolha fica guardada.</li>
+  </ul>
+  <table>
+    <tr><th>Perfil</th><th>Quando entra sozinho</th><th>O que muda</th></tr>
+    <tr><td><b>Alta</b></td><td>PC com placa de vídeo moderna (Vulkan)</td><td>Tudo ligado</td></tr>
+    <tr><td><b>Média</b></td><td>Celular</td><td>Capim médio, resolução um pouco menor</td></tr>
+    <tr><td><b>Baixa</b></td><td>PC sem Vulkan</td><td>Menos capim e árvores, sem sombras, água simples</td></tr>
+  </table>
+  <p>Se o jogo ficar abaixo de 24 quadros por segundo, ele <b>baixa a qualidade um degrau sozinho</b>
+  e avisa na tela.</p>
+</section>
+
+<!-- ============================================================ -->
+<section id="glossario">
+  <h2><small>Capítulo 15</small>Glossário do tropeiro</h2>
+  <table>
+    <tr><th>Palavra</th><th>O que é</th></tr>
+    <tr><td><b>Tropeiro</b></td><td>Quem conduz tropas de carga ou de gado. Também <i>arrieiro</i> — de “arre!”, o grito que faz o animal andar.</td></tr>
+    <tr><td><b>Tropa</b></td><td>Caravana de bestas de carga ou manada de gado.</td></tr>
+    <tr><td><b>Récua</b></td><td>Fileira de bestas de carga, uma atrás da outra.</td></tr>
+    <tr><td><b>Madrinha</b></td><td>O animal que vai à frente da tropa, com o cincerro (sino), guiando as outras.</td></tr>
+    <tr><td><b>Cangalha</b></td><td>Armação de madeira para a mula levar carga dos dois lados.</td></tr>
+    <tr><td><b>Bruaca</b></td><td>Saco de couro que vai no lombo da mula.</td></tr>
+    <tr><td><b>Pouso</b></td><td>Lugar onde a tropa para para passar a noite.</td></tr>
+    <tr><td><b>Vau</b></td><td>Trecho raso do rio onde dá para atravessar a pé ou montado.</td></tr>
+    <tr><td><b>Légua</b></td><td>Medida de distância da estrada: uns 5,5 km.</td></tr>
+    <tr><td><b>Rebenque</b></td><td>Chicote curto de cabo, usado pelo cavaleiro.</td></tr>
+    <tr><td><b>Peão</b></td><td>Quem lida com os animais da tropa: amansa, monta, guia.</td></tr>
+    <tr><td><b>Capataz</b></td><td>O encarregado que manda nos trabalhadores de uma fazenda ou tropa.</td></tr>
+    <tr><td><b>Monção</b></td><td>O tempo em que os rios estão cheios.</td></tr>
+    <tr><td><b>Pinhão</b></td><td>A semente da araucária, comida da mata e do tropeiro.</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="dicas">
+  <h2><small>Capítulo 16</small>Dez dicas de quem já fez o caminho</h2>
+  <ol>
+    <li><b>Leia a pista inteira</b> na aba Pistas do diário antes de sair procurando.</li>
+    <li><b>Conte os marcos.</b> Eles ficam do lado direito de quem vai para o norte.</li>
+    <li><b>Desconfie das fitas.</b> Fita no lugar errado é do Corvo.</li>
+    <li><b>Perdido? Converse.</b> Quanto mais tempo você procura, mais os tropeiros ajudam.</li>
+    <li><b>Ande agachado</b> perto das tocas: os vigias enxergam a metade.</li>
+    <li><b>De noite, cuidado com a lanterna:</b> ela afasta a onça, mas faz o vigia ver você de longe.</li>
+    <li><b>Encare a onça.</b> Ela só ataca pelas costas.</li>
+    <li><b>Precisa da noite?</b> Descanse junto ao fogo. Também enche os corações.</li>
+    <li><b>Nas lutas, não bata à toa:</b> descubra como o cenário expõe o ponto fraco.</li>
+    <li><b>Escute o tique-taque.</b> As cinco fendas guardam o final secreto.</li>
+  </ol>
+  <p class="citacao">Arre! Segue.</p>
+</section>
+
+</main>
+
+<footer>
+  <b>Tropeiros de Aço — O Caminho das Tropas</b> · Manual do jogador · dezembro de 2026<br>
+  Jogo feito em Godot 4. Pinturas da viagem: Turminha da Cultura.
+  Os controles e números deste manual seguem a versão atual do jogo.
+</footer>
+</div>
+</body>
+</html>

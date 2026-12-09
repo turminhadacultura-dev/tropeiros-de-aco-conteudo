@@ -12,7 +12,7 @@
   }
  },
  "3": {
-  "pronto": false,
+  "pronto": true,
   "esconderijos": ["imbuia_oca", "cortina_de_cipos", "circulo_de_pedras"],
   "enigma": "trilha_pedras",
   "titulo": "Trilha das Pedras",
@@ -23,7 +23,7 @@
   }
  },
  "5": {
-  "pronto": false,
+  "pronto": true,
   "esconderijos": ["queda_dagua", "raizes_de_figueira", "gruta_de_juncos"],
   "enigma": "pedras_correnteza",
   "titulo": "Pedras da Correnteza",
@@ -34,7 +34,7 @@
   }
  },
  "7": {
-  "pronto": false,
+  "pronto": true,
   "esconderijos": ["fresta_de_arenito", "pinheiro_solitario", "moita_de_caraguata"],
   "enigma": "sombras_pedra",
   "titulo": "Sombras de Pedra",
@@ -45,7 +45,7 @@
   }
  },
  "9": {
-  "pronto": false,
+  "pronto": true,
   "esconderijos": ["araucaria_caida", "monte_de_pinhas", "toca_de_pedra"],
   "enigma": "relogio_congelado",
   "titulo": "O Relógio Congelado",

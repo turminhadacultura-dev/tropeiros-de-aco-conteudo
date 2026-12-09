@@ -54,17 +54,19 @@ footer{color:var(--mut);font-size:14px}
 <header class="band hero"><div class="in row">
 <div><h1>Tropeiros de Aço</h1>
 <p>Aventura em primeira pessoa para jovens de 12+. O Bando do Corvo sequestrou o velho Joaquim e usa a máquina do tempo de Dunkfield Jones. Chico Léguas segue os rastros dele por dez épocas dos Campos Gerais até o Cânion Guartelá.</p></div>
-<div class="figs"><div><b>3 de 10</b><span>fases jogáveis</span></div><div><b>Etapa 18</b><span>última concluída</span></div><div><b>3</b><span>chefões jogáveis</span></div><div><b>Godot 4.7</b><span>PC e Android</span></div></div>
+<div class="figs"><div><b>10 de 10</b><span>fases jogáveis</span></div><div><b>Etapa 28</b><span>última concluída</span></div><div><b>10</b><span>chefões</span></div><div><b>344 OK</b><span>autoteste, 0 falhas</span></div></div>
 </div></header>
 
 <section class="fig" aria-label="Mapa de rota das dez fases"><svg id="rota"></svg></section>
-<div class="band" style="padding-block:14px 0"><div class="in leg"><span><i style="background:var(--grn)"></i>Jogável</span><span><i style="background:var(--brs)"></i>Próxima</span><span><i style="background:var(--rule);border:1px solid var(--mut)"></i>Planejada</span><span>Fendas ocultas nas fases 1, 3, 5, 7 e 9 (◆) — só a da Fase 1 tem enigma pronto</span></div></div>
+<div class="band" style="padding-block:14px 0"><div class="in leg"><span><i style="background:var(--grn)"></i>Jogável e revisada</span><span><i style="background:var(--brs)"></i>Jogável, falta a revisão do autor</span><span>Fendas ocultas nas fases 1, 3, 5, 7 e 9 (◆), as cinco com enigma pronto</span></div></div>
 
 <section class="band"><div class="in grid">
 <div><h2>Onde estamos</h2>
-<p>A Fase 1, o Caminho de Viamão, está inteira: o vale de 2,5 km, o vau do Iapó com a cheia, os quatro pousos, as tocas do bando, os bichos, a onça, os vigias e o resgate do Joaquim. Por cima dela já funcionam a estrutura de fases (<code>data/fases.json</code>) e o salto temporal, com o clarão, a frase do Chico e o contador de anos.</p>
-<p>A Fase 2, o Caminho dos Trilhos, já existe: o trilho foi assentado no lugar da estrada, com ponte de treliça sobre o vau, túneis nas pontas e sucata a vapor. O trem anda num horário fixo e é fatal, e os pousos viraram estações com quadro de horários. Sobrou uma tropa só, porque o trem está acabando com o ofício. Em 3 das 10 tocas o desafio é atravessar a linha no cruzamento, na janela entre dois trens: o relógio de bolso, achado na mesa do mestre de estação, mostra a hora do próximo trem. Quem erra o momento é pego e acorda na estação mais perto.</p><p>A Fase 3, o Caminho de Peabiru (1701), também está pronta: ruínas de pedra e uma imbuia oca na mata fechada, a trilha de capim pisado, a marca da mão em ocre no lugar da fita vermelha e o caminho de pedras no lugar das marcas de facão. São 10 acampamentos com página educativa sobre o Peabiru, e em 5 deles o jogador precisa achar os vestígios dos antigos. Agora o salto encadeia as fases 1, 2 e 3.</p>
-<p>Por cima das três fases já estão os dois sistemas grandes: a <b>fenda oculta</b> com a <b>Dimensão dos Puzzles</b> (o rasgo escondido no mato, o tique-taque de um relógio que não está ali, e o espaço suspenso entre eras onde o tempo para — o primeiro enigma é o Equilíbrio da Bruaca, na Fase 1) e o <b>combate</b>, com o golpe no rebenque ([Q] ou o botão esquerdo), a barra de vida e o ponto fraco de cada chefe. Cada fase tem o seu chefão, e vencê-lo é o que dispara o salto: o <b>Zé Espora</b> na mula blindada (Fase 1), o <b>Maquinista Caldeira</b> na locomotiva do ramal (Fase 2) e o <b>Guardião de Pedra</b>, o golem do Peabiru (Fase 3). Faltam os outros 4 enigmas e a Fase 4.</p><p>Cada fase tem 10 tocas e 10 desafios ao longo de 2,5 km de trilha: são 100 desafios no jogo inteiro.</p></div>
+<p>A jornada inteira já se joga de ponta a ponta: as <b>dez fases</b> existem, cada uma com o seu mundo, os seus 10 acampamentos com página educativa, o seu desafio da era e o seu chefão. Vencer o chefão dispara o salto temporal, e o jogador entra na era nova pelo começo do caminho. A vitória sobre o <b>Comandante Corvo</b>, no Guartelá, liberta o Joaquim.</p>
+<p>As quatro primeiras eras estão revisadas: Viamão com o vau e a cheia, os Trilhos com o trem de horário fixo e a travessia da linha, o Peabiru com as ruínas e os vestígios, e as Furnas do Espelho com a gravidade que oscila, a cascata que sobe e o <b>Reflexo de Aço</b>, a cópia sombria do Chico que imita o pulo do jogador. A Fase 5, nas Corredeiras do Iapó, ganhou a mecânica pedida pelo autor: <b>nadar contra a correnteza</b>, na diagonal, no canal cavado onde a trilha desce ao rio.</p>
+<p>As Fases 6 a 10 chegaram em bloco e foram integradas na Etapa 27: o jogo não compilava e vários desafios ficavam sem alvo. Agora cada era tem a sua prova (furtividade em Capão Alto, escalada nos arenitos, a rota pelos telhados de Castro, o gelo da Geada Negra) e o seu chefão. Falta a <b>revisão do autor</b>, jogando.</p>
+<p>As <b>cinco fendas ocultas</b> têm enigma na Dimensão dos Puzzles: a Bruaca, a Trilha das Pedras, as Pedras da Correnteza, as Sombras de Pedra e o Relógio Congelado. Achar as cinco abre o <b>final secreto</b>, com a carta do Joaquim, o Novo Jogo+ e a galeria; essa parte funciona e passa no teste, mas ainda espera a revisão do autor.</p>
+<p>Na Etapa 28 o tropeiro foi refeito pelo desenho novo do autor: sapo baixinho e troncudo, poncho azul com faixa em zigue-zague, cajado na mão direita e lampião na esquerda. O Joaquim e o bando do Corvo usam as mesmas peças.</p></div>
 <div><h2>A voz do jogo</h2>
 <blockquote>“O tempo apertou o passo e o ar mudou de gosto... agora é ferro que canta. Vem, Joaquim!”</blockquote>
 <p style="color:var(--mut);font-size:15px">Chico Léguas, no salto do fim da Fase 1.</p>
@@ -75,7 +77,7 @@ footer{color:var(--mut);font-size:14px}
 <section class="band" style="padding-top:0"><div class="in">
 <h2>As dez fases</h2>
 <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Cenário</th><th>Época</th><th>Pista de Joaquim</th><th>Chefão</th><th>Estado</th></tr></thead><tbody id="fases"></tbody></table></div>
-<p style="color:var(--mut);font-size:15px">◆ fenda oculta · ✓ chefão já jogável (hoje são três: um por fase, e vencê-lo dispara o salto).</p>
+<p style="color:var(--mut);font-size:15px">◆ fenda oculta com enigma. Cada fase tem 10 tocas ao longo de 2,5 km de trilha: são 100 desafios no jogo inteiro, e o chefão fica na última toca.</p>
 </div></section>
 
 <section class="band" style="background:var(--pan)"><div class="in grid">
@@ -85,29 +87,28 @@ footer{color:var(--mut);font-size:14px}
 
 <section class="band"><div class="in grid">
 <div class="card"><h3>Motor</h3><p>Godot 4.7, GDScript e shaders. O mundo nasce de uma semente e de uma configuração de era: relevo, araucárias, capim com vento e pisadas, céu do hemisfério sul. As fendas, a Dimensão dos Puzzles e o combate são sistemas próprios, ligados ao laço principal.</p></div>
-<div class="card"><h3>Arte e som</h3><p>Modelos do Blender a partir dos desenhos do autor, 10 pinturas da Turminha da Cultura e sons sintetizados: cincerro, cascos, aves, relógio, apito de trem, ferrão e estrondo de pedra.</p></div>
-<div class="card"><h3>Como se trabalha</h3><p>Uma etapa vira um commit e uma tag no git. Depois de cada mudança rodam o autoteste, o bench de desempenho e as capturas. O espelho Android só é sincronizado com as 10 fases prontas.</p></div>
+<div class="card"><h3>Arte e som</h3><p>Modelos do Blender a partir dos desenhos do autor (o tropeiro novo é da Etapa 28), 10 pinturas da Turminha da Cultura, a trilha sonora das fases 1 a 4 e sons sintetizados: cincerro, cascos, aves, água, sino da vila, passo no gelo, apito de trem e o pulso da máquina.</p></div>
+<div class="card"><h3>Testes</h3><p>Uma etapa vira um commit e uma tag no git. O autoteste completo roda no PC de teste (RTX 3060): 344 checagens, nenhuma falha. O bench mede 116,9 quadros por segundo em média; as fases novas não custaram desempenho.</p></div>
 </div></section>
 
-<footer class="band" style="padding-top:0"><div class="in">Tropeiros de Aço: O Caminho das Tropas · estado de 8 de dezembro de 2026</div></footer>
+<footer class="band" style="padding-top:0"><div class="in">Tropeiros de Aço: O Caminho das Tropas · estado de 9 de dezembro de 2026</div></footer>
 
 <script>{
 const F=[
-[1,"Caminho de Viamão","Era dos tropeiros","Ferradura marcada a ferro","Zé Espora",1,1],
-[2,"Caminho dos Trilhos","Era ferroviária","Relógio de bolso parado","Maquinista Caldeira",1,0],
-[3,"Caminho de Peabiru","Pré-colonial","Lenço num galho de araucária","Guardião de Pedra",1,1],
-[4,"Furnas do Espelho","Dimensão invertida","Cantil flutuando","O Reflexo de Aço",2,0],
-[5,"Corredeiras do Iapó","Convergência fluvial","Berrante de Joaquim","A Balsa de Ferro",3,1],
-[6,"Muros de Capão Alto","Grandes fazendas","Estribo com o sinal da tropa","Capataz Sombra",3,0],
-[7,"Arenitos de Vila Velha","Passado geológico","Croqui a carvão","Corvo-de-Aço",3,1],
-[8,"Noite em Vila Nova de Castro","Virada do século XX","Jornal com letras circuladas","Irmãos Gatilho",3,0],
-[9,"Bosque da Geada Negra","Inverno anômalo","Poncho de lã rasgado","Lobo da Cerração",3,1],
-[10,"Cânion Guartelá","Convergência de eras","O próprio Joaquim","Comandante Corvo",3,0]];
-const SN=["","Jogável","Próxima","Planejada"];
+[1,"Caminho de Viamão","1771 · era dos tropeiros","Ferradura marcada a ferro","Zé Espora",1,1],
+[2,"Caminho dos Trilhos","1901 · era ferroviária","Relógio de bolso parado","Maquinista Caldeira",1,0],
+[3,"Caminho de Peabiru","1701 · pré-colonial","Lenço num galho de araucária","Guardião de Pedra",1,1],
+[4,"Furnas do Espelho","1884 · dimensão invertida","Cantil flutuando","O Reflexo de Aço",1,0],
+[5,"Corredeiras do Iapó","1935 · convergência fluvial","Berrante de Joaquim","A Balsa de Ferro",1,1],
+[6,"Muros de Capão Alto","1760 · grandes fazendas","Estribo com o sinal da tropa","Capataz Sombra",2,0],
+[7,"Arenitos de Vila Velha","1820 · passado geológico","Croqui a carvão","Corvo-de-Aço",2,1],
+[8,"Noite na Vila Nova de Castro","1899 · virada do século XX","Jornal com letras circuladas","Irmãos Gatilho",2,0],
+[9,"Bosque da Geada Negra","1953 · inverno anômalo","Poncho de lã rasgado","Lobo da Cerração",2,1],
+[10,"Paredões do Guartelá","1871 · convergência de eras","O próprio Joaquim","Comandante Corvo",2,0]];
+const SN=["","Revisada","A revisar"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-const CHEFE_OK={1:1,2:1,3:1};
-document.getElementById("fases").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td><b>${esc(f[1])}</b>${f[6]?" ◆":""}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${esc(f[4])}${CHEFE_OK[f[0]]?" ✓":""}</td><td><span class="st s${f[5]}">${SN[f[5]]}</span></td></tr>`).join("");
-const P=[["0–11","Vale, tropas, mula, bichos, perigos, modelos do Blender",1],["12","Re-branding: Chico Léguas, carta, HUD, diário",1],["13","Estrutura de fase por dados",1],["14–15","Salto temporal e renumeração das fases",1],["16","Fase 2: trilho, trem com horário, estações, ponte, túneis e sucata",1],["16b","Fase 2: a travessia da linha em 3 tocas",1],["17","Fase 3: Peabiru, ruínas, vestígios e 10 acampamentos",1],["17b","Fendas e a Dimensão dos Puzzles (1 enigma pronto)",1],["18","Combate: Zé Espora, Maquinista Caldeira e Guardião de Pedra",1],["19","Os 4 enigmas que faltam e a Fase 4 (Furnas do Espelho)",2],["20","Fases 4 a 10, uma por etapa",3],["21","Final secreto e Novo Jogo+",3],["22","As 10 imagens próprias de cada fase",3]];
+document.getElementById("fases").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td><b>${esc(f[1])}</b>${f[6]?" ◆":""}</td><td>${esc(f[2])}</td><td>${esc(f[3])}</td><td>${esc(f[4])}</td><td><span class="st s${f[5]}">${SN[f[5]]}</span></td></tr>`).join("");
+const P=[["0–11","Vale, tropas, mula, bichos, perigos, modelos do Blender",1],["12","Re-branding: Chico Léguas, carta, HUD, diário",1],["13–15","Estrutura de fase por dados, salto temporal e renumeração",1],["16","Fase 2: trilho, trem com horário, estações e a travessia da linha",1],["17","Fase 3: Peabiru, ruínas, vestígios e 10 acampamentos",1],["17b","Fendas e a Dimensão dos Puzzles",1],["18","Combate: os chefões das Fases 1 a 3",1],["19","Fase 4, o Reflexo de Aço, a trilha sonora e o salto corrigido",1],["20–25","Fases 5 a 10 com chefões e os enigmas das fendas",1],["26","Final secreto, Novo Jogo+ e galeria",2],["27","Integração das Fases 5 a 10 e a natação do Iapó",1],["28","O tropeiro novo, pelo desenho do autor",1],["Agora","Revisão do autor nas Fases 6 a 10, jogando",2],["—","O vau do Iapó no mundo da Fase 2 (falha antiga)",3],["—","As 10 imagens próprias de cada fase",3],["—","O APK Android com as 10 fases",3]];
 document.getElementById("plano").innerHTML=P.map(p=>`<li><b>${p[0]}</b><span>${esc(p[1])}</span><span class="st s${p[2]}">${p[2]==1?"Feito":p[2]==2?"Agora":"A fazer"}</span></li>`).join("");
 const E=[["Chico Léguas","O jogador. Rastreador dos Tropeiros de Aço; nunca vemos o rosto dele."],["Velho Joaquim","Mestre tropeiro e refém. Deixa marcas e cartas pelo caminho."],["Bando do Corvo","Os vilões, com a máquina do tempo. Vigias e salteadores viram guardas de cada era."],["Dunkfield Jones","O dono da máquina. Só aparece no final secreto."]];
 document.getElementById("elenco").innerHTML=E.map(e=>`<div class="card"><h3>${e[0]}</h3><p>${e[1]}</p></div>`).join("");

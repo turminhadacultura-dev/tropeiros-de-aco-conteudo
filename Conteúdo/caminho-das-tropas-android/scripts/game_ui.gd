@@ -5,6 +5,7 @@ extends CanvasLayer
 
 signal start_pressed
 signal restart_pressed
+signal new_game_plus_pressed
 signal resume_pressed
 signal quit_pressed
 signal sensitivity_changed(value: float)
@@ -32,6 +33,7 @@ var loading_fase: Label
 var title: Control
 var folha: Control
 var restart_btn: Button
+var new_game_plus_btn: Button
 var start_label: Label
 var hud: Control
 var compass: Compass
@@ -255,6 +257,10 @@ func _build_title() -> void:
 	restart_btn.visible = false
 	restart_btn.pressed.connect(func() -> void: restart_pressed.emit())
 	box.add_child(restart_btn)
+	new_game_plus_btn = _button("Novo Jogo+  ·  A estrada continua")
+	new_game_plus_btn.visible = false
+	new_game_plus_btn.pressed.connect(func() -> void: new_game_plus_pressed.emit())
+	box.add_child(new_game_plus_btn)
 	var keys := _label("WASD  andar      Shift  correr      Espaço  pular      C  agachar      E  interagir\nF  lanterna      R  assobiar para a mula      Tab  diário do tropeiro      Esc  pausa      F11  tela cheia", 18, Color(0.75, 0.7, 0.62), HORIZONTAL_ALIGNMENT_LEFT)
 	keys.position = Vector2(110, 0)
 	keys.anchor_top = 1.0
@@ -266,7 +272,7 @@ func _build_title() -> void:
 	tw.tween_property(start_label, "modulate:a", 1.0, 1.2)
 
 
-func show_title(has_save: bool) -> void:
+func show_title(has_save: bool, new_game_plus_unlocked: bool = false) -> void:
 	loading.visible = false
 	title.visible = true
 	title.modulate.a = 1.0
@@ -274,6 +280,7 @@ func show_title(has_save: bool) -> void:
 	hud.visible = false
 	start_label.text = "Clique para continuar a caminhada" if has_save else "Clique para começar"
 	restart_btn.visible = has_save
+	new_game_plus_btn.visible = new_game_plus_unlocked
 
 
 # ------------------------------------------------- a folha de rota (a abertura)

@@ -1,0 +1,120 @@
+{
+ "fase": 6,
+ "titulo": "Muros de Capão Alto",
+ "epoca": "1760",
+ "rumores": [
+  "A fazenda cresce atrás dos muros. Lampião aceso é olho do Corvo.",
+  "Agachar não é covardia: é saber ouvir o piso de taipa.",
+  "O capão é mata fechada no meio dos campos.",
+  "Madeira não cria ruído sozinha; o tropeiro que corre cria.",
+  "O portão abre para quem conhece o fecho da tropa.",
+  "Um vigia parado pode olhar longe, mas não ouve o que pensa.",
+  "A fumaça do lampião aponta vento antes da madrugada.",
+  "Estribos marcados guardavam o nome da tropa.",
+  "Muros de pedra confundem a trilha, mas não confundem a sombra.",
+  "O chicote de correntes faz muito barulho. É quase um aviso."
+ ],
+ "bordo": [
+  {"titulo": "Bordo — os muros", "quando": "carta", "texto": "A fenda me deixou na fazenda que a família de Castro herdara. Muros baixos, taipa e lampiões. Onde a luz chega, o Corvo vê."},
+  {"titulo": "Bordo — o jeito de andar", "quando": "paginas:1", "texto": "Primeira página. Agachei e o mundo ficou quieto. Correndo, o chão denuncia. Parado, escuto o vigia."},
+  {"titulo": "Bordo — o portão", "quando": "paginas:6", "texto": "Seis páginas. O portão tem três fechos. Um deles abre quando o lampião apaga."},
+  {"titulo": "Bordo — o estribo", "quando": "paginas:9", "texto": "Nove páginas. O estribo do Joaquim está preso no ferro da fazenda. O Capataz o usa como chave de uma porta que não existe no mapa."}
+ ],
+ "acampamentos": [
+  {
+   "id": 1,
+   "title": "O Lampião Apagado",
+   "narration": "Um lampião sem chama pendura no muro, queimado pela sombra da tarde.",
+   "challenge": {"title": "Luz e Silêncio", "instruction": "Ache o lampião apagado e duas marcas de pegada na taipa.", "type": "find_objects", "required_items": ["lampiao_apagado", "pegada_taipa"], "required_count": 2},
+   "completion_text": "O lampião mostra onde começa o círculo de luz do vigia. A pegada aponta o caminho atrás do muro.",
+   "reward": {"badge": {"id": "olho_sem_luz", "title": "Olho Sem Luz", "icon": "🏮"}, "educational_page": {"title": "Lampiões da fazenda", "text": "Lampiões a querosene iluminavam ranchos e pátios no século XVIII. A luz era curta, cara e perigosa perto da palha e da madeira."}},
+   "diario": {"titulo": "O lampião não acende", "texto": "Achei o lampião apagado. Sem chama, o muro fica escuro, mas o vigia também deixa a luz baixa.\n\n{pista}"}
+  },
+  {
+   "id": 2,
+   "title": "A Taipa Úmida",
+   "narration": "Feitas de barro, pedra e madeira, as paredes guardam marcas recentes.",
+   "challenge": {"title": "Ler a Taipa", "instruction": "Colete três marcas de pegada na parede úmida.", "type": "collect_items", "item": "pegada_taipa", "required_count": 3},
+   "completion_text": "As três pegadas seguem pelo muro. A pressão mostra que alguém passou correndo.",
+   "reward": {"badge": {"id": "leitor_de_taipa", "title": "Leitor de Taipa", "icon": "🧱"}, "educational_page": {"title": "Taipa de pilão", "text": "Taipa de pilão é parede feita comprimindo barro, pedra e fibras em formas de madeira. Era comum em sítios e fazendas onde pedra e madeira eram acessíveis."}},
+   "diario": {"titulo": "A parede explica", "texto": "O barro guarda pegada melhor que chão solto. Alguém veio correndo e perdeu o passo.\n\n{pista}"}
+  },
+  {
+   "id": 3,
+   "title": "Lenha e Pegada",
+   "narration": "Pilha de lenha perto da cozinha. Uma faixa livre permite chegar ao muro sem pisar em cascalho.",
+   "challenge": {"title": "A Faixa Livre", "instruction": "Ache três feixes de lenha da fazenda.", "type": "collect_items", "item": "lenha_fazenda", "required_count": 3},
+   "completion_text": "A lenha cobre o som do caminho só enquanto o vento não move as folhas.",
+   "reward": {"badge": {"id": "passo_sem_estrondo", "title": "Passo Sem Estrondo", "icon": "🪵"}, "educational_page": {"title": "Trabalho de fazenda", "text": "Lenha, água, alimento e animais formavam uma rotina presa ao campo. O trabalho coletivo mantinha a fazenda funcionando."}},
+   "diario": {"titulo": "Lenha no ouvido", "texto": "Os feixes cobrem o caminho, mas não o meu passo. Um tropeiro aprende a ouvir o piso.\n\n{pista}"}
+  },
+  {
+   "id": 4,
+   "title": "O Caminho de Mangueiras",
+   "narration": "Mangueiras antigas ladeiam o muro. Seus troncos escondem a entrada do curral.",
+   "challenge": {"title": "A Sombra das Mangueiras", "instruction": "Observe as mangueiras e a sombra do muro.", "type": "observe_objects", "required_targets": ["mangueira", "sombra"]},
+   "completion_text": "Somente a sombra fica imóvel. O caminho real passa por baixo das mangueiras.",
+   "reward": {"badge": {"id": "sombra_do_capao", "title": "Sombra do Capão", "icon": "🌳"}, "educational_page": {"title": "O capão", "text": "Capão é uma mata fechada ou grupo de vegetação preservado no meio de campo aberto. O nome ficou ligado à Fazenda Capão Alto."}},
+   "diario": {"titulo": "A sombra ensina", "texto": "Fique na sombra das mangueiras. O lampião não atravessa folha grossa.\n\n{pista}"}
+  },
+  {
+   "id": 5,
+   "title": "A Chave no Barracão",
+   "narration": "Uma chave pequena ficou pendurada atrás de ferramentas. Ela não abre casa; abre fecho de tropa.",
+   "challenge": {"title": "A Chave do Portão", "instruction": "Ache a chave do portão e confirme o fecho marcado.", "type": "find_landmarks", "required_landmarks": ["chave_portao", "fecho_tropa"]},
+   "completion_text": "A chave tem o mesmo sinal do estribo do Joaquim.",
+   "reward": {"badge": {"id": "chave_da_tropa", "title": "Chave da Tropa", "icon": "🗝️"}, "educational_page": {"title": "Marcas de tropa", "text": "Marcas em arreios, selas e ferros ajudavam a reconhecer carga e propriedade no encontro de tropas."}},
+   "diario": {"titulo": "Chave marcada", "texto": "Achei a chave do portão com o sinal da tropa. É o modo do Joaquim dizer que passou.\n\n{pista}"}
+  },
+  {
+   "id": 6,
+   "title": "Os Vigias da Madrugada",
+   "narration": "Dois vigias circulam com lanternas. O portão fica fora da luz apenas por alguns passos.",
+   "challenge": {"title": "Esperar a Luz", "instruction": "Observe os vigias e encontre o intervalo entre os círculos de luz.", "type": "identify_sounds", "required_targets": ["vento", "passaro", "grilo"]},
+   "completion_text": "A luz se move, mas o som do grilo some quando alguém corre perto.",
+   "reward": {"badge": {"id": "madrugador", "title": "Madrugador", "icon": "🌙"}, "educational_page": {"title": "Trabalho noturno", "text": "Vigiar animais e cercados à noite fazia parte da vida da fazenda. Lanterna, silêncio e turnos eram recursos básicos."}},
+   "diario": {"titulo": "O intervalo da luz", "texto": "Os vigias deixam um intervalo curto. Agachado, sou sombra. Correndo, sou notícia.\n\n{pista}"}
+  },
+  {
+   "id": 7,
+   "title": "O Curral Silencioso",
+   "narration": "A cerca separa bois e cavalo. Um animal mexe-se antes de alguém pisar em terra solta.",
+   "challenge": {"title": "Não Ser Ouvido", "instruction": "Ache três marcas de piso firme junto ao curral.", "type": "find_tracks", "required_count": 3},
+   "completion_text": "Os pontos firmes evitam cascalho e folha seca. Silêncio é caminho.",
+   "reward": {"badge": {"id": "pé_leve", "title": "Pé Leve", "icon": "🐄"}, "educational_page": {"title": "Animais da tropa", "text": "Bois, mulas e cavalos precisavam de cercado, água e pasto. Cuidar dos animais era tanto fazenda quanto tropa."}},
+   "diario": {"titulo": "Nenhum cascalho", "texto": "Passei pelo curral no piso firme. O animal não levantou a cabeça.\n\n{pista}"}
+  },
+  {
+   "id": 8,
+   "title": "O Fecho Quebrado",
+   "narration": "A corrente do portão está presa por um fecho marcado.",
+   "challenge": {"title": "Abrir a Corrente", "instruction": "Observe o fecho, a corrente e o lampião do portão.", "type": "observe_objects", "required_targets": ["fecho", "corrente", "lampiao"]},
+   "completion_text": "O fecho abre com um golpe lateral. Só há tempo durante a troca dos vigias.",
+   "reward": {"badge": {"id": "abridor_de_portao", "title": "Abridor de Portão", "icon": "🔗"}, "educational_page": {"title": "Ferros da fazenda", "text": "Portões, grampos e ferramentas eram mantidos por ferreiros e reparados na própria fazenda."}},
+   "diario": {"titulo": "A fresta do portão", "texto": "Vi o fecho quebrar de lado. Esperarei a troca da luz e acertarei primeiro ele.\n\n{pista}"}
+  },
+  {
+   "id": 9,
+   "title": "A Casa do Capataz",
+   "narration": "Um chicote de correntes balança ao lado da porta. O homem que o usa vigia a fazenda.",
+   "challenge": {"title": "A Corrente da Casa", "instruction": "Ache três marcas do chicote na parede e no poste.", "type": "find_tracks", "required_count": 3},
+   "completion_text": "As marcas mostram como o chicote chega longe demais.",
+   "reward": {"badge": {"id": "leitor_da_corrente", "title": "Leitor da Corrente", "icon": "⛓️"}, "educational_page": {"title": "Trabalho e autoridade", "text": "A fazenda tinha hierarquias rígidas. Furtividade e resistência entram na ficção como forma de enfrentar uma autoridade violenta sem repetir a violência."}},
+   "diario": {"titulo": "O chicote alcança longe", "texto": "O chicote não precisa acertar para dar medo. Precisa que eu erre o muro.\n\n{pista}"}
+  },
+  {
+   "id": 10,
+   "title": "O Portão de Capão Alto",
+   "narration": "Na última clareira o Capataz protege o portão. O estribo do Joaquim brilha atrás dele.",
+   "challenge": {"title": "Capataz Sombra", "instruction": "Use a furtividade, abra os três fechos do portão e vença o Capataz.", "type": "boss", "boss": "capataz", "required_count": 3},
+   "completion_text": "Os fechos caem. O estribo marcado é devolvido ao portão vazio.",
+   "reward": {"badge": {"id": "tropeiro_de_capao", "title": "Tropeiro de Capão Alto", "icon": "🚪"}, "educational_page": {"title": "Fazenda Capão Alto", "text": "A Fazenda Capão Alto, em Castro, está ligada às origens coloniais da região e ao movimento tropeiro. Hoje é referência de patrimônio cultural."}},
+   "diario": {"titulo": "A sombra saiu", "texto": "Abrimos o portão sem correr. O estribo do Joaquim estava preso no último fecho.\n\n{pista}"}
+  }
+ ],
+ "final_completion": {
+  "title": "Tropeiro de Capão Alto",
+  "message": "O portão perde os três fechos e o Capataz cai de joelhos. Chico pega o estribo marcado do Joaquim e o coloca no braço da sela. Atrás dos muros, a fazenda fica silenciosa.",
+  "rewards": []
+ }
+}

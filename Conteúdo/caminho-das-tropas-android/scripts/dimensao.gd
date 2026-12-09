@@ -6,7 +6,7 @@ extends Node3D
 ##
 ## A dimensão é montada quando o jogador atravessa a fenda e desfeita quando
 ## ele volta. Fica longe do mundo (bem no alto), com a câmera e o céu dela.
-## O enigma é uma peça por fenda (hoje: o Equilíbrio da Bruaca).
+## Cada fenda carrega seu enigma correspondente.
 
 signal resolvido
 
@@ -28,7 +28,7 @@ var _festa := 0.0
 
 ## Os enigmas que já existem (a fenda de uma fase só aparece se o dela existir).
 static func tem_enigma(id: String) -> bool:
-	return id in ["bruaca"]
+	return id in ["bruaca", "trilha_pedras", "pedras_correnteza", "sombras_pedra", "relogio_congelado"]
 
 
 ## Monta a dimensão com o enigma da fenda. `ui_root` é onde entram os textos.
@@ -44,12 +44,40 @@ func abrir(dados: Dictionary, ui_root: Control) -> void:
 			e.resolvido.connect(_on_resolvido)
 			add_child(e)
 			enigma = e
+		"trilha_pedras":
+			var e := EnigmaTrilhaPedras.new()
+			e.resolvido.connect(_on_resolvido)
+			add_child(e)
+			enigma = e
+		"pedras_correnteza":
+			var e := EnigmaPedrasCorrenteza.new()
+			e.resolvido.connect(_on_resolvido)
+			add_child(e)
+			enigma = e
+		"sombras_pedra":
+			var e := EnigmaSombras.new()
+			e.resolvido.connect(_on_resolvido)
+			add_child(e)
+			enigma = e
+		"relogio_congelado":
+			var e := EnigmaRelogio.new()
+			e.resolvido.connect(_on_resolvido)
+			add_child(e)
+			enigma = e
 	_montar_hud(ui_root, str(dados.get("titulo", "Enigma")), _instrucao_do_enigma())
 
 
 func _instrucao_do_enigma() -> String:
 	if enigma is EnigmaBruaca:
 		return EnigmaBruaca.instrucao()
+	if enigma is EnigmaTrilhaPedras:
+		return EnigmaTrilhaPedras.instrucao()
+	if enigma is EnigmaPedrasCorrenteza:
+		return EnigmaPedrasCorrenteza.instrucao()
+	if enigma is EnigmaSombras:
+		return EnigmaSombras.instrucao()
+	if enigma is EnigmaRelogio:
+		return EnigmaRelogio.instrucao()
 	return ""
 
 
@@ -74,12 +102,28 @@ func _process(delta: float) -> void:
 		_luz.light_energy = 2.4 + _festa * 5.0
 	if _status != null and enigma is EnigmaBruaca:
 		_status.text = (enigma as EnigmaBruaca).status_texto()
+	elif _status != null and enigma is EnigmaTrilhaPedras:
+		_status.text = (enigma as EnigmaTrilhaPedras).status_texto()
+	elif _status != null and enigma is EnigmaPedrasCorrenteza:
+		_status.text = (enigma as EnigmaPedrasCorrenteza).status_texto()
+	elif _status != null and enigma is EnigmaSombras:
+		_status.text = (enigma as EnigmaSombras).status_texto()
+	elif _status != null and enigma is EnigmaRelogio:
+		_status.text = (enigma as EnigmaRelogio).status_texto()
 
 
 ## Um toque na tela: vai para o enigma.
 func clicar(tela: Vector2) -> void:
 	if enigma is EnigmaBruaca:
 		(enigma as EnigmaBruaca).clicar(tela, camera)
+	elif enigma is EnigmaTrilhaPedras:
+		(enigma as EnigmaTrilhaPedras).clicar(tela, camera)
+	elif enigma is EnigmaPedrasCorrenteza:
+		(enigma as EnigmaPedrasCorrenteza).clicar(tela, camera)
+	elif enigma is EnigmaSombras:
+		(enigma as EnigmaSombras).clicar(tela, camera)
+	elif enigma is EnigmaRelogio:
+		(enigma as EnigmaRelogio).clicar(tela, camera)
 
 
 func _on_resolvido() -> void:

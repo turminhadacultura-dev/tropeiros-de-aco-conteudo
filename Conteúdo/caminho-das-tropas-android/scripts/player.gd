@@ -16,6 +16,10 @@ const RIDE_TURN := 1.9
 ## Agachado: olhos baixos e passo lento (para passar sem ser visto).
 const EYE_CROUCH := 0.95
 const CROUCH := 2.0
+## Nadar (a Fase 5, o Iapó): o passo é curto e a água segura o corpo.
+const SWIM := 3.0
+## A profundidade em que o corpo passa a boiar na superfície.
+const PROFUNDIDADE_NADO := 1.0
 
 var enabled := false
 ## Congelado: o corpo para de obedecer à física (a travessia da linha mexe na
@@ -34,6 +38,13 @@ var crouching := false
 var speed_mult := 1.0
 ## Multiplica a gravidade (a Fase 4: o ar oscila entre leve e pesada).
 var gravity_mult := 1.0
+## Nadar: o corpo boia na água funda (a corredeira do Iapó).
+var nado := false
+## A fase pode ter água funda para nadar (só a Fase 5, a corredeira do Iapó):
+## nas outras fases o corpo nunca boia, mesmo onde o rio é fundo.
+var pode_nadar := false
+## O empurrao da correnteza (m/s): só vale enquanto o corpo está na água.
+var correnteza := Vector3.ZERO
 var subida := 0.0   # inclinação da subida sob os pés (0 = plano; 0,3 = 30%)
 var _running := false
 var _eye := EYE
@@ -172,6 +183,12 @@ func _physics_process(delta: float) -> void:
 			set_crouching(false)
 
 	var in_water := world != null and global_position.y < world.water_level - 0.15
+	# Nadar: na água funda o corpo boia na superfície (a corredeira do Iapó).
+	# A profundidade é a do leito (não a do corpo, que boia na tona).
+	var profundidade := 0.0
+	if world != null:
+		profundidade = world.water_level - world.height_at(global_position.x, global_position.z)
+	nado = pode_nadar and profundidade > PROFUNDIDADE_NADO
 	var speed := RUN if running else WALK
 	if riding:
 		# A mula não anda de lado: A/D viram, W/S andam (de ré, devagar).
@@ -182,8 +199,12 @@ func _physics_process(delta: float) -> void:
 			input.y *= 0.35
 	if crouching and not riding:
 		speed = CROUCH
-	if in_water:
+	if in_water and not nado:
 		speed *= 0.8 if riding else 0.55
+	if nado:
+		# Na água não se corre: o passo é de nadador.
+		speed = SWIM
+		running = false
 	# Subida forte cansa (pedido do usuário, 04/12/2026): quanto mais íngreme, mais
 	# devagar; a pé sofre mais que montado na mula. Na descida, um pouco mais leve.
 	subida = 0.0
@@ -200,9 +221,26 @@ func _physics_process(delta: float) -> void:
 	var dir := (transform.basis * Vector3(input.x, 0.0, input.y))
 	dir.y = 0.0
 	dir = dir.normalized() * minf(input.length(), 1.0)
+	# A correnteza empurra quem nada: para chegar à outra margem o tropeiro
+	# nada na diagonal, contra a água.
+	var alvo := dir * speed
+	if nado:
+		alvo += correnteza
 	var accel := 10.0 if is_on_floor() else 3.0
-	velocity.x = lerpf(velocity.x, dir.x * speed, clampf(accel * delta, 0.0, 1.0))
-	velocity.z = lerpf(velocity.z, dir.z * speed, clampf(accel * delta, 0.0, 1.0))
+	if nado:
+		# A água arrasta: o corpo entra devagar na velocidade nova.
+		accel = 2.5
+		velocity.y = 0.0
+	velocity.x = lerpf(velocity.x, alvo.x, clampf(accel * delta, 0.0, 1.0))
+	velocity.z = lerpf(velocity.z, alvo.z, clampf(accel * delta, 0.0, 1.0))
+	# Nadando, o corpo fica na superfície em vez de andar no leito. Isto
+	# acontece ANTES do movimento: escrever a posicao depois passaria por
+	# cima da colisao (o corpo entrava na margem).
+	if nado and world != null:
+		var superficie := world.water_level - 0.75
+		var alvo_y := lerpf(global_position.y, superficie, clampf(delta * 6.0, 0.0, 1.0))
+		global_position.y = maxf(alvo_y, world.height_at(global_position.x, global_position.z) + 0.35)
+		velocity.y = 0.0
 	move_and_slide()
 
 	# Limite do mundo.

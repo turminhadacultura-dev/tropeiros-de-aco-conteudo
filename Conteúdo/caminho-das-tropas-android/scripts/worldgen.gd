@@ -394,15 +394,17 @@ var pouso_points := PackedVector3Array()   # centro do terreiro (onde fica o fog
 var pouso_facing := PackedVector3Array()   # do terreiro para a trilha
 var pouso_cum := PackedFloat32Array()      # posição ao longo da trilha
 var pouso_names: Array[String] = []
+var pouso_ford: Array[bool] = []
 
 
 func gen_pousos(specs: Array) -> void:
 	var fk := ford_index()
 	for spec in specs:
 		var d := spec as Dictionary
+		var is_ford := bool(d.get("ford", false))
 		var k := int(float(d.get("frac", 0.5)) * (trail.size() - 1))
-		if bool(d.get("ford", false)):
-			k = maxi(fk - 16, 0)   # margem sul, logo antes do vau (onde as tropas esperam a cheia)
+		if is_ford:
+			k = maxi(fk - 16, 0)   # margem sul, logo antes do vau
 		var best := Vector3.INF
 		var best_score := -INF
 		var best_k := k
@@ -436,7 +438,15 @@ func gen_pousos(specs: Array) -> void:
 		pouso_facing.append(face.normalized())
 		pouso_cum.append(trail_cum[best_k])
 		pouso_names.append(str(d.get("nome", "Pouso")))
+		pouso_ford.append(is_ford)
 		_stamp_clearing(best, 15.0)
+
+
+func ford_pouso_index() -> int:
+	for i in pouso_ford.size():
+		if pouso_ford[i]:
+			return i
+	return -1
 
 
 ## Rastro do esconderijo: da beira da trilha até ele, com uma curva no meio.
@@ -604,3 +614,44 @@ func abrir_leito(pts: PackedVector3Array) -> void:
 				forest[id] *= smoothstep(3.0, 8.0, d)
 				trail_mask[id] = maxf(trail_mask[id], 1.0 - smoothstep(1.4, 2.9, d))
 				trail_dist[id] = minf(trail_dist[id], d)
+
+
+## A corredeira do Iapó (a Fase 5): o canal fundo que corta a picada da
+## mata. O canal é cavado no terreno (antes de a malha nascer) para que a
+## água e o leito andem juntos: quem entra nele precisa nadar.
+## `eixo` é a direção da correnteza (ao longo do canal) e `frente` a da
+## travessia (o caminho da picada, do ponto de vista de quem chega).
+func abrir_corredeira(centro: Vector3, eixo: Vector3, frente: Vector3,
+		largura: float, comprimento: float, fundo: float) -> void:
+	var ex := Vector2(eixo.x, eixo.z).normalized()
+	var fr := Vector2(frente.x, frente.z).normalized()
+	var rc := int(ceil(comprimento * 0.5 / RES)) + 2
+	var ci := int(round((centro.x + HALF_X) / RES))
+	var cj := int(round((centro.z + HALF_Z) / RES))
+	for dj in range(-rc, rc + 1):
+		var j := cj + dj
+		if j < 0 or j >= NZ:
+			continue
+		for di in range(-rc, rc + 1):
+			var i := ci + di
+			if i < 0 or i >= NX:
+				continue
+			var d := Vector2(gx(i) - centro.x, gz(j) - centro.z)
+			var id := j * NX + i
+			# Quanto cavar aqui: o canal tem fundo reto, para a agua ter
+			# profundidade de verdade em toda a travessia.
+			var prof := heights[id] - fundo
+			if prof <= 0.0:
+				continue
+			# A rampa da margem tem de caber a descida: se o canal for
+			# cavado num ponto alto, o jogador cai num poco de 7 m sem
+			# saida (a borda do jogador sobe 50 graus). A rampa e larga
+			# na medida da descida.
+			var run := clampf(prof * 1.3, 1.2, largura * 0.5 * 0.95)
+			var w := 1.0 - smoothstep(largura * 0.5 - run, largura * 0.5, absf(d.dot(fr)))
+			# Nas pontas o canal se fecha: nao da para contornar pelo mato.
+			w *= 1.0 - smoothstep(comprimento * 0.5 - 4.0, comprimento * 0.5, absf(d.dot(ex)))
+			if w <= 0.0:
+				continue
+			heights[id] -= prof * w
+			forest[id] *= 1.0 - w

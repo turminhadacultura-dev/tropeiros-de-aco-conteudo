@@ -226,5 +226,361 @@
 			"pedra": "A pedra! Saia do círculo vermelho antes que ela caia.",
 			"soco": "O pilar caiu em você! Fique junto dele, mas saia quando o Guardião erguer os punhos."
 		}
+	},
+	"4": {
+		"id": "reflexo",
+		"pronto": true,
+		"nome": "O Reflexo de Aço",
+		"titulo": "a cópia sombria do Chico",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Rachaduras do peito:",
+		"intro": {
+			"titulo": "O Reflexo de Aço",
+			"texto": "Na clareira da última toca há um espelho encostado numa estaca, do tamanho de um homem. Mas o espelho não devolve o teu rosto: devolve o teu em aço polido, e o de aço chega primeiro. Ele se solta do espelho com o teu poncho, o teu chapéu de aba larga e o teu rebenque na mão, e os olhos dele são duas fendas de luz violeta.\n\n\"Tu andaste por um vale que é o teu, do avesso\", diz ele com a tua voz. \"Agora vai conhecer o teu do avesso também.\"",
+			"desafio": "Vencer o Reflexo de Aço",
+			"instrucao": "Golpeie com o rebenque [clique esquerdo] ou [Q]. O Reflexo copia tudo o que você faz: quando você pula, ele pula. As rachaduras do peito dele só abrem enquanto ele está no alto — e o rebenque só alcança o peito se VOCÊ também estiver no alto, o que só acontece quando o ar está leve. Pula quando o ar virar leve e acerte o peito dele no ar, três vezes. E não fique de frente para ele: ele corre em linha reta, e o estilhaço cai do céu."
+		},
+		"vitoria": {
+			"titulo": "O aço racha",
+			"texto": "A terceira rachadura abre com um estalo de vidro quebrado, e o Reflexo se abre como uma casca de noz: o aço escurece, o chapéu de aba larga cai de lado, e o rebenque dele fica no chão, sem dono. O espelho da estaca fica vazio — e no lugar do reflexo aparece o cantil de metal amassado, girando devagar no ar, como se sempre tivesse estado ali.",
+			"proximo": "O cantil gira no ar, e o tempo em volta dele começa a pulsar..."
+		},
+		"falas": {
+			"guarda": [
+				"Tu é o teu reflexo, piá. Volta pro caminho.",
+				"Do outro lado do espelho é o mesmo caminho.",
+				"Ainda não é hora de te ver."
+			],
+			"luta": [
+				"Tu andaste por um vale que é o teu, do avesso.",
+				"Saltamos juntos.",
+				"Meu peito é o teu peito.",
+				"O ar pesa. Espera."
+			],
+			"rachadura": [
+				"Rachou...",
+				"Mais uma...",
+				"O vidro quebra."
+			],
+			"baixo": [
+				"Do chão não me alcanças.",
+				"Pula, piá.",
+				"Tu precisavas estar no alto."
+			],
+			"flutua": [
+				"Sobe.",
+				"O chão não é o teu."
+			]
+		},
+		"ataques": {
+			"copia": {
+				"nome": "Cópia",
+				"aviso": 1.2,
+				"recarga": 4.5
+			},
+			"estilhaco": {
+				"nome": "Estilhaço",
+				"aviso": 1.4,
+				"recarga": 5.0
+			},
+			"flutuacao": {
+				"nome": "Flutuação",
+				"aviso": 1.5,
+				"recarga": 6.0
+			}
+		},
+		"objetivo": [
+			"☐  Vença o Reflexo de Aço: abra as {total} rachaduras do peito (faltam {faltam})",
+			"Ele copia o teu pulo: pula quando o ar estiver leve e acerte o peito dele no ar.",
+			"Golpe: clique esquerdo ou [Q]  ·  Fora da frente da investida  ·  Fora dos círculos"
+		],
+		"dicas": {
+			"golpe": "O rebenque bate no aço e tira pouco.\nO ponto fraco é o peito de espelho: acerte em cheio, quando os dois estiverem no alto.",
+			"ponto_fraco": "Uma rachadura abriu! O aço range.\nPula de novo e acerte o peito dele no ar.",
+			"copia": "A Cópia! Quando a faixa vermelha aparecer no chão, saia para o lado: ele corre em linha reta.",
+			"estilhaco": "Estilhaço! Sai dos círculos vermelhos antes dos cacos caírem.",
+			"flutuacao": "Flutuação! Ele sobe e desce em cima de você: sai do círculo."
+		}
+		},
+		"5": {
+			"id": "balsa",
+			"pronto": true,
+			"nome": "A Balsa de Ferro",
+			"titulo": "a embarcação armada do Bando do Corvo",
+			"vida": 12,
+			"pontos": 3,
+			"dano_golpe": 1,
+			"dano_fita": 3,
+			"ponto_fraco_nome": "Válvulas da hélice:",
+			"intro": {
+				"titulo": "A Balsa de Ferro",
+				"texto": "A correnteza separa as margens do Iapó. Do meio da cheia surge uma balsa de ferro coberta de chapas, com hélice de barranco e torres de madeira. Na cabine, um homem do Corvo põe um berrante nos lábios: \"Ninguém passa antes da monção acabar.\"",
+				"desafio": "Vencer a Balsa de Ferro",
+				"instrucao": "Fuja da Correnteza marcada no chão, da rede que a balsa lança e das águas que ela faz girar. Quando uma ancora pega no fundo, a balsa trava e deixa uma válvula da hélice aberta. Golpeie [clique esquerdo ou Q] três válvulas."
+			},
+			"vitoria": {
+				"titulo": "A balsa para",
+				"texto": "A última válvula fecha. A hélice desacelera, as chapas escorrem e a balsa encalha no leito. O berrante do Joaquim cai no convés, ainda quente.",
+				"proximo": "O berrante chama o tempo pela outra margem..."
+			},
+			"falas": {
+				"guarda": ["A margem é do Corvo.", "A água escolhe quem passa.", "Volta antes da cheia subir."],
+				"luta": ["Hélice cheia, tropeiro!", "Atrás da rede não há caminho!", "A correnteza não obedece a pé!"],
+				"travado": ["A âncora pegou fundo!", "Balsa encalhada!", "Sai da hélice!"],
+				"valvula": ["Fecha essa válvula!", "O motor perde força!", "A correnteza levou o motor!"]
+			},
+			"ataques": {
+				"correnteza": {"nome": "Correnteza", "aviso": 1.4, "recarga": 5.0},
+				"rede": {"nome": "Rede", "aviso": 1.2, "recarga": 5.5},
+				"redemoinho": {"nome": "Redemoinho", "aviso": 1.5, "recarga": 6.0}
+			},
+			"objetivo": [
+				"☐  Vença a Balsa de Ferro: feche as {total} válvulas (faltam {faltam})",
+				"Fuja da correnteza, da rede e dos redemoinhos.",
+				"Quando ela travar numa ancora, golpeie a válvula da hélice."
+			],
+			"dicas": {
+				"golpe": "O rebenque bate na chapa e tira pouco.\nEspere a balsa travar numa ancora e golpeie a válvula.",
+				"ponto_fraco": "Uma válvula fechou! A hélice perde força.",
+				"travou": "A ancora segurou a balsa.\nCorra até a hélice e golpeie a válvula aberta.",
+				"correnteza": "Correnteza! Saia da faixa marcada no chão.",
+				"rede": "Rede! Não fique na linha de lançamento.",
+				"redemoinho": "Redemoinho! Saia do circulo antes que ele girar."
+			}
+		}
+		,
+	"6": {
+		"id": "capataz",
+		"pronto": true,
+		"nome": "Capataz Sombra",
+		"titulo": "o tenente com chicote de correntes",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Fechos do portão:",
+		"intro": {
+				"titulo": "Capataz Sombra",
+				"texto": "Na clareira da fazenda, lampiões formam círculos de luz sobre um portão de ferro. O Capataz espera no pátio com um chicote de correntes. \"Quem entra sem ser chamado fica atrás do muro\", diz ele.",
+				"desafio": "Vencer o Capataz Sombra",
+				"instrucao": "Agache [C], use muros e moitas e não corra diante dos vigias. Quando o portão abrir uma fresta, alcance o fecho com o rebenque [clique esquerdo ou Q]. Três fechos abertos libertam o estribo do Joaquim."
+		},
+		"vitoria": {
+				"titulo": "O portão cede",
+				"texto": "O último fecho estoura. O chicote cai no chão e o Capataz perde a postura. No ferro da porta fica preso um estribo marcado com o sinal da tropa.",
+				"proximo": "O estribo aponta para outra porta..."
+		},
+		"falas": {
+				"guarda": ["A fazenda não recebe estranho.", "Fora da luz, você já está perdido.", "Nem sombra atravessa o muro."],
+				"luta": ["Luz nele!", "Ninguém corre sem ser ouvido!", "O portão lembra quem mandou fechar!"],
+				"travado": ["O fecho abriu!", "A entrada não é sua!", "Saia da luz!"],
+				"corrente": ["O chicote veio!", "No chão, tropeiro!", "Atrás do muro não basta!"]
+		},
+		"ataques": {
+				"chicote": {"nome": "Chicote", "aviso": 1.2, "recarga": 4.5},
+				"luz": {"nome": "Círculo de Luz", "aviso": 1.4, "recarga": 5.0},
+				"vigia": {"nome": "Chamar Vigia", "aviso": 1.5, "recarga": 6.0}
+		},
+		"objetivo": [
+				"☐  Vença o Capataz Sombra: abra os {total} fechos do portão (faltam {faltam})",
+				"Agache e use muros para sair da visão dos vigias.",
+				"Golpeie o fecho quando o portão ficar vulnerável."
+		],
+		"dicas": {
+				"golpe": "O rebenque bate na corrente e tira pouco.\nAbra o portão pela fresta e golpeie o fecho.",
+				"ponto_fraco": "Um fecho abriu! O portão começa a ceder.",
+				"travou": "O portão abriu uma fresta.\nAcerte o fecho antes que a luz volte.",
+				"chicote": "Chicote! Saia da linha vermelha.",
+				"luz": "Círculo de luz! Saia dele ou o vigia vai ver.",
+				"vigia": "Vigia chamado! Agache e fique atrás do muro."
+		}
+	},
+	"7": {
+		"id": "corvoaco",
+		"pronto": true,
+		"nome": "Corvo-de-Aço",
+		"titulo": "o autômato voador do Bando do Corvo",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Válvulas a vapor:",
+		"intro": {
+			"titulo": "Corvo-de-Aço",
+			"texto": "Sobre o arenito mais alto, uma sombra com asas de metal gira sem bater vento. O Corvo-de-Aço desce em espiral e abre as garras: \"A rocha não foi feita para tropeiro subir.\"",
+			"desafio": "Vencer o Corvo-de-Aço",
+			"instrucao": "Escale as plataformas e saia dos círculos de queda. Quando o Corvo passar pelas ripas douradas da fenda, use os cristais para dourar as asas. Três válvulas expostas, golpeie [clique esquerdo ou Q]."
+		},
+		"vitoria": {
+			"titulo": "As asas fecham",
+			"texto": "A terceira válvula chia e o metal escuro apaga. O Corvo-de-Aço cai sobre uma plataforma de arenito e vira um monte de chapas e engrenagens.",
+			"proximo": "A sombra dourada aponta para o croqui no arenito..."
+		},
+		"falas": {
+			"guarda": ["Nenhum tropeiro sobe sem autorização.", "A pedra é meu apoio.", "A altitude não é sua."],
+			"luta": ["Asas abertas!", "Corte o vento!", "Metal acima da carne!"],
+			"travado": ["A luz deu no aço!", "As válvulas estão abertas!", "Não me deixes cair!"],
+			"cristal": ["O dourado queimou?", "Fizera mais luz?"]
+		},
+		"ataques": {
+			"mergulho": {"nome": "Mergulho", "aviso": 1.2, "recarga": 4.5},
+			"plumas": {"nome": "Plumas de Metal", "aviso": 1.4, "recarga": 5.0},
+			"turbina": {"nome": "Turbinagem", "aviso": 1.5, "recarga": 6.0}
+		},
+		"objetivo": [
+			"☐  Vença o Corvo-de-Aço: feche as {total} válvulas (faltam {faltam})",
+			"Suba nas plataformas e não fique no círculo de queda.",
+			"Use os cristais dourados para expor as válvulas."
+		],
+		"dicas": {
+			"golpe": "O rebenque bate no aço e tira pouco.\nA fenda dourada expõe as válvulas das asas.",
+			"ponto_fraco": "Uma válvula fechou! O voo perde força.",
+			"travado": "O Corvo caiu numa plataforma!\nGolpeie a válvula exposta na asa.",
+			"mergulho": "Mergulho! Saia da linha antes que ele desça.",
+			"plumas": "Plumas de metal! Saia dos círculos vermelhos.",
+			"turbina": "Turbinagem! Segure a posição ou saia do vento."
+		}
+	},
+	"8": {
+		"id": "irmaos_gatilho",
+		"pronto": true,
+		"nome": "Os Irmãos Gatilho",
+		"titulo": "dois pistoleiros sincronizados",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Cartuchos trocados:",
+		"intro": {
+			"titulo": "Os Irmãos Gatilho",
+			"texto": "Os sinos de Vila Nova batem fora de hora. Num telhado oposto ao outro, dois pistoleiros levantam o revólver ao mesmo tempo.",
+			"desafio": "Vencer os Irmãos Gatilho",
+			"instrucao": "Use telhados e becos para separar os irmãos. Os tiros sincronizados deixam um cartucho exposto quando um irmão perde o outro de vista. Golpeie [clique esquerdo ou Q] três cartuchos."
+		},
+		"vitoria": {
+			"titulo": "A dupla perde o compasso",
+			"texto": "O terceiro cartucho cai no paralelepípedo. Os irmãos largam as armas. Entre a neblina está uma folha de jornal com letras circuladas.",
+			"proximo": "O jornal aponta para o bosque da próxima era..."
+		},
+		"falas": {
+			"guarda": ["A vila fecha às nove.", "Nenhum tropeiro sobe sem palavra.", "Fique na rua."],
+			"luta": ["Um sinal!", "Ao meu lado!", "Não deixa ele te ver!"],
+			"travado": ["Ele ficou sozinho!", "Cartucho exposto!", "Sem compasso!"],
+			"sincronia": ["Juntos!", "Atira!", "O sino deu a hora!"]
+		},
+		"ataques": {
+			"tiro": {"nome": "Tiro Sincronizado", "aviso": 1.2, "recarga": 4.2},
+			"linha": {"nome": "Linha de Fogo", "aviso": 1.4, "recarga": 5.0},
+			"reunir": {"nome": "Reencontro", "aviso": 1.5, "recarga": 6.0}
+		},
+		"objetivo": [
+			"☐  Vença os Irmãos Gatilho: revele os {total} cartuchos (faltam {faltam})",
+			"Use telhados e becos para separar os dois.",
+			"Golpeie o cartucho exposto enquanto eles estão fora de sincronia."
+		],
+		"dicas": {
+			"golpe": "O rebenque não alcança o revólver.\nSepare os irmãos e espere o cartucho ficar exposto.",
+			"ponto_fraco": "Um cartucho caiu! A sincronia ficou aberta.",
+			"travado": "Os irmãos perderam o compasso.\nGolpeie o cartucho trocado.",
+			"tiro": "Tiro sincronizado! Saia da linha entre eles.",
+			"linha": "Linha de fogo! Atrás de um muro ou telhado.",
+			"reunir": "Eles vão se reencontrar. Atravesse o telhado antes."
+		}
+	}
+	,
+	"9": {
+		"id": "lobo_cerracao",
+		"pronto": true,
+		"nome": "O Lobo da Cerração",
+		"title": "fera corrompida da geada",
+		"vida": 12,
+		"pontos": 3,
+		"dano_golpe": 1,
+		"dano_fita": 3,
+		"ponto_fraco_nome": "Cristais presos no peito:",
+		"intro": {
+			"titulo": "O Lobo da Cerração",
+			"texto": "Entre araucárias cobertas de gelo, o Lobo da Cerração abre dois olhos frios. Cada pata deixa uma nuvem escura na neve.",
+			"desafio": "Vencer o Lobo da Cerração",
+			"instrucao": "Não fique parado no gelo liso. Faça o lobo bater numa pedra ou cabana gelada, depois golpeie os cristais presos no peito. Três cristais quebrados acabam com a corrupção."
+		},
+		"vitoria": {
+			"titulo": "O lobo volta ao bosque",
+			"texto": "O último cristal se quebra em neve. O Lobo da Cerração baixa a cabeça, tosse uma chama fria e foge para a mata. Um poncho rasgado fica preso num galho.",
+			"proximo": "A cerração abre para o cânion..."
+		},
+		"falas": {
+			"guarda": ["A geada não conhece o tropeiro.", "Volta para o calor.", "A mata perdeu o caminho."],
+			"luta": ["Grrr... frio!", "A neve guarda a fera!", "O gelo não afrouxa!"],
+			"travado": ["Presa na pedra!", "O cristal aparece!", "Agora!"],
+			"cristal": ["A geada racha!", "A fera perde calor!", "Mais um cristal!"]
+		},
+		"ataques": {
+			"investida_gelo": {"nome": "Investida no Gelo", "aviso": 1.2, "recarga": 4.5},
+			"nevasca": {"nome": "Nevasca", "aviso": 1.4, "recarga": 5.0},
+			"garras": {"nome": "Garras de Gelo", "aviso": 1.1, "recarga": 4.0}
+		},
+		"objetivo": [
+			"☐  Vença o Lobo da Cerração: quebre os {total} cristais (faltam {faltam})",
+			"Não corra no gelo liso; atraia a investida para uma pedra.",
+			"Golpeie o cristal exposto no peito."
+		],
+		"dicas": {
+			"golpe": "O rebenque bate no pelo congelado e tira pouco.\nQuebre as pedras no caminho da investida.",
+			"ponto_fraco": "Um cristal quebrou! O lobo perde força.",
+			"travou": "O Lobo bateu na pedra!\nGolpeie o cristal no peito.",
+			"investida_gelo": "Investida no gelo! Saia da frente.",
+			"nevasca": "Nevasca! Saia dos círculos brancos.",
+			"garras": "Garras de gelo! Não fique próximo às patas."
+		}
+	},
+	"10": {
+		"id": "comandante_corvo",
+		"pronto": true,
+		"nome": "Comandante Corvo",
+		"title": "o chefe do Bando do Corvo",
+		"vida": 16,
+		"pontos": 4,
+		"dano_golpe": 1,
+		"dano_fita": 4,
+		"ponto_fraco_nome": "Núcleos da máquina:",
+		"intro": {
+			"titulo": "Comandante Corvo",
+			"texto": "No paredão do Guartelá, Joaquim está preso ao lado da máquina do tempo. O Comandante Corvo coloca o chapéu sobre o rosto e dispara o primeiro pulso temporal.",
+			"desafio": "Derrotar o Comandante Corvo",
+			"instrucao": "Use as quatro pinturas e os padrões da máquina para quebrar os núcleos. Saia das fissuras temporais, salte os ciclos e golpeie [clique esquerdo ou Q] o núcleo exposto."
+		},
+		"vitoria": {
+			"titulo": "A máquina para",
+			"texto": "O quarto núcleo se apaga e o cânion volta ao tempo certo. O Comandante Corvo cai entre os pedaços da máquina. Joaquim corta suas próprias cordas e abraça Chico.",
+			"proximo": "A jornada termina no certificado do Tropeiro de Aço."
+		},
+		"falas": {
+			"guarda": ["Vocês vieram tarde.", "O tempo já tem dono.", "O Corvo não volta atrás."],
+			"luta": ["Todos os anos contra você!", "A máquina obedece à ordem!", "Chico, volte para o seu lugar!"],
+			"travado": ["A máquina rangendo!", "Núcleo exposto!", "Isso não termina aqui!"],
+			"tempo": ["Retroceda!", "Avance!", "Quebra o padrão!"]
+		},
+		"ataques": {
+			"fissura": {"nome": "Fissura Temporal", "aviso": 1.3, "recarga": 5.0},
+			"pulso": {"nome": "Pulso da Máquina", "aviso": 1.5, "recarga": 6.0},
+			"espelho": {"nome": "Exército de Sombras", "aviso": 1.4, "recarga": 5.5}
+		},
+		"objetivo": [
+			"☐  Derrote o Comandante Corvo: quebre os {total} núcleos (faltam {faltam})",
+			"Siga o padrão da máquina e aceite a ajuda do Joaquim.",
+			"Golpeie o núcleo exposto após cada travamento."
+		],
+		"dicas": {
+			"golpe": "O rebenque bate na máquina e tira pouco.\nQuebre os núcleos do Comandante.",
+			"ponto_fraco": "Um núcleo apagou! A máquina perde tempo.",
+			"travou": "O pulso virou e expôs o núcleo.\nGolpeie antes da próxima fissura.",
+			"fissura": "Fissura! Saia das faixas vermelhas.",
+			"pulso": "Pulso temporal! Pule ou fique fora do círculo.",
+			"espelho": "Sombras! Não encare a linha que passa por trás."
+		}
 	}
 }

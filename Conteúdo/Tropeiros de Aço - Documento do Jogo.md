@@ -378,8 +378,10 @@ para. Ela está chamando alguém.
 
 ### 9.3 O que o final destrava
 
-- **Modo Novo Jogo+ (Traje Tropeiro Temporal)**
-- **Galeria completa do Diário de Tropeiro**
+- **Modo Novo Jogo+**: a recompensa é a **carta do Joaquim**, guardada no diário
+  (decisão de 09/12/2026: sem o Traje Tropeiro Temporal).
+- **Galeria completa do Diário de Tropeiro**: o diário da fase atual aparece completo,
+  sem mudar as páginas que o jogador coletou de verdade naquela partida.
 
 ---
 

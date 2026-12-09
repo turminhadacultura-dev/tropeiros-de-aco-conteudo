@@ -5,12 +5,11 @@
 # O pedido vai pelo OneDrive (a pasta do projeto é a mesma nos dois PCs) e a
 # resposta volta pelo mesmo caminho. Ver `.claude\testes\`.
 #
-# Baseline: 7 falhas (vigia 2, salteador 1, onça 3, desmaio 1).
-# Acima disso (ou com erro de script), o hook barra e manda o Claude consertar.
+# Baseline atual: 0 falhas. Qualquer falha nova (ou erro de script) barra o hook.
 $ErrorActionPreference = "Continue"
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 
-$BASE_FALHAS = 7
+$BASE_FALHAS = 0
 # Tempo que o hook espera a resposta do PC de teste (o pedido + o teste + o
 # OneDrive). O limite do hook no settings.json precisa ser maior que isso
 # (esta em 900 s; ver ajustes-hooks.json).

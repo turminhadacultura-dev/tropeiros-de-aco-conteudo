@@ -41,6 +41,30 @@ const NAMES := {
 	"bussola_cravada": "Bússola cravada", "frasco_de_eco": "Frasco de eco",
 	"cantil_pequeno": "Cantil amassado", "chave_torta": "Chave torta",
 	"ampulheta": "Ampulheta", "cantil_metal": "Cantil de metal",
+	# Fase 5 (as Corredeiras do Iapó): marcas da monção e da travessia.
+	"folha_rota": "Folha de rota molhada", "corda_tropeiro": "Corda de tropeiro",
+	"berrante_joaquim": "Berrante do Joaquim", "madeira_rio": "Madeira arrastada",
+	"marco_iapo": "Marco do Iapó", "pedra_correnteza": "Pedra da correnteza",
+	# Fase 6 (Muros de Capão Alto): sinais da fazenda e da fuga.
+	"lampiao_apagado": "Lampião apagado", "estribo_fazenda": "Estribo da fazenda",
+	"pegada_taipa": "Pegada na taipa", "chave_portao": "Chave do portão",
+	"lenha_fazenda": "Lenha da fazenda", "feito_taipa": "Feito de taipa",
+	# Fase 7 (Arenitos de Vila Velha): escalada e sinais de pedra.
+	"pena_metal": "Pena de metal", "croqui_arenito": "Croqui no arenito",
+	"risco_arenito": "Risco vertical", "cristal_dourado": "Cristal dourado",
+	"espelho_pedra": "Espelho de pedra", "corda_tropa": "Corda da tropa",
+	"valvula_aco": "Válvula de aço",
+	# Fase 8 (Vila Nova de Castro): sinais urbanos da noite.
+	"lacre_preto": "Lacre preto", "jornal_circulado": "Jornal circulado",
+	"marca_telha": "Marca de telha", "sino_fora_hora": "Sino fora de hora",
+	"relogio_vila": "Relógio da vila", "paralelepipedo": "Paralelepípedo",
+	# Fase 9 (Geada Negra): gelo e a fera da cerração.
+	"pinhao_gelo": "Pinhão no gelo", "pegada_geada": "Pegada na geada",
+	"cristal_gelo": "Cristal de gelo", "pedra_gelo": "Pedra grossa",
+	"poncho_lobo": "Poncho rasgado",
+	# Fase 10 (Guartelá): cânion e máquina final.
+	"pintura_rupestre": "Pintura rupestre", "nucleo_maquina": "Núcleo da máquina",
+	"refletor_dourado": "Refletor dourado", "fissura": "Fissura temporal",
 }
 
 ## Dicas de onde olhar, mostradas na lista enquanto o alvo não foi achado.
@@ -101,7 +125,13 @@ func build(w: WorldGen, s: CampSite, d: DayCycle, i: int, challenge: Dictionary,
 			for id in _list("required_targets"):
 				_build_observe(id)
 		"identify_sounds":
-			for id in _list("required_sounds"):
+			# Os sons podem vir em "required_sounds" (a Fase 1) ou em
+			# "required_targets" (as fases novas, que usam a mesma chave dos
+			# objetos a observar).
+			var sons := _list("required_sounds")
+			if sons.is_empty():
+				sons = _list("required_targets")
+			for id in sons:
 				var t := _add_pick(id, id, _spot(6.0, 13.0), "Escutar", false)
 				t["kind"] = "listen"
 				t["reach"] = 4.0
@@ -153,6 +183,18 @@ func _add_pick(id: String, group: String, pos: Vector3, verb: String, hide: bool
 	t["verb"] = verb
 	t["hide"] = hide
 	var node := Props.make(id)
+	if node.name == "CaixoteGenerico":
+		# Não há peça própria para esta coisa da era: fica a marca (o poste
+		# com o nome), para o alvo existir e o desafio poder ser cumprido.
+		node = Props.marca_observacao()
+		var lb := Label3D.new()
+		lb.text = label_for(id)
+		lb.font_size = 36
+		lb.outline_size = 10
+		lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		lb.no_depth_test = true
+		node.add_child(lb)
+		lb.position = Vector3(0, 1.5, 0)
 	add_child(node)
 	node.global_position = pos
 	node.rotation.y = _rng.randf() * TAU
@@ -313,7 +355,27 @@ func _build_observe(id: String) -> void:
 				body.global_position = p
 			_add_gaze(id, "point", p + Vector3(0, 14.0, 0), 0.24, "")
 		_:
-			pass
+			# Uma coisa da era que o jogo ainda não conhece peça: a peça
+			# (quando existe) fica perto do acampamento, e, quando não
+			# existe, fica um poste com o nome do que se observa. Assim o
+			# desafio sempre tem alvo — sem ele a fase não termina nunca.
+			var p2 := _spot(5.0, 11.0)
+			var obj := Props.make(id)
+			var tem_peca := obj.name != "CaixoteGenerico"
+			if not tem_peca:
+				obj = Props.marca_observacao()
+			add_child(obj)
+			obj.global_position = p2
+			if not tem_peca:
+				var lb := Label3D.new()
+				lb.text = label_for(id)
+				lb.font_size = 40
+				lb.outline_size = 12
+				lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+				lb.no_depth_test = true
+				obj.add_child(lb)
+				lb.position = Vector3(0, 1.55, 0)
+			_add_gaze(id, "point", p2 + Vector3(0, 1.25, 0), 0.2, "")
 
 
 ## Ponto de água mais próximo de `c` (fundo abaixo do nível, com folga).

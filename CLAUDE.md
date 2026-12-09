@@ -22,7 +22,7 @@ Dentro de `Conteúdo/`:
 |---|---|
 | `Tropeiros de Aço - Documento do Jogo.md` | **A especificação do jogo** (06/12/2026). O que o jogo é, o que já existe, o que falta e em que ordem fazer. O código segue este documento. |
 | `roteiro_tropeiros_de_aço.md` | **O roteiro de produção** (reescrito em 06/12/2026, Etapa 12). A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
-| `caminho-das-tropas-android/` | Espelho para Android. **Não se edita à mão** — é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. **Está congelado**: decisão do usuário (07/12/2026) — o espelho só é sincronizado **no fim do projeto**, quando o jogo tiver as 10 fases jogáveis. |
+| `caminho-das-tropas-android/` | Espelho para Android. **Não se edita à mão** — é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. Era congelado (decisão de 07/12/2026: só no fim do projeto), mas **foi sincronizado a pedido do usuário em 09/12/2026**, com as Fases 5 a 10: `python mobile/sincronizar.py --apk` → autoteste **TUDO OK** (rodado no PC do Android, não na 3060) e `build/TropeirosDeAco.apk` (111 MB). O APK antigo (`CaminhoDasTropas.apk`) e os logs velhos foram apagados. Agora se sincroniza **quando o usuário pede**. |
 | `musicas/`, `Fontes/` | Trilhas e fontes candidatas para o jogo (ainda não escolhidas). |
 | `pagina-do-projeto.html` | A página de apresentação do projeto. |
 | `Caminho das Tropas - …` (Documento, Análise Crítica) e `Criei o Caminho das Tropas, um.md` | Documentos do jogo **antigo**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
@@ -53,8 +53,8 @@ São **dois** repositórios:
 2. **Antes de mudar:** ler `Tropeiros de Aço/CLAUDE.md` (estado da etapa) e, se a
    mudança for de conteúdo, o `Documento do Jogo.md`.
 3. **Depois de mudar, sempre:** rodar o autoteste (`--selftest`), o bench (`--bench`) e
-   as capturas, como manda o `Tropeiros de Aço/CLAUDE.md`. Comparar com o baseline
-   (neste notebook o autoteste **já falhava em 7 testes** antes de qualquer coisa).
+   as capturas, como manda o `Tropeiros de Aço/CLAUDE.md`. O baseline oficial atual na
+   RTX 3060 é **0 falhas**.
 4. **Fechar a etapa:** atualizar `Tropeiros de Aço/CLAUDE.md` com o que mudou,
    commitar e taguear.
 5. **Não mexer** no `Conteúdo/caminho-das-tropas-android/` na mão.
@@ -64,13 +64,13 @@ São **dois** repositórios:
 - **`hooks/checar-sintaxe.ps1`** — depois de cada edição de um `.gd`, o Godot faz o parse
   do arquivo (0,2 s). Se não compilar, o Claude é avisado na hora.
 - **`hooks/rodar-teste.ps1`** — no fim do trabalho, roda o autoteste do jogo (se algum
-  `.gd` mudou) e compara com o baseline de **7 falhas**. Acima disso, barra e manda
+  `.gd` mudou) e compara com o baseline de **0 falhas**. Qualquer falha nova barra e manda
   consertar. Pula sozinho se nada mudou. **Os testes rodam no PC de teste** (o desktop
   RTX 3060), não no notebook — ver "PC de teste" abaixo.
 - **`skills/etapa/SKILL.md`** — o ritual de fechar uma etapa: testar, conferir capturas,
   atualizar o `CLAUDE.md` e **entregar ao usuário os comandos do git para ele digitar**
   (o Claude não commita nem publica sozinho). **O passo de sincronizar o Android está
-  desligado** — o espelho só é sincronizado no fim do projeto (10 fases jogáveis).
+  desligado** no ritual — o espelho é sincronizado só quando o usuário pede (a última vez: 09/12/2026).
 - **`agents/revisor.md`** — revisor de GDScript: código morto, duplicação, funções
   grandes e problemas de Godot.
 
@@ -140,18 +140,17 @@ consumido — quando o PC de teste apaga o pedido, o OneDrive traz a exclusão d
 e o arquivo some aqui. O guarda **pula** pedido repetido (se já existe resposta para
 aquele id).
 
-**Testado de ponta a ponta entre as duas máquinas (07/12/2026):** pedido criado no
+**Medição histórica, antes da correção do baseline (07/12/2026):** pedido criado no
 notebook (`origem=DESKTOP-H09BTAR`) → respondido pela 3060 (`pc=PC_QUARTO`) →
-**113 OK, 7 falhas** (vigia 2, salteador 1, onça 3, desmaio 1) — o baseline. No
+**113 OK, 7 falhas** (vigia 2, salteador 1, onça 3, desmaio 1). No
 notebook, com a máquina livre, o mesmo código deu **119 OK, 1 falha** (a da onça):
-o número de falhas depende da carga da máquina, como está anotado na Etapa 14.
+na época, o número de falhas dependia da carga da máquina, como está anotado na Etapa 14.
 
-**O número de falhas do autoteste depende da máquina:** no notebook deu **1 falha**
+**Medição histórica:** no notebook deu **1 falha**
 com a máquina livre e **7 falhas** (vigia 2, salteador 1, onça 3, desmaio 1) com o
 OneDrive sincronizando e a GPU ocupada — são os testes que dependem do ritmo do laço
-headless (ver a Etapa 14 no `CLAUDE.md` do jogo). Por isso o limite do hook é **7** (o
-pior caso) e o número que vale é o da **3060**, onde é estável: lá deu **7 falhas**
-(vigia 2, salteador 1, onça 3, desmaio 1), exatamente o baseline.
+headless (ver a Etapa 14 no `CLAUDE.md` do jogo). A correção de 08/12 removeu essas
+falhas de ritmo; o limite atual do hook é **0**.
 
 Depois de reinstalar os hooks, abra `/hooks` uma vez (recarrega a configuração) ou
 reinicie a sessão.
@@ -222,6 +221,10 @@ reinicie a sessão.
   6 falhas, Fase 6 — 291 OK / 8, Fase 7 — 286 OK / 13; são sempre os testes que
   dependem do ritmo do laço (vigia, salteador, onça, desmaio) e o **Guardião de
   Pedra** (que falha em bloco de 7 com a máquina ocupada).
+  **Correção do baseline (08/12/2026):** o autoteste completo na RTX 3060 agora termina
+  em **TUDO OK**. O teste de perigos aguarda o ciclo de processamento da IA, evita pontos
+  dentro do raio de chegada das tocas e espera callbacks/tweens; o hook agora exige
+  **0 falhas**.
   **Armadilha**: o `/tmp/full_fN.log` é compartilhado com a outra sessão — quando os
   dois Godot rodam ao mesmo tempo, as corridas ficam coladas no mesmo arquivo e
   appears falhas que já foram corrigidas. Leia só a **primeira** corrida (até o
@@ -245,21 +248,22 @@ reinicie a sessão.
 - Este repositório (`PROJETO/`) guarda o **workspace**: documentos, espelho Android e a
   pasta `.claude/`. A pasta do jogo é versionada no repositório dela (é um repositório
   aninhado, e o `.gitignore` da raiz a exclui).
-- O autoteste roda com as mesmas **7 falhas do baseline** (vigia 2, salteador 1, onça 3,
-  desmaio 1): nenhuma regressão depois da reconstrução do histórico. No notebook com a
-  máquina livre são **1–5 falhas** (o número depende da carga: ver a Etapa 14 no
-  `CLAUDE.md` do jogo). **O número que vale é o da RTX 3060.**
-  **Em 08/12/2026 (Etapa 19) o autoteste no notebook deu 1 falha (a da onça)** — o baseline
-  do notebook. **O guarda da RTX 3060 não estava de pé** (batimento de 04:46): para o
+- **Baseline atual (08/12/2026):** o autoteste completo na RTX 3060 termina em **TUDO OK,
+  0 falhas**; os sete casos antigos de vigia, salteador, onça e desmaio foram corrigidos.
+  Resultados anteriores do notebook variavam com a carga; **o número oficial continua
+  sendo o da RTX 3060.**
+  **Na medição da Etapa 19 (08/12/2026), o autoteste no notebook deu 1 falha (a da onça)**.
+  **O guarda da RTX 3060 não estava de pé** (batimento de 04:46): para o
   número oficial, abrir o `TESTES-3060.bat` no desktop e pedir o teste.
-- **A Fase 3 tem autoteste próprio** (`--so=peabiru`): no notebook ela dá **130 OK, 0
-  falhas**; a Fase 1 dá 131 OK e 1 falha (a da onça, a do baseline com a máquina
-  ocupada). **A Fase 2 tem 10 falhas pré-existentes** (medido com o código antigo: 11) —
-  o vau do Iapó cai longe do pouso no mundo da Fase 2, que nunca foi testada de ponta a
-  ponta. A correção fica para uma etapa própria.
-  **Atualizado em 08/12/2026** (com os chefões): Fase 2 — **154 OK, 17 falhas** (as 4 do
-  Iapó, que na Fase 2 se chama "Castro"; o resto é o baseline de ritmo). **Fase 3
-  (`--fase=3`) — 169 OK, 0 falhas (TUDO OK)**; **Fase 1 — 212 OK, 1 falha** (a da onça).
+- **Histórico dos autotestes por fase**: a Fase 3 tem teste próprio (`--so=peabiru`); no
+  notebook, deu **130 OK, 0 falhas**. **Antes da correção do baseline**, a Fase 1 deu
+  131 OK e 1 falha (a da onça), e a Fase 2 teve 10 falhas pré-existentes (11 com o
+  código antigo) — o vau do Iapó cai longe do pouso no mundo da Fase 2, que nunca foi
+  testada de ponta a ponta. A correção fica para uma etapa própria.
+  **Medições de 08/12/2026, também anteriores à correção do baseline** (com os chefões):
+  Fase 2 — **154 OK, 17 falhas** (4 do Iapó, que na Fase 2 se chama "Castro"; as demais
+  eram do baseline de ritmo); Fase 3 (`--fase=3`) — **169 OK, 0 falhas**; Fase 1 —
+  **212 OK, 1 falha** (a da onça).
 - **Este notebook fica lento quando o OneDrive sincroniza** (o autoteste foi de 40 s
   para 394 s durante uma sincronização do `.git`). Se o jogo parecer travado, olhe o
   OneDrive antes de caçar bug no código.

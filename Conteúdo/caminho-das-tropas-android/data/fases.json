@@ -252,7 +252,7 @@
   },
   "desafio_era": {
    "tipo": "cascata",
-   "tocas": [1, 4, 6, 9]
+   "tocas": [1, 4, 6, 8]
   },
   "chefao": "O Reflexo de Aço (cópia sombria de Chico)",
   "pista": "Cantil de metal amassado flutuando",
@@ -304,11 +304,27 @@
   "titulo": "Corredeiras do Rio Iapó",
   "epoca": "Retorno / convergência fluvial",
   "ano": 1935,
-  "desafio": "Atravessiar na cheia — a cheia do Iapó já existe",
+  "frase_salto": "O rio levou o caminho embora. Agora a chuva conta o tempo e a balsa guarda a outra margem.",
+  "desafio": "Atravessiar na cheia — observe o Iapó e espere a monção passar",
   "proxima": 6,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "A Balsa de Ferro (embarcação armada)",
   "pista": "Berrante de Joaquim",
+  "pista_final": "berrante_joaquim",
+  "pistas": {
+   "entrada": "folha_rota",
+   "entrada_nome": "uma folha de rota molhada na beira da trilha",
+   "entrada_curta": "a folha de rota",
+   "entrada_chave": "folha",
+   "rastro": "corda_tropeiro",
+   "rastro_nome": "nós de corda presos às margens",
+   "rastro_curto": "os nós da margem"
+  },
+  "desafio_era": {
+   "tipo": "corredeiras",
+   "tocas": [1, 4, 6, 8]
+  },
   "fenda": true,
   "semente": 1935,
   "paleta": {
@@ -354,9 +370,24 @@
   "frase_salto": "O vento aqui corta até aço... mas eu conheço essas pedras de longe. Segura firme, Joaquim!",
   "desafio": "Furtividade em área construída (os muros)",
   "proxima": 7,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "Capataz Sombra (tenente com chicote de correntes)",
   "pista": "Estribo de ferro marcado com o sinal da tropa",
+  "pista_final": "estribo_fazenda",
+  "pistas": {
+   "entrada": "lampiao_apagado",
+   "entrada_nome": "um lampião apagado pendurado no muro",
+   "entrada_curta": "o lampião apagado",
+   "entrada_chave": "lampião",
+   "rastro": "pegada_taipa",
+   "rastro_nome": "marcas na taipa úmida",
+   "rastro_curto": "as marcas da taipa"
+  },
+  "desafio_era": {
+   "tipo": "furtividade",
+   "tocas": [1, 4, 6, 8]
+  },
   "fenda": false,
   "semente": 1760,
   "paleta": {
@@ -402,9 +433,24 @@
   "ano": 1820,
   "desafio": "Escalar / trepar",
   "proxima": 8,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "Corvo-de-Aço (autômato voador)",
   "pista": "Croqui a carvão na base de um arenito",
+  "pista_final": "croqui_arenito",
+  "pistas": {
+   "entrada": "pena_metal",
+   "entrada_nome": "uma pena de metal presa numa pedra",
+   "entrada_curta": "a pena de metal",
+   "entrada_chave": "pena",
+   "rastro": "risco_arenito",
+   "rastro_nome": "riscos verticais nos arenitos",
+   "rastro_curto": "os riscos dos arenitos"
+  },
+  "desafio_era": {
+   "tipo": "escalada",
+   "tocas": [1, 4, 6, 8]
+  },
   "fenda": true,
   "semente": 1820,
   "paleta": {
@@ -447,11 +493,27 @@
   "titulo": "Noite na Vila Nova de Castro",
   "epoca": "Virada do XIX para XX",
   "ano": 1899,
+  "frase_salto": "A cidade virou sombra no ponto errado. Quando os sinos erraram, os telhados ficaram falando.",
   "desafio": "Andar de telhado em telhado",
   "proxima": 9,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "Os Irmãos Gatilho (pistoleiros em sincronia)",
   "pista": "Folha de jornal antigo com letras circuladas",
+  "pista_final": "jornal_circulado",
+  "pistas": {
+   "entrada": "lacre_preto",
+   "entrada_nome": "um lacre preto preso no paralelepípedo",
+   "entrada_curta": "o lacre preto",
+   "entrada_chave": "lacre",
+   "rastro": "marca_telha",
+   "rastro_nome": "marcas de telha sobre os casarões",
+   "rastro_curto": "as marcas dos telhados"
+  },
+  "desafio_era": {
+   "tipo": "telhados",
+   "tocas": [1, 4, 6, 8]
+  },
   "fenda": false,
   "semente": 1899,
   "paleta": {
@@ -498,9 +560,24 @@
   "frase_salto": "O céu rasgou em cima do Guartelá. Acabou a corrida, Bando do Corvo — dessa vez ninguém foge!",
   "desafio": "Não escorregar (o gelo)",
   "proxima": 10,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "O Lobo da Cerração (fera corrompida)",
   "pista": "Poncho de lã rasgado em galhos altos",
+  "pista_final": "poncho_lobo",
+  "pistas": {
+   "entrada": "pinhao_gelo",
+   "entrada_nome": "um pinhão preso no gelo",
+   "entrada_curta": "o pinhão no gelo",
+   "entrada_chave": "pinhão",
+   "rastro": "pegada_geada",
+   "rastro_nome": "pegadas no gelo",
+   "rastro_curto": "as pegadas da geada"
+  },
+  "desafio_era": {
+   "tipo": "gelo",
+   "tocas": [1, 4, 6, 8]
+  },
   "fenda": true,
   "semente": 1953,
   "paleta": {
@@ -545,9 +622,11 @@
   "ano": 1871,
   "desafio": "A luta final",
   "proxima": 0,
-  "pronta": false,
+  "pronta": true,
+  "resgate": false,
   "chefao": "Comandante Corvo",
   "pista": "O próprio Joaquim, refém",
+  "pista_final": "joaquim",
   "fenda": false,
   "semente": 1871,
   "paleta": {

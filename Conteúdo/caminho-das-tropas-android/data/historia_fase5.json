@@ -1,0 +1,121 @@
+{
+ "fase": 5,
+ "titulo": "Corredeiras do Rio Iapó",
+ "epoca": "1935",
+ "rumores": [
+  "O Iapó cresce do nada. A monção passa quando o rio decide.",
+  "Na cheia, a ponte vira paisagem. Só a leitura da margem leva a outra margem.",
+  "Nós de corda indicam a profundidade que a tropa usava para escolher o vau.",
+  "A balsa blindada não obedece a correnteza: obedece a hélice.",
+  "O berrante do Joaquim não chama gado. Chama a tropa de volta ao caminho.",
+  "Madeira arrastada cruza o rio antes da tropa. Onde ela encalha, há pedra.",
+  "O Pouso de Santana junta tropeiros quando o rio sobe.",
+  "No fundo, as pedras claras são mais firmes; as folhas escurecem as pedras molhadas.",
+  "A balsa usa a cheia como muro. Ao travar numa ancora, ela perde a defesa.",
+  "A monção passa, mas o Iapó nunca esquece o que arrastou."
+ ],
+ "bordo": [
+  {"titulo": "Bordo — o rio que voltou", "quando": "carta", "texto": "A fenda abriu sobre a ponte do Iapó. A chuva cobriu Santana e a madeira passou rio abaixo. Depois da cheia, o caminho aparece outra vez."},
+  {"titulo": "Bordo — esperar a monção", "quando": "paginas:1", "texto": "Primeira página. Quando a água sobe, o rio toma a margem e não deixa quem atravessa escolher o passo. Esperar é trabalho: olhar a correnteza e ouvir o barranco."},
+  {"titulo": "Bordo — nós de corda", "quando": "paginas:3", "texto": "Três páginas. Os tropeiros mediam o vau pelos nós da corda. Cada nó dizia fundo, risco e tempo de espera."},
+  {"titulo": "Bordo — a balsa", "quando": "paginas:7", "texto": "Sete páginas. A balsa blindada apareceu no meio da cheia. Tem hélice, ferro e uma ancora presa ao leito."},
+  {"titulo": "Bordo — o berrante", "quando": "paginas:9", "texto": "Nove páginas. Achei o sinal do Joaquim perto da outra margem. O berrante não faz o rio passar. Ele reúne quem sabe esperar."}
+ ],
+ "acampamentos": [
+  {
+   "id": 1,
+   "title": "A Margem Molhada",
+   "narration": "A chuva apagou a estrada e fez um rio novo por cima do caminho velho. Na margem há uma folha de rota molhada, presa por corda ao mourão.",
+   "challenge": {"title": "Os Sinais da Monção", "instruction": "Ache a folha de rota e os nós presos às duas margens.", "type": "find_objects", "required_items": ["folha_rota", "corda_tropeiro"], "required_count": 2},
+   "completion_text": "A folha seca aos poucos no capote. Os nós mostram que a tropa media a correnteza antes de passar.",
+   "reward": {"badge": {"id": "leitor_da_margem", "title": "Leitor da Margem", "icon": "🌊"}, "educational_page": {"title": "Monção e cheia", "text": "Monção era o período de rios cheios em que o trânsito e o transporte mudavam. Na margem do Iapó, tropeiros e moradores esperavam a água baixar antes de atravessar."}},
+   "diario": {"titulo": "A margem tomou o caminho", "texto": "Achei a folha de rota presa com uma corda. Ela não manda atravessar; manda esperar. O Iapó está contando o tempo da tropa.\n\n{pista}"}
+  },
+  {
+   "id": 2,
+   "title": "Os Nós do Vau",
+   "narration": "Cabos esticados atravessam o barranco. Em cada nó há uma marca curta, feita com carvão.",
+   "challenge": {"title": "Medir o Vau", "instruction": "Encontre os quatro nós que marcam fundo, pedras e margens.", "type": "collect_items", "item": "corda_tropeiro", "required_count": 4},
+   "completion_text": "Os nós formam um mapa simples: fundo, pedra firme, fundo e margem. É a leitura que o rio deixa para quem sabe esperar.",
+   "reward": {"badge": {"id": "medidor_do_vau", "title": "Medidor do Vau", "icon": "🪢"}, "educational_page": {"title": "Ler o fundo do rio", "text": "Tropeiros e canoeiros liam o fundo por sinais da margem, da velocidade da água e da corda com marcas. Antes de cruzar, era preciso conhecer o vau."}},
+   "diario": {"titulo": "Quatro nós", "texto": "Meus quatro nós dizem o fundo que o rio esconde. No vau, a pressa custa mais que o tempo.\n\n{pista}"}
+  },
+  {
+   "id": 3,
+   "title": "Madeira Rio Abaixo",
+   "narration": "Tocos e tábuas giram na correnteza. Alguns encalham nas pedras claras e deixam um caminho possível.",
+   "challenge": {"title": "Onde a Madeira Encala", "instruction": "Ache três pedaços de madeira arrastada pelas corredeiras.", "type": "collect_items", "item": "madeira_rio", "required_count": 3},
+   "completion_text": "A madeira encalha nas pedras firmes. Ela marca o fundo sem falar a palavra.",
+   "reward": {"badge": {"id": "olho_da_correnteza", "title": "Olho da Correnteza", "icon": "🪵"}, "educational_page": {"title": "A matéria que o rio leva", "text": "No inverno, a cheia do rio arrasta troncos e lama. Os objetos presos nas margens ajudam a observar a força da água e o nível da subida."}},
+   "diario": {"titulo": "Madeira na pedra", "texto": "Três pedaços encalhados mostram onde o fundo segura. Vou cruzar pelos marcos e não pela pressa.\n\n{pista}"}
+  },
+  {
+   "id": 4,
+   "title": "O Marco do Iapó",
+   "narration": "Um marco antigo ficou meio escondido na lama. Sua inscrição divide o caminho do rio e a estrada das tropas.",
+   "challenge": {"title": "A Inscrição da Margem", "instruction": "Ache o marco do Iapó e as duas pedras da correnteza.", "type": "find_landmarks", "required_landmarks": ["marco_iapo", "pedra_correnteza"]},
+   "completion_text": "O marco reúne dois caminhos: o rio e a estrada. O Iapó foi pouso, vau e nascedouro de uma cidade.",
+   "reward": {"badge": {"id": "guia_do_iapo", "title": "Guia do Iapó", "icon": "🪨"}, "educational_page": {"title": "Santana do Iapó", "text": "A região do Iapó foi pouso das tropas no Caminho de Viamão. Quando o rio subia, tropeiros esperavam na margem e o povoado cresceu em volta dessa espera."}},
+   "diario": {"titulo": "O marco dividiu o caminho", "texto": "Achei o marco do Iapó e as pedras que resistem à cheia. É por elas que a tropa aprende a entrar no rio.\n\n{pista}"}
+  },
+  {
+   "id": 5,
+   "title": "A Ponte Sumida",
+   "narration": "A ponte velha não caiu. A cheia ficou acima dela e a tomou sem quebrar.",
+   "challenge": {"title": "Olhar a Margem", "instruction": "Observe a ponte coberta pela água e a pedra firme da margem.", "type": "observe_objects", "required_targets": ["ponte", "pedra_correnteza"]},
+   "completion_text": "De baixo da água, a ponte continua. Mas ela não é passagem enquanto o Iapó manda.",
+   "reward": {"badge": {"id": "espera_da_tropa", "title": "Espera da Tropa", "icon": "🌧️"}, "educational_page": {"title": "Espera no pouso", "text": "Quando o rio não dava vau, as tropas descansavam em pousos como Santana do Iapó. Juntar gente, animais e cargas era parte da travessia."}},
+   "diario": {"titulo": "A ponte virou rio", "texto": "A ponte sumiu debaixo da cheia. O pouso virou metade do caminho: quem não espera não atravessa.\n\n{pista}"}
+  },
+  {
+   "id": 6,
+   "title": "O Sinal dos Tropeiros",
+   "narration": "A outra margem mostra fitas molhadas presas em galhos. O vento leva o som das corredeiras.",
+   "challenge": {"title": "Ouvir e Seguir", "instruction": "Siga o som da água e ache três sinais de tropa.", "type": "identify_sounds", "required_targets": ["agua", "vento", "passaro"]},
+   "completion_text": "A água fala forte demais. O vento muda antes da chuva, e o pássaro aponta onde o barranco é seco.",
+   "reward": {"badge": {"id": "ouvido_da_trilha", "title": "Ouvido da Trilha", "icon": "👂"}, "educational_page": {"title": "Sinais da natureza", "text": "Tropeiros liam vento, pássaros, barro e som da água para decidir quando partir. Natureza e tempo eram parte do ofício."}},
+   "diario": {"titulo": "Ouvido de tropeiro", "texto": "O rio fala por cima da gente. O vento trouxe o fim da chuva e o pássaro mostrou o barranco seco.\n\n{pista}"}
+  },
+  {
+   "id": 7,
+   "title": "O Caminho de Cordas",
+   "narration": "Corda molhada, varas e balsa improvisada esperam na margem. O Bando do Corvo não quer que a tropa passe.",
+   "challenge": {"title": "Travar a Travessia", "instruction": "Ache os três nós que prendem a corda de travessia.", "type": "collect_items", "item": "corda_tropeiro", "required_count": 3},
+   "completion_text": "A corda não transporta homem contra a cheia. Ela serve para amarrar carga e nunca largar o caminho.",
+   "reward": {"badge": {"id": "fio_da_travessia", "title": "Fio da Travessia", "icon": "🧵"}, "educational_page": {"title": "Carga segura", "text": "Cargas e animais eram presos, cobertos e reorganizados nos pousos. A segurança da tropa dependia de cordas, nós e cuidado coletivo."}},
+   "diario": {"titulo": "A corda segura a carga", "texto": "Três nós novos. O Corvo quis quebrar a travessia, mas a tropa sabe amarrar o que vale.\n\n{pista}"}
+  },
+  {
+   "id": 8,
+   "title": "A Balsa Esperando",
+   "narration": "A balsa blindada está encostada no barranco. As válvulas batem com a correnteza e a hélice arranha fundo.",
+   "challenge": {"title": "O Motor da Cheia", "instruction": "Observe a hélice, as chapas e os pontos fracos da balsa.", "type": "observe_objects", "required_targets": ["helice", "valvula", "ancora"]},
+   "completion_text": "A balsa é forte, mas fica presa quando a ancora pega fundo. Essa é a hora de cerrar o motor.",
+   "reward": {"badge": {"id": "mecanico_do_rio", "title": "Mecânico do Rio", "icon": "⚙️"}, "educational_page": {"title": "Máquinas e rio", "text": "Em 1935, a ponte e as máquinas já circulavam por Castro. A fantasia da balsa blindada mostra como a máquina do Corvo tentou dominar o rio."}},
+   "diario": {"titulo": "A ancora segura a balsa", "texto": "Vi onde a balsa perde força: quando a ancora pega fundo, ela para. É o mesmo que prender a tropa na margem.\n\n{pista}"}
+  },
+  {
+   "id": 9,
+   "title": "O Redemoinho",
+   "narration": "A água gira num poço largo. Cada folha que entra desaparece e volta numa linha mais baixa.",
+   "challenge": {"title": "A Pedra no Giro", "instruction": "Ache o redemoinho e três pedras firmes ao redor.", "type": "find_tracks", "required_count": 3},
+   "completion_text": "As pedras no giro são firmes. Fora delas, a correnteza leva.",
+   "reward": {"badge": {"id": "corredor_do_redemoinho", "title": "Corredor do Redemoinho", "icon": "🌀"}, "educational_page": {"title": "A força da água", "text": "Corredeiras são trechos rápidos e girantes. Em cheia, pedra, curva e queda podem formar redemoinhos que mudam a travessia."}},
+   "diario": {"titulo": "Não nadar no giro", "texto": "Achei as pedras firmes. O redemoinho promete, mas só engana quem entra nele.\n\n{pista}"}
+  },
+  {
+   "id": 10,
+   "title": "A Margem do Berrante",
+   "narration": "Na última toca, a balsa ocupa o canal. Ao lado dela, o berrante do Joaquim ficou preso numa corda.",
+   "challenge": {"title": "A Balsa de Ferro", "instruction": "Vença a balsa, feche suas três válvulas e recupere o berrante.", "type": "boss", "boss": "balsa", "required_count": 3},
+   "completion_text": "A última válvula fecha e a balsa para. O berrante do Joaquim é longo, de ferro e couro gasto.",
+   "reward": {"badge": {"id": "tropeiro_do_iapo", "title": "Tropeiro do Iapó", "icon": "🐂"}, "educational_page": {"title": "O berrante", "text": "O berrante era usado para orientar gado e tropas em campo aberto. O instrumento marcado como memória do Joaquim liga o trabalho do tropeiro ao caminho."}},
+   "diario": {"titulo": "A outra margem", "texto": "Venci a balsa e achei o berrante do Joaquim. A cheia baixou devagar e deixou o caminho à mostra.\n\n{pista}"}
+  }
+ ],
+ "final_completion": {
+  "title": "Tropeiro das Corredeiras",
+  "message": "A balsa encalhou no leito e o motor perdeu força. Chico pegou o berrante do Joaquim e soprou uma vez; o som atravessou o rio como chamamento. O Iapó baixou, levou as chapas do Corvo para longe e deixou o caminho livre.",
+  "rewards": []
+ }
+}

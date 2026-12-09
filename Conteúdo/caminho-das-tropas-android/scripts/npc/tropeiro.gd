@@ -4,12 +4,28 @@ extends Rig
 ## poncho, lenço no pescoço e botas. Anda, monta, vira a cabeça para o
 ## jogador, fala (balão) e carrega lampião à noite.
 
-const HIP_Y := 0.8
-const STRIDE := 1.35
+## As juntas do sapo baixinho e troncudo (desenho tropeiro_folha.png, 08/12/2026). AS MESMAS
+## MEDIDAS ESTÃO NA RECEITA art/blender/oficina/receitas/personagens/tropeiro.py.
+const HIP_Y := 0.5
+const HIP_X := 0.12
+const KNEE_Y := 0.26
+const SHOULDER_Y := 1.04
+const SHOULDER_X := 0.3
+const NECK_Y := 1.12
+## O braço pendurado (x vezes o lado) e a distância do ombro até a mão.
+const ARM_DIR := Vector3(0.34, -1.0, -0.08)
+const HAND_DIST := 0.41
+## Altura do assento quando senta no tronco junto ao fogo (o tronco não mudou).
+const SEAT_Y := 0.42
+## Balão de fala: de pé, montado (a raiz fica HIP_Y abaixo da sela) e sentado.
+const BUBBLE_Y := 2.05
+const BUBBLE_RIDING_Y := 1.95
+const BUBBLE_SITTING_Y := 1.75
+const STRIDE := 0.95
 
-const PONCHOS := [Color(0.55, 0.14, 0.1), Color(0.42, 0.24, 0.12), Color(0.22, 0.3, 0.2), Color(0.5, 0.36, 0.2)]
-const HATS := [Color(0.35, 0.22, 0.12), Color(0.12, 0.1, 0.09), Color(0.55, 0.42, 0.26)]
-const SKINS := [Color(0.36, 0.56, 0.26), Color(0.3, 0.5, 0.28), Color(0.42, 0.58, 0.3)]
+const PONCHOS := [Color(0.17, 0.32, 0.52), Color(0.13, 0.22, 0.42), Color(0.55, 0.14, 0.1), Color(0.22, 0.3, 0.2), Color(0.42, 0.24, 0.12)]
+const HATS := [Color(0.45, 0.28, 0.15), Color(0.35, 0.22, 0.12), Color(0.12, 0.1, 0.09), Color(0.55, 0.42, 0.26)]
+const SKINS := [Color(0.36, 0.62, 0.2), Color(0.3, 0.54, 0.22), Color(0.42, 0.62, 0.28)]
 
 var pelvis: Node3D
 var hips: Array[Node3D] = []
@@ -53,60 +69,62 @@ func build(seed_value: int) -> void:
 	var pel_xf := Transform3D(Basis(), Vector3(0, HIP_Y, 0))
 	pelvis = piv(self, I, pel_xf)
 
+	var thigh := HIP_Y - KNEE_Y
 	for s in [-1.0, 1.0]:
-		var hp := Vector3(s * 0.11, HIP_Y, 0)
+		var hp := Vector3(s * HIP_X, HIP_Y, 0)
 		var hip_xf := Transform3D(Basis(), hp)
 		var hip := piv(pelvis, pel_xf, hip_xf)
-		part(hip, hip_xf, capsule(0.08, 0.46, pants), Transform3D(Basis(), hp + Vector3(0, -0.2, 0)))
-		var kn_xf := Transform3D(Basis(), hp + Vector3(0, -0.4, 0))
+		part(hip, hip_xf, capsule(0.1, thigh + 0.1, pants), Transform3D(Basis(), hp + Vector3(0, -thigh * 0.5, 0)))
+		var kn_xf := Transform3D(Basis(), Vector3(s * HIP_X, KNEE_Y, 0))
 		var knee := piv(hip, hip_xf, kn_xf)
-		part(knee, kn_xf, capsule(0.07, 0.36, pants), Transform3D(Basis(), hp + Vector3(0, -0.56, 0)))
-		part(knee, kn_xf, box(Vector3(0.13, 0.2, 0.25), boots), Transform3D(Basis(), hp + Vector3(0, -0.7, -0.04)))
+		part(knee, kn_xf, box(Vector3(0.16, KNEE_Y, 0.26), boots), Transform3D(Basis(), Vector3(s * HIP_X, KNEE_Y * 0.5, -0.04)))
 		hips.append(hip)
 		knees.append(knee)
 
 	# Tronco, poncho e lenço.
-	part(pelvis, pel_xf, capsule(0.2, 0.6, pants.lightened(0.15)), Transform3D(Basis(), Vector3(0, 1.08, 0)), Vector3(1.0, 1, 0.8))
-	part(pelvis, pel_xf, cyl(0.14, 0.44, 0.56, poncho, 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, 1.12, 0)), Vector3(1, 1, 0.85))
-	part(pelvis, pel_xf, cyl(0.1, 0.42, 0.04, poncho.darkened(0.3), 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, 0.86, 0)), Vector3(1.01, 1, 0.86))
-	part(pelvis, pel_xf, cyl(0.12, 0.15, 0.07, scarf, 8), Transform3D(Basis(), Vector3(0, 1.41, 0)))
-	part(pelvis, pel_xf, cyl(0.0, 0.07, 0.14, scarf, 4), Transform3D(Basis(Vector3.RIGHT, PI), Vector3(0, 1.35, -0.14)))
+	part(pelvis, pel_xf, capsule(0.28, 0.66, pants.lightened(0.15)), Transform3D(Basis(), Vector3(0, 0.8, 0)), Vector3(1.0, 1, 0.85))
+	part(pelvis, pel_xf, cyl(0.18, 0.42, 0.24, poncho, 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, NECK_Y - 0.1, 0)), Vector3(1, 1, 0.85))
+	part(pelvis, pel_xf, cyl(0.1, 0.42, 0.04, poncho.darkened(0.3), 6), Transform3D(Basis(Vector3.UP, PI / 6.0), Vector3(0, NECK_Y - 0.23, 0)), Vector3(1.01, 1, 0.86))
+	part(pelvis, pel_xf, cyl(0.16, 0.2, 0.06, scarf, 8), Transform3D(Basis(), Vector3(0, NECK_Y - 0.02, 0)))
 
 	# Braços (aparecem só as mãos sob o poncho).
 	for s in [-1.0, 1.0]:
-		var sp := Vector3(s * 0.25, 1.32, 0)
+		var sp := Vector3(s * SHOULDER_X, SHOULDER_Y, 0)
 		var sh_xf := Transform3D(Basis(), sp)
 		var arm := piv(pelvis, pel_xf, sh_xf)
-		var ad := Vector3(s * 0.15, -1, -0.05)
-		part(arm, sh_xf, capsule(0.06, 0.5, poncho.darkened(0.2)), Rig.along(sp + ad.normalized() * 0.22, ad))
-		part(arm, sh_xf, sphere(0.065, 0.12, skin, 8), Transform3D(Basis(), sp + ad.normalized() * 0.48))
+		var ad := Vector3(s * ARM_DIR.x, ARM_DIR.y, ARM_DIR.z).normalized()
+		part(arm, sh_xf, capsule(0.07, HAND_DIST, Color(0.9, 0.86, 0.74)), Rig.along(sp + ad * HAND_DIST * 0.45, ad))
+		part(arm, sh_xf, sphere(0.07, 0.13, skin, 8), Transform3D(Basis(), sp + ad * HAND_DIST))
 		arms.append(arm)
 
 	# Cabeça de sapo.
-	var neck_p := Vector3(0, 1.44, 0)
+	var neck_p := Vector3(0, NECK_Y, 0)
 	var head_xf := Transform3D(Basis(), neck_p)
 	head = piv(pelvis, pel_xf, head_xf)
-	part(head, head_xf, sphere(0.25, 0.34, skin, 14), Transform3D(Basis(), Vector3(0, 1.57, -0.03)), Vector3(1.18, 1, 1.05))
-	part(head, head_xf, sphere(0.2, 0.2, skin.lightened(0.25), 12), Transform3D(Basis(), Vector3(0, 1.5, -0.1)), Vector3(1.2, 0.7, 1.0))
-	part(head, head_xf, box(Vector3(0.3, 0.014, 0.02), Color(0.1, 0.15, 0.06)), Transform3D(Basis(), Vector3(0, 1.525, -0.29)))
+	# (as alturas da cabeça abaixo são relativas ao pescoço)
+	var hy := NECK_Y
+	part(head, head_xf, sphere(0.26, 0.4, skin, 14), Transform3D(Basis(), Vector3(0, hy + 0.19, -0.02)), Vector3(1.2, 1, 1.0))
+	part(head, head_xf, sphere(0.22, 0.24, skin.lightened(0.3), 12), Transform3D(Basis(), Vector3(0, hy + 0.09, -0.07)), Vector3(1.3, 0.55, 1.0))
+	part(head, head_xf, box(Vector3(0.46, 0.012, 0.02), Color(0.18, 0.12, 0.06)), Transform3D(Basis(), Vector3(0, hy + 0.165, -0.28)))
 	for s in [-1.0, 1.0]:
-		part(head, head_xf, sphere(0.085, 0.17, skin, 10), Transform3D(Basis(), Vector3(s * 0.12, 1.66, -0.14)))
-		part(head, head_xf, sphere(0.06, 0.12, Color(0.97, 0.95, 0.85), 10), Transform3D(Basis(), Vector3(s * 0.12, 1.675, -0.19)))
-		part(head, head_xf, sphere(0.03, 0.06, Color(0.03, 0.03, 0.02), 8), Transform3D(Basis(), Vector3(s * 0.12, 1.68, -0.245)))
+		part(head, head_xf, sphere(0.095, 0.19, skin, 10), Transform3D(Basis(), Vector3(s * 0.15, hy + 0.35, -0.1)))
+		part(head, head_xf, sphere(0.074, 0.15, Color(0.88, 0.62, 0.16), 10), Transform3D(Basis(), Vector3(s * 0.15, hy + 0.36, -0.15)))
+		part(head, head_xf, sphere(0.035, 0.05, Color(0.03, 0.03, 0.02), 8), Transform3D(Basis(), Vector3(s * 0.145, hy + 0.36, -0.22)))
 	# Chapéu de aba larga.
 	var tilt := Basis(Vector3.RIGHT, _rng.randf_range(-0.12, 0.05)) * Basis(Vector3.FORWARD, _rng.randf_range(-0.06, 0.06))
-	part(head, head_xf, cyl(0.36, 0.36, 0.025, hat, 16), Transform3D(tilt, Vector3(0, 1.76, 0.0)))
-	part(head, head_xf, cyl(0.13, 0.16, 0.17, hat, 12), Transform3D(tilt, Vector3(0, 1.85, 0.02)))
-	part(head, head_xf, cyl(0.162, 0.162, 0.035, Color(0.12, 0.08, 0.05), 12), Transform3D(tilt, Vector3(0, 1.79, 0.02)))
+	part(head, head_xf, cyl(0.38, 0.38, 0.025, hat, 16), Transform3D(tilt, Vector3(0, hy + 0.43, 0.0)))
+	part(head, head_xf, cyl(0.14, 0.17, 0.2, hat, 12), Transform3D(tilt, Vector3(0, hy + 0.53, 0.02)))
+	part(head, head_xf, cyl(0.172, 0.172, 0.035, Color(0.12, 0.08, 0.05), 12), Transform3D(tilt, Vector3(0, hy + 0.45, 0.02)))
 
 	# Modelo do Blender (art/modelos/personagens/tropeiro.glb, feito em peças por junta): troca as
 	# peças simples acima pelas do modelo, presas nas mesmas juntas (a animação continua a mesma).
 	_usar_modelo(skin, poncho, hat)
 
-	# Lampião na mão direita.
-	var hand_pos := Vector3(0.25, 1.32, 0) + Vector3(0.15, -1, -0.05).normalized() * 0.5
+	# Lampião na mão esquerda (a direita segura o cajado).
+	var sh_e := Vector3(-SHOULDER_X, SHOULDER_Y, 0)
+	var hand_pos := sh_e + Vector3(-ARM_DIR.x, ARM_DIR.y, ARM_DIR.z).normalized() * (HAND_DIST + 0.05)
 	var lamp_xf := Transform3D(Basis(), hand_pos)
-	var lamp := piv(arms[1], Transform3D(Basis(), Vector3(0.25, 1.32, 0)), lamp_xf)
+	var lamp := piv(arms[0], Transform3D(Basis(), sh_e), lamp_xf)
 	lantern_mesh = part(lamp, lamp_xf, box(Vector3(0.1, 0.15, 0.1), Color(1.0, 0.75, 0.4)), Transform3D(Basis(), hand_pos + Vector3(0, -0.12, 0)))
 	lantern_mesh.mesh = lantern_mesh.mesh.duplicate()
 	(lantern_mesh.mesh as BoxMesh).material = mat(Color(1.0, 0.72, 0.35), 0.5, 3.0)
@@ -128,7 +146,7 @@ func build(seed_value: int) -> void:
 	bubble.outline_size = 14
 	bubble.modulate = Color(1.0, 0.95, 0.85)
 	bubble.outline_modulate = Color(0.08, 0.05, 0.03, 0.9)
-	bubble.position = Vector3(0, 2.25, 0)
+	bubble.position = Vector3(0, BUBBLE_Y, 0)
 	bubble.width = 600.0
 	bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bubble.visible = false
@@ -171,14 +189,13 @@ func _usar_modelo(skin: Color, poncho: Color, hat: Color) -> void:
 		"chapeu_fita": hat.darkened(0.45), "chapeu": hat,
 	}
 	# [nome da peça, junta, posição da junta no espaço do corpo]; índice 0 = esquerda (x < 0).
-	# O quarto item, se houver, é um empurrão da peça em relação à junta: os braços
-	# do modelo ficam escondidos dentro do poncho, e precisam sair um pouco.
+	# O quarto item, se houver, é um empurrão da peça em relação à junta.
 	var juntas := [
-		["corpo", pelvis, Vector3(0, HIP_Y, 0)], ["cabeca", head, Vector3(0, 1.44, 0)],
-		["coxa_e", hips[0], Vector3(-0.11, HIP_Y, 0)], ["coxa_d", hips[1], Vector3(0.11, HIP_Y, 0)],
-		["canela_e", knees[0], Vector3(-0.11, 0.4, 0)], ["canela_d", knees[1], Vector3(0.11, 0.4, 0)],
-		["braco_e", arms[0], Vector3(-0.25, 1.32, 0), Vector3(-0.1, 0, 0)],
-		["braco_d", arms[1], Vector3(0.25, 1.32, 0), Vector3(0.1, 0, 0)],
+		["corpo", pelvis, Vector3(0, HIP_Y, 0)], ["cabeca", head, Vector3(0, NECK_Y, 0)],
+		["coxa_e", hips[0], Vector3(-HIP_X, HIP_Y, 0)], ["coxa_d", hips[1], Vector3(HIP_X, HIP_Y, 0)],
+		["canela_e", knees[0], Vector3(-HIP_X, KNEE_Y, 0)], ["canela_d", knees[1], Vector3(HIP_X, KNEE_Y, 0)],
+		["braco_e", arms[0], Vector3(-SHOULDER_X, SHOULDER_Y, 0)],
+		["braco_d", arms[1], Vector3(SHOULDER_X, SHOULDER_Y, 0)],
 	]
 	for j in juntas:
 		var peca: Variant = pecas.get(j[0])
@@ -228,7 +245,7 @@ func set_riding(on: bool = true) -> void:
 	knees[1].rotation.x = -1.35
 	arms[0].rotation.x = 0.5
 	arms[1].rotation.x = 0.5
-	bubble.position.y = 2.15
+	bubble.position.y = BUBBLE_RIDING_Y
 
 
 ## Sentado num tronco junto ao fogo, com as mãos estendidas para o calor.
@@ -243,9 +260,9 @@ func set_sitting(on: bool) -> void:
 	knees[1].rotation.x = -1.3
 	arms[0].rotation = Vector3(0.75, 0, 0.1)
 	arms[1].rotation = Vector3(0.75, 0, -0.1)
-	pelvis.position.y = HIP_Y - 0.38
+	pelvis.position.y = SEAT_Y
 	pelvis.rotation = Vector3.ZERO
-	bubble.position.y = 1.85
+	bubble.position.y = BUBBLE_SITTING_Y
 
 
 func _reset_pose() -> void:
@@ -255,7 +272,7 @@ func _reset_pose() -> void:
 		arms[k].rotation = Vector3.ZERO
 	pelvis.position = Vector3(0, HIP_Y, 0)
 	pelvis.rotation = Vector3.ZERO
-	bubble.position.y = 2.25
+	bubble.position.y = BUBBLE_Y
 
 
 func say(text: String, seconds: float = 4.5) -> void:
@@ -302,7 +319,7 @@ func animate(dist: float, dt: float, detail: bool) -> void:
 		return
 	if sitting:
 		# Respira devagar e de vez em quando esfrega as mãos no fogo.
-		pelvis.position.y = HIP_Y - 0.38 + sin(_t * 1.1) * 0.006
+		pelvis.position.y = SEAT_Y + sin(_t * 1.1) * 0.006
 		arms[0].rotation.x = 0.75 + sin(_t * 2.3) * 0.08 * maxf(0.0, sin(_t * 0.35))
 		arms[1].rotation.x = 0.75 - sin(_t * 2.3) * 0.08 * maxf(0.0, sin(_t * 0.35))
 		return
@@ -311,7 +328,7 @@ func animate(dist: float, dt: float, detail: bool) -> void:
 		hips[k].rotation.x = sin(p) * 0.5 * _move
 		knees[k].rotation.x = -maxf(0.0, sin(p + 1.3)) * 0.75 * _move
 		arms[k].rotation.x = -sin(p) * 0.3 * _move
-	pelvis.position.y = HIP_Y + (absf(sin(phase)) * 0.035 - 0.015) * _move
+	pelvis.position.y = HIP_Y + (absf(sin(phase)) * 0.025 - 0.01) * _move
 	pelvis.rotation.y = sin(phase) * 0.06 * _move
 	pelvis.rotation.z = sin(_t * 0.6) * 0.015 * (1.0 - _move)
 
