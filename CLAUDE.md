@@ -25,9 +25,11 @@ Dentro de `Conteúdo/`:
 | `roteiro_tropeiros_de_aço.md` | **O roteiro de produção** (reescrito em 06/12/2026, Etapa 12). A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
 | `caminho-das-tropas-android/` | Espelho para Android. **Não se edita à mão** — é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. Era congelado (decisão de 07/12/2026: só no fim do projeto), mas **foi sincronizado a pedido do usuário em 09/12/2026**, com as Fases 5 a 10: `python mobile/sincronizar.py --apk` → autoteste **TUDO OK** (rodado no PC do Android, não na 3060) e `build/TropeirosDeAco.apk` (111 MB). O APK antigo (`CaminhoDasTropas.apk`) e os logs velhos foram apagados. Agora se sincroniza **quando o usuário pede**. |
 | `musicas/`, `Fontes/` | Trilhas e fontes candidatas para o jogo (ainda não escolhidas). |
+| `EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` | **A lista dos efeitos sonoros para buscar na web** (09/12/2026). O que o jogo hoje *sintetiza* (37 sons, que soam "de videogame"), o que **não existe** (27 sons — as mecânicas e os 6 chefões novos, que estão mudos) e as 4 vinhetas de música que faltam. Cada linha com o nome exato do arquivo, o que é, onde entra e a duração. O usuário vai baixá-los para `Tropeiros de Aço/audio/efeitos/`. |
 | `pagina-do-projeto.html` | A página de apresentação do projeto. |
 | `Caminho das Tropas - …` (Documento, Análise Crítica) e `Criei o Caminho das Tropas, um.md` | Documentos do jogo **antigo**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
 | `_tools/` | Scripts e capturas soltas. |
+| `_tools/audio/` | Os scripts da trilha: `mp3_para_ogg.py` (converte as MP3 de `musicas/` para OGG, em pedaços — gravar o arquivo de uma vez derruba o libsndfile) e `inventario_faixas.py` (duração, taxa e grupos de faixas de áudio idêntico) e `efeito_para_ogg.py` (converte um efeito baixado em `baixados/` para OGG mono 22050 Hz em `Tropeiros de Aço/audio/efeitos/` e diz quais ainda faltam). **Rode de fora da pasta `_tools/`**: o `inspect.py` de lá atrapalha o `import` do numpy. |
 | `imagens/` | As fotos do jogo usadas no `README.md` do workspace (tiradas com o `--shot` do Godot). |
 
 ## Git: a memória do projeto
@@ -159,9 +161,28 @@ reinicie a sessão.
 
 ---
 
-## Estado do repositório (08/12/2026)
+## Estado do repositório (09/12/2026)
 
-- `Tropeiros de Aço/` está no HEAD `fba78a1`, com a tag `etapa19b`. **A Etapa 19
+- **Etapa 30 (09/12/2026) — a trilha das Fases 5 a 10, que estavam mudas** (commit `92df189`,
+  tag `etapa30`; o `main` está **2 commits à frente** do `origin/main` e a tag ainda **não foi
+  publicada** — o `push` fica a cargo do usuário): o `POR_FASE` do `scripts/musica.gd` só cobria as fases 1 a 4, então
+  **as Fases 5 a 10 tocavam música nenhuma**. Agora há **39 faixas** (as 24 de antes + **15
+  novas** convertidas das MP3 de `Conteúdo/musicas/`): 107 MB (era 66 MB). As 18 faixas
+  antigas foram **renomeadas com `git mv` para o nome da música** (`f1_exploracao_1` →
+  `trilha_exploracao_2`, etc.), para que a mesma faixa sirva a várias fases sem ser copiada.
+  O `POR_FASE` cobre as **10 fases**; a `_test_musica()` do `main.gd` passou a checar os
+  **10 momentos das 10 fases**. **Acompanha um bug corrigido**: os chefões das Fases 9 e 10
+  usavam a chave `"title"` em vez de `"titulo"` — a barra de vida saía sem subtítulo.
+  A **lista de efeitos sonoros** para o usuário buscar na web está em
+  `Conteúdo/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` (37 sons sintetizados a trocar + **27 sons
+  que não existem** — as mecânicas e os 6 chefões novos estão **mudos** — + 4 vinhetas);
+  os arquivos baixados vão para `Tropeiros de Aço/audio/efeitos/` (OGG Vorbis **mono**,
+  22050 Hz). O **espelho do Android não foi sincronizado** (só quando o usuário pedir).
+  **Junto com ela, a limpeza da pasta do jogo** (342 MB: o clone aninhado `caminho-das-tropas/`,
+  `build/`, `__pycache__`, `*.blend1`, as fotos da oficina e a nota vencida `CONTINUAR-AQUI.md` +
+  `Continuar.bat`). **Número oficial na 3060: 344 OK, TUDO OK; bench 117,8 FPS.** Tag: `etapa30`.
+
+- *(Histórico, 08/12/2026)* `Tropeiros de Aço/` estava no HEAD `fba78a1`, com a tag `etapa19b`. **A Etapa 19
   (a Fase 4, as Furnas do Espelho) está fechada** no commit `1cafbae`, com a tag
   `etapa19`; a trilha sonora está no commit `729b319`, com a tag `etapa19c`.
 - **GitHub:** no estado atual, o `main` local da pasta do jogo coincide com `origin/main`;
@@ -169,6 +190,12 @@ reinicie a sessão.
   `fba78a1` (`Etapa 19b: o Reflexo de Aco e a correcao do salto temporal`). Atenção:
   o push publica também os desenhos do usuário e os `.blend`; se o repositório for público,
   a arte original fica pública.
+- **Licença (decisão do usuário, 09/12/2026): "continuar particular".** Os dois repositórios
+  **continuam públicos** no GitHub, mas **sem licença de uso**: há um `LICENSE.md` em cada
+  um ("Todos os direitos reservados") e uma seção *Licença* no fim dos dois `README.md`.
+  Cobre o código, os modelos `.glb`, os `.blend`, os desenhos, as pinturas, os textos e a
+  trilha. Jogar é livre; usar em outro trabalho, não — para isso, pedir autorização ao autor.
+  **Não abrir mão disso sem o usuário pedir** (nada de MIT/CC-BY sem conversa).
 - **Etapa 19 (08/12/2026) — a Fase 4 "Furnas do Espelho", sem o chefão**: a gravidade que
   oscila (ar leve/pesado num ciclo de 45 s), a **cascata que sobe** (o desafio da era, em 4
   tocas), os cristais, os 12 objetos novos, os 10 acampamentos da fase
