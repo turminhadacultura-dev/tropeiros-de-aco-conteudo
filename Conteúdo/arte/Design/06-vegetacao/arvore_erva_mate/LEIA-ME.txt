@@ -1,0 +1,7 @@
+arvore_erva_mate
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arvore_erva_mate-V1, arvore_erva_mate-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arvore_erva_mate/arvore_erva_mate.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arvore_erva_mate.glb.

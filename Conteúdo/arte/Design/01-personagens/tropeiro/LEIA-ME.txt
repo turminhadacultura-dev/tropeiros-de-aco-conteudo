@@ -1,0 +1,7 @@
+tropeiro
+
+Os tropeiros (base do tropeiro-sapo). Já existe tropeiro.glb no jogo.
+
+Salve aqui o .blend (pode ser em versões: tropeiro-V1, tropeiro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/tropeiro/tropeiro.glb.
+No jogo, o arquivo fica em art/modelos/personagens/tropeiro.glb.

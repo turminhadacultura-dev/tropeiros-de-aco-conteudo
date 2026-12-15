@@ -1,0 +1,5 @@
+toca_rede
+
+Salve aqui o .blend (pode ser em versões: toca_rede-V1, toca_rede-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/toca_rede/toca_rede.glb.
+No jogo, o arquivo fica em art/modelos/cenario/toca_rede.glb.

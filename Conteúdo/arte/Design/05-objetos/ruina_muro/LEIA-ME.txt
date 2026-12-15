@@ -1,0 +1,5 @@
+ruina_muro
+
+Salve aqui o .blend (pode ser em versões: ruina_muro-V1, ruina_muro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/ruina_muro/ruina_muro.glb.
+No jogo, o arquivo fica em art/modelos/objetos/ruina_muro.glb.

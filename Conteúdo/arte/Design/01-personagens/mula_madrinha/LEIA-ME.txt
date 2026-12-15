@@ -1,0 +1,7 @@
+mula_madrinha
+
+Mula madrinha da tropa.
+
+Salve aqui o .blend (pode ser em versões: mula_madrinha-V1, mula_madrinha-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/mula_madrinha/mula_madrinha.glb.
+No jogo, o arquivo fica em art/modelos/personagens/mula_madrinha.glb.

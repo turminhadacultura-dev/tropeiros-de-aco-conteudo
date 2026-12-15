@@ -1,0 +1,7 @@
+fase03_peabiru
+
+Trilha de pedras, ruínas, lajes, altar, círculos, imbuia e araucária com lenço.
+
+Salve aqui o .blend (pode ser em versões: fase03_peabiru-V1, fase03_peabiru-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase03_peabiru/fase03_peabiru.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase03_peabiru.glb.

@@ -68,6 +68,7 @@ func build(n_t: int, n_m: int, seed_value: int, sounds: Dictionary, fire_res: Di
 		add_child(gp)
 		_fx.append(gp)
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = crackle
 	snd.unit_size = 4.0
 	snd.max_distance = 35.0

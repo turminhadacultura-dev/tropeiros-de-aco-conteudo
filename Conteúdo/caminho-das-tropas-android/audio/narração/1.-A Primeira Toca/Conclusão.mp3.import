@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cui816820hq0q"
+path="res://.godot/imported/Conclusão.mp3-7f14670600bafa2bf4dae582fd1072dc.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/1.-A Primeira Toca/Conclusão.mp3"
+dest_files=["res://.godot/imported/Conclusão.mp3-7f14670600bafa2bf4dae582fd1072dc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

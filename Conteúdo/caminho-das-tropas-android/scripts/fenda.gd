@@ -146,6 +146,7 @@ func _ready() -> void:
 	_vagalumes.position = Vector3(0, 1.0, 0)
 	add_child(_vagalumes)
 	_som = AudioStreamPlayer3D.new()
+	_som.bus = "Efeitos"
 	_som.stream = som_tique_taque()
 	_som.unit_size = 6.0
 	_som.max_distance = OUVE_DE

@@ -1,0 +1,5 @@
+cartucho_gatilho
+
+Salve aqui o .blend (pode ser em versões: cartucho_gatilho-V1, cartucho_gatilho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/cartucho_gatilho/cartucho_gatilho.glb.
+No jogo, o arquivo fica em art/modelos/objetos/cartucho_gatilho.glb.

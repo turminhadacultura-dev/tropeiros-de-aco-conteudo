@@ -1,0 +1,5 @@
+ruina_laje
+
+Salve aqui o .blend (pode ser em versões: ruina_laje-V1, ruina_laje-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/ruina_laje/ruina_laje.glb.
+No jogo, o arquivo fica em art/modelos/objetos/ruina_laje.glb.

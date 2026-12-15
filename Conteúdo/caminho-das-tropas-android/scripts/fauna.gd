@@ -34,9 +34,9 @@ func build(w: WorldGen, p: Player, seed_value: int, avoid: Array[Vector3]) -> vo
 	player = p
 	_rng.seed = seed_value
 	_sounds = {
-		"garca": Ambience.make_heron_call(),
-		"curucaca": Ambience.make_curucaca_call(),
-		"queroquero": Ambience.make_queroquero_call(),
+		"garca": Ambience.chamado("garca", Ambience.make_heron_call()),
+		"curucaca": Ambience.chamado("curucaca", Ambience.make_curucaca_call()),
+		"queroquero": Ambience.chamado("quero_quero", Ambience.make_queroquero_call()),
 	}
 	_find_spots(avoid)
 	# Garças: espalhadas pelas beiras de lagoa e do riacho.
@@ -126,6 +126,7 @@ func _add_bird(kind: String, pos: Vector3, group: int, nest: Vector3) -> void:
 	root.global_position = pos
 	root.rotation.y = _rng.randf() * TAU
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = _sounds[kind]
 	snd.unit_size = 14.0 if kind == "curucaca" else 9.0
 	snd.max_distance = 160.0 if kind == "curucaca" else 90.0

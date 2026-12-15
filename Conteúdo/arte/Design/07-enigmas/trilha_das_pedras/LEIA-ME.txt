@@ -1,0 +1,7 @@
+trilha_das_pedras
+
+Fase 3 — pedras giratórias e marcas de caminho.
+
+Salve aqui o .blend (pode ser em versões: trilha_das_pedras-V1, trilha_das_pedras-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/trilha_das_pedras/trilha_das_pedras.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/trilha_das_pedras.glb.

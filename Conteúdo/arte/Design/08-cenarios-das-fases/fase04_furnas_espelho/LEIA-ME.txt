@@ -1,0 +1,7 @@
+fase04_furnas_espelho
+
+Furnas, platôs, cascata ascendente e cristais violetas.
+
+Salve aqui o .blend (pode ser em versões: fase04_furnas_espelho-V1, fase04_furnas_espelho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase04_furnas_espelho/fase04_furnas_espelho.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase04_furnas_espelho.glb.

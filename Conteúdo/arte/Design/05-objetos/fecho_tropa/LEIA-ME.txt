@@ -1,0 +1,5 @@
+fecho_tropa
+
+Salve aqui o .blend (pode ser em versões: fecho_tropa-V1, fecho_tropa-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/fecho_tropa/fecho_tropa.glb.
+No jogo, o arquivo fica em art/modelos/objetos/fecho_tropa.glb.

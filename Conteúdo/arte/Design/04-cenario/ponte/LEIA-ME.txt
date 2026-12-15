@@ -1,0 +1,5 @@
+ponte
+
+Salve aqui o .blend (pode ser em versões: ponte-V1, ponte-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/ponte/ponte.glb.
+No jogo, o arquivo fica em art/modelos/cenario/ponte.glb.

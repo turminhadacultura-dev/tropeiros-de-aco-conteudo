@@ -1,0 +1,5 @@
+jornal_circulado
+
+Salve aqui o .blend (pode ser em versões: jornal_circulado-V1, jornal_circulado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/jornal_circulado/jornal_circulado.glb.
+No jogo, o arquivo fica em art/modelos/objetos/jornal_circulado.glb.

@@ -1,0 +1,7 @@
+fase02_caminho_trilhos
+
+Estação, plataforma, trilhos, dormentes, ponte ferroviária, túnel, locomotiva, tênder e vagões.
+
+Salve aqui o .blend (pode ser em versões: fase02_caminho_trilhos-V1, fase02_caminho_trilhos-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase02_caminho_trilhos/fase02_caminho_trilhos.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase02_caminho_trilhos.glb.

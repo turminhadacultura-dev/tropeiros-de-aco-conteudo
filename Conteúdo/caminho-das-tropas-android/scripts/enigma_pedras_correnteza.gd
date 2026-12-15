@@ -68,6 +68,7 @@ func _ready() -> void:
 		_marcadores.append(marca)
 		_tons.append(_criar_tom(float(FREQUENCIAS[i])))
 	_som = AudioStreamPlayer3D.new()
+	_som.bus = "Efeitos"
 	_som.unit_size = 12.0
 	_som.max_distance = 30.0
 	_som.volume_db = -8.0

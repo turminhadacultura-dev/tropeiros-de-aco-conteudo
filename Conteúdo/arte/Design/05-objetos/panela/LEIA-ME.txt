@@ -1,0 +1,5 @@
+panela
+
+Salve aqui o .blend (pode ser em versões: panela-V1, panela-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/panela/panela.glb.
+No jogo, o arquivo fica em art/modelos/objetos/panela.glb.

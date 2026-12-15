@@ -1,0 +1,5 @@
+pegada_taipa
+
+Salve aqui o .blend (pode ser em versões: pegada_taipa-V1, pegada_taipa-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pegada_taipa/pegada_taipa.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pegada_taipa.glb.

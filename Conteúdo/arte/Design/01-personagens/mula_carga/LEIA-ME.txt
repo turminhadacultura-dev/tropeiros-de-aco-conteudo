@@ -1,0 +1,7 @@
+mula_carga
+
+Mula de carga: manta, cangalha, bruacas e fardo. Já existe mula_carga.glb no jogo.
+
+Salve aqui o .blend (pode ser em versões: mula_carga-V1, mula_carga-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/mula_carga/mula_carga.glb.
+No jogo, o arquivo fica em art/modelos/personagens/mula_carga.glb.

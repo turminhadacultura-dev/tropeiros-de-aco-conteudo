@@ -1,0 +1,7 @@
+onca
+
+Onça: perseguição e fuga.
+
+Salve aqui o .blend (pode ser em versões: onca-V1, onca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/onca/onca.glb.
+No jogo, o arquivo fica em art/modelos/bichos/onca.glb.

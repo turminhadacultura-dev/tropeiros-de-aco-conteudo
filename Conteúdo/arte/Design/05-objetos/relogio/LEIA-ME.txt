@@ -1,0 +1,5 @@
+relogio
+
+Salve aqui o .blend (pode ser em versões: relogio-V1, relogio-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/relogio/relogio.glb.
+No jogo, o arquivo fica em art/modelos/objetos/relogio.glb.

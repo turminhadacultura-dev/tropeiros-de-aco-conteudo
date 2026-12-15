@@ -1,0 +1,7 @@
+balsa_ferro
+
+Fase 5 — Balsa de Ferro: casco, convés, rede e peças móveis.
+
+Salve aqui o .blend (pode ser em versões: balsa_ferro-V1, balsa_ferro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/balsa_ferro/balsa_ferro.glb.
+No jogo, o arquivo fica em art/modelos/chefes/balsa_ferro.glb.

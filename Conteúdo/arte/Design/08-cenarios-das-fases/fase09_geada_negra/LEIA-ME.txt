@@ -1,0 +1,7 @@
+fase09_geada_negra
+
+Bosque, chão congelado, troncos, pinhas e geada.
+
+Salve aqui o .blend (pode ser em versões: fase09_geada_negra-V1, fase09_geada_negra-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase09_geada_negra/fase09_geada_negra.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase09_geada_negra.glb.

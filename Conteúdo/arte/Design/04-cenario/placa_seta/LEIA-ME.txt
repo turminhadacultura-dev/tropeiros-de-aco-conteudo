@@ -1,0 +1,5 @@
+placa_seta
+
+Salve aqui o .blend (pode ser em versões: placa_seta-V1, placa_seta-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/placa_seta/placa_seta.glb.
+No jogo, o arquivo fica em art/modelos/cenario/placa_seta.glb.

@@ -1,0 +1,7 @@
+guardiao_pedra
+
+Fase 3 — Guardião de Pedra do Peabiru: blocos do corpo, pilares, raízes, pedras caídas.
+
+Salve aqui o .blend (pode ser em versões: guardiao_pedra-V1, guardiao_pedra-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/guardiao_pedra/guardiao_pedra.glb.
+No jogo, o arquivo fica em art/modelos/chefes/guardiao_pedra.glb.

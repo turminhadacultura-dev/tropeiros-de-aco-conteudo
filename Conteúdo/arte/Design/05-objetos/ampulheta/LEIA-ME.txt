@@ -1,0 +1,5 @@
+ampulheta
+
+Salve aqui o .blend (pode ser em versões: ampulheta-V1, ampulheta-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/ampulheta/ampulheta.glb.
+No jogo, o arquivo fica em art/modelos/objetos/ampulheta.glb.

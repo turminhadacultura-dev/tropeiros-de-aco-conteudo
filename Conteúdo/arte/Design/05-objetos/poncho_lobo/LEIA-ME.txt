@@ -1,0 +1,5 @@
+poncho_lobo
+
+Salve aqui o .blend (pode ser em versões: poncho_lobo-V1, poncho_lobo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/poncho_lobo/poncho_lobo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/poncho_lobo.glb.

@@ -155,6 +155,8 @@ func setup(w: WorldGen, p_player: Node3D, composition: Array, start_frac: float,
 		members.append(m)
 
 	_whistle = AudioStreamPlayer3D.new()
+
+	_whistle.bus = "Efeitos"
 	_whistle.stream = sounds["whistle"]
 	_whistle.unit_size = 5.0
 	_whistle.max_distance = 60.0
@@ -475,6 +477,7 @@ func set_fire(res: Dictionary, crackle: AudioStream) -> void:
 		pouso.add_child(gp)
 		_fire_fx.append(gp)
 	_crackle = AudioStreamPlayer3D.new()
+	_crackle.bus = "Efeitos"
 	_crackle.stream = crackle
 	_crackle.unit_size = 4.0
 	_crackle.max_distance = 40.0

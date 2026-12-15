@@ -1,0 +1,50 @@
+{
+ "versao_script": 2,
+ "origem": "Design\\01-personagens\\tropeiro\\Erva-Mate.blend",
+ "origem_mtime": 1797325396.2527535,
+ "glb": "erva_mate.glb",
+ "previa": "erva_mate.png",
+ "feito_em": "15/12/2026 07:21",
+ "objetos_antes": 450,
+ "pecas": [
+  "braco_d",
+  "braco_e",
+  "cabeca",
+  "canela_d",
+  "canela_e",
+  "corpo",
+  "coxa_d",
+  "coxa_e"
+ ],
+ "triangulos_antes": 50265,
+ "triangulos_depois": 14992,
+ "materiais": [
+  "Garganta oliva",
+  "Latão",
+  "Lã ocre",
+  "boca",
+  "bota",
+  "calca",
+  "camisa",
+  "camisa_dobra",
+  "chapeu",
+  "colete",
+  "couro",
+  "olho_brilho",
+  "pele",
+  "pele_clara",
+  "pele_pinta",
+  "poncho",
+  "poncho_franja",
+  "pupila",
+  "sola",
+  "Âmbar"
+ ],
+ "tamanho_m": [
+  1.42,
+  0.78,
+  1.79
+ ],
+ "chao": 0.0,
+ "glb_kb": 1077
+}

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://di1mlxsojphys"
+path="res://.godot/imported/Conclusão.mp3-f4566b66c451152e614e259ff7475dcd.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/2.-Terra Vermelha/Conclusão.mp3"
+dest_files=["res://.godot/imported/Conclusão.mp3-f4566b66c451152e614e259ff7475dcd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

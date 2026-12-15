@@ -1,0 +1,5 @@
+bandeira_corvo
+
+Salve aqui o .blend (pode ser em versões: bandeira_corvo-V1, bandeira_corvo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/bandeira_corvo/bandeira_corvo.glb.
+No jogo, o arquivo fica em art/modelos/cenario/bandeira_corvo.glb.

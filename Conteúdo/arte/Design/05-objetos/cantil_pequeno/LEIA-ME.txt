@@ -1,0 +1,5 @@
+cantil_pequeno
+
+Salve aqui o .blend (pode ser em versões: cantil_pequeno-V1, cantil_pequeno-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/cantil_pequeno/cantil_pequeno.glb.
+No jogo, o arquivo fica em art/modelos/objetos/cantil_pequeno.glb.

@@ -1,6 +1,7 @@
 # Tropeiros de Aço: O Caminho das Tropas — notas para o Claude Code
 
 Jogo em Godot 4.7.2 (GDScript), tudo gerado por código. O `LEIAME.md` descreve os arquivos.
+O `README.md` é a vitrine do repositório no GitHub (as fotos dele estão em `docs/img/`).
 A pasta fica no OneDrive e é aberta em dois PCs (notebook RTX 3050 e desktop RTX 3060).
 
 ## Rodar e testar (sempre depois de mudar código)
@@ -1596,3 +1597,139 @@ troncudo**, poncho azul com faixa em zigue-zague, chapéu com pena, **cajado na 
   (`--hour=21 --pouso=0`) e o Joaquim (`--escolta`).
 - **Para a próxima**: a revisão das Fases 6 e 7 pelo usuário; a Etapa 26 (final secreto) ainda sem
   a revisão dele; a falha antiga do vau do Iapó no mundo da Fase 2.
+
+## Etapa 30 (09/12/2026 — a trilha das Fases 5 a 10, que estavam mudas)
+**O pedido do usuário**: "vamos colocar as musicas que faltam, e gere uma lista de efeitos.
+vou procurá-los na web para substituir".
+**O que estava faltando**: o `POR_FASE` do `scripts/musica.gd` só cobria as fases 1 a 4 — **as
+fases 5 a 10 tocavam música nenhuma** (só o som sintetizado do `audio.gd`). E do acervo de
+46 MP3 em `..\..\..\Conteudo\musicas\`, **15 faixas nunca eram usadas**.
+- [x] **15 faixas novas convertidas** para OGG (`cume_estelar`, `mercado_feiticeiros`, `sanfona`,
+      `masmorra_subterranea`, `tema_principal`, `vento_cortante`, `trilha_exploracao`,
+      `tema_abertura_1`, `camara_profunda_1`, `golpe_final`, `tuneis_esquecidos`,
+      `emboscada_selva`, `extended`, `extended_outro`, `ultimo_confronto`), com o conversor novo
+      `..\..\..\Conteudo\_tools\audio\mp3_para_ogg.py` (Python: `soundfile`/`libsndfile` grava o
+      OGG — **em pedaços**, gravar de uma vez derruba o libsndfile; `scipy.signal.resample_poly`
+      reamostra 48 kHz → 44100 Hz).
+- [x] **As 18 faixas antigas renomeadas** (`git mv`, com o histórico preservado) de `f1_exploracao_1`
+      para o **nome da música** (`trilha_exploracao_2`, `estrada_estelar`, `taverna_tropeiro`,
+      `noite_lanternas`, `duelo_fronteira`, `cidade_encantada`, `heavy_metal`, `marcha_tropeiros`,
+      `fronteira_sombria`, `furia_de_aco`, `ruinas_mata`, `selva_misteriosa`, `selva_noturna`,
+      `despertar_colosso`, `travessia_picos`, `torres_cristal`, `camara_profunda`, `dark_ominous`).
+      **Por quê**: o nome é o da *música*, e não o da fase — assim a **mesma faixa serve a várias
+      fases sem ser copiada**, e o APK não cresce duas vezes (39 faixas = 107 MB, e não 150).
+- [x] **`scripts/musica.gd`**: o `POR_FASE` agora cobre as **10 fases** (exploração com 2 faixas
+      alternando, pouso, noite e chefe), com a fase e o ano no comentário de cada bloco.
+- [x] **`main.gd`**: a `_test_musica()` passou a checar as faixas dos **10 momentos das 10 fases**
+      (antes, só as fases 1 a 4) e **as chaves de cada fase** (a revisão apontou que a
+      checagem antiga passaria com uma chave escrita errada — `"notie"` em vez de `"noite"` —
+      porque `faixas_de()` cai na exploração; agora se exige `exploracao`, `noite` e `chefe` em
+      todas as fases, e `pouso` em todas menos a 3 e a 4, que caem na exploração de propósito).
+- [x] **`data/chefoes.json`**: **corrigido um bug**: os chefões das Fases 9 e 10 usavam a chave
+      `"title"` em vez de `"titulo"` — a **barra de vida saía sem subtítulo** (as Fases 5 a 8 já
+      tinham sido corrigidas antes). Agora os 10 chefões têm subtítulo.
+- [x] **`audio/musica/LEIAME.md`**: reescrito — a tabela de momentos, a de faixas por fase (com a
+      MP3 de origem de cada uma), a faixa reservada (`emboscada_selva`) e a lista do que ainda falta.
+- [x] **`audio/efeitos/` (novo, com `LEIAME.md`)**: a pasta onde o usuário vai deixar os efeitos
+      baixados da web (OGG Vorbis, **mono**, 22050 Hz — a taxa do `Ambience.RATE`).
+- [x] **`..\..\..\Conteudo\_tools\audio\efeito_para_ogg.py` (novo)**: o conversor dos efeitos —
+      recorta no comprimento da lista, passa para **mono 22050 Hz** e grava em `audio/efeitos/`;
+      recusa um arquivo cujo nome não está na lista e **diz quais dos 64 ainda faltam**. O
+      usuário põe o arquivo baixado em `..\..\..\Conteudo\_tools\audio\baixados\` com o nome
+      exato e roda o script.
+- [x] **Os 4 sons do acervo convertidos**: o acervo tinha `river-1.mp3` (o rio), `cachoeira-1.mp3`
+      (a cascata), `rain-6.mp3` (a chuva forte) e `rain_3.wav` (a chuva fina) — **nunca tinham
+      entrado no jogo**. Agora viraram `correnteza.ogg`, `cascata.ogg`, `chuva.ogg` e
+      `moncao.ogg`, em `audio/efeitos/` (mono 22050 Hz). São do **PacDV**, que pede crédito.
+- [x] **`..\..\..\Conteudo\EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` (novo)**: **a lista de compras** —
+      37 sons que hoje são *sintetizados* (e por isso soam "de videogame"), **27 sons que não
+      existem** (as mecânicas e os chefões novos, que estão **mudos**: a correnteza do Iapó, a
+      enchente, a fornalha da Balsa, o chicote do Capataz, o Corvo-de-Aço, os **tiros dos Irmãos
+      Gatilho**, o Lobo da Cerração, a cascata da Fase 4, o som da derrota...) e 4 vinhetas de
+      música que faltam. Cada linha com o **nome exato do arquivo**, o que é, onde entra e a duração.
+- **Verificado por conta própria** (sem esperar o autoteste): as 39 faixas são **áudios distintos**
+  (hash das amostras decodificadas — nenhuma duplicata); todas as faixas referenciadas pelo
+  `POR_FASE`/`GERAIS` **existem** na pasta e **foram importadas** pelo Godot (as 39 no
+  `.godot/imported`); **a lógica da `_test_musica` replicada em Python passa** (nenhuma faixa
+  faltando nas 10 fases, e as 3 checagens extras dão certo); os dois `.gd` alterados **compilam**
+  (`godot --check-only`).
+- **O tamanho**: a trilha foi de 24 faixas (66 MB) para **39 (107 MB)** — o APK vai crescer
+  ~40 MB. A conversão é 44100 Hz estéreo a ~133 kbps, **igual às 24 faixas que já estavam** (não
+  há ganho em mexer agora). Se o APK pesar demais, o caminho é passar a música para **mono** ou
+  baixar a taxa — mas isso **mexe nas faixas que o usuário já aprovou**.
+- **O que não foi feito (e por quê)**: os efeitos **não foram ligados** no jogo — o usuário ainda
+  vai buscá-los na web (é o pedido dele: "vou procurá-los na web para substituir"). Ligar cada
+  arquivo no lugar do sintetizado é uma etapa à parte.
+- **A revisão do GDScript achou e o que foi corrigido**:
+  - `scripts/musica.gd`: a função `tocando()` era **código morto** (ninguém chamava) — removida.
+  - `scripts/musica.gd` e `audio/musica/LEIAME.md`: a frase "a mesma faixa serve a várias fases
+    (e a várias fases só)" não queria dizer nada — reescrita. O LEIAME agora diz que a tabela
+    dele é **cópia** do `POR_FASE` (que é a fonte única).
+  - `scripts/main.gd`: o teste da música reforçado (ver acima).
+- **O que a revisão lembrou e o Claude não fez** (decisão do usuário):
+  - `LICENSE.md` (raiz do repositório do jogo) está **sem versionar** — precisa entrar no commit.
+  - Os 15 `.ogg` novos, os 33 `.import` novos e a pasta `audio/efeitos/` estão **sem versionar**:
+    sem eles, a máquina de teste (3060) recebe o `POR_FASE` novo **sem** as faixas.
+  - `audio/efeitos/` (4 `.ogg`, 1,1 MB) entra no APK sem tocar em nada (o `export_filter` é
+    `all_resources`) — os efeitos só serão **ligados** na etapa em que entrarem no jogo.
+- **A pasta do Android** (`..\..\..\Conteudo\caminho-das-tropas-android\`) **não foi sincronizada**:
+  o espelho é gerado por `mobile/sincronizar.py` e só é rodado **quando o usuário pede**. O
+  espelho ainda tem as faixas `f1_*` antigas e o `POR_FASE` velho; o `mobile/sincronizar.py`
+  apaga no destino o que não existe na origem, então a limpeza é automática no próximo sync.
+- **A limpeza da pasta (09/12/2026, pedido do usuário: "remova tudo que for desnecessário,
+  deixe apenas a estrutura")** — 342 MB liberados, nada que o jogo use:
+  - `caminho-das-tropas/` (o clone aninhado acidental, só com um `.gitattributes`) — apagado.
+  - `build/` inteiro (35 logs, 31 capturas e os dois EXE com o nome **antigo**,
+    `CaminhoDasTropas*.exe`, 234 MB) — o `GerarEXE.bat` refaz.
+  - Todos os `__pycache__/`, os 83 `*.blend1` (backup automático do Blender) e
+    `art/blender/oficina/fotos/` (fotos de conferência).
+  - **`CONTINUAR-AQUI.md` e `Continuar.bat`** (a nota de passagem da Etapa 9, de 04/12, vencida;
+    apontava para uma pasta `backups\` que não existe mais) — **`git rm`**, voltam com `git checkout`.
+  - Ficaram: `docs/img/` (o `README.md` usa) e `art/obra_*.jpg` (o `data/obras.json` usa).
+- **O número oficial (RTX 3060, 09/12/2026)**: autoteste completo **344 OK, TUDO OK** (0 falhas,
+  o baseline); bench **117,8 FPS médio**, 1% pior 89,1, pior quadro 44,6.
+  **Armadilha anotada**: o stdout do Godot headless sai **bufferizado** — o log parece parado
+  no meio do teste e o processo continua vivo. Uma rodada foi tomada por "caída" e uma
+  segunda começou por cima; as duas juntas deram **1 falha falsa** ("a fenda resolvida fica
+  salva" — as duas mexem no mesmo salvamento). **Antes de rodar de novo, conferir com
+  `Get-Process Godot*` se não há outro autoteste vivo.**
+- **Próxima**: ligar os efeitos sonoros no jogo, à medida que o usuário trouxer os arquivos
+  (`audio/efeitos/`, a lista em `Conteúdo/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md`).
+
+## Etapa 31 (09/12/2026 — os primeiros efeitos gravados: a água e a chuva)
+**O pedido do usuário**: ligar os sons. Os 4 sons de água do acervo (PacDV), convertidos na
+Etapa 30, estavam na pasta `audio/efeitos/` sem tocar: a corredeira da Fase 5 e a cascata da
+Fase 4 eram **mudas**, e a chuva era um chiado sintetizado.
+- **`scripts/audio.gd`**: `Ambience.efeito(nome)` — carrega `res://audio/efeitos/<nome>.ogg`,
+  ou devolve `null` se o arquivo não existe (quem chama cai no som sintetizado). É **o caminho
+  único** para ligar os efeitos que o usuário ainda vai trazer.
+- **`scripts/chuva.gd`**: o `setup()` ganhou o parâmetro `som` (padrão `"chuva"`); o
+  `AudioStreamPlayer` se chama `"Som"`. O `_som_de_chuva()` sintetizado fica de reserva.
+  **`main.gd`**: a Fase 5 usa `"moncao"` (a chuva fina da monção); as outras, `"chuva"`.
+- **`scripts/corredeira.gd`**: um `AudioStreamPlayer3D` `"Som"` no meio da superfície do canal
+  (`unit_size` 9, `max_distance` 60, −2 dB) — ouve-se o rio antes de vê-lo.
+- **`scripts/cascata.gd`**: um `AudioStreamPlayer3D` `"Som"` na coluna de água; o volume
+  acompanha o nível no `set_nivel()` (`SOM_BAIXA_DB` −10 → `SOM_ALTA_DB` −1): a cascata soa
+  mais forte quando sobe (o ar leve).
+- **`audio/efeitos/*.ogg.import`**: `loop=true` nos 4 (são sons contínuos). **Cuidado**: um
+  efeito pontual (tiro, passo) **não** leva loop.
+- **Autoteste**: `_test_efeitos()` (também `--so=efeitos`), 3 checagens — os 4 arquivos
+  existem e repetem, a chuva da fase toca o arquivo certo, e as corredeiras/cascatas da fase
+  têm som. Na Fase 1 a terceira checagem é vazia (não há nenhuma): **rodar com `--fase=4` e
+  `--fase=5`** — 4 cascatas e 4 corredeiras, **TUDO OK** nas duas (e nas Fases 1 e 2).
+- **O número (RTX 3060, `PC_QUARTO`, 09/12/2026, depois do `--import`)**: autoteste completo
+  **347 OK, TUDO OK** (344 + as 3 novas); `--so=correnteza --fase=5` e `--so=furnas --fase=4`
+  TUDO OK. Bench: **113,2 FPS médio**, 1% pior 83,6, pior quadro 50,2 (o bench é na Fase 1,
+  onde nada disso toca; a diferença para os 117,8 da Etapa 30 é variação de rodada).
+- **Falta o ouvido do usuário**: o volume da chuva gravada segue a fórmula do sintetizado
+  (`forca × 0,55`), e as gravações não foram ouvidas aqui — conferir no jogo se a chuva, o rio
+  e a cascata estão altos ou baixos demais, e se o laço do arquivo "estala" na emenda.
+- **Junto nesta etapa**: a `audio/musica/fenda.ogg` foi trocada (09/12, 23:56; 2,6 → 1,7 MB) pela
+  versão cortada do usuário. A pasta `audio/musicas cortes/` (os `.m4a` brutos do usuário) fica
+  **fora do git** e não entra no APK (o Godot não importa `.m4a`).
+- **Reconferido antes do commit (RTX 3060, 10/12/2026)**: autoteste completo **347 OK, TUDO OK**;
+  bench **115,0 FPS médio**, 1% pior 87,6, pior quadro 46,7. Espelho Android sincronizado e APK
+  gerado a pedido do usuário.
+- **Próxima**: os efeitos que o usuário baixar (`..\..\..\Conteúdo\_tools\audio\baixados\` →
+  `efeito_para_ogg.py`), ligados pelo mesmo `Ambience.efeito()`.
+

@@ -34,6 +34,8 @@ Dentro de `Conteúdo/`:
 | `formulario-teste/` | Página do formulário de teste. |
 | `_historico/` | Worktree temporário (ignorado pelo git). |
 | `_tools/audio/` | Os scripts da trilha: `mp3_para_ogg.py` (converte as MP3 de `musicas/` para OGG, em pedaços — gravar o arquivo de uma vez derruba o libsndfile) e `inventario_faixas.py` (duração, taxa e grupos de faixas de áudio idêntico) e `efeito_para_ogg.py` (converte um efeito baixado em `baixados/` para OGG mono 22050 Hz em `Tropeiros de Aço/audio/efeitos/` e diz quais ainda faltam). **Rode de fora da pasta `_tools/`**: o `inspect.py` de lá atrapalha o `import` do numpy. |
+| `arte/personagens/<Nome>/` | **Um personagem por pasta.** Todo personagem novo entra aqui. |
+| `arte/animacoes/<grupo>/<Nome>/` | **Todas as animações e os arquivos de construção de cada bicho/chefão**, por grupo: `Chefoes/` (um por chefão; o **Zé Espora** está em `Chefoes/Ze Espora/` com os scripts 1-Montar, 2-Animar, 3-Exportar, o `.blend` e o `.glb`), `mixamo/` (os FBX), `MULAS/`, `Sapos tropeiros/`. Toda animação nova entra aqui. |
 | `imagens/` | As fotos do jogo usadas no `README.md` do workspace (tiradas com o `--shot` do Godot). |
 
 ## Git: a memória do projeto
@@ -165,7 +167,20 @@ reinicie a sessão.
 
 ---
 
-## Estado do repositório (09/12/2026)
+## Estado do repositório (15/12/2026)
+
+- **Jogo integrado e publicado em 15/12/2026** (`origin/main` = `6d7658e`, tag `etapa33`): o merge do
+  tropeiro-sapo novo do usuário (**Etapa 32b**, tag `etapa32` = `1228b81`, a revisão dos textos das tocas) com a
+  **Etapa 33** (o Zé Espora a pé, o primeiro modelo com esqueleto/`AnimationPlayer`). Resolvido o conflito no
+  `CLAUDE.md` do jogo (as duas seções chamavam-se "Etapa 32"; a do sapo virou "32b").
+  **Pendente:** autoteste completo e bench da Etapa 33 na 3060 (só o `--so=chefe` foi rodado, no notebook);
+  o **espelho Android não foi sincronizado** com as Etapas 32 a 33 (só quando o usuário pedir).
+  Ficaram **de fora** do commit, por não terem sido conferidos: `project.godot` (o editor reescreveu o arquivo e
+  tirou `directional_shadow/size=4096`; está guardado no `git stash`), `addons/ziva_agent/` e `CLAUDE-PC_QUARTO.md`.
+- **Aviso do OneDrive:** o git falhou duas vezes com "Invalid argument" (índice e `logs/`). Foi ligado
+  `windows.appendAtomically=false` nos dois repositórios; se voltar, esperar o OneDrive terminar de sincronizar.
+
+## Estado anterior do repositório (09/12/2026)
 
 - **Etapa 30 (09/12/2026) — a trilha das Fases 5 a 10, que estavam mudas** (commit `92df189`,
   tag `etapa30`; o `main` está **2 commits à frente** do `origin/main` e a tag ainda **não foi

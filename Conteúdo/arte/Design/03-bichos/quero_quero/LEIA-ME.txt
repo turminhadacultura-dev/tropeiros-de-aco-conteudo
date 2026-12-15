@@ -1,0 +1,7 @@
+quero_quero
+
+Quero-quero: asas fechadas, decolagem, voo e pouso.
+
+Salve aqui o .blend (pode ser em versões: quero_quero-V1, quero_quero-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/quero_quero/quero_quero.glb.
+No jogo, o arquivo fica em art/modelos/bichos/quero_quero.glb.

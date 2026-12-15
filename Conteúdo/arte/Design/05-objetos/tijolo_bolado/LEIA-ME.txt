@@ -1,0 +1,5 @@
+tijolo_bolado
+
+Salve aqui o .blend (pode ser em versões: tijolo_bolado-V1, tijolo_bolado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/tijolo_bolado/tijolo_bolado.glb.
+No jogo, o arquivo fica em art/modelos/objetos/tijolo_bolado.glb.

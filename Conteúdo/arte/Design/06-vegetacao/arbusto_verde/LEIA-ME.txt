@@ -1,0 +1,7 @@
+arbusto_verde
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arbusto_verde-V1, arbusto_verde-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arbusto_verde/arbusto_verde.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arbusto_verde.glb.

@@ -1,0 +1,7 @@
+rochedo
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: rochedo-V1, rochedo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/rochedo/rochedo.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/rochedo.glb.

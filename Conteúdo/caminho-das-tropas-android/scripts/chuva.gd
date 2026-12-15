@@ -13,7 +13,9 @@ var _som: AudioStreamPlayer
 var _cover0 := 0.42
 
 
-func setup(p_day: DayCycle, p_sky: ShaderMaterial) -> void:
+## `som` é o efeito gravado da chuva (`audio/efeitos/<som>.ogg`): "chuva" é o
+## temporal, "moncao" a chuva fina da Fase 5. Sem o arquivo, a chuva é sintetizada.
+func setup(p_day: DayCycle, p_sky: ShaderMaterial, som := "chuva") -> void:
 	day = p_day
 	sky_mat = p_sky
 	if sky_mat and sky_mat.get_shader_parameter("cloud_cover") != null:
@@ -47,7 +49,11 @@ func setup(p_day: DayCycle, p_sky: ShaderMaterial) -> void:
 	_gotas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_gotas)
 	_som = AudioStreamPlayer.new()
-	_som.stream = _som_de_chuva()
+	_som.bus = "Efeitos"
+	_som.name = "Som"
+	_som.stream = Ambience.efeito(som)
+	if _som.stream == null:
+		_som.stream = _som_de_chuva()
 	_som.volume_db = -80.0
 	add_child(_som)
 

@@ -138,6 +138,7 @@ func setup(i: int, d: Dictionary, shared: Dictionary) -> void:
 
 	# --- Som do fogo
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.name = "Som"
 	snd.stream = shared["crackle"]
 	snd.unit_size = 4.0

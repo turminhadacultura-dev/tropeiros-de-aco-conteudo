@@ -1,0 +1,7 @@
+casa_marimbondo
+
+Casa de marimbondo (e o enxame).
+
+Salve aqui o .blend (pode ser em versões: casa_marimbondo-V1, casa_marimbondo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/casa_marimbondo/casa_marimbondo.glb.
+No jogo, o arquivo fica em art/modelos/bichos/casa_marimbondo.glb.

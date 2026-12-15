@@ -1,0 +1,7 @@
+bando_corvo_vigia
+
+Vigia do Bando do Corvo: silhueta própria, mesma identidade do bando.
+
+Salve aqui o .blend (pode ser em versões: bando_corvo_vigia-V1, bando_corvo_vigia-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/bando_corvo_vigia/bando_corvo_vigia.glb.
+No jogo, o arquivo fica em art/modelos/personagens/bando_corvo_vigia.glb.

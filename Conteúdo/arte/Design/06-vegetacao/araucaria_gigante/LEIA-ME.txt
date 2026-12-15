@@ -1,0 +1,7 @@
+araucaria_gigante
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: araucaria_gigante-V1, araucaria_gigante-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/araucaria_gigante/araucaria_gigante.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/araucaria_gigante.glb.

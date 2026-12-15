@@ -1,0 +1,5 @@
+capim_dourado
+
+Salve aqui o .blend (pode ser em versões: capim_dourado-V1, capim_dourado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/capim_dourado/capim_dourado.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/capim_dourado.glb.

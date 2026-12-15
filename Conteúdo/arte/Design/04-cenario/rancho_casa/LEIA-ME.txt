@@ -1,0 +1,5 @@
+rancho_casa
+
+Salve aqui o .blend (pode ser em versões: rancho_casa-V1, rancho_casa-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/rancho_casa/rancho_casa.glb.
+No jogo, o arquivo fica em art/modelos/cenario/rancho_casa.glb.

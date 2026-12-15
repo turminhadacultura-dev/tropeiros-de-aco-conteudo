@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://fa2ixh34x8bb"
+path="res://.godot/imported/Quero-Quero (vanellus chilensis) vocalizando e mostrando os esporões - Canto nº 07 - Ave Natureza! (128k).mp3-b00470ec30e8171890df37e330468b8e.mp3str"
+
+[deps]
+
+source_file="res://audio/efeitos/Quero-Quero (vanellus chilensis) vocalizando e mostrando os esporões - Canto nº 07 - Ave Natureza! (128k).mp3"
+dest_files=["res://.godot/imported/Quero-Quero (vanellus chilensis) vocalizando e mostrando os esporões - Canto nº 07 - Ave Natureza! (128k).mp3-b00470ec30e8171890df37e330468b8e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

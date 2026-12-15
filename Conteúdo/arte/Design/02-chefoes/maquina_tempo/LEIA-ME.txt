@@ -1,0 +1,7 @@
+maquina_tempo
+
+Fase 10 — Máquina do Tempo de Dunkfield Jones: núcleo, refletores e partes móveis.
+
+Salve aqui o .blend (pode ser em versões: maquina_tempo-V1, maquina_tempo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/maquina_tempo/maquina_tempo.glb.
+No jogo, o arquivo fica em art/modelos/chefes/maquina_tempo.glb.

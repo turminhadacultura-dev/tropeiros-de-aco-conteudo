@@ -101,6 +101,22 @@ var _grav_leve: AudioStreamWAV
 var _grav_pesada: AudioStreamWAV
 var _voice := true
 var _tts_voice := ""
+var _music_volume := 0.8
+var _effects_volume := 0.8
+var _narration_volume := 0.8
+const AUDIO_SETTINGS_PATH := "user://audio.cfg"
+const NARRATION_AUDIO := {
+	"carta": "res://audio/narração/carta do joaquim/Carta de Joaquim.mp3",
+	"pagina_1": "res://audio/narração/carta do joaquim/Diário de Joaquim-A descida da coxilha.mp3",
+	"pagina_2": "res://audio/narração/carta do joaquim/diario do joaquim-Andando-e-noite.mp3",
+	"abertura_1": "res://audio/narração/1.-A Primeira Toca/Texto de abertura.mp3",
+	"conclusao_1": "res://audio/narração/1.-A Primeira Toca/Conclusão.mp3",
+	"abertura_2": "res://audio/narração/2.-Terra Vermelha/Texto de abertura.mp3",
+	"conclusao_2": "res://audio/narração/2.-Terra Vermelha/Conclusão.mp3",
+}
+var _narration_player: AudioStreamPlayer
+var _narration_streams: Dictionary = {}
+var _active_narration_key := ""
 var _sparkle_hint_shown := false
 ## As marcas da entrada de cada picada (a fita vermelha dos tropeiros ou a
 ## pedra da mão do Peabiru) e as falsas que o bando espalha para enganar.
@@ -347,6 +363,8 @@ func _set_profile_flag(k: String, v: bool) -> void:
 func _ready() -> void:
 	_parse_args()
 	_em_teste = _args.has("selftest")
+	_setup_audio_buses()
+	_load_audio_settings()
 	_load_profile_flags()
 	if _em_teste:
 		save_path = "user://autoteste.cfg"
@@ -365,9 +383,14 @@ func _ready() -> void:
 	_setup_input()
 	ui = GameUI.new()
 	add_child(ui)
+	_narration_player = AudioStreamPlayer.new()
+	_narration_player.bus = "Narração"
+	_narration_player.finished.connect(_on_narration_finished)
+	add_child(_narration_player)
 	# O som do salto tem player próprio: o do mundo (`_sfx`) pode estar
 	# tocando outra coisa quando o pulso dispara.
 	_sfx_salto = AudioStreamPlayer.new()
+	_sfx_salto.bus = "Efeitos"
 	_sfx_salto.volume_db = -4.0
 	add_child(_sfx_salto)
 	musica = Musica.new()
@@ -382,7 +405,9 @@ func _ready() -> void:
 	ui.resume_pressed.connect(_resume)
 	ui.quit_pressed.connect(_quit)
 	ui.sensitivity_changed.connect(func(v: float) -> void: player.mouse_sens = v)
-	ui.volume_changed.connect(func(v: float) -> void: AudioServer.set_bus_volume_db(0, linear_to_db(maxf(v, 0.0001))))
+	ui.music_volume_changed.connect(_set_music_volume)
+	ui.effects_volume_changed.connect(_set_effects_volume)
+	ui.narration_volume_changed.connect(_set_narration_volume)
 	ui.journal_pick.connect(_on_journal_pick)
 	ui.story_closed.connect(_close_story)
 	ui.reward_closed.connect(_close_reward)
@@ -394,8 +419,73 @@ func _ready() -> void:
 			_stop_voice())
 	ui.quality_changed.connect(_on_qualidade)
 	ui.set_qualidade(_nivel_escolhido)
+	ui.set_audio_levels(_music_volume, _effects_volume, _narration_volume)
+	_apply_audio_levels()
 	_setup_voice()
 	await _generate()
+
+
+func _setup_audio_buses() -> void:
+	for bus_name in ["Musica", "Efeitos", "Narração"]:
+		if AudioServer.get_bus_index(bus_name) >= 0:
+			continue
+		var index := AudioServer.bus_count
+		AudioServer.add_bus(index)
+		AudioServer.set_bus_name(index, bus_name)
+		AudioServer.set_bus_send(index, "Master")
+
+
+func _load_audio_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(AUDIO_SETTINGS_PATH) != OK:
+		return
+	_music_volume = clampf(float(cfg.get_value("audio", "music", 0.8)), 0.0, 1.0)
+	_effects_volume = clampf(float(cfg.get_value("audio", "effects", 0.8)), 0.0, 1.0)
+	_narration_volume = clampf(float(cfg.get_value("audio", "narration", 0.8)), 0.0, 1.0)
+
+
+func _save_audio_settings() -> void:
+	if _em_teste or _args.has("shot"):
+		return
+	var cfg := ConfigFile.new()
+	cfg.set_value("audio", "music", _music_volume)
+	cfg.set_value("audio", "effects", _effects_volume)
+	cfg.set_value("audio", "narration", _narration_volume)
+	var err := cfg.save(AUDIO_SETTINGS_PATH)
+	if err != OK:
+		push_warning("Não foi possível salvar os volumes de áudio: %s" % error_string(err))
+
+
+func _set_bus_level(bus_name: String, value: float) -> void:
+	var index := AudioServer.get_bus_index(bus_name)
+	if index < 0:
+		return
+	AudioServer.set_bus_volume_db(index, linear_to_db(maxf(value, 0.0001)))
+	AudioServer.set_bus_mute(index, value <= 0.0)
+
+
+func _apply_audio_levels() -> void:
+	_set_bus_level("Musica", _music_volume)
+	_set_bus_level("Efeitos", _effects_volume)
+	_set_bus_level("Narração", _narration_volume)
+
+
+func _set_music_volume(value: float) -> void:
+	_music_volume = clampf(value, 0.0, 1.0)
+	_set_bus_level("Musica", _music_volume)
+	_save_audio_settings()
+
+
+func _set_effects_volume(value: float) -> void:
+	_effects_volume = clampf(value, 0.0, 1.0)
+	_set_bus_level("Efeitos", _effects_volume)
+	_save_audio_settings()
+
+
+func _set_narration_volume(value: float) -> void:
+	_narration_volume = clampf(value, 0.0, 1.0)
+	_set_bus_level("Narração", _narration_volume)
+	_save_audio_settings()
 
 
 # ================================================================ qualidade
@@ -1243,7 +1333,8 @@ func _build_enchente() -> void:
 	chuva = Chuva.new()
 	chuva.name = "Chuva"
 	add_child(chuva)
-	chuva.setup(day, day.sky_mat)
+	# A Fase 5 (o Iapó em 1935) tem a chuva fina da monção; as outras, o temporal.
+	chuva.setup(day, day.sky_mat, "moncao" if _fase.id_atual == 5 else "chuva")
 	if _fase.id_atual != 1:
 		return
 	enchente = Enchente.new()
@@ -1678,6 +1769,7 @@ func _build_corvo() -> void:
 		n.rotation.y = atan2(-to_gate.x, -to_gate.z)   # o papel virado para quem chega
 		bilhetes[i] = n
 	_corvo_snd = AudioStreamPlayer3D.new()
+	_corvo_snd.bus = "Efeitos"
 	_corvo_snd.stream = Ambience.make_corvo_whistle()
 	_corvo_snd.unit_size = 30.0
 	_corvo_snd.max_distance = 160.0
@@ -2955,6 +3047,7 @@ func _build_challenges() -> void:
 	# nasce um se ainda não existe.
 	if _sfx == null or not is_instance_valid(_sfx):
 		_sfx = AudioStreamPlayer.new()
+		_sfx.bus = "Efeitos"
 		_sfx.volume_db = -4.0
 		add_child(_sfx)
 	_chime = Ambience.make_chime()
@@ -3427,14 +3520,41 @@ func _setup_voice() -> void:
 		_tts_voice = voices[0]
 
 
-func _say(text: String) -> void:
-	if not _voice or _tts_voice == "" or _args.has("shot") or _args.has("selftest") or _args.has("notts"):
+func _play_recorded_narration(key: String) -> bool:
+	if _narration_player == null or not _voice or _narration_volume <= 0.0 or _args.has("shot") or _args.has("selftest") or _args.has("notts") or not NARRATION_AUDIO.has(key):
+		return false
+	var stream: AudioStream = _narration_streams.get(key) as AudioStream
+	if stream == null:
+		stream = load(str(NARRATION_AUDIO[key])) as AudioStream
+		if stream == null:
+			push_warning("Não foi possível carregar a narração: %s" % str(NARRATION_AUDIO[key]))
+			return false
+		_narration_streams[key] = stream
+	_stop_voice()
+	_active_narration_key = key
+	_narration_player.stream = stream
+	_narration_player.volume_db = linear_to_db(maxf(_narration_volume, 0.0001))
+	_narration_player.play()
+	return true
+
+
+func _on_narration_finished() -> void:
+	_active_narration_key = ""
+
+
+func _say(text: String, recorded_key: String = "") -> void:
+	_stop_voice()
+	if not _voice or _narration_volume <= 0.0 or _tts_voice == "" or _args.has("shot") or _args.has("selftest") or _args.has("notts"):
 		return
-	DisplayServer.tts_stop()
-	DisplayServer.tts_speak(text, _tts_voice, 80)
+	if recorded_key != "" and _play_recorded_narration(recorded_key):
+		return
+	DisplayServer.tts_speak(text, _tts_voice, roundi(_narration_volume * 100.0))
 
 
 func _stop_voice() -> void:
+	if _narration_player != null and _narration_player.playing:
+		_narration_player.stop()
+	_active_narration_key = ""
 	if _tts_voice != "":
 		DisplayServer.tts_stop()
 
@@ -3460,7 +3580,8 @@ func _arrive(i: int) -> void:
 		"Desafio: " + str(ch.get("title", "")), instrucao, "Vamos lá   [E]")
 	_story_kind = "camp"
 	_set_state(State.NARRATION)
-	_say(str(c.get("narration", "")) + " " + instrucao)
+	var recorded_intro := "abertura_1" if i == 0 else ("abertura_2" if i == 1 else "")
+	_say(str(c.get("narration", "")) + " " + instrucao, recorded_intro)
 
 
 ## A carta do Joaquim, no começo de um jogo novo: traz a pista do 1º pouso.
@@ -3470,7 +3591,7 @@ func _show_letter() -> void:
 	ui.show_story("Carta", str(carta.get("titulo", "Uma carta")), text, "", "", "Pegar a trilha   [E]")
 	_story_kind = "carta"
 	_set_state(State.NARRATION)
-	_say(text)
+	_say(text, "carta")
 
 
 ## Página do diário achada no pouso i: conta a história e
@@ -3481,7 +3602,8 @@ func _show_page(i: int) -> void:
 	ui.show_story("Página %d do Joaquim" % (i + 1), str(d.get("titulo", "Uma página do Joaquim")), text, "", "", "Guardar a página   [E]")
 	_story_kind = "page"
 	_set_state(State.NARRATION)
-	_say(text)
+	var recorded_page := "pagina_1" if i == 0 else ("pagina_2" if i == 1 else "")
+	_say(text, recorded_page)
 
 
 func _close_story() -> void:
@@ -3581,7 +3703,8 @@ func _complete(i: int) -> void:
 		aviso = {"title": str(page["title"]), "text": "Página nova no diário: leia quando quiser [Tab]."}
 	ui.show_reward(str(b.get("icon", "🏅")), str(b.get("title", "")), str(c.get("completion_text", "")), aviso, next)
 	_set_state(State.REWARD)
-	_say(str(c.get("completion_text", "")))
+	var recorded_completion := "conclusao_1" if i == 0 else ("conclusao_2" if i == 1 else "")
+	_say(str(c.get("completion_text", "")), recorded_completion)
 
 
 func _close_reward() -> void:
@@ -5220,6 +5343,7 @@ func _run_selftest() -> void:
 			"comandante_corvo": r = await _test_comandante_corvo()
 			"fenda": r = await _test_fenda()
 			"musica": r = _test_musica()
+			"efeitos": r = _test_efeitos()
 		print("RESULTADO: " + ("TUDO OK" if r else "HÁ FALHAS"))
 		await _frames(30)
 		get_tree().quit(0 if r else 1)
@@ -5529,6 +5653,7 @@ func _run_selftest() -> void:
 	all_ok = await _test_travessia() and all_ok
 	all_ok = await _test_fenda() and all_ok
 	all_ok = _test_musica() and all_ok
+	all_ok = _test_efeitos() and all_ok
 	all_ok = _test_salto() and all_ok
 
 	var trail_len := 0.0
@@ -5669,6 +5794,44 @@ func _test_peabiru() -> bool:
 
 ## A Fase 4 (as Furnas do Espelho): o ciclo da gravidade, a cascata que sobe e
 ## o eco do cristal. Roda com `--fase=4 --so=furnas`.
+## Os efeitos gravados (`audio/efeitos/`): os arquivos existem e repetem, a
+## chuva usa o da fase, e a água das corredeiras (Fase 5) e das cascatas
+## (Fase 4) toca no lugar — quando a fase carregada tem uma delas.
+func _test_efeitos() -> bool:
+	var ok := true
+	var faltam: Array[String] = []
+	for nome in ["correnteza", "cascata", "chuva", "moncao"]:
+		var s := Ambience.efeito(nome) as AudioStreamOggVorbis
+		if s == null or not s.loop:
+			faltam.append(nome)
+	ok = _check(faltam.is_empty(), "efeitos: os 4 sons de água existem e repetem %s" % str(faltam)) and ok
+	var aves_mudas: Array[String] = []
+	for nome in ["garca", "curucaca", "quero_quero"]:
+		var chamado := Ambience.efeito(nome)
+		if chamado == null:
+			aves_mudas.append(nome)
+	ok = _check(aves_mudas.is_empty(), "efeitos: os chamados reais das aves existem %s" % str(aves_mudas)) and ok
+	ok = _check(Ambience.efeito("esturro_onca") != null, "efeitos: o esturro real da onça existe") and ok
+	var som_chuva := chuva.get_node_or_null("Som") as AudioStreamPlayer if chuva != null else null
+	var esperado := Ambience.EFEITOS + ("moncao" if _fase.id_atual == 5 else "chuva") + ".ogg"
+	ok = _check(som_chuva != null and som_chuva.stream != null and som_chuva.stream.resource_path == esperado,
+		"efeitos: a chuva da Fase %d toca %s" % [_fase.id_atual, esperado.get_file()]) and ok
+	var mudas: Array[String] = []
+	for d in _corredeiras:
+		var n := d.get("node") as Node
+		var s3 := n.get_node_or_null("Som") as AudioStreamPlayer3D if n != null else null
+		if s3 == null or s3.stream == null or not s3.autoplay:
+			mudas.append(str(n.name) if n != null else "corredeira sem nó")
+	for d in _cascatas:
+		var n := d.get("node") as Node
+		var s3 := n.get_node_or_null("Som") as AudioStreamPlayer3D if n != null else null
+		if s3 == null or s3.stream == null or not s3.autoplay:
+			mudas.append(str(n.name) if n != null else "cascata sem nó")
+	ok = _check(mudas.is_empty(), "efeitos: a água das %d corredeiras e %d cascatas tem som %s" %
+		[_corredeiras.size(), _cascatas.size(), str(mudas)]) and ok
+	return ok
+
+
 ## A trilha sonora (Etapa 19c): cada momento de cada fase pronta tem faixa, os
 ## arquivos existem, e o jogo pede o momento certo. Não toca nada (no autoteste a
 ## música fica desligada).
@@ -5676,7 +5839,7 @@ func _test_musica() -> bool:
 	var ok := true
 	var m := Musica.new()
 	var faltam: Array[String] = []
-	for f in [1, 2, 3, 4]:
+	for f in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
 		for mom in ["exploracao", "pouso", "noite", "chefe", "perigo", "fenda", "titulo", "abertura", "final", "vitoria"]:
 			var lista := m.faixas_de(mom, f)
 			if lista.is_empty():
@@ -5684,9 +5847,28 @@ func _test_musica() -> bool:
 			for nome in lista:
 				if not ResourceLoader.exists(Musica.DIR + str(nome) + ".ogg"):
 					faltam.append(str(nome))
-	ok = _check(faltam.is_empty(), "música: as faixas das fases 1–4 existem %s" % str(faltam)) and ok
+	ok = _check(faltam.is_empty(), "música: as faixas das fases 1–10 existem %s" % str(faltam)) and ok
+	# As chaves de cada fase: `faixas_de` cai na exploração quando o momento
+	# não existe, e aí o teste acima passaria mesmo com uma chave escrita
+	# errada ("notie" em vez de "noite"). Aqui se exige a chave certa.
+	# As fases 3 e 4 não têm "pouso" de propósito (caem na exploração).
+	var chaves_certas: Array[String] = []
+	for f in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
+		var tabela: Dictionary = Musica.POR_FASE.get(f, {})
+		for mom in ["exploracao", "noite", "chefe"]:
+			if not tabela.has(mom):
+				chaves_certas.append("%d/%s" % [f, mom])
+		if f != 3 and f != 4 and not tabela.has("pouso"):
+			chaves_certas.append("%d/pouso" % f)
+	ok = _check(chaves_certas.is_empty(), "música: as fases 1–10 têm as chaves certas %s" % str(chaves_certas)) and ok
 	ok = _check(m.faixas_de("pouso", 3) == m.faixas_de("exploracao", 3), "música: fase sem música de pouso cai na exploração") and ok
 	ok = _check(m.faixas_de("silencio", 1).is_empty(), "música: o salto é em silêncio") and ok
+	var faltam_aleatorias: Array[String] = []
+	for nome in Musica.FAIXAS_JOGO:
+		if not ResourceLoader.exists(Musica.DIR + str(nome) + ".ogg"):
+			faltam_aleatorias.append(str(nome))
+	ok = _check(faltam_aleatorias.is_empty(), "música: a seleção aleatória tem arquivos para todas as faixas %s" % str(faltam_aleatorias)) and ok
+	ok = _check(Musica.FAIXAS_JOGO.size() >= 45, "música: a seleção aleatória mistura as faixas antigas e novas") and ok
 	m.free()
 	var st0 := state
 	state = State.SALTO

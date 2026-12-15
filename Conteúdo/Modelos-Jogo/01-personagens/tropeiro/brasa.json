@@ -1,0 +1,50 @@
+{
+ "versao_script": 2,
+ "origem": "Design\\01-personagens\\tropeiro\\Brasa.blend",
+ "origem_mtime": 1797325387.9815216,
+ "glb": "brasa.glb",
+ "previa": "brasa.png",
+ "feito_em": "15/12/2026 07:21",
+ "objetos_antes": 449,
+ "pecas": [
+  "braco_d",
+  "braco_e",
+  "cabeca",
+  "canela_d",
+  "canela_e",
+  "corpo",
+  "coxa_d",
+  "coxa_e"
+ ],
+ "triangulos_antes": 44113,
+ "triangulos_depois": 14991,
+ "materiais": [
+  "Garganta oliva",
+  "Latão",
+  "Lã ocre",
+  "boca",
+  "bota",
+  "calca",
+  "camisa",
+  "camisa_dobra",
+  "chapeu",
+  "colete",
+  "couro",
+  "olho_brilho",
+  "pele",
+  "pele_clara",
+  "pele_pinta",
+  "poncho",
+  "poncho_franja",
+  "pupila",
+  "sola",
+  "Âmbar"
+ ],
+ "tamanho_m": [
+  1.42,
+  0.86,
+  1.74
+ ],
+ "chao": 0.0,
+ "glb_kb": 1032
+}

@@ -1,0 +1,5 @@
+pinhao_gelo
+
+Salve aqui o .blend (pode ser em versões: pinhao_gelo-V1, pinhao_gelo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pinhao_gelo/pinhao_gelo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pinhao_gelo.glb.

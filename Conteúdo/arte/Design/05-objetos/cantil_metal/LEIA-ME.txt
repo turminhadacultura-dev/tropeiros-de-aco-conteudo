@@ -1,0 +1,5 @@
+cantil_metal
+
+Salve aqui o .blend (pode ser em versões: cantil_metal-V1, cantil_metal-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/cantil_metal/cantil_metal.glb.
+No jogo, o arquivo fica em art/modelos/objetos/cantil_metal.glb.

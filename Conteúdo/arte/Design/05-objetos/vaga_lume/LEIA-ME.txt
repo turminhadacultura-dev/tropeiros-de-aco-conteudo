@@ -1,0 +1,5 @@
+vaga_lume
+
+Salve aqui o .blend (pode ser em versões: vaga_lume-V1, vaga_lume-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/vaga_lume/vaga_lume.glb.
+No jogo, o arquivo fica em art/modelos/objetos/vaga_lume.glb.

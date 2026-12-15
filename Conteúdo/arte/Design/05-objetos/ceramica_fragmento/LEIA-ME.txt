@@ -1,0 +1,5 @@
+ceramica_fragmento
+
+Salve aqui o .blend (pode ser em versões: ceramica_fragmento-V1, ceramica_fragmento-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/ceramica_fragmento/ceramica_fragmento.glb.
+No jogo, o arquivo fica em art/modelos/objetos/ceramica_fragmento.glb.

@@ -1,0 +1,7 @@
+fase07_arenitos_vila_velha
+
+Módulos de arenito, fendas, saliências e patamares escaláveis.
+
+Salve aqui o .blend (pode ser em versões: fase07_arenitos_vila_velha-V1, fase07_arenitos_vila_velha-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase07_arenitos_vila_velha/fase07_arenitos_vila_velha.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase07_arenitos_vila_velha.glb.

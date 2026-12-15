@@ -80,6 +80,18 @@ func _build(nivel: float, world: WorldGen) -> void:
 	if world != null:
 		var px := global_transform * local_alvo
 		marco.position.y = world.height_at(px.x, px.z) - centro.y
+	# O barulho da água: ouve-se o rio antes de vê-lo, e mais forte dentro
+	# do canal. Fica no meio da superfície da água.
+	var som := AudioStreamPlayer3D.new()
+	som.bus = "Efeitos"
+	som.name = "Som"
+	som.stream = Ambience.efeito("correnteza")
+	som.position = Vector3(0, nivel - centro.y, 0)
+	som.unit_size = 9.0
+	som.max_distance = 60.0
+	som.volume_db = -2.0
+	som.autoplay = som.stream != null
+	add_child(som)
 	# As madeiras que a correnteza leva rio abaixo.
 	for k in 3:
 		var log := Props.make("madeira_rio")

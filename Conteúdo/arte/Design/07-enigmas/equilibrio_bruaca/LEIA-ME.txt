@@ -1,0 +1,7 @@
+equilibrio_bruaca
+
+Fase 1 — cavalete, cangalha, duas bruacas e cargas.
+
+Salve aqui o .blend (pode ser em versões: equilibrio_bruaca-V1, equilibrio_bruaca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/equilibrio_bruaca/equilibrio_bruaca.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/equilibrio_bruaca.glb.

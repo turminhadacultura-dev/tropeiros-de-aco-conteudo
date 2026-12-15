@@ -9,7 +9,9 @@ signal new_game_plus_pressed
 signal resume_pressed
 signal quit_pressed
 signal sensitivity_changed(value: float)
-signal volume_changed(value: float)
+signal music_volume_changed(value: float)
+signal effects_volume_changed(value: float)
+signal narration_volume_changed(value: float)
 signal journal_pick(index: int)
 signal story_closed
 signal reward_closed
@@ -55,7 +57,10 @@ var journal: Control
 var journal_grid: GridContainer
 var pause: Control
 var sens_slider: HSlider
-var vol_slider: HSlider
+var music_slider: HSlider
+var effects_slider: HSlider
+var narration_slider: HSlider
+var pause_audio_sliders: Dictionary = {}
 var ending: Control
 var viewer_page: Label
 var viewer_hint: Label
@@ -261,15 +266,60 @@ func _build_title() -> void:
 	new_game_plus_btn.visible = false
 	new_game_plus_btn.pressed.connect(func() -> void: new_game_plus_pressed.emit())
 	box.add_child(new_game_plus_btn)
+	var audio_box := VBoxContainer.new()
+	audio_box.position = Vector2(900, 350)
+	audio_box.add_theme_constant_override("separation", 12)
+	title.add_child(audio_box)
+	audio_box.add_child(_label("Áudio", 28, ACCENT, HORIZONTAL_ALIGNMENT_LEFT))
+	var title_sliders := _add_audio_sliders(audio_box)
+	music_slider = title_sliders["musica"]
+	effects_slider = title_sliders["efeitos"]
+	narration_slider = title_sliders["narracao"]
 	var keys := _label("WASD  andar      Shift  correr      Espaço  pular      C  agachar      E  interagir\nF  lanterna      R  assobiar para a mula      Tab  diário do tropeiro      Esc  pausa      F11  tela cheia", 18, Color(0.75, 0.7, 0.62), HORIZONTAL_ALIGNMENT_LEFT)
 	keys.position = Vector2(110, 0)
 	keys.anchor_top = 1.0
 	keys.anchor_bottom = 1.0
 	keys.offset_top = -110
 	title.add_child(keys)
+	var credito := _label("© 2026 turminhadacultura.com.br · Todos os direitos reservados\nCriado por Elton Brizola", 16, Color(0.75, 0.7, 0.62, 0.85), HORIZONTAL_ALIGNMENT_RIGHT)
+	credito.name = "Credito"
+	credito.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	credito.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	credito.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	credito.offset_right = -40
+	credito.offset_bottom = -30
+	title.add_child(credito)
 	var tw := create_tween().set_loops()
 	tw.tween_property(start_label, "modulate:a", 0.35, 1.2)
 	tw.tween_property(start_label, "modulate:a", 1.0, 1.2)
+
+
+func _add_audio_sliders(parent: Control) -> Dictionary:
+	var sliders := {}
+	for item in [["Música", "musica"], ["Efeitos", "efeitos"], ["Narração", "narracao"]]:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		parent.add_child(row)
+		var label := _label(item[0], 18, INK, HORIZONTAL_ALIGNMENT_LEFT)
+		label.custom_minimum_size.x = 125
+		row.add_child(label)
+		var slider := HSlider.new()
+		slider.custom_minimum_size = Vector2(260, 28)
+		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		slider.min_value = 0.0
+		slider.max_value = 1.0
+		slider.step = 0.01
+		slider.value = 0.8
+		var key: String = item[1]
+		if key == "musica":
+			slider.value_changed.connect(func(value: float) -> void: music_volume_changed.emit(value))
+		elif key == "efeitos":
+			slider.value_changed.connect(func(value: float) -> void: effects_volume_changed.emit(value))
+		else:
+			slider.value_changed.connect(func(value: float) -> void: narration_volume_changed.emit(value))
+		row.add_child(slider)
+		sliders[key] = slider
+	return sliders
 
 
 func show_title(has_save: bool, new_game_plus_unlocked: bool = false) -> void:
@@ -825,14 +875,8 @@ func _build_pause() -> void:
 	sens_slider.value = 0.0022
 	sens_slider.value_changed.connect(func(v: float) -> void: sensitivity_changed.emit(v))
 	box.add_child(sens_slider)
-	box.add_child(_label("Volume", 18))
-	vol_slider = HSlider.new()
-	vol_slider.min_value = 0.0
-	vol_slider.max_value = 1.0
-	vol_slider.step = 0.01
-	vol_slider.value = 0.8
-	vol_slider.value_changed.connect(func(v: float) -> void: volume_changed.emit(v))
-	box.add_child(vol_slider)
+	box.add_child(_label("Volumes independentes", 18))
+	pause_audio_sliders = _add_audio_sliders(box)
 	voice_check = CheckButton.new()
 	voice_check.text = "Narração em voz alta"
 	voice_check.add_theme_font_size_override("font_size", 20)
@@ -854,6 +898,15 @@ func _build_pause() -> void:
 	var quit := _button("Salvar e sair")
 	quit.pressed.connect(func() -> void: quit_pressed.emit())
 	box.add_child(quit)
+
+
+func set_audio_levels(music: float, effects: float, narration: float) -> void:
+	music_slider.set_value_no_signal(music)
+	effects_slider.set_value_no_signal(effects)
+	narration_slider.set_value_no_signal(narration)
+	(pause_audio_sliders["musica"] as HSlider).set_value_no_signal(music)
+	(pause_audio_sliders["efeitos"] as HSlider).set_value_no_signal(effects)
+	(pause_audio_sliders["narracao"] as HSlider).set_value_no_signal(narration)
 
 
 func _build_ending() -> void:

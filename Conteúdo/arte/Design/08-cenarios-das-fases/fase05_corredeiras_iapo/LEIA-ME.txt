@@ -1,0 +1,7 @@
+fase05_corredeiras_iapo
+
+Margens, pedras molhadas, troncos e canal de nado.
+
+Salve aqui o .blend (pode ser em versões: fase05_corredeiras_iapo-V1, fase05_corredeiras_iapo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase05_corredeiras_iapo/fase05_corredeiras_iapo.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase05_corredeiras_iapo.glb.

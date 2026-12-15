@@ -1,0 +1,5 @@
+lacre_preto
+
+Salve aqui o .blend (pode ser em versões: lacre_preto-V1, lacre_preto-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/lacre_preto/lacre_preto.glb.
+No jogo, o arquivo fica em art/modelos/objetos/lacre_preto.glb.

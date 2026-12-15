@@ -1,0 +1,5 @@
+madeira_rio
+
+Salve aqui o .blend (pode ser em versões: madeira_rio-V1, madeira_rio-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/madeira_rio/madeira_rio.glb.
+No jogo, o arquivo fica em art/modelos/objetos/madeira_rio.glb.

@@ -14,6 +14,8 @@ const TOPO := 2.9          # a altura do topo do platô de pedra
 const LARG := 1.8          # a largura da coluna de água
 const PROF := 0.7          # a profundidade da coluna
 const ESPESSURA := 0.25    # a espessura do degrau (a laje da superfície)
+const SOM_BAIXA_DB := -10.0  # o volume da água com o ar pesado (a cascata baixa)
+const SOM_ALTA_DB := -1.0    # o volume com o ar leve (a cascata em cima)
 
 var nivel := 0.0
 ## O cristal do eco, no platô (o que o jogador pega).
@@ -24,6 +26,7 @@ var topo_y := 0.0
 var _agua: MeshInstance3D
 var _espuma: MeshInstance3D
 var _coluna: AnimatableBody3D
+var _som: AudioStreamPlayer3D
 ## O nível que a malha e a espuma já estão mostrando (para não reescrever
 ## tudo a cada quadro: o nível fica parado em boa parte do ciclo).
 var _nivel_aplicado := -1.0
@@ -137,6 +140,17 @@ func setup(pos: Vector3, rumo: Vector3, cor_agua: Color, cor_pedra: Color) -> vo
 	cristal.position = Vector3(0.35, TOPO, 0.35)
 	cristal.rotation.y = 0.7
 
+	# O barulho da água: mais alto quando a cascata sobe (ver `set_nivel`).
+	_som = AudioStreamPlayer3D.new()
+	_som.bus = "Efeitos"
+	_som.name = "Som"
+	_som.stream = Ambience.efeito("cascata")
+	_som.position = Vector3(0, 1.0, 1.5)
+	_som.unit_size = 5.0
+	_som.max_distance = 40.0
+	_som.autoplay = _som.stream != null
+	add_child(_som)
+
 	set_nivel(0.0)
 
 
@@ -157,6 +171,8 @@ func set_nivel(n: float) -> void:
 		_agua.position.y = h * 0.5
 	if _espuma != null:
 		_espuma.position.y = h
+	if _som != null:
+		_som.volume_db = lerpf(SOM_BAIXA_DB, SOM_ALTA_DB, nivel)
 
 
 ## A laje (o degrau) sobe e desce no passo da física: um corpo animável só

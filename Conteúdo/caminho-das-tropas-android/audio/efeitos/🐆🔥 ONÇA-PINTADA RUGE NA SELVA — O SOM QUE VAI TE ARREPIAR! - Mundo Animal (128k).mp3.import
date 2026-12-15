@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://idkofka5i1xc"
+path="res://.godot/imported/🐆🔥 ONÇA-PINTADA RUGE NA SELVA — O SOM QUE VAI TE ARREPIAR! - Mundo Animal (128k).mp3-f574b419086f69f3df27012fe5647584.mp3str"
+
+[deps]
+
+source_file="res://audio/efeitos/🐆🔥 ONÇA-PINTADA RUGE NA SELVA — O SOM QUE VAI TE ARREPIAR! - Mundo Animal (128k).mp3"
+dest_files=["res://.godot/imported/🐆🔥 ONÇA-PINTADA RUGE NA SELVA — O SOM QUE VAI TE ARREPIAR! - Mundo Animal (128k).mp3-f574b419086f69f3df27012fe5647584.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,5 @@
+corda_tropa
+
+Salve aqui o .blend (pode ser em versões: corda_tropa-V1, corda_tropa-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/corda_tropa/corda_tropa.glb.
+No jogo, o arquivo fica em art/modelos/objetos/corda_tropa.glb.

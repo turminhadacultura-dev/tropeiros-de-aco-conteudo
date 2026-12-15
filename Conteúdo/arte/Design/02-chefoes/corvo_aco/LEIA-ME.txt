@@ -1,0 +1,7 @@
+corvo_aco
+
+Fase 7 — Corvo-de-Aço: corpo, asas articuladas, penas metálicas e turbina.
+
+Salve aqui o .blend (pode ser em versões: corvo_aco-V1, corvo_aco-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/corvo_aco/corvo_aco.glb.
+No jogo, o arquivo fica em art/modelos/chefes/corvo_aco.glb.

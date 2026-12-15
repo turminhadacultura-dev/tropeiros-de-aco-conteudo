@@ -1,0 +1,7 @@
+taboa
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: taboa-V1, taboa-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/taboa/taboa.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/taboa.glb.

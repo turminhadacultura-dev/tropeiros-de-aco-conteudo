@@ -1,0 +1,7 @@
+joaquim
+
+Joaquim: idade, roupa, chapéu e pose de resgate. Já existe joaquim.glb no jogo.
+
+Salve aqui o .blend (pode ser em versões: joaquim-V1, joaquim-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/joaquim/joaquim.glb.
+No jogo, o arquivo fica em art/modelos/personagens/joaquim.glb.

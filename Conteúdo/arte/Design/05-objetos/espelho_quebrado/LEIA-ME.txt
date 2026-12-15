@@ -1,0 +1,5 @@
+espelho_quebrado
+
+Salve aqui o .blend (pode ser em versões: espelho_quebrado-V1, espelho_quebrado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/espelho_quebrado/espelho_quebrado.glb.
+No jogo, o arquivo fica em art/modelos/objetos/espelho_quebrado.glb.

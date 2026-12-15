@@ -1,0 +1,7 @@
+arvore_capao
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arvore_capao-V1, arvore_capao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arvore_capao/arvore_capao.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arvore_capao.glb.

@@ -1,0 +1,5 @@
+capim
+
+Salve aqui o .blend (pode ser em versões: capim-V1, capim-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/capim/capim.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/capim.glb.

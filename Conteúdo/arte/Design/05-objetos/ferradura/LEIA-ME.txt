@@ -1,0 +1,5 @@
+ferradura
+
+Salve aqui o .blend (pode ser em versões: ferradura-V1, ferradura-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/ferradura/ferradura.glb.
+No jogo, o arquivo fica em art/modelos/objetos/ferradura.glb.

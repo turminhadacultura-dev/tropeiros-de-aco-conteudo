@@ -1,0 +1,5 @@
+nucleo_maquina
+
+Salve aqui o .blend (pode ser em versões: nucleo_maquina-V1, nucleo_maquina-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/nucleo_maquina/nucleo_maquina.glb.
+No jogo, o arquivo fica em art/modelos/objetos/nucleo_maquina.glb.

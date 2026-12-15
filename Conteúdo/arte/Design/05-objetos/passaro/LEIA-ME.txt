@@ -1,0 +1,5 @@
+passaro
+
+Salve aqui o .blend (pode ser em versões: passaro-V1, passaro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/passaro/passaro.glb.
+No jogo, o arquivo fica em art/modelos/objetos/passaro.glb.

@@ -1,0 +1,7 @@
+arvore_imbuia
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arvore_imbuia-V1, arvore_imbuia-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arvore_imbuia/arvore_imbuia.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arvore_imbuia.glb.

@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\\Users\\E.Brizola\\OneDrive\\Desktop\\PROJETO\\.codex\\hooks\\checar-sintaxe.ps1'",
+            "timeout": 60,
+            "statusMessage": "Conferindo a sintaxe do GDScript"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File 'C:\\Users\\E.Brizola\\OneDrive\\Desktop\\PROJETO\\.codex\\hooks\\rodar-teste.ps1'",
+            "timeout": 300,
+            "statusMessage": "Rodando o autoteste do jogo"
+          }
+        ]
+      }
+    ]
+  }
+}

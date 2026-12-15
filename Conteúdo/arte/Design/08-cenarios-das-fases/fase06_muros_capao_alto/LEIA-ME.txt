@@ -1,0 +1,7 @@
+fase06_muros_capao_alto
+
+Taipa, portão, pátio da fazenda, trechos de muro e abrigos.
+
+Salve aqui o .blend (pode ser em versões: fase06_muros_capao_alto-V1, fase06_muros_capao_alto-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase06_muros_capao_alto/fase06_muros_capao_alto.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase06_muros_capao_alto.glb.

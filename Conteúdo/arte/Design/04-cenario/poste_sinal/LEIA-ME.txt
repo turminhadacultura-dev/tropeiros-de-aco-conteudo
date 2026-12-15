@@ -1,0 +1,5 @@
+poste_sinal
+
+Salve aqui o .blend (pode ser em versões: poste_sinal-V1, poste_sinal-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/poste_sinal/poste_sinal.glb.
+No jogo, o arquivo fica em art/modelos/cenario/poste_sinal.glb.

@@ -1,0 +1,5 @@
+grilo
+
+Salve aqui o .blend (pode ser em versões: grilo-V1, grilo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/grilo/grilo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/grilo.glb.

@@ -1,0 +1,5 @@
+bandeirolas
+
+Salve aqui o .blend (pode ser em versões: bandeirolas-V1, bandeirolas-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/bandeirolas/bandeirolas.glb.
+No jogo, o arquivo fica em art/modelos/cenario/bandeirolas.glb.

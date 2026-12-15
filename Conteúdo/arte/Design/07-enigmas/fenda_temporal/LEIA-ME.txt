@@ -1,0 +1,7 @@
+fenda_temporal
+
+Base comum: fenda, plataforma, engrenagens e fragmentos flutuantes (ativo e resolvido).
+
+Salve aqui o .blend (pode ser em versões: fenda_temporal-V1, fenda_temporal-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/fenda_temporal/fenda_temporal.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/fenda_temporal.glb.

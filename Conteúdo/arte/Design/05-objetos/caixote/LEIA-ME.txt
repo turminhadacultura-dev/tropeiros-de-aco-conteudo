@@ -1,0 +1,5 @@
+caixote
+
+Salve aqui o .blend (pode ser em versões: caixote-V1, caixote-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/caixote/caixote.glb.
+No jogo, o arquivo fica em art/modelos/objetos/caixote.glb.

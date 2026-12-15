@@ -103,6 +103,7 @@ func montar(p_linha: Ferrovia, mat: Material, fumaca_pm: Material, fumaca_quad: 
 	loco.add_child(_farol_malha)
 	# Sons: o apito (de muito longe) e o resfolegar do vapor.
 	_apito = AudioStreamPlayer3D.new()
+	_apito.bus = "Efeitos"
 	_apito.stream = Ambience.make_train_whistle()
 	_apito.unit_size = 40.0
 	_apito.max_distance = 900.0
@@ -110,6 +111,7 @@ func montar(p_linha: Ferrovia, mat: Material, fumaca_pm: Material, fumaca_quad: 
 	_apito.position = Vector3(0, 4.0, 3.0)
 	loco.add_child(_apito)
 	_vapor = AudioStreamPlayer3D.new()
+	_vapor.bus = "Efeitos"
 	_vapor.stream = Ambience.make_chuff_loop()
 	_vapor.unit_size = 14.0
 	_vapor.max_distance = 420.0

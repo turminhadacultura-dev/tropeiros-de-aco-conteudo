@@ -1,0 +1,5 @@
+valvula_aco
+
+Salve aqui o .blend (pode ser em versões: valvula_aco-V1, valvula_aco-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/valvula_aco/valvula_aco.glb.
+No jogo, o arquivo fica em art/modelos/objetos/valvula_aco.glb.

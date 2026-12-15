@@ -1,0 +1,5 @@
+marco_iapo
+
+Salve aqui o .blend (pode ser em versões: marco_iapo-V1, marco_iapo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/marco_iapo/marco_iapo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/marco_iapo.glb.

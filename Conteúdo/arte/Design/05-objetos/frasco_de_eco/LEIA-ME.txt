@@ -1,0 +1,5 @@
+frasco_de_eco
+
+Salve aqui o .blend (pode ser em versões: frasco_de_eco-V1, frasco_de_eco-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/frasco_de_eco/frasco_de_eco.glb.
+No jogo, o arquivo fica em art/modelos/objetos/frasco_de_eco.glb.

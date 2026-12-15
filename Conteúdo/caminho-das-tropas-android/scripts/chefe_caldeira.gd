@@ -93,10 +93,12 @@ func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, _sounds: Di
 	_build_loco()
 	_build_avisos()
 	_snd = AudioStreamPlayer3D.new()
+	_snd.bus = "Efeitos"
 	_snd.unit_size = 12.0
 	_snd.max_distance = 200.0
 	add_child(_snd)
 	_snd_vapor = AudioStreamPlayer3D.new()
+	_snd_vapor.bus = "Efeitos"
 	_snd_vapor.unit_size = 8.0
 	_snd_vapor.volume_db = -6.0
 	add_child(_snd_vapor)

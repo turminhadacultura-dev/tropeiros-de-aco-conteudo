@@ -1,0 +1,5 @@
+placa_rancho
+
+Salve aqui o .blend (pode ser em versões: placa_rancho-V1, placa_rancho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/placa_rancho/placa_rancho.glb.
+No jogo, o arquivo fica em art/modelos/cenario/placa_rancho.glb.

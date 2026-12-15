@@ -1,0 +1,5 @@
+corda_tropeiro
+
+Salve aqui o .blend (pode ser em versões: corda_tropeiro-V1, corda_tropeiro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/corda_tropeiro/corda_tropeiro.glb.
+No jogo, o arquivo fica em art/modelos/objetos/corda_tropeiro.glb.

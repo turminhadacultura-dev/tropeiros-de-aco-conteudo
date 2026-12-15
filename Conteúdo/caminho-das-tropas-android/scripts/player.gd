@@ -100,6 +100,8 @@ func _ready() -> void:
 	camera.add_child(lantern)
 
 	_step_player = AudioStreamPlayer3D.new()
+
+	_step_player.bus = "Efeitos"
 	_step_player.unit_size = 6.0
 	_step_player.volume_db = -6.0
 	add_child(_step_player)

@@ -1,0 +1,5 @@
+rastro_cristal
+
+Salve aqui o .blend (pode ser em versões: rastro_cristal-V1, rastro_cristal-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/rastro_cristal/rastro_cristal.glb.
+No jogo, o arquivo fica em art/modelos/objetos/rastro_cristal.glb.

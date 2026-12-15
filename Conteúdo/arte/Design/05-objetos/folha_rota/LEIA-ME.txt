@@ -1,0 +1,5 @@
+folha_rota
+
+Salve aqui o .blend (pode ser em versões: folha_rota-V1, folha_rota-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/folha_rota/folha_rota.glb.
+No jogo, o arquivo fica em art/modelos/objetos/folha_rota.glb.

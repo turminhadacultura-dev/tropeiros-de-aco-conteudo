@@ -1,0 +1,5 @@
+moldura_ouro
+
+Salve aqui o .blend (pode ser em versões: moldura_ouro-V1, moldura_ouro-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/moldura_ouro/moldura_ouro.glb.
+No jogo, o arquivo fica em art/modelos/objetos/moldura_ouro.glb.

@@ -1,0 +1,7 @@
+dona_firmina
+
+Dona Firmina: variação de roupa e postura sobre a base comum.
+
+Salve aqui o .blend (pode ser em versões: dona_firmina-V1, dona_firmina-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/dona_firmina/dona_firmina.glb.
+No jogo, o arquivo fica em art/modelos/personagens/dona_firmina.glb.

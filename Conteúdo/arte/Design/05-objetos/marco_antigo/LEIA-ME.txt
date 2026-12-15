@@ -1,0 +1,5 @@
+marco_antigo
+
+Salve aqui o .blend (pode ser em versões: marco_antigo-V1, marco_antigo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/marco_antigo/marco_antigo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/marco_antigo.glb.

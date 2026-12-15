@@ -1,0 +1,5 @@
+rancho_palanque
+
+Salve aqui o .blend (pode ser em versões: rancho_palanque-V1, rancho_palanque-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/rancho_palanque/rancho_palanque.glb.
+No jogo, o arquivo fica em art/modelos/cenario/rancho_palanque.glb.

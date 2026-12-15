@@ -1,0 +1,5 @@
+cristal_dourado
+
+Salve aqui o .blend (pode ser em versões: cristal_dourado-V1, cristal_dourado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/cristal_dourado/cristal_dourado.glb.
+No jogo, o arquivo fica em art/modelos/objetos/cristal_dourado.glb.

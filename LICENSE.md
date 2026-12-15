@@ -1,7 +1,8 @@
 # Todos os direitos reservados
 
 **Tropeiros de Aço: O Caminho das Tropas — workspace do projeto**
-Copyright © 2026 Turminha da Cultura. Todos os direitos reservados.
+Copyright © 2026 [Turminha da Cultura](https://turminhadacultura.com.br). Todos os direitos reservados.
+Criado por **Elton Brizola**.
 
 Este repositório é publicado no GitHub **apenas para consulta e para mostrar o progresso do
 projeto**. Não há nenhuma licença de uso sobre ele.

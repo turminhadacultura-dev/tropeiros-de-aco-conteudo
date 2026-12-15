@@ -1,0 +1,7 @@
+fase10_canion_guartela
+
+Paredões, pintura rupestre, bordas do cânion, arena final e ponte suspensa.
+
+Salve aqui o .blend (pode ser em versões: fase10_canion_guartela-V1, fase10_canion_guartela-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase10_canion_guartela/fase10_canion_guartela.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase10_canion_guartela.glb.

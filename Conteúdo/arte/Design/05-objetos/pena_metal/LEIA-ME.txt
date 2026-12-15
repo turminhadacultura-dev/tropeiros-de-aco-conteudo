@@ -1,0 +1,5 @@
+pena_metal
+
+Salve aqui o .blend (pode ser em versões: pena_metal-V1, pena_metal-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pena_metal/pena_metal.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pena_metal.glb.

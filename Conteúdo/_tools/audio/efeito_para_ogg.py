@@ -76,6 +76,7 @@ NOMES = {
     "gralha": 0.6,
     "curucaca": 1.9,
     "quero_quero": 1.0,
+    "garca": 1.2,
     "jararaca": 1.4,
     "marimbondo": 2.0,
     "esturro_onca": 2.5,
@@ -213,3 +214,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

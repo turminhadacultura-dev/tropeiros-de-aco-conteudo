@@ -1,0 +1,7 @@
+seu_bento
+
+Seu Bento: variação de roupa e postura sobre a base comum.
+
+Salve aqui o .blend (pode ser em versões: seu_bento-V1, seu_bento-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/seu_bento/seu_bento.glb.
+No jogo, o arquivo fica em art/modelos/personagens/seu_bento.glb.

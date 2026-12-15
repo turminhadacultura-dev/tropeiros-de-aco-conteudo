@@ -1,0 +1,7 @@
+irmaos_gatilho
+
+Fase 8 — Irmãos Gatilho: dois personagens distinguíveis de longe.
+
+Salve aqui o .blend (pode ser em versões: irmaos_gatilho-V1, irmaos_gatilho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/irmaos_gatilho/irmaos_gatilho.glb.
+No jogo, o arquivo fica em art/modelos/chefes/irmaos_gatilho.glb.

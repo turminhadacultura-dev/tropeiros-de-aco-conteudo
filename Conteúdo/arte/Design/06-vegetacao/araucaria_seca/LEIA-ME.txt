@@ -1,0 +1,7 @@
+araucaria_seca
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: araucaria_seca-V1, araucaria_seca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/araucaria_seca/araucaria_seca.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/araucaria_seca.glb.

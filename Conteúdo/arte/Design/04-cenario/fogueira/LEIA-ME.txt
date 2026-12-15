@@ -1,0 +1,5 @@
+fogueira
+
+Salve aqui o .blend (pode ser em versões: fogueira-V1, fogueira-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/fogueira/fogueira.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fogueira.glb.

@@ -1,0 +1,5 @@
+bilhete_faca
+
+Salve aqui o .blend (pode ser em versões: bilhete_faca-V1, bilhete_faca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/bilhete_faca/bilhete_faca.glb.
+No jogo, o arquivo fica em art/modelos/cenario/bilhete_faca.glb.

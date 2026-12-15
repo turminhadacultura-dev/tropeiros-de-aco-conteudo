@@ -1,0 +1,5 @@
+berrante_joaquim
+
+Salve aqui o .blend (pode ser em versões: berrante_joaquim-V1, berrante_joaquim-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/berrante_joaquim/berrante_joaquim.glb.
+No jogo, o arquivo fica em art/modelos/objetos/berrante_joaquim.glb.

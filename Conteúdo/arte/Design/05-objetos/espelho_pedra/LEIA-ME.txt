@@ -1,0 +1,5 @@
+espelho_pedra
+
+Salve aqui o .blend (pode ser em versões: espelho_pedra-V1, espelho_pedra-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/espelho_pedra/espelho_pedra.glb.
+No jogo, o arquivo fica em art/modelos/objetos/espelho_pedra.glb.

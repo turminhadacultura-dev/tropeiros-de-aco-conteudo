@@ -1,0 +1,7 @@
+jararaca
+
+Jararaca: conferir o movimento.
+
+Salve aqui o .blend (pode ser em versões: jararaca-V1, jararaca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/jararaca/jararaca.glb.
+No jogo, o arquivo fica em art/modelos/bichos/jararaca.glb.

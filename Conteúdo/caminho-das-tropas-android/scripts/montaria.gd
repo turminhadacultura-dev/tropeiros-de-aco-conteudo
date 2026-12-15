@@ -27,6 +27,7 @@ func setup(w: WorldGen, p: Player, sounds: Dictionary) -> void:
 	add_child(mule)
 	mule.build("sela", 3303, sounds)   # pelagem castanho-clara
 	_whistle = AudioStreamPlayer3D.new()
+	_whistle.bus = "Efeitos"
 	_whistle.stream = sounds.get("whistle")
 	_whistle.unit_size = 8.0
 	_whistle.volume_db = -4.0

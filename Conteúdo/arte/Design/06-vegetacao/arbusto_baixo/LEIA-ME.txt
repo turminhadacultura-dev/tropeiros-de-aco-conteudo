@@ -1,0 +1,7 @@
+arbusto_baixo
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arbusto_baixo-V1, arbusto_baixo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arbusto_baixo/arbusto_baixo.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arbusto_baixo.glb.

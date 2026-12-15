@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://7eod8w0n5jl5"
+path="res://.godot/imported/Carta de Joaquim.mp3-2a018b2263fdf5063bbe50f56a0e0f4a.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/carta do joaquim/Carta de Joaquim.mp3"
+dest_files=["res://.godot/imported/Carta de Joaquim.mp3-2a018b2263fdf5063bbe50f56a0e0f4a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

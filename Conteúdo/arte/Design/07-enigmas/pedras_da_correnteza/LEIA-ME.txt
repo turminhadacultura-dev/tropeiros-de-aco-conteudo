@@ -1,0 +1,7 @@
+pedras_da_correnteza
+
+Fase 5 — pedras que acendem em sequência.
+
+Salve aqui o .blend (pode ser em versões: pedras_da_correnteza-V1, pedras_da_correnteza-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/pedras_da_correnteza/pedras_da_correnteza.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/pedras_da_correnteza.glb.

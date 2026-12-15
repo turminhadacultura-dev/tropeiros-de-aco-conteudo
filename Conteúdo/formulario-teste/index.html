@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropeiros de Aço — teste do jogo</title>
+<meta name="claude:search" content="Formulário de opinião para quem testou o jogo de exploração Tropeiros de Aço. O jogador conta até onde chegou, dá notas a cada uma das dez fases, aos controles, ao desempenho, ao visual e ao som, e relata os bugs que achou. Página verde-escura com a tela de título do jogo no topo, perguntas em botões e estrelas. Também chamado de questionário de playtest ou pesquisa de feedback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1f17;--card:#16301f;--line:#2b4a35;--ink:#eef0e6;--mute:#b3c0ae;--terra:#d8653a;--lat:#e0b04f;--ok:#7fc58b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:var(--lat)}
+.hero{position:relative;min-height:min(46vh,420px);display:flex;align-items:flex-end;background:#0a140f url(capa.jpg) center 35%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,23,.1) 30%,var(--bg) 100%)}
+.hero div{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;padding:24px 16px}
+.hero h1{font-size:clamp(32px,6vw,52px);color:#fff;text-shadow:0 2px 12px #000}
+.hero p{margin:8px 0 0;max-width:62ch;font-size:17px;color:#f2efe2;text-shadow:0 1px 6px #000}
+main{max-width:900px;margin:0 auto;padding:0 16px 64px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:8px 0 20px}
+.intro p{margin:0 0 8px}.intro p:last-child{margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+kbd{font:600 13px "Source Sans 3",sans-serif;background:#0b1811;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg);scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+nav a.done{color:var(--ink);border-color:var(--ok)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.bar{height:6px;background:#0b1811;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;width:0;background:var(--lat);transition:width .3s}
+.prog{font-size:13px;color:var(--mute);margin:0 0 12px}
+section{margin:28px 0}
+section h2{font-size:28px;color:var(--lat);margin-bottom:4px}
+section>p.d{margin:0 0 14px;color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+.q>label,.q>.l{display:block;font-weight:700;margin-bottom:8px}
+.q .h{font-size:14px;color:var(--mute);margin:-4px 0 8px}
+.req{color:var(--terra)}
+input[type=text],textarea,select{width:100%;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:#0b1811;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.pills label:focus-within{outline:2px solid var(--lat);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#0b1811;cursor:pointer;font-size:15px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills label:has(input:checked){background:var(--lat);border-color:var(--lat);color:#1a1405;font-weight:700}
+.stars{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.stars label{position:relative;cursor:pointer;font-size:34px;line-height:44px;width:44px;text-align:center;color:#3a5a44}
+.stars label.on{color:var(--lat)}
+.stars input{position:absolute;opacity:0;pointer-events:none}
+.stars span{font-size:14px;color:var(--mute);margin-left:8px}
+.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.scale label{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#0b1811;cursor:pointer;font-weight:700}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--terra);border-color:var(--terra);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.fase{border-left:4px solid var(--terra)}
+.fase h3{margin:0 0 2px;font-size:19px}
+.fase .y{font-size:14px;color:var(--mute);margin:0 0 10px}
+.sub{display:block;margin:12px 0 6px;font-weight:600}
+.qi{margin:14px 0 0}.qi>label,.qi>.l{display:block;font-weight:600;margin-bottom:6px}
+.bug{border-left:4px solid var(--terra)}
+.bug .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.bug .row{grid-template-columns:minmax(0,1fr)}}
+.bug .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700}
+button{font:700 16px "Source Sans 3",sans-serif;min-height:44px;border-radius:8px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:#0b1811;color:var(--ink)}
+button.main{background:var(--terra);border-color:var(--terra);color:#fff;font-size:18px;padding:12px 28px}
+button.link{background:none;border:0;color:var(--mute);min-height:36px;padding:4px 8px;text-decoration:underline}
+.empty{color:var(--mute);font-style:italic;margin:6px 0}
+.send{background:var(--card);border:2px solid var(--lat);border-radius:12px;padding:18px;margin-top:28px}
+.send p{margin:0 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{margin-top:12px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.err{color:#ff9b7a}
+pre{white-space:pre-wrap;background:#0b1811;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;max-height:260px;overflow:auto}
+.dono{background:#1d2a14;border:2px solid var(--lat);border-radius:12px;padding:16px 18px;margin:20px 0}
+.dono h2{font-size:24px;color:var(--lat)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpis div{background:#0b1811;border-radius:8px;padding:10px}
+.kpis b{display:block;font:28px "Alfa Slab One",serif;color:var(--ink)}
+.kpis span{font-size:13px;color:var(--mute)}
+.dono table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.dono th,.dono td{text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dono th{color:var(--mute);font-weight:600}
+.g3{color:#ff9b7a;font-weight:700}
+.note{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero"><div>
+<h1>Tropeiros de Aço</h1>
+<p>Você jogou a versão de teste. Conte o que achou: o que divertiu, o que confundiu e o que quebrou. Leva uns 10 minutos.</p>
+</div></header>
+<main>
+<div class="intro">
+<p>Responda só sobre o que você jogou: as perguntas de cada fase aparecem conforme você marca as fases que jogou. Nenhuma resposta é obrigatória, exceto o seu nome. Não existe resposta errada: se algo foi chato ou confuso, é exatamente isso que precisamos saber.</p>
+<p>Suas respostas ficam guardadas neste navegador enquanto você escreve, então dá para fechar e voltar depois.</p>
+<div class="keys"><span><kbd>WASD</kbd> andar</span><span><kbd>Shift</kbd> correr</span><span><kbd>Espaço</kbd> pular</span><span><kbd>E</kbd> interagir</span><span><kbd>Q</kbd> golpear</span><span><kbd>R</kbd> chamar a mula</span><span><kbd>Tab</kbd> diário</span><span><kbd>Esc</kbd> pausa</span></div>
+</div>
+<div id="dono"></div>
+<nav id="nav" aria-label="Seções"></nav>
+<div class="bar"><i id="barra"></i></div>
+<p class="prog" id="prog"></p>
+<form id="form" novalidate></form>
+<div class="send" id="envio">
+<p><b>Pronto?</b> Envie as respostas. Se jogar mais depois, volte a esta página e envie de novo: a sua resposta é atualizada, não duplicada.</p>
+<div class="acts">
+<button class="main" type="button" id="enviar">Enviar respostas</button>
+<button type="button" id="copiar">Copiar como texto</button>
+<button type="button" class="link" id="limpar">Apagar o rascunho</button>
+</div>
+<div class="msg" id="msg" role="status"></div>
+<pre id="texto" hidden></pre>
+</div>
+</main>
+<script>
+{
+const FASES=[
+ {n:1,t:'Caminho de Viamão',a:1771,d:'as pistas do diário',c:'Zé Espora'},
+ {n:2,t:'Caminho dos Trilhos',a:1901,d:'atravessar a linha entre dois trens',c:'Maquinista Caldeira'},
+ {n:3,t:'Caminho de Peabiru',a:1701,d:'achar os vestígios dos antigos',c:'Guardião de Pedra'},
+ {n:4,t:'Furnas do Espelho',a:1884,d:'a cascata que sobe com o ar leve',c:'O Reflexo de Aço'},
+ {n:5,t:'Corredeiras do Rio Iapó',a:1935,d:'nadar contra a correnteza',c:'A Balsa de Ferro'},
+ {n:6,t:'Muros de Capão Alto',a:1760,d:'passar escondido pela fazenda',c:'Capataz Sombra'},
+ {n:7,t:'Arenitos de Vila Velha',a:1820,d:'a escalada',c:'Corvo-de-Aço'},
+ {n:8,t:'Noite na Vila Nova de Castro',a:1899,d:'andar de telhado em telhado',c:'Os Irmãos Gatilho'},
+ {n:9,t:'Bosque da Geada Negra',a:1953,d:'o gelo',c:'O Lobo da Cerração'},
+ {n:10,t:'Paredões do Cânion Guartelá',a:1871,d:'a luta final',c:'Comandante Corvo'}];
+const S=(k,l,h)=>({k,ty:'stars',l,h}), C=(k,l,o,h)=>({k,ty:'choice',l,o,h}), A=(k,l,h)=>({k,ty:'area',l,h}), T=(k,l,h,req)=>({k,ty:'text',l,h,req});
+const SEC=[
+ {id:'voce',t:'Quem jogou',f:[
+  T('nome','Seu nome ou apelido','',1),
+  C('idade','Idade',['Até 12','13 a 17','18 a 29','30 a 44','45 ou mais']),
+  C('freq','Com que frequência você joga videogame?',['Quase nunca','Às vezes','Toda semana','Todo dia']),
+  C('plat','Onde você jogou?',['Windows (EXE)','Android (APK)','Nos dois']),
+  T('aparelho','Qual computador ou celular?','Modelo e, se souber, a placa de vídeo. Ex.: notebook com GTX 1650, Galaxy A54.'),
+  C('qual','Qualidade gráfica usada (no menu de pausa)',['Baixa','Média','Alta','Não sei'])]},
+ {id:'jornada',t:'Até onde você foi',f:[
+  {k:'fases',ty:'checks',l:'Quais fases você jogou?',h:'Marque todas em que entrou, mesmo sem terminar.'},
+  C('tempo','Quanto tempo jogou, somando tudo?',['Menos de 30 min','30 min a 1 h','1 a 2 h','2 a 5 h','Mais de 5 h']),
+  C('parou','Por que parou?',['Terminei o que dava','Acabou meu tempo','Travou ou deu bug','Me perdi','Ficou repetitivo','Difícil demais','Ainda estou jogando']),
+  S('diversao','No geral, quanto você se divertiu?'),
+  C('inicio','Nos primeiros minutos, você entendeu o que tinha que fazer?',['Sim, logo de cara','Mais ou menos','Não, fiquei perdido'])]},
+ {id:'fases',t:'Fase por fase',d:'Uma ficha para cada fase que você marcou acima.',dyn:'fases'},
+ {id:'explorar',t:'Pistas e exploração',f:[
+  C('tocas','Achar as tocas seguindo as pistas do diário foi…',['Fácil demais','Na medida','Difícil, mas justo','Difícil e frustrante']),
+  C('perdido','Quanto tempo, no máximo, você andou sem saber para onde ir?',['Nunca aconteceu','Uns 2 minutos','5 a 10 minutos','Mais de 10 minutos']),
+  C('fitas','As fitas vermelhas falsas do Corvo foram…',['Um bom desafio','Irritantes','Não percebi que havia falsas']),
+  C('diario','Você usou o diário (Tab ou J)?',['Sim, o tempo todo','Às vezes','Não sabia que existia']),
+  C('fenda','Você encontrou alguma fenda no tempo (o rasgo azul que leva aos enigmas)?',['Sim, e entrei','Vi, mas não entrei','Não vi nenhuma']),
+  A('explorar_txt','Algum lugar em que você travou ou se perdeu? Conte onde.')]},
+ {id:'jogo',t:'Controles e combate',f:[
+  S('controles','Andar, correr, pular e agachar'),
+  S('combate','O combate com o rebenque'),
+  C('chefoes','As lutas com os chefões foram…',['Fáceis demais','Na medida','Difíceis demais','Não entendi como vencer']),
+  C('mula','A mula (assobio no R) foi…',['Útil','Indiferente','Atrapalhou','Não usei']),
+  A('jogo_txt','Algum comando estranho, difícil ou que faltou?')]},
+ {id:'desemp',t:'Desempenho',f:[
+  C('fechou','O jogo fechou sozinho ou congelou?',['Nunca','Uma vez','Várias vezes']),
+  C('fps','A imagem engasgou (ficou lenta)?',['Sempre lisa','Às vezes','Quase sempre']),
+  C('carga','O carregamento (abrir o jogo, trocar de era) foi…',['Rápido','Aceitável','Demorado demais']),
+  A('desemp_txt','Onde engasgou ou travou?')]},
+ {id:'arte',t:'Visual e som',f:[
+  S('visual','O visual (mata, céu, água, personagens)'),
+  S('musica','A música'),
+  S('efeitos','Os efeitos sonoros'),
+  A('som_txt','Algum som estranho, alto demais ou faltando?','Alguns bichos e chefões ainda não têm som. Se notar um silêncio esquisito, conte onde.')]},
+ {id:'historia',t:'História e aprendizado',f:[
+  C('hist','Você entendeu a história do Joaquim e do bando do Corvo?',['Sim','Mais ou menos','Não']),
+  C('textos','Os textos (carta, diário, placas) eram…',['Curtos demais','Na medida','Longos demais','Não li']),
+  C('narr','A narração em voz alta ajudou?',['Ajudou','Indiferente','Atrapalhou','Desliguei']),
+  A('aprendeu','Você aprendeu alguma coisa sobre os tropeiros ou os Campos Gerais? O quê?')]},
+ {id:'bugs',t:'Bugs encontrados',d:'Cada problema numa ficha. Quanto mais exato o “como repetir”, mais fácil de consertar.',dyn:'bugs'},
+ {id:'final',t:'Para fechar',f:[
+  A('melhor','O melhor do jogo'),
+  A('pior','O pior do jogo'),
+  A('mudar','Se pudesse mudar uma coisa, o que seria?'),
+  {k:'nps',ty:'scale',l:'De 0 a 10, quanto você recomendaria o jogo a alguém de 12 anos ou mais?'},
+  C('denovo','Quer testar a próxima versão?',['Sim','Talvez','Não']),
+  A('extra','Mais alguma coisa?')]}];
+const GRAV=['Só visual','Atrapalha','Impede de continuar'];
+const FX=n=>[S('f'+n+'_div','Diversão'),C('f'+n+'_dif','Dificuldade',['Fácil demais','Na medida','Difícil demais']),C('f'+n+'_era','O desafio da era',['Funcionou bem','Confuso','Não consegui']),C('f'+n+'_chefe','O chefão',['Venci','Perdi e desisti','Não cheguei']),A('f'+n+'_txt','O que marcou nesta fase?')];
+const KEY='tda-teste-v1';
+let r={fases:[],bugs:[]};
+try{const s=localStorage.getItem(KEY);if(s)r=Object.assign(r,JSON.parse(s))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const salvarLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}};
+function campo(q){
+ const v=r[q.k],h=q.h?`<p class="h">${esc(q.h)}</p>`:'',id='q_'+q.k;
+ if(q.ty==='text')return `<div class="q"><label for="${id}">${esc(q.l)}${q.req?' <span class="req">*</span>':''}</label>${h}<input type="text" id="${id}" data-k="${q.k}" value="${esc(v)}" autocomplete="off"></div>`;
+ if(q.ty==='area')return `<div class="q"><label for="${id}">${esc(q.l)}</label>${h}<textarea id="${id}" data-k="${q.k}">${esc(v)}</textarea></div>`;
+ if(q.ty==='choice')return `<div class="q" role="radiogroup" aria-label="${esc(q.l)}"><span class="l">${esc(q.l)}</span>${h}<div class="pills">${q.o.map(o=>`<label><input type="radio" name="${q.k}" data-k="${q.k}" value="${esc(o)}"${v===o?' checked':''}>${esc(o)}</label>`).join('')}</div></div>`;
+ if(q.ty==='stars')return `<div class="q" role="radiogroup" aria-label="${esc(q.l)}"><span class="l">${esc(q.l)}</span>${h}<div class="stars">${[1,2,3,4,5].map(n=>`<label class="${v>=n?'on':''}" title="${n} de 5"><input type="radio" name="${q.k}" data-k="${q.k}" data-num value="${n}"${v===n?' checked':''} aria-label="${n} de 5">★</label>`).join('')}<span>${v?['','Nada','Pouco','Mais ou menos','Bastante','Demais'][v]:''}</span></div></div>`;
+ if(q.ty==='scale')return `<div class="q" role="radiogroup" aria-label="${esc(q.l)}"><span class="l">${esc(q.l)}</span><div class="scale">${[...Array(11).keys()].map(n=>`<label><input type="radio" name="${q.k}" data-k="${q.k}" data-num value="${n}"${v===n?' checked':''}>${n}</label>`).join('')}</div><div class="ends"><span>De jeito nenhum</span><span>Com certeza</span></div></div>`;
+ if(q.ty==='checks')return `<div class="q"><span class="l">${esc(q.l)}</span>${h}<div class="pills">${FASES.map(f=>`<label><input type="checkbox" data-fase value="${f.n}"${r.fases.includes(f.n)?' checked':''}>${f.n}. ${esc(f.t)}</label>`).join('')}</div></div>`;
+}
+function dynFases(){
+ const fs=FASES.filter(f=>r.fases.includes(f.n));
+ if(!fs.length)return '<p class="empty">Marque em “Até onde você foi” as fases que jogou.</p>';
+ return fs.map(f=>{const [a,b,c,d,e]=FX(f.n);c.l='O desafio da era: '+f.d;d.l='O chefão: '+f.c;
+  return `<div class="q fase"><h3>${f.n}. ${esc(f.t)}</h3><p class="y">${f.a}</p>${[a,b,c,d,e].map(campo).join('').replaceAll('class="q"','class="qi"')}</div>`}).join('');
+}
+function dynBugs(){
+ const fo=['Antes de começar','No menu',...FASES.map(f=>f.n+'. '+f.t),'Na dimensão dos enigmas'];
+ const html=r.bugs.map((b,i)=>`<div class="q bug"><div class="top"><span>Bug ${i+1}</span><button type="button" class="link" data-del="${i}">Remover</button></div>
+ <div class="row"><div><label class="sub" for="bf${i}">Onde</label><select id="bf${i}" data-b="${i}" data-c="fase"><option value="">Escolha…</option>${fo.map(o=>`<option${b.fase===o?' selected':''}>${esc(o)}</option>`).join('')}</select></div>
+ <div><span class="sub">Gravidade</span><div class="pills">${GRAV.map(g=>`<label><input type="radio" name="bg${i}" data-b="${i}" data-c="grav" value="${esc(g)}"${b.grav===g?' checked':''}>${esc(g)}</label>`).join('')}</div></div></div>
+ <label class="sub" for="bo${i}">O que aconteceu</label><textarea id="bo${i}" data-b="${i}" data-c="oque">${esc(b.oque)}</textarea>
+ <label class="sub" for="bc${i}">Como repetir (o que você fez logo antes)</label><textarea id="bc${i}" data-b="${i}" data-c="como">${esc(b.como)}</textarea></div>`).join('');
+ return (html||'<p class="empty">Nenhum bug anotado. Se não achou nenhum, ótimo!</p>')+'<button type="button" id="addbug">+ Anotar um bug</button>';
+}
+function render(){
+ $('form').innerHTML=SEC.map(s=>`<section id="${s.id}"><h2>${esc(s.t)}</h2>${s.d?`<p class="d">${esc(s.d)}</p>`:''}<div id="c_${s.id}">${s.dyn==='fases'?dynFases():s.dyn==='bugs'?dynBugs():s.f.map(campo).join('')}</div></section>`).join('');
+ progresso();
+}
+const redo=id=>{$('c_'+id).innerHTML=id==='fases'?dynFases():dynBugs()};
+function feita(s){
+ if(s.dyn==='fases')return r.fases.length&&r.fases.every(n=>r['f'+n+'_div']);
+ if(s.dyn==='bugs')return r.bugs.length>0||r.semBugs;
+ return s.f.filter(q=>r[q.k]!==undefined&&r[q.k]!==''&&!(Array.isArray(r[q.k])&&!r[q.k].length)).length>=Math.ceil(s.f.length/2);
+}
+function progresso(){
+ const qs=SEC.flatMap(s=>s.f||[]).concat(r.fases.flatMap(n=>FX(n)));
+ const ok=qs.filter(q=>{const v=r[q.k];return v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length)}).length;
+ $('barra').style.width=Math.round(ok/qs.length*100)+'%';
+ $('prog').textContent=ok+' de '+qs.length+' perguntas respondidas';
+ $('nav').innerHTML=SEC.map(s=>`<a href="#${s.id}" class="${feita(s)?'done':''}">${esc(s.t)}</a>`).join('');
+}
+const F=$('form');
+F.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k){r[t.dataset.k]=t.dataset.num!==undefined?Number(t.value):t.value;if(t.type==='radio'&&t.dataset.num!==undefined){const box=t.closest('.stars');if(box){box.querySelectorAll('label').forEach((l,i)=>l.classList.toggle('on',i<r[t.dataset.k]));box.querySelector('span').textContent=['','Nada','Pouco','Mais ou menos','Bastante','Demais'][r[t.dataset.k]]}}}
+ else if(t.dataset.fase!==undefined){const n=Number(t.value);r.fases=t.checked?[...new Set([...r.fases,n])].sort((a,b)=>a-b):r.fases.filter(x=>x!==n);redo('fases')}
+ else if(t.dataset.b!==undefined){r.bugs[t.dataset.b][t.dataset.c]=t.value}
+ salvarLocal();progresso();
+});
+F.addEventListener('click',e=>{
+ const t=e.target;
+ if(t.id==='addbug'){r.bugs.push({fase:'',grav:'',oque:'',como:''});redo('bugs');salvarLocal();progresso();const n=r.bugs.length-1;$('bf'+n).focus()}
+ else if(t.dataset.del!==undefined){r.bugs.splice(Number(t.dataset.del),1);redo('bugs');salvarLocal();progresso()}
+});
+function comoTexto(x){
+ const L=['TROPEIROS DE AÇO — opinião de teste',''];
+ const val=(q,v)=>v===undefined||v===''?null:q.ty==='stars'?'★'.repeat(v)+' ('+v+'/5)':String(v);
+ for(const s of SEC){
+  L.push('== '+s.t.toUpperCase()+' ==');
+  if(s.dyn==='fases'){for(const n of x.fases||[]){const f=FASES[n-1];L.push('-- '+n+'. '+f.t);for(const q of FX(n)){const v=val(q,x[q.k]);if(v)L.push('  '+q.l+': '+v)}}}
+  else if(s.dyn==='bugs'){(x.bugs||[]).forEach((b,i)=>L.push(`Bug ${i+1} [${b.grav||'?'}] em ${b.fase||'?'}: ${b.oque||''}${b.como?' | Como repetir: '+b.como:''}`));if(!(x.bugs||[]).length)L.push('(nenhum)')}
+  else for(const q of s.f){const v=q.ty==='checks'?(x.fases||[]).join(', '):val(q,x[q.k]);if(v)L.push(q.l+': '+v)}
+  L.push('');
+ }
+ return L.join('\n');
+}
+async function copiar(txt){
+ const p=$('texto');p.textContent=txt;p.hidden=false;
+ try{await navigator.clipboard.writeText(txt);return true}catch(e){return false}
+}
+const msg=(t,c)=>{const m=$('msg');m.textContent=t;m.className='msg '+(c||'')};
+$('copiar').addEventListener('click',async()=>{
+ const ok=await copiar(comoTexto(r));
+ msg(ok?'Copiado. Cole numa mensagem (WhatsApp ou e-mail) para o autor do jogo.':'Selecione o texto abaixo e copie com Ctrl+C.',ok?'ok':'');
+});
+$('limpar').addEventListener('click',()=>{
+ const b=$('limpar');
+ if(b.dataset.conf){r={fases:[],bugs:[]};try{localStorage.removeItem(KEY)}catch(e){}render();b.textContent='Apagar o rascunho';delete b.dataset.conf;msg('Rascunho apagado.')}
+ else{b.dataset.conf=1;b.textContent='Clique de novo para apagar tudo';setTimeout(()=>{b.textContent='Apagar o rascunho';delete b.dataset.conf},4000)}
+});
+render();
+
+let db=null,uid=null,criado=null;
+const cl=window.claude;
+const pronto=(async()=>{
+ if(!cl||!cl.use)return;
+ try{
+  db=await cl.use('db');
+  const user=await cl.use('user');
+  if(db&&user){uid=await user.id();
+   const snap=await db.doc('respostas/'+uid).get();
+   if(snap.exists){const d=snap.data();criado=d.criado||null;
+    const vazio=!r.nome&&!r.fases.length;
+    if(vazio&&d.r){r=Object.assign({fases:[],bugs:[]},JSON.parse(JSON.stringify(d.r)));salvarLocal();render()}
+    msg('Você já enviou respostas. Pode mudar o que quiser e enviar de novo.','ok')}}
+  if(user&&await user.isOwner())painelDono();
+ }catch(e){}
+})();
+$('enviar').addEventListener('click',async()=>{
+ if(!String(r.nome||'').trim()){msg('Escreva o seu nome no começo do formulário.','err');$('q_nome').focus();return}
+ const b=$('enviar');b.disabled=true;msg('Enviando…');
+ const espera=new Promise(res=>setTimeout(res,10000));
+ await Promise.race([pronto,espera]);
+ if(!db||!uid){b.disabled=false;const ok=await copiar(comoTexto(r));
+  msg('Não deu para enviar daqui (é preciso abrir o link entrando numa conta Claude). '+(ok?'As respostas foram copiadas: cole numa mensagem para o autor do jogo.':'Copie o texto abaixo e mande ao autor do jogo.'),'err');return}
+ try{
+  const agora=Date.now();
+  await db.doc('respostas/'+uid).set({v:1,r:JSON.parse(JSON.stringify(r)),criado:criado||agora,atualizado:agora});
+  criado=criado||agora;
+  msg('Enviado! Muito obrigado por testar. Se jogar mais, volte e envie de novo.','ok');
+ }catch(e){
+  const ok=await copiar(comoTexto(r));
+  msg('O envio foi recusado (talvez o link tenha sido aberto só para leitura). '+(ok?'As respostas foram copiadas: cole numa mensagem para o autor.':'Copie o texto abaixo e mande ao autor.'),'err');
+ }finally{b.disabled=false}
+});
+
+function painelDono(){
+ const box=$('dono');
+ box.innerHTML='<div class="dono"><h2>Respostas recebidas</h2><p class="note">Só você (o dono da página) vê este quadro.</p><div id="dk"></div><div id="dl"></div></div>';
+ db.collection('respostas').onSnapshot(qs=>{
+  const rs=qs.docs.map(d=>d.data()).filter(d=>d&&d.r).sort((a,b)=>(b.atualizado||0)-(a.atualizado||0));
+  const med=k=>{const v=rs.map(d=>d.r[k]).filter(n=>typeof n==='number');return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1).replace('.',','):'—'};
+  const bugs=rs.flatMap(d=>(d.r.bugs||[]).map(b=>({...b,quem:d.r.nome})));
+  const graves=bugs.filter(b=>b.grav===GRAV[2]).length;
+  $('dk').innerHTML=`<div class="kpis"><div><b>${rs.length}</b><span>pessoas responderam</span></div><div><b>${med('diversao')}</b><span>diversão média (de 5)</span></div><div><b>${med('nps')}</b><span>recomendaria (de 10)</span></div><div><b>${bugs.length}</b><span>bugs anotados${graves?`, <span class="g3">${graves} impedem de continuar</span>`:''}</span></div></div>`;
+  if(!rs.length){$('dl').innerHTML='<p class="empty">Ainda ninguém enviou.</p>';return}
+  const quando=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+  $('dl').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Quem</th><th>Fases</th><th>Diversão</th><th>Recomenda</th><th>Melhor</th><th>Pior</th><th>Quando</th></tr></thead><tbody>${rs.map(d=>`<tr><td>${esc(d.r.nome)}</td><td>${esc((d.r.fases||[]).join(', '))}</td><td>${esc(d.r.diversao??'')}</td><td>${esc(d.r.nps??'')}</td><td>${esc(d.r.melhor)}</td><td>${esc(d.r.pior)}</td><td>${esc(quando(d.atualizado))}</td></tr>`).join('')}</tbody></table></div>`+
+  (bugs.length?`<h3>Bugs</h3><div class="scroll"><table class="stack"><thead><tr><th>Gravidade</th><th>Onde</th><th>O que</th><th>Como repetir</th><th>Quem</th></tr></thead><tbody>${bugs.sort((a,b)=>GRAV.indexOf(b.grav)-GRAV.indexOf(a.grav)).map(b=>`<tr><td class="${b.grav===GRAV[2]?'g3':''}">${esc(b.grav)}</td><td>${esc(b.fase)}</td><td>${esc(b.oque)}</td><td>${esc(b.como)}</td><td>${esc(b.quem)}</td></tr>`).join('')}</tbody></table></div>`:'')+
+  `<p><button type="button" id="copiartudo">Copiar todas as respostas como texto</button></p>`;
+  $('copiartudo').onclick=async()=>{const t=rs.map(d=>comoTexto(d.r)).join('\n\n----------\n\n');const ok=await copiar(t);msg(ok?'Todas as respostas copiadas.':'Selecione o texto abaixo e copie.','ok')};
+ },()=>{$('dl').innerHTML='<p class="empty">Não deu para ler as respostas agora.</p>'});
+}
+}
+</script>
+</body>
+</html>

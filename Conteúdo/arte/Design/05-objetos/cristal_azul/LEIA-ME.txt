@@ -1,0 +1,5 @@
+cristal_azul
+
+Salve aqui o .blend (pode ser em versões: cristal_azul-V1, cristal_azul-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/cristal_azul/cristal_azul.glb.
+No jogo, o arquivo fica em art/modelos/objetos/cristal_azul.glb.

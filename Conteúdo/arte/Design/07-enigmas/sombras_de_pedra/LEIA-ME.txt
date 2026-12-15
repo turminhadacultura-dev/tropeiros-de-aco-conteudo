@@ -1,0 +1,7 @@
+sombras_de_pedra
+
+Fase 7 — três espelhos, parede e silhueta.
+
+Salve aqui o .blend (pode ser em versões: sombras_de_pedra-V1, sombras_de_pedra-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/sombras_de_pedra/sombras_de_pedra.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/sombras_de_pedra.glb.

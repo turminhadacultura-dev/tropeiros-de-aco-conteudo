@@ -1,0 +1,7 @@
+chico_leguas
+
+Chico Léguas, o protagonista: lampião e o que se vê em primeira pessoa, a pé e montado.
+
+Salve aqui o .blend (pode ser em versões: chico_leguas-V1, chico_leguas-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/chico_leguas/chico_leguas.glb.
+No jogo, o arquivo fica em art/modelos/personagens/chico_leguas.glb.

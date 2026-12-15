@@ -1,0 +1,7 @@
+araucaria_adulta
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: araucaria_adulta-V1, araucaria_adulta-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/araucaria_adulta/araucaria_adulta.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/araucaria_adulta.glb.

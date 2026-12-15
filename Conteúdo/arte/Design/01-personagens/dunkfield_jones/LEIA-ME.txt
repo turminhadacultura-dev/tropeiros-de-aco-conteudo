@@ -1,0 +1,7 @@
+dunkfield_jones
+
+Dunkfield Jones (final secreto): sobretudo empoeirado, óculos de latão, relógio no colete. Confirmar se aparece em 3D.
+
+Salve aqui o .blend (pode ser em versões: dunkfield_jones-V1, dunkfield_jones-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/dunkfield_jones/dunkfield_jones.glb.
+No jogo, o arquivo fica em art/modelos/personagens/dunkfield_jones.glb.

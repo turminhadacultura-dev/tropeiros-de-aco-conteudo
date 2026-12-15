@@ -1,0 +1,5 @@
+refletor_dourado
+
+Salve aqui o .blend (pode ser em versões: refletor_dourado-V1, refletor_dourado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/refletor_dourado/refletor_dourado.glb.
+No jogo, o arquivo fica em art/modelos/objetos/refletor_dourado.glb.

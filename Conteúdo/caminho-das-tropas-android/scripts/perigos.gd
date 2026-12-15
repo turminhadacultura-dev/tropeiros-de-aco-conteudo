@@ -124,7 +124,7 @@ func build(w: WorldGen, p: Player, d: DayCycle, seed_value: int, sites: Array[Ca
 				break
 		_add_salteador(c_ok, site)
 	# Onças-pintadas: no fundo da mata fechada, longe do começo da estrada.
-	_esturro = Ambience.make_esturro()
+	_esturro = Ambience.chamado("esturro_onca", Ambience.make_esturro()) as AudioStreamWAV
 	_eye_mat = StandardMaterial3D.new()
 	_eye_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_eye_mat.albedo_color = Color(0.85, 1.0, 0.45)
@@ -197,6 +197,7 @@ func _add_snake(p: Vector3) -> void:
 			for node: Node in mod.find_children("*", "GeometryInstance3D", true, false):
 				(node as GeometryInstance3D).visibility_range_end = 30.0
 			var snd := AudioStreamPlayer3D.new()
+			snd.bus = "Efeitos"
 			snd.stream = _hiss
 			snd.unit_size = 3.0
 			snd.max_distance = 18.0
@@ -240,6 +241,7 @@ func _add_snake(p: Vector3) -> void:
 	neck.add_child(head)
 	neck.scale = Vector3(1, 0.35, 1)
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = _hiss
 	snd.unit_size = 3.0
 	snd.max_distance = 18.0
@@ -337,6 +339,7 @@ func _marimbondos(root: Node3D, nest_pos: Vector3, p: Vector3) -> void:
 	swarm.top_level = true
 	root.add_child(swarm)
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = _buzz
 	snd.unit_size = 2.0
 	snd.max_distance = 22.0
@@ -678,6 +681,7 @@ func _add_onca(home: Vector3) -> void:
 	eyes.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	pivot.add_child(eyes)
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = _esturro
 	snd.unit_size = 14.0
 	snd.max_distance = 110.0
@@ -735,6 +739,7 @@ func _onca_de_modelo(mod: Node3D, pivot: Node3D, root: Node3D, home: Vector3) ->
 		if node != olhos:
 			(node as GeometryInstance3D).visibility_range_end = 120.0
 	var snd := AudioStreamPlayer3D.new()
+	snd.bus = "Efeitos"
 	snd.stream = _esturro
 	snd.unit_size = 14.0
 	snd.max_distance = 110.0

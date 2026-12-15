@@ -1,0 +1,7 @@
+fase01_caminho_viamao
+
+Trilha de terra, vau, ponte, pouso, picada, mourões e acampamento.
+
+Salve aqui o .blend (pode ser em versões: fase01_caminho_viamao-V1, fase01_caminho_viamao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/08-cenarios-das-fases/fase01_caminho_viamao/fase01_caminho_viamao.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fase01_caminho_viamao.glb.

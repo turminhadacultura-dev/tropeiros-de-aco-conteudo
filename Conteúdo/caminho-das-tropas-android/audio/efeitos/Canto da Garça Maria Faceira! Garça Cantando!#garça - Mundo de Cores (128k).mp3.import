@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cnh4dvkbnled0"
+path="res://.godot/imported/Canto da Garça Maria Faceira! Garça Cantando!#garça - Mundo de Cores (128k).mp3-48df7076596e0bccc43baea6f62b005e.mp3str"
+
+[deps]
+
+source_file="res://audio/efeitos/Canto da Garça Maria Faceira! Garça Cantando!#garça - Mundo de Cores (128k).mp3"
+dest_files=["res://.godot/imported/Canto da Garça Maria Faceira! Garça Cantando!#garça - Mundo de Cores (128k).mp3-48df7076596e0bccc43baea6f62b005e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

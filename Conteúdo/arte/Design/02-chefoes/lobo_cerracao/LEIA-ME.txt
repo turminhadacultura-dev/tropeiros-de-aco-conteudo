@@ -1,0 +1,7 @@
+lobo_cerracao
+
+Fase 9 — Lobo da Cerração: silhueta, patas e pelagem legíveis na névoa.
+
+Salve aqui o .blend (pode ser em versões: lobo_cerracao-V1, lobo_cerracao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/lobo_cerracao/lobo_cerracao.glb.
+No jogo, o arquivo fica em art/modelos/chefes/lobo_cerracao.glb.

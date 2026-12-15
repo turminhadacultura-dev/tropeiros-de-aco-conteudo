@@ -1,0 +1,7 @@
+pedra_2
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: pedra_2-V1, pedra_2-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/pedra_2/pedra_2.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/pedra_2.glb.

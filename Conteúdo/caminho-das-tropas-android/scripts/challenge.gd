@@ -248,6 +248,7 @@ func _add_sound(t: Dictionary) -> void:
 	if not sounds.has(t["id"]):
 		return
 	var a := AudioStreamPlayer3D.new()
+	a.bus = "Efeitos"
 	a.stream = sounds[t["id"]]
 	a.unit_size = 5.0
 	a.max_distance = 55.0

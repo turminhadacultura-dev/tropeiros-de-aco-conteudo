@@ -1,0 +1,7 @@
+arvore_bracatinga
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: arvore_bracatinga-V1, arvore_bracatinga-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/arvore_bracatinga/arvore_bracatinga.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/arvore_bracatinga.glb.

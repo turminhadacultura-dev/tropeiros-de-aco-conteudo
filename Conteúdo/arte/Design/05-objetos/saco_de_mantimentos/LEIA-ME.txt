@@ -1,0 +1,5 @@
+saco_de_mantimentos
+
+Salve aqui o .blend (pode ser em versões: saco_de_mantimentos-V1, saco_de_mantimentos-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/saco_de_mantimentos/saco_de_mantimentos.glb.
+No jogo, o arquivo fica em art/modelos/objetos/saco_de_mantimentos.glb.

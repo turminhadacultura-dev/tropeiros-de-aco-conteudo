@@ -1,0 +1,5 @@
+lenco_arvore
+
+Salve aqui o .blend (pode ser em versões: lenco_arvore-V1, lenco_arvore-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/lenco_arvore/lenco_arvore.glb.
+No jogo, o arquivo fica em art/modelos/objetos/lenco_arvore.glb.

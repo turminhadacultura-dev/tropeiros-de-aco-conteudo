@@ -1,0 +1,7 @@
+capataz_sombra
+
+Fase 6 — Capataz Sombra: silhueta, correntes, iluminação.
+
+Salve aqui o .blend (pode ser em versões: capataz_sombra-V1, capataz_sombra-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/capataz_sombra/capataz_sombra.glb.
+No jogo, o arquivo fica em art/modelos/chefes/capataz_sombra.glb.

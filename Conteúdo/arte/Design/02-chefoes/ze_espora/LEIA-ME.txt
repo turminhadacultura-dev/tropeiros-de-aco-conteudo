@@ -1,0 +1,7 @@
+ze_espora
+
+Fase 1 — Zé Espora e a mula blindada. Separar cavaleiro, montaria e placas.
+
+Salve aqui o .blend (pode ser em versões: ze_espora-V1, ze_espora-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/ze_espora/ze_espora.glb.
+No jogo, o arquivo fica em art/modelos/chefes/ze_espora.glb.

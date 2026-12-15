@@ -1,0 +1,5 @@
+pegada_geada
+
+Salve aqui o .blend (pode ser em versões: pegada_geada-V1, pegada_geada-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pegada_geada/pegada_geada.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pegada_geada.glb.

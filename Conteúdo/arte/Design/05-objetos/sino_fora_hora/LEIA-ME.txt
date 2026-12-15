@@ -1,0 +1,5 @@
+sino_fora_hora
+
+Salve aqui o .blend (pode ser em versões: sino_fora_hora-V1, sino_fora_hora-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/sino_fora_hora/sino_fora_hora.glb.
+No jogo, o arquivo fica em art/modelos/objetos/sino_fora_hora.glb.

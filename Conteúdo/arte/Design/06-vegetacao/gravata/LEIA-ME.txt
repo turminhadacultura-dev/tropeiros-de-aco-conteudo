@@ -1,0 +1,7 @@
+gravata
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: gravata-V1, gravata-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/gravata/gravata.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/gravata.glb.

@@ -1,0 +1,7 @@
+curucaca
+
+Curucaca: asas fechadas, decolagem, voo e pouso.
+
+Salve aqui o .blend (pode ser em versões: curucaca-V1, curucaca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/curucaca/curucaca.glb.
+No jogo, o arquivo fica em art/modelos/bichos/curucaca.glb.

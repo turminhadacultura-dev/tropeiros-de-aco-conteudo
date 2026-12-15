@@ -1,0 +1,7 @@
+samambaia
+
+Tem versão _longe no jogo (a de longe, mais simples).
+
+Salve aqui o .blend (pode ser em versões: samambaia-V1, samambaia-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/06-vegetacao/samambaia/samambaia.glb.
+No jogo, o arquivo fica em art/modelos/vegetacao/samambaia.glb.

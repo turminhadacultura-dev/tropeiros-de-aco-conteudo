@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://leskyk5txgs3"
+path="res://.godot/imported/O Caminho de Viamão.mp3-913c4205a6df622dbd5b4ad110a09cf3.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/1.-A Primeira Toca/O Caminho de Viamão.mp3"
+dest_files=["res://.godot/imported/O Caminho de Viamão.mp3-913c4205a6df622dbd5b4ad110a09cf3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

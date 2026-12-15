@@ -1,0 +1,5 @@
+vestigio
+
+Salve aqui o .blend (pode ser em versões: vestigio-V1, vestigio-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/vestigio/vestigio.glb.
+No jogo, o arquivo fica em art/modelos/objetos/vestigio.glb.

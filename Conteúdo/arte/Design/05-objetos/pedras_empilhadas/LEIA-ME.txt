@@ -1,0 +1,5 @@
+pedras_empilhadas
+
+Salve aqui o .blend (pode ser em versões: pedras_empilhadas-V1, pedras_empilhadas-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pedras_empilhadas/pedras_empilhadas.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pedras_empilhadas.glb.

@@ -1,0 +1,5 @@
+rancho_galpao
+
+Salve aqui o .blend (pode ser em versões: rancho_galpao-V1, rancho_galpao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/rancho_galpao/rancho_galpao.glb.
+No jogo, o arquivo fica em art/modelos/cenario/rancho_galpao.glb.

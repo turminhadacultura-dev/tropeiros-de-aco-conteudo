@@ -1,0 +1,5 @@
+placa_trilha
+
+Salve aqui o .blend (pode ser em versões: placa_trilha-V1, placa_trilha-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/placa_trilha/placa_trilha.glb.
+No jogo, o arquivo fica em art/modelos/cenario/placa_trilha.glb.

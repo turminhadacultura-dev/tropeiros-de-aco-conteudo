@@ -1,0 +1,5 @@
+pedra_de_figura
+
+Salve aqui o .blend (pode ser em versões: pedra_de_figura-V1, pedra_de_figura-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pedra_de_figura/pedra_de_figura.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pedra_de_figura.glb.

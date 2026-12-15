@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxvb1ncnmhhfw"
+path="res://.godot/imported/diario do joaquim-Andando-e-noite.mp3-39c7f07e14425e7b57a873f2d3245faf.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/carta do joaquim/diario do joaquim-Andando-e-noite.mp3"
+dest_files=["res://.godot/imported/diario do joaquim-Andando-e-noite.mp3-39c7f07e14425e7b57a873f2d3245faf.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

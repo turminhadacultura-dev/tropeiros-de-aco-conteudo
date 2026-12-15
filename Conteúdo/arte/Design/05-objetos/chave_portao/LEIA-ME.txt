@@ -1,0 +1,5 @@
+chave_portao
+
+Salve aqui o .blend (pode ser em versões: chave_portao-V1, chave_portao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/chave_portao/chave_portao.glb.
+No jogo, o arquivo fica em art/modelos/objetos/chave_portao.glb.

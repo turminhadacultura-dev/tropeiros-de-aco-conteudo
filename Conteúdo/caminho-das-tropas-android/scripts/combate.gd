@@ -189,6 +189,7 @@ func setup(p_world: WorldGen, p_player: Player, p_ui: GameUI, p_fase: int, sound
 	chefe.acertou.connect(_on_acertou)
 	chefe.travou.connect(_on_travou)
 	_sfx = AudioStreamPlayer.new()
+	_sfx.bus = "Efeitos"
 	_sfx.volume_db = -4.0
 	add_child(_sfx)
 	_snd = {"zunido": _som_zunido(), "ferro": _som_ferro(), "fita": _som_fita(), "tronco": _som_tronco()}

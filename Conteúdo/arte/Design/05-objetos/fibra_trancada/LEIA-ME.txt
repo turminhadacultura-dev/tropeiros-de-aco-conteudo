@@ -1,0 +1,5 @@
+fibra_trancada
+
+Salve aqui o .blend (pode ser em versões: fibra_trancada-V1, fibra_trancada-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/fibra_trancada/fibra_trancada.glb.
+No jogo, o arquivo fica em art/modelos/objetos/fibra_trancada.glb.

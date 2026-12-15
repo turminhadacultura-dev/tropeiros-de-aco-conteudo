@@ -1,0 +1,7 @@
+ninho
+
+Ninho.
+
+Salve aqui o .blend (pode ser em versões: ninho-V1, ninho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/ninho/ninho.glb.
+No jogo, o arquivo fica em art/modelos/bichos/ninho.glb.

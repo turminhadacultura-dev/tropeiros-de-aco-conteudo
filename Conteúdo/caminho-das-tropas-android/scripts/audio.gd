@@ -1,76 +1,119 @@
 class_name Ambience
 extends Node
-## Áudio 100% procedural: vento contínuo em rajadas e grilos à noite
-## (sintetizados em tempo real num AudioStreamGenerator), além de amostras
-## geradas uma vez para os passos e o estalar da fogueira.
+## Áudio procedural: os grilos à noite (em trechos, um laço pronto) e as
+## amostras geradas uma vez para os passos e o estalar da fogueira.
+## O vento contínuo saiu (decisão do usuário, 12/12/2026).
 
 const RATE := 22050.0
+## A pasta dos efeitos gravados (os que substituem o som sintetizado).
+const EFEITOS := "res://audio/efeitos/"
+
+
+## Um efeito gravado de `audio/efeitos/` (o nome sem o `.ogg`), ou `null`
+## se o arquivo não estiver lá — aí quem chamou usa o som sintetizado.
+## Os sons contínuos (água, chuva) vêm com `loop=true` no `.import`.
+static func efeito(nome: String) -> AudioStream:
+	var path := EFEITOS + nome + ".ogg"
+	if not ResourceLoader.exists(path):
+		return null
+	return load(path) as AudioStream
+
+
+## Chamado gravado de animal, com reserva procedural quando o arquivo falta.
+static func chamado(nome: String, reserva: AudioStream) -> AudioStream:
+	var gravado := efeito(nome)
+	return gravado if gravado != null else reserva
 
 var night := 0.0          # 0 = dia, 1 = noite (vem do ciclo do dia)
 var master := 1.0
 
+## Os grilos cantam em trechos (decisão do usuário, 12/12/2026: sem o vento,
+## "apenas os grilos, e em momentos apenas"): um trecho de canto, depois um
+## tempo quieto. Só à noite. O canto é um laço pronto (AudioStreamWAV), e não
+## mais um gerador em tempo real: o gerador derrubava o jogo no Android.
+const GRILO_CANTO := Vector2(8.0, 20.0)     # segundos cantando (mín., máx.)
+const GRILO_SILENCIO := Vector2(15.0, 45.0)  # segundos quietos (mín., máx.)
+const GRILO_DB := -8.0
+
 var _player: AudioStreamPlayer
-var _playback: AudioStreamGeneratorPlayback
-var _t := 0.0
-var _b1 := 0.0
-var _b2 := 0.0
-var _lp := 0.0
-var _gust := 0.5
-var _gust_target := 0.5
-var _gust_timer := 0.0
 var _rng := RandomNumberGenerator.new()
-var _crickets: Array[Vector3] = []   # (frequência, fase, ritmo)
+var _cantando := false
+var _timer := 0.0
+var _ganho := 0.0
 
 
 func _ready() -> void:
-	var gen := AudioStreamGenerator.new()
-	gen.mix_rate = RATE
-	gen.buffer_length = 0.25
+	_rng.randomize()
 	_player = AudioStreamPlayer.new()
-	_player.stream = gen
-	_player.volume_db = -8.0
+	_player.bus = "Efeitos"
+	_player.stream = make_crickets_loop(_rng.randi())
+	_player.volume_db = -80.0
 	add_child(_player)
-	_player.play()
-	_playback = _player.get_stream_playback() as AudioStreamGeneratorPlayback
-	for k in 3:
-		_crickets.append(Vector3(_rng.randf_range(4200.0, 5200.0), _rng.randf() * 10.0, _rng.randf_range(0.7, 1.1)))
+	_timer = _rng.randf_range(3.0, 10.0)
 
 
 func _process(delta: float) -> void:
-	_gust_timer -= delta
-	if _gust_timer <= 0.0:
-		_gust_timer = _rng.randf_range(2.0, 6.0)
-		_gust_target = _rng.randf_range(0.2, 1.0)
-	if _playback == null:
+	_timer -= delta
+	if _timer <= 0.0:
+		_cantando = not _cantando
+		var faixa := GRILO_CANTO if _cantando else GRILO_SILENCIO
+		_timer = _rng.randf_range(faixa.x, faixa.y)
+	var alvo := (1.0 if _cantando else 0.0) * clampf((night - 0.3) / 0.4, 0.0, 1.0) * master
+	_ganho = move_toward(_ganho, alvo, delta / 2.5)   # entra e sai em ~2,5 s
+	if _ganho <= 0.001:
+		if _player.playing:
+			_player.stop()
 		return
-	var frames := _playback.get_frames_available()
-	var dt := 1.0 / RATE
-	for f in frames:
-		_t += dt
-		_gust = lerpf(_gust, _gust_target, 0.00004)
-		var white := _rng.randf() * 2.0 - 1.0
-		_b1 = (_b1 + 0.02 * white) / 1.02
-		_b2 = (_b2 + 0.06 * white) / 1.06
-		var wind := (_b1 * 3.2 + _b2 * 0.8) * (0.25 + _gust * 0.75)
-		var s := wind * 0.55 * (1.0 - night * 0.45)
-		if night > 0.01:
-			var cr := 0.0
-			for c in _crickets:
-				var chirp_on := fmod(_t * c.z + c.y, 1.0) < 0.3
-				if chirp_on and sin(_t * TAU * 28.0 + c.y) > 0.2:
-					cr += sin(_t * TAU * c.x) * 0.045
-			s += cr * night
-		s *= master
-		_playback.push_frame(Vector2(s, s))
+	if not _player.playing:
+		_player.play()
+	_player.volume_db = GRILO_DB + linear_to_db(_ganho)
+
+
+## O canto de três grilos (as mesmas frequências e o mesmo ritmo do antigo
+## sintetizador), num laço de 6 s que emenda sem estalo (ritmos inteiros).
+static func make_crickets_loop(seed_value: int) -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var dur := 6.0
+	var n := int(RATE * dur)
+	var grilos: Array[Vector3] = []
+	for k in 3:
+		# ritmo em ciclos por laço inteiro, para o laço emendar certinho
+		var ritmo := float(rng.randi_range(4, 7)) / dur
+		grilos.append(Vector3(roundf(rng.randf_range(4200.0, 5200.0) * dur) / dur, rng.randf(), ritmo))
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var t := i / RATE
+		var s := 0.0
+		for c in grilos:
+			var fase := fmod(t * c.z + c.y, 1.0)
+			if fase < 0.3 and sin(t * TAU * 28.0 + c.y * TAU) > 0.2:
+				var env := sin(PI * fase / 0.3)   # sem estalo no começo e no fim do trinado
+				s += sin(t * TAU * c.x) * 0.16 * env
+		out[i] = s
+	return _wav(out, true)
 
 
 # ---------------------------------------------------------------- amostras
 
+## Quadros de folga depois do fim: o mixer do Godot lê alguns quadros além da
+## posição (interpolação). Sem folga, um laço que vai até o último quadro lê
+## fora da memória — no PC passa, no Android derruba o jogo (SIGSEGV na thread
+## AudioTrack, achado em 12/12/2026). A folga repete o começo (laço) ou é silêncio.
+const FOLGA := 64
+
 static func _wav(samples: PackedFloat32Array, loop: bool) -> AudioStreamWAV:
+	var n := samples.size()
 	var bytes := PackedByteArray()
-	bytes.resize(samples.size() * 2)
-	for k in samples.size():
-		bytes.encode_s16(k * 2, int(clampf(samples[k], -1.0, 1.0) * 32000.0))
+	bytes.resize((n + FOLGA) * 2)
+	for k in n + FOLGA:
+		var v := 0.0
+		if k < n:
+			v = samples[k]
+		elif loop and n > 0:
+			v = samples[(k - n) % n]
+		bytes.encode_s16(k * 2, int(clampf(v, -1.0, 1.0) * 32000.0))
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
 	w.mix_rate = int(RATE)

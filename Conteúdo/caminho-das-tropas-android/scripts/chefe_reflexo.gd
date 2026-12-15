@@ -123,6 +123,7 @@ func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, _sounds: Di
 	_build_corpo()
 	_build_avisos()
 	_snd = AudioStreamPlayer3D.new()
+	_snd.bus = "Efeitos"
 	_snd.unit_size = 12.0
 	_snd.max_distance = 220.0
 	add_child(_snd)

@@ -1,0 +1,5 @@
+libelula
+
+Salve aqui o .blend (pode ser em versões: libelula-V1, libelula-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/libelula/libelula.glb.
+No jogo, o arquivo fica em art/modelos/objetos/libelula.glb.

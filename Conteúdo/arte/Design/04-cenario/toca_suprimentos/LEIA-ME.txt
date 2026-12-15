@@ -1,0 +1,5 @@
+toca_suprimentos
+
+Salve aqui o .blend (pode ser em versões: toca_suprimentos-V1, toca_suprimentos-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/toca_suprimentos/toca_suprimentos.glb.
+No jogo, o arquivo fica em art/modelos/cenario/toca_suprimentos.glb.

@@ -1,0 +1,7 @@
+garca
+
+Garça: asas fechadas, decolagem, voo e pouso.
+
+Salve aqui o .blend (pode ser em versões: garca-V1, garca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/03-bichos/garca/garca.glb.
+No jogo, o arquivo fica em art/modelos/bichos/garca.glb.

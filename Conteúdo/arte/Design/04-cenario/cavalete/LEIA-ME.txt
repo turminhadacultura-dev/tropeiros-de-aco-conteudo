@@ -1,0 +1,5 @@
+cavalete
+
+Salve aqui o .blend (pode ser em versões: cavalete-V1, cavalete-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/cavalete/cavalete.glb.
+No jogo, o arquivo fica em art/modelos/cenario/cavalete.glb.

@@ -1,0 +1,5 @@
+marca_espelho
+
+Salve aqui o .blend (pode ser em versões: marca_espelho-V1, marca_espelho-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/marca_espelho/marca_espelho.glb.
+No jogo, o arquivo fica em art/modelos/objetos/marca_espelho.glb.

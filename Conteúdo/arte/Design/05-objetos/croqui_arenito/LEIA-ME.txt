@@ -1,0 +1,5 @@
+croqui_arenito
+
+Salve aqui o .blend (pode ser em versões: croqui_arenito-V1, croqui_arenito-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/croqui_arenito/croqui_arenito.glb.
+No jogo, o arquivo fica em art/modelos/objetos/croqui_arenito.glb.

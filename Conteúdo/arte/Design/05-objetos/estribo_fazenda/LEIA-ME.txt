@@ -1,0 +1,5 @@
+estribo_fazenda
+
+Salve aqui o .blend (pode ser em versões: estribo_fazenda-V1, estribo_fazenda-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/estribo_fazenda/estribo_fazenda.glb.
+No jogo, o arquivo fica em art/modelos/objetos/estribo_fazenda.glb.

@@ -1,0 +1,7 @@
+bando_corvo
+
+Bando do Corvo (base). Já existe bando_corvo.glb no jogo.
+
+Salve aqui o .blend (pode ser em versões: bando_corvo-V1, bando_corvo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/01-personagens/bando_corvo/bando_corvo.glb.
+No jogo, o arquivo fica em art/modelos/personagens/bando_corvo.glb.

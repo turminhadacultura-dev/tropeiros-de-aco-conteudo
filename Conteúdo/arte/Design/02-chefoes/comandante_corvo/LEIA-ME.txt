@@ -1,0 +1,7 @@
+comandante_corvo
+
+Fase 10 — Comandante Corvo.
+
+Salve aqui o .blend (pode ser em versões: comandante_corvo-V1, comandante_corvo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/comandante_corvo/comandante_corvo.glb.
+No jogo, o arquivo fica em art/modelos/chefes/comandante_corvo.glb.

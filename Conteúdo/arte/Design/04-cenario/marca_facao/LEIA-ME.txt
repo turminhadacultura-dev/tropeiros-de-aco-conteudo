@@ -1,0 +1,5 @@
+marca_facao
+
+Salve aqui o .blend (pode ser em versões: marca_facao-V1, marca_facao-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/marca_facao/marca_facao.glb.
+No jogo, o arquivo fica em art/modelos/cenario/marca_facao.glb.

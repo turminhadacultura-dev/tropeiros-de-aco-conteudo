@@ -1,0 +1,5 @@
+chave_torta
+
+Salve aqui o .blend (pode ser em versões: chave_torta-V1, chave_torta-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/chave_torta/chave_torta.glb.
+No jogo, o arquivo fica em art/modelos/objetos/chave_torta.glb.

@@ -1,0 +1,7 @@
+relogio_congelado
+
+Fase 9 — mostrador congelado e três ponteiros.
+
+Salve aqui o .blend (pode ser em versões: relogio_congelado-V1, relogio_congelado-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/07-enigmas/relogio_congelado/relogio_congelado.glb.
+No jogo, o arquivo fica em art/modelos/enigmas/relogio_congelado.glb.

@@ -1,0 +1,3 @@
+# A pasta docs/ guarda as fotos do README do repositório.
+# O .gdignore diz ao Godot para não importar nada aqui (senão cada .jpg
+# ganha um .import e vira recurso do jogo à toa).

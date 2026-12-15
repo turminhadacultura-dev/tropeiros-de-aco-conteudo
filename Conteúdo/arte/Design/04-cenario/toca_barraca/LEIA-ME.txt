@@ -1,0 +1,5 @@
+toca_barraca
+
+Salve aqui o .blend (pode ser em versões: toca_barraca-V1, toca_barraca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/toca_barraca/toca_barraca.glb.
+No jogo, o arquivo fica em art/modelos/cenario/toca_barraca.glb.

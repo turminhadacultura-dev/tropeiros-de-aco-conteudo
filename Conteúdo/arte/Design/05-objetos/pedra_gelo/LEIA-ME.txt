@@ -1,0 +1,5 @@
+pedra_gelo
+
+Salve aqui o .blend (pode ser em versões: pedra_gelo-V1, pedra_gelo-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/pedra_gelo/pedra_gelo.glb.
+No jogo, o arquivo fica em art/modelos/objetos/pedra_gelo.glb.

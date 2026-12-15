@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://he1553y8vpiy"
+path="res://.godot/imported/diario do joaquim-Andando-e-noite.mp3-dbcb52b210cd9991eda9abe707d4c92f.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/2.-Terra Vermelha/diario do joaquim-Andando-e-noite.mp3"
+dest_files=["res://.godot/imported/diario do joaquim-Andando-e-noite.mp3-dbcb52b210cd9991eda9abe707d4c92f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

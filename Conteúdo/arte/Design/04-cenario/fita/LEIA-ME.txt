@@ -1,0 +1,5 @@
+fita
+
+Salve aqui o .blend (pode ser em versões: fita-V1, fita-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/fita/fita.glb.
+No jogo, o arquivo fica em art/modelos/cenario/fita.glb.

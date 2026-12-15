@@ -1,0 +1,5 @@
+relogio_vila
+
+Salve aqui o .blend (pode ser em versões: relogio_vila-V1, relogio_vila-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/relogio_vila/relogio_vila.glb.
+No jogo, o arquivo fica em art/modelos/objetos/relogio_vila.glb.

@@ -1,0 +1,7 @@
+reflexo_aco
+
+Fase 4 — Reflexo de Aço: silhueta do Chico, peito espelhado com três rachaduras, estilhaços.
+
+Salve aqui o .blend (pode ser em versões: reflexo_aco-V1, reflexo_aco-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/02-chefoes/reflexo_aco/reflexo_aco.glb.
+No jogo, o arquivo fica em art/modelos/chefes/reflexo_aco.glb.

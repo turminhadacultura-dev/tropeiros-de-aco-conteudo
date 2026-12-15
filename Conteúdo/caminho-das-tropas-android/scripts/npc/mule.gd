@@ -126,12 +126,15 @@ func build(p_kind: String, seed_value: int, sounds: Dictionary) -> void:
 				_build_load()
 
 	hoof_player = AudioStreamPlayer3D.new()
+
+	hoof_player.bus = "Efeitos"
 	hoof_player.unit_size = 3.0
 	hoof_player.max_distance = 28.0
 	hoof_player.volume_db = -10.0
 	add_child(hoof_player)
 	if kind == "madrinha":
 		bell_player = AudioStreamPlayer3D.new()
+		bell_player.bus = "Efeitos"
 		bell_player.stream = sounds["bell"]
 		bell_player.unit_size = 6.0
 		bell_player.max_distance = 70.0

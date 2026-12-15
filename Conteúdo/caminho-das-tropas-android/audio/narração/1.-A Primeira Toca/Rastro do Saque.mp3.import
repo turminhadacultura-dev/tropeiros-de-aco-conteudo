@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwdl131yc2wv1"
+path="res://.godot/imported/Rastro do Saque.mp3-311dce525a6c965516d5e67ee6d15019.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/1.-A Primeira Toca/Rastro do Saque.mp3"
+dest_files=["res://.godot/imported/Rastro do Saque.mp3-311dce525a6c965516d5e67ee6d15019.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,5 @@
+cerca
+
+Salve aqui o .blend (pode ser em versões: cerca-V1, cerca-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/04-cenario/cerca/cerca.glb.
+No jogo, o arquivo fica em art/modelos/cenario/cerca.glb.

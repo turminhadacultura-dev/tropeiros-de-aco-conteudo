@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfuxqj3lntpe2"
+path="res://.godot/imported/paginaeducativa-Caminho de Viamão.mp3-c239542e39b720fb924c19c8d54c6cf9.mp3str"
+
+[deps]
+
+source_file="res://audio/narração/1.-A Primeira Toca/paginaeducativa-Caminho de Viamão.mp3"
+dest_files=["res://.godot/imported/paginaeducativa-Caminho de Viamão.mp3-c239542e39b720fb924c19c8d54c6cf9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

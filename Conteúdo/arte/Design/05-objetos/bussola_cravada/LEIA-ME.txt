@@ -1,0 +1,5 @@
+bussola_cravada
+
+Salve aqui o .blend (pode ser em versões: bussola_cravada-V1, bussola_cravada-V2...).
+O Otimizar-Modelos.bat gera Conteúdo/Modelos-Jogo/05-objetos/bussola_cravada/bussola_cravada.glb.
+No jogo, o arquivo fica em art/modelos/objetos/bussola_cravada.glb.
