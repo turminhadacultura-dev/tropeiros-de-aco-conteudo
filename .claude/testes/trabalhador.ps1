@@ -97,7 +97,8 @@ function Atende-Pedido {
 			$tenta++
 			$r = Roda-Godot -Modo $c
 			$texto = $r[0]
-			$terminou = ($texto -match "RESULTADO")
+			# O autoteste termina com "RESULTADO"; o bench, com a linha "BENCH  quadros=".
+			$terminou = ($texto -match "RESULTADO") -or (($c -eq "bench") -and ($texto -match "BENCH\s+quadros="))
 			if ($terminou -or $tenta -ge 2 -or $r[2] -ne 0) { break }
 			Write-Host "[$((Get-Date).ToString('HH:mm:ss'))] a rodada de $c nao terminou (o Godot caiu?): tentando de novo"
 			Batimento
