@@ -35,6 +35,25 @@ for m in bpy.data.materials:
         m.node_tree.links.remove(l)
     if c:
         p.inputs['Base Color'].default_value = c
+# Junta as peças presas ao mesmo osso e com o mesmo material: eram 570 peças soltas (570 desenhos por
+# quadro no jogo), viram umas 60. Só as peças rígidas (presas a um osso, 1 material, sem pele); também em memória.
+from collections import defaultdict
+grupos = defaultdict(list)
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.parent_type == 'BONE' and len(o.material_slots) == 1 and o.material_slots[0].material \
+            and not any(m.type == 'ARMATURE' for m in o.modifiers):
+        grupos[(o.parent, o.parent_bone, o.material_slots[0].material)].append(o)
+antes = sum(1 for o in bpy.data.objects if o.type == 'MESH')
+for pecas in grupos.values():
+    if len(pecas) < 2:
+        continue
+    for o in bpy.data.objects:
+        o.select_set(False)
+    for o in pecas:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = pecas[0]
+    bpy.ops.object.join()
+print('PEÇAS', antes, '->', sum(1 for o in bpy.data.objects if o.type == 'MESH'))
 # deixa cada ação como uma faixa do NLA (o exportador manda uma animação por faixa)
 arm.animation_data.action = None
 for a in bpy.data.actions:
