@@ -564,7 +564,7 @@ Lenhador da Linha
 
 **O trem que comia mato**
 
-Nas primeiras ferrovias do Brasil, muitas locomotivas queimavam lenha, e cada trecho precisava de um depósito ao lado da linha. Cortar mata para alimentar as caldeiras foi uma das causas da derrubada de grandes áreas de floresta no século XIX. Depois, o carvão e o óleo foram tomando o lugar da lenha.
+Nas primeiras ferrovias do Brasil, muitas locomotivas queimavam lenha, e cada trecho precisava de um depósito ao lado da linha. Cortar mata para alimentar as caldeiras foi uma das causas da derrubada de grandes áreas de floresta no século XIX. Muitas ferrovias passaram a queimar também carvão, e só a partir dos anos 1950 o diesel foi substituindo o vapor.
 
 #### Diário de Joaquim
 
@@ -768,7 +768,7 @@ Tropeiro do Ferro
 
 **Do lombo da mula ao trilho**
 
-Quando a ferrovia chegou, o transporte de carga passou da mula para o vagão. A Feira de Sorocaba, destino dos tropeiros, foi parada obrigatória até 1897. As cidades que nasceram dos pousos de tropeiros passaram a crescer em volta das estações, e o ofício foi mudando com o tempo.
+Quando a ferrovia chegou, o transporte de carga passou da mula para o vagão. A Feira de Sorocaba, destino dos tropeiros, foi parada obrigatória, e a última grande feira foi em 1897. As cidades que nasceram dos pousos de tropeiros passaram a crescer em volta das estações, e o ofício foi mudando com o tempo.
 
 #### Diário de Joaquim
 

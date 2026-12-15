@@ -4,7 +4,7 @@ Gerado a partir dos arquivos `data/historia*.json`, `fases.json` e `chefoes.json
 
 **Como ler:** cada fase tem 10 tocas. O jogador acha as tocas pelas pistas do diário do Joaquim, cumpre o desafio de cada uma e ganha uma página do diário, uma insígnia e uma página educativa. A 10ª toca é a arena do chefão (vencê-lo dispara o salto para a fase seguinte). Os textos da **Fase 2** são rascunho do Claude, para o usuário revisar.
 
-## Fase 1 — Caminho de Viamão (1771)
+## Fase 1 — Caminho de Viamão (1871)
 
 - **Época:** Era dos tropeiros (XVIII–XIX)
 - **Chefão:** Zé Espora — o batedor do Corvo
@@ -44,7 +44,7 @@ Gerado a partir dos arquivos `data/historia*.json`, `fases.json` e `chefoes.json
 
 - **Época:** Era ferroviária / steampunk (virada do XX)
 - **Chefão:** Maquinista Caldeira — o engenheiro rebelde
-- **Desafio da era:** Tempo — achar o momento em que a locomotiva passa (tocas 2, 6, 9)
+- **Desafio da era:** Tempo — achar o momento em que a locomotiva passa. É uma **camada por cima** das tocas 2, 6 e 9: o jogador cumpre o desafio próprio da toca (coluna "Desafio" abaixo) e, no caminho, atravessa a linha só na folga entre dois trens (a travessia). Não substitui o desafio da toca.
 - **Pista final:** Relógio de bolso quebrado, parado na hora do próximo salto
 - **Fenda oculta:** não
 - **Arquivo da história:** `historia_fase2.json`
@@ -378,4 +378,4 @@ Gerado a partir dos arquivos `data/historia*.json`, `fases.json` e `chefoes.json
 - **Fase 2** ganhou a história própria em 15/12/2026 (`historia_fase2.json`): antes repetia as 10 tocas da Fase 1 (sela, pinhão, Cruzeiro do Sul...). Os textos são rascunho.
 - **Todas as fases** herdam a **carta** do Joaquim e a **folha de rota** da Fase 1 (14 de março de 1871); só a Fase 3 em diante sobrescreve o `bordo`, o `resgate` e o final. Se quiser uma carta nova a cada salto, é um trabalho à parte.
 - **Fase 4:** as 10 marcas `[Revisar: ...]` foram tiradas dos textos em 15/12/2026 (apareciam para o jogador). As dúvidas que elas levantavam: repetição de lições com as Fases 1 e 3 (rastro, céu, som, marcos), termo regional na página 1, caça esportiva regulada por lei, agulha magnética técnica demais, lampião de carbureto.
-- **Fatos educativos** a conferir contra fonte: o ano da Estrada de Ferro Paranaguá–Curitiba (1880–1885), a Feira de Sorocaba até 1897 e o uso de lenha nas locomotivas (Fase 2).
+- **Fatos educativos da Fase 2, conferidos em 15/12/2026**: Estrada de Ferro Paranaguá–Curitiba, obra de 1880 a 1885 (inaugurada em 2/2/1885) ✔; última Feira de Sorocaba em abril de 1897 ✔ (o comércio de muares seguiu depois, em escala menor); lenha nas locomotivas e desmatamento ✔ (sem número exato).
