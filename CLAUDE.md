@@ -21,14 +21,18 @@ Dentro de `Conteúdo/`:
 
 | Pasta / arquivo | O que é |
 |---|---|
-| `Tropeiros de Aço - Documento do Jogo.md` | **A especificação do jogo** (06/12/2026). O que o jogo é, o que já existe, o que falta e em que ordem fazer. O código segue este documento. |
-| `roteiro_tropeiros_de_aço.md` | **O roteiro de produção** (reescrito em 06/12/2026, Etapa 12). A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
-| `caminho-das-tropas-android/` | Espelho para Android. **Não se edita à mão** — é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. Era congelado (decisão de 07/12/2026: só no fim do projeto), mas **foi sincronizado a pedido do usuário em 09/12/2026**, com as Fases 5 a 10: `python mobile/sincronizar.py --apk` → autoteste **TUDO OK** (rodado no PC do Android, não na 3060) e `build/TropeirosDeAco.apk` (111 MB). O APK antigo (`CaminhoDasTropas.apk`) e os logs velhos foram apagados. Agora se sincroniza **quando o usuário pede**. |
+| `documentos/Tropeiros de Aço - Documento do Jogo.md` | **A especificação do jogo** (06/12/2026). O que o jogo é, o que já existe, o que falta e em que ordem fazer. O código segue este documento. |
+| `documentos/roteiro_tropeiros_de_aço.md` | **O roteiro de produção** (reescrito em 06/12/2026, Etapa 12). A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
+| `caminho-das-tropas-android/` | Espelho para Android. **Não se edita à mão** — é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. Era congelado (decisão de 07/12/2026: só no fim do projeto), mas **foi sincronizado a pedido do usuário em 09/12/2026**, com as Fases 5 a 10: `python mobile/sincronizar.py --apk` → autoteste **TUDO OK** (rodado no PC do Android, não na 3060) e `build/TropeirosDeAco.apk` (111 MB). O APK antigo (`CaminhoDasTropas.apk`) e os logs velhos foram apagados. Agora se sincroniza **quando o usuário pede**. **Última sincronização: 10/12/2026**, com as Etapas 30 e 31 (a trilha das 10 fases e os efeitos de água/chuva): autoteste do espelho **TUDO OK** e `build/TropeirosDeAco.apk` (147 MB). **Cuidado:** não rodar o autoteste do espelho junto com outro (o hook do fim do turno dispara um): os dois usam o mesmo salvamento e dá a falha falsa "a fenda resolvida fica salva". |
 | `musicas/`, `Fontes/` | Trilhas e fontes candidatas para o jogo (ainda não escolhidas). |
-| `EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` | **A lista dos efeitos sonoros para buscar na web** (09/12/2026). O que o jogo hoje *sintetiza* (37 sons, que soam "de videogame"), o que **não existe** (27 sons — as mecânicas e os 6 chefões novos, que estão mudos) e as 4 vinhetas de música que faltam. Cada linha com o nome exato do arquivo, o que é, onde entra e a duração. O usuário vai baixá-los para `Tropeiros de Aço/audio/efeitos/`. |
-| `pagina-do-projeto.html` | A página de apresentação do projeto. |
-| `Caminho das Tropas - …` (Documento, Análise Crítica) e `Criei o Caminho das Tropas, um.md` | Documentos do jogo **antigo**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
-| `_tools/` | Scripts e capturas soltas. |
+| `documentos/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` | **A lista dos efeitos sonoros para buscar na web** (09/12/2026). O que o jogo hoje *sintetiza* (37 sons, que soam "de videogame"), o que **não existe** (27 sons — as mecânicas e os 6 chefões novos, que estão mudos) e as 4 vinhetas de música que faltam. Cada linha com o nome exato do arquivo, o que é, onde entra e a duração. O usuário vai baixá-los para `Tropeiros de Aço/audio/efeitos/`. |
+| `documentos/pagina-do-projeto.html` | A página de apresentação do projeto. |
+| `documentos/Caminho das Tropas - …` (Documento, Análise Crítica) e `Criei o Caminho das Tropas, um.md` | Documentos do jogo **antigo**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
+| `_tools/` | Scripts e capturas soltas (inclui `extrair_textos_narracao.py`, que gera o `Roteiro de narração`; movido da raiz em 15/12/2026). |
+| `arte/Design/`, `arte/Mula-D/`, `arte/Tropeiro-Sapo/` | Fichas de modelo, scripts e GIFs de construção da mula e do tropeiro-sapo (fontes da arte 3D). `Design/` guarda o `Inventario-3D.md`. |
+| `documentos/ROTEIRO-DAS-TOCAS-POR-FASE.md`, `Roteiro de narração - …md`, `prompts-firefly-personagens.md` | Material de apoio de texto e prompts de imagem. |
+| `formulario-teste/` | Página do formulário de teste. |
+| `_historico/` | Worktree temporário (ignorado pelo git). |
 | `_tools/audio/` | Os scripts da trilha: `mp3_para_ogg.py` (converte as MP3 de `musicas/` para OGG, em pedaços — gravar o arquivo de uma vez derruba o libsndfile) e `inventario_faixas.py` (duração, taxa e grupos de faixas de áudio idêntico) e `efeito_para_ogg.py` (converte um efeito baixado em `baixados/` para OGG mono 22050 Hz em `Tropeiros de Aço/audio/efeitos/` e diz quais ainda faltam). **Rode de fora da pasta `_tools/`**: o `inspect.py` de lá atrapalha o `import` do numpy. |
 | `imagens/` | As fotos do jogo usadas no `README.md` do workspace (tiradas com o `--shot` do Godot). |
 
@@ -174,7 +178,7 @@ reinicie a sessão.
   **10 momentos das 10 fases**. **Acompanha um bug corrigido**: os chefões das Fases 9 e 10
   usavam a chave `"title"` em vez de `"titulo"` — a barra de vida saía sem subtítulo.
   A **lista de efeitos sonoros** para o usuário buscar na web está em
-  `Conteúdo/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` (37 sons sintetizados a trocar + **27 sons
+  `Conteúdo/documentos/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md` (37 sons sintetizados a trocar + **27 sons
   que não existem** — as mecânicas e os 6 chefões novos estão **mudos** — + 4 vinhetas);
   os arquivos baixados vão para `Tropeiros de Aço/audio/efeitos/` (OGG Vorbis **mono**,
   22050 Hz). O **espelho do Android não foi sincronizado** (só quando o usuário pedir).

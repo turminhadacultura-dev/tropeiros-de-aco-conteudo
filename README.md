@@ -57,13 +57,13 @@ ferramentas e a memória escrita do projeto.
 
 | Pasta / arquivo | O que é |
 |---|---|
-| [`Conteúdo/Tropeiros de Aço - Documento do Jogo.md`](Conteúdo/Tropeiros%20de%20Aço%20-%20Documento%20do%20Jogo.md) | **A especificação do jogo.** O que ele é, o que já existe, o que falta e em que ordem fazer. O código segue este documento — quando o código e o documento discordarem, o documento ganha. |
-| [`Conteúdo/roteiro_tropeiros_de_aço.md`](Conteúdo/roteiro_tropeiros_de_aço.md) | **O roteiro de produção.** A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
-| [`Conteúdo/Tropeiros de Aço - Manual do Jogo.html`](Conteúdo/Tropeiros%20de%20Aço%20-%20Manual%20do%20Jogo.html) | O manual do jogo em HTML — para quem quiser ler as regras sem abrir o editor. |
-| `Conteúdo/Caminho das Tropas - …` | Documentos do jogo **anterior**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
+| [`Conteúdo/documentos/Tropeiros de Aço - Documento do Jogo.md`](Conteúdo/documentos/Tropeiros%20de%20Aço%20-%20Documento%20do%20Jogo.md) | **A especificação do jogo.** O que ele é, o que já existe, o que falta e em que ordem fazer. O código segue este documento — quando o código e o documento discordarem, o documento ganha. |
+| [`Conteúdo/documentos/roteiro_tropeiros_de_aço.md`](Conteúdo/documentos/roteiro_tropeiros_de_aço.md) | **O roteiro de produção.** A fonte do *texto*: marca, protagonista, carta, abertura, HUD, diário, as 10 fases, o conteúdo educativo e o checklist de registro pt-BR. A especificação é o plano de construção; este é o que o jogador lê. |
+| [`Conteúdo/documentos/Tropeiros de Aço - Manual do Jogo.html`](Conteúdo/documentos/Tropeiros%20de%20Aço%20-%20Manual%20do%20Jogo.html) | O manual do jogo em HTML — para quem quiser ler as regras sem abrir o editor. |
+| `Conteúdo/documentos/Caminho das Tropas - …` | Documentos do jogo **anterior**, só para consulta. Quem manda é a especificação do Tropeiros de Aço. |
 | [`Conteúdo/caminho-das-tropas-android/`](Conteúdo/caminho-das-tropas-android/) | **Espelho para Android.** Não se edita à mão: é gerado por `mobile/sincronizar.py`, que lê de `../../Tropeiros de Aço`. |
 | `Conteúdo/musicas/`, `Conteúdo/Fontes/` | Trilhas e fontes candidatas para o jogo. |
-| `Conteúdo/pagina-do-projeto.html` | A página de apresentação do projeto. |
+| `Conteúdo/documentos/pagina-do-projeto.html` | A página de apresentação do projeto. |
 | `Conteúdo/_tools/` | Scripts e capturas soltas: a *oficina* do Blender, o gerador do manual, as prévias dos modelos. |
 | [`CLAUDE.md`](CLAUDE.md) | **O mapa do workspace.** Onde está cada coisa, como se trabalha aqui, o estado das etapas e os números oficiais de teste. Comece por aqui. |
 | `.claude/` | Hooks, skill de fechamento de etapa e o revisor de GDScript do Claude Code. |
@@ -176,6 +176,8 @@ Feito com [Godot Engine](https://godotengine.org) 4.7.
 ---
 
 ## 🔒 Licença
+
+© 2026 [turminhadacultura.com.br](https://turminhadacultura.com.br) — todos os direitos reservados. Criado por **Elton Brizola**.
 
 **Todos os direitos reservados** — este repositório está no GitHub para consulta e para
 mostrar o progresso, **não há licença de uso**. Os documentos, os textos do jogo, as
