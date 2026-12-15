@@ -64,6 +64,6 @@ bpy.ops.export_scene.gltf(filepath=str(D / 'Ze-Espora.glb'), export_format='GLB'
 print('GLB', (D / 'Ze-Espora.glb').stat().st_size // 1024, 'KB')
 # o jogo lê o modelo de "Tropeiros de Aço/art/modelos/personagens/ze_espora.glb": copia para lá
 import shutil
-JOGO = D.parents[4] / 'Tropeiros de Aço/art/modelos/personagens/ze_espora.glb'
+JOGO = D.parents[3] / 'Tropeiros de Aço/art/modelos/personagens/ze_espora.glb'
 shutil.copyfile(D / 'Ze-Espora.glb', JOGO)
 print('copiado para', JOGO)

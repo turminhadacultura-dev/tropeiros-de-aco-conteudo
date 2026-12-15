@@ -2,11 +2,13 @@
 # Como o sapo tem outras proporções e outra pose de descanso, a conversão é pela DIREÇÃO de cada osso:
 #   rotação do osso do sapo = (giro do osso do Mixamo desde a T-pose) aplicado à T-pose do sapo.
 # Rodar:  blender -b Ze-Espora-base.blend --python Ze-Espora-2-Animar.py     -> grava Ze-Espora.blend
+# (o .blend base e o resultado ficam em Conteúdo/arte/personagens/Ze-Espora/; este script e os FBX, em animacoes/)
 import bpy, sys
 from mathutils import Vector as V, Matrix
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
+PERSONAGEM = Path(bpy.data.filepath).parent   # arte/personagens/Ze-Espora (onde está o Ze-Espora-base.blend)
 FBX = D.parents[1] / 'mixamo'   # Conteúdo/arte/animacoes/mixamo
 mx = 'mixamorig:'
 ACOES = [
@@ -105,5 +107,5 @@ arm.animation_data.action = bpy.data.actions['parado_olhando']
 S.frame_start, S.frame_end = 1, int(bpy.data.actions['parado_olhando'].frame_end)
 print('ACOES', relatorio)
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(D / 'Ze-Espora.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(PERSONAGEM / 'Ze-Espora.blend'))
 print('FEITO animar')

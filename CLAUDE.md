@@ -34,8 +34,8 @@ Dentro de `Conteúdo/`:
 | `formulario-teste/` | Página do formulário de teste. |
 | `_historico/` | Worktree temporário (ignorado pelo git). |
 | `_tools/audio/` | Os scripts da trilha: `mp3_para_ogg.py` (converte as MP3 de `musicas/` para OGG, em pedaços — gravar o arquivo de uma vez derruba o libsndfile) e `inventario_faixas.py` (duração, taxa e grupos de faixas de áudio idêntico) e `efeito_para_ogg.py` (converte um efeito baixado em `baixados/` para OGG mono 22050 Hz em `Tropeiros de Aço/audio/efeitos/` e diz quais ainda faltam). **Rode de fora da pasta `_tools/`**: o `inspect.py` de lá atrapalha o `import` do numpy. |
-| `arte/personagens/<Nome>/` | **Um personagem por pasta.** Todo personagem novo entra aqui. |
-| `arte/animacoes/<grupo>/<Nome>/` | **Todas as animações e os arquivos de construção de cada bicho/chefão**, por grupo: `Chefoes/` (um por chefão; o **Zé Espora** está em `Chefoes/Ze Espora/` com os scripts 1-Montar, 2-Animar, 3-Exportar, o `.blend` e o `.glb`), `mixamo/` (os FBX), `MULAS/`, `Sapos tropeiros/`. Toda animação nova entra aqui. |
+| `arte/personagens/<Nome>/` | **Um personagem por pasta.** Todo personagem novo entra aqui: o **Zé Espora** está em `personagens/Ze-Espora/` (scripts 1-Montar e 3-Exportar, `Ze-Espora-base.blend`, `Ze-Espora.blend`, `.glb` e `.png`). |
+| `arte/animacoes/<grupo>/<Nome>/` | **Todas as animações e os arquivos de construção de cada bicho/chefão**, por grupo: `Chefoes/` (um por chefão; o **Zé Espora** está em `Chefoes/Ze Espora/` só com o passo 2-Animar e as ferramentas de conferir `Ver`/`ver.sh`; o personagem em si fica em `arte/personagens/Ze-Espora/`), `mixamo/` (os FBX), `MULAS/`, `Sapos tropeiros/`. Toda animação nova entra aqui. |
 | `imagens/` | As fotos do jogo usadas no `README.md` do workspace (tiradas com o `--shot` do Godot). |
 
 ## Git: a memória do projeto

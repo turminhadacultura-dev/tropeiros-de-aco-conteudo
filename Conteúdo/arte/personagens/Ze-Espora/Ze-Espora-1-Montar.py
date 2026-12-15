@@ -8,11 +8,11 @@ from mathutils.bvhtree import BVHTree
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
-art = D.parents[4] / 'Tropeiros de Aço/art'   # PROJETO/Tropeiros de Aço
+art = D.parents[3] / 'Tropeiros de Aço/art'   # PROJETO/Tropeiros de Aço
 sys.path.insert(0, str(art / 'blender/oficina'))
 import ferramentas as F
 
-bpy.ops.wm.open_mainfile(filepath=str(D.parents[2] / 'Tropeiro-Sapo/Sapo-V6.blend'))   # Conteúdo/arte/Tropeiro-Sapo
+bpy.ops.wm.open_mainfile(filepath=str(D.parents[1] / 'Design/01-personagens/tropeiro/Sapo-V6.blend'))   # Conteúdo/arte/Design/01-personagens/tropeiro
 S = bpy.context.scene
 M = bpy.data.materials
 
