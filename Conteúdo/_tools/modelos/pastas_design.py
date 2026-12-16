@@ -1,4 +1,4 @@
-# Cria em Conteúdo/Design/ uma pasta para cada modelo a fazer (do Inventario-3D.md).
+# Cria em Conteúdo/arte/Design/ uma pasta para cada modelo a fazer (do Inventario-3D.md).
 # Pode rodar de novo: só cria o que falta e nunca apaga nem mexe no que já está nas pastas.
 #   python -I "Conteúdo/_tools/modelos/pastas_design.py"
 #
@@ -8,7 +8,7 @@
 import os
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-DESIGN = os.path.join(os.path.dirname(os.path.dirname(AQUI)), "Design")
+DESIGN = os.path.join(os.path.dirname(os.path.dirname(AQUI)), "arte", "Design")
 
 # categoria -> (pasta do jogo em art/modelos, [(nome, o que é)])
 GRUPOS = {

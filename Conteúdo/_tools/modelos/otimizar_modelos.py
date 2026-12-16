@@ -16,7 +16,7 @@
 #                (os nomes dos materiais ficam: o jogo tinge "pele", "poncho", "chapeu"...), sem a
 #                animação (o jogo anima as juntas pelo código) e com no máximo ALVO_TRIANGULOS;
 #   <nome>.png   a prévia do modelo otimizado;
-#   <nome>.json  os números (a lista em Conteúdo/Design/Modelos-Otimizados.md é feita a partir deles).
+#   <nome>.json  os números (a lista em Conteúdo/arte/Design/Modelos-Otimizados.md é feita a partir deles).
 
 import bpy
 import json
@@ -40,8 +40,11 @@ JUNTAS_DO_JOGO = {"pe_d": "canela_d", "pe_e": "canela_e", "punho": "braco_d", "c
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CONTEUDO = os.path.dirname(os.path.dirname(AQUI))
 SAIDA = os.path.join(CONTEUDO, "Modelos-Jogo")
-LISTA = os.path.join(CONTEUDO, "Design", "Modelos-Otimizados.md")
-PASTAS_FORA = {"caminho-das-tropas-android", "Modelos-Jogo"}
+# Desde a reorganização de 15/12/2026 o Design fica em Conteúdo/arte/Design (era Conteúdo/Design).
+DESIGN = os.path.join(CONTEUDO, "arte", "Design")
+LISTA = os.path.join(DESIGN, "Modelos-Otimizados.md")
+# "animacoes": poses/quadros de animação (um .blend por clipe), não modelos para o jogo.
+PASTAS_FORA = {"caminho-das-tropas-android", "Modelos-Jogo", "animacoes"}
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 
@@ -401,8 +404,9 @@ def escolher():
         ultima = max((t for a, nome, base, v, t in info if v is not None), default=None)
         # Nas pastas do Design (Design/<categoria>/<peça>) a saída fica em Modelos-Jogo/<categoria>/<peça>/
         # e, se só um modelo da pasta vale, ele leva o nome da pasta (o nome do arquivo no jogo).
-        no_design = rel.split(os.sep)[0] == "Design" and rel.count(os.sep) >= 2
-        rel_saida = os.path.relpath(raiz, os.path.join(CONTEUDO, "Design")) if no_design else rel
+        rel_design = os.path.relpath(raiz, DESIGN)
+        no_design = not rel_design.startswith("..") and rel_design.count(os.sep) >= 1
+        rel_saida = rel_design if no_design else rel
         antes = len(escolhidos)
         for a, nome, base, v, t in info:
             if nome.startswith("_"):
@@ -421,7 +425,7 @@ def escolher():
 
 def situacao_das_pastas():
     """[(categoria, peça, situação)] de cada pasta Design/<categoria>/<peça>."""
-    design = os.path.join(CONTEUDO, "Design")
+    design = DESIGN
     linhas = []
     if not os.path.isdir(design):
         return linhas

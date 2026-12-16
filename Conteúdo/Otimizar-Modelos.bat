@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 rem Otimiza para o jogo os modelos do Blender das pastas de Conteudo (Tropeiro-Sapo, Mula-D e as novas).
-rem Saida: Conteudo\Modelos-Jogo\<pasta>\  e a lista em Conteudo\Design\Modelos-Otimizados.md
+rem Saida: Conteudo\Modelos-Jogo\<pasta>\  e a lista em Conteudo\arte\Design\Modelos-Otimizados.md
 rem Uso:  duplo clique              -> so os modelos novos ou mudados
 rem       Otimizar-Modelos.bat tudo -> refaz todos
 cd /d "%~dp0"
