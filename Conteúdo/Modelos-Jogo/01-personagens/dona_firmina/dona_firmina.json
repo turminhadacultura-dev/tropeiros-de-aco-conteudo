@@ -1,0 +1,48 @@
+{
+ "versao_script": 2,
+ "origem": "arte/personagens/Dona -Firmina/Dona-Firmina-Chapeu-com-Laco.blend",
+ "origem_mtime": 1797372259.0,
+ "glb": "dona_firmina.glb",
+ "previa": "dona_firmina.png",
+ "feito_em": "15/12/2026 21:41",
+ "objetos_antes": 199,
+ "pecas": [
+  "braco_d",
+  "braco_e",
+  "cabeca",
+  "canela_d",
+  "canela_e",
+  "corpo",
+  "coxa_d",
+  "coxa_e"
+ ],
+ "triangulos_antes": 27974,
+ "triangulos_depois": 14990,
+ "materiais": [
+  "Cetim rosa do laço",
+  "Feltro ameixa do chapéu",
+  "Garganta oliva",
+  "Lã ocre",
+  "boca",
+  "bota",
+  "camisa",
+  "camisa_dobra",
+  "chapeu_fita",
+  "colete",
+  "couro",
+  "olho_brilho",
+  "pele",
+  "pele_clara",
+  "pele_pinta",
+  "pupila",
+  "sola",
+  "Âmbar"
+ ],
+ "tamanho_m": [
+  1.22,
+  0.9,
+  1.74
+ ],
+ "chao": 0.0,
+ "glb_kb": 1244
+}
