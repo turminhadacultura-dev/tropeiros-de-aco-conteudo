@@ -25,3 +25,4 @@ __pycache__/
 # Material de terceiros / com marca d agua: fica so no disco, nao vai para o GitHub publico
 Conteúdo/arte/Design/watermarked_img_*
 Conteúdo/arte/Elementos/BAnco/Prop/classic-park-bench-01/
+*.blend1
