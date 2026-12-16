@@ -1,0 +1,51 @@
+{
+ "versao_script": 2,
+ "origem": "Nova pasta/Traje-Capa-de-Inverno.blend",
+ "origem_mtime": 1797383991.0,
+ "glb": "tropeiro_capa_inverno.glb",
+ "previa": "tropeiro_capa_inverno.png",
+ "feito_em": "16/12/2026 09:19",
+ "objetos_antes": 127,
+ "pecas": [
+  "braco_d",
+  "braco_e",
+  "cabeca",
+  "canela_d",
+  "canela_e",
+  "corpo",
+  "coxa_d",
+  "coxa_e"
+ ],
+ "triangulos_antes": 19864,
+ "triangulos_depois": 14991,
+ "materiais": [
+  "Blusa de algodão creme",
+  "Fecho de latão",
+  "Forro de lã azul clara",
+  "Garganta oliva",
+  "Lenço de cabeça índigo",
+  "Lã azul ardósia",
+  "Lã ocre",
+  "Saia de lã cor de vinho",
+  "boca",
+  "bota",
+  "camisa",
+  "camisa_dobra",
+  "colete",
+  "couro",
+  "olho_brilho",
+  "pele",
+  "pele_clara",
+  "pele_pinta",
+  "pupila",
+  "sola",
+  "Âmbar"
+ ],
+ "tamanho_m": [
+  1.28,
+  1.07,
+  1.64
+ ],
+ "chao": 0.0,
+ "glb_kb": 1070
+}

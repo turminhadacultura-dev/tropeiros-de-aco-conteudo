@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tropeiros de Aço — Histórico completo do projeto (04 a 16/12/2026)</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  :root { --ferro:#23272e; --brasa:#b4531a; --ouro:#c8962c; --papel:#faf7f0; --linha:#d9d2c0; --ok:#2f6f3e; --pend:#9a3b1b; }
+  * { box-sizing: border-box; }
+  html { font-size: 10.5pt; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color:#1d1f23; line-height:1.45; margin:0; background:#fff; }
+  .pagina { max-width: 190mm; margin: 0 auto; padding: 0 2mm; }
+  h1,h2,h3,h4 { font-family: Georgia, "Times New Roman", serif; color:var(--ferro); line-height:1.2; }
+  h2 { font-size: 18pt; border-bottom: 3px solid var(--brasa); padding-bottom:3px; margin:30px 0 10px; page-break-after: avoid; }
+  h3 { font-size: 13pt; margin:20px 0 6px; color:var(--brasa); page-break-after: avoid; }
+  h4 { font-size: 11pt; margin:12px 0 4px; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul { margin: 4px 0 8px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background:#efe9d8; padding:0 3px; border-radius:2px; }
+  .capa { text-align:center; padding: 55mm 0 20mm; page-break-after: always; background: linear-gradient(#fff,#fff); }
+  .capa .marca { font-family: Georgia, serif; font-size: 40pt; letter-spacing: 3px; color: var(--ferro); margin:0; }
+  .capa .marca b { color: var(--brasa); }
+  .capa .sub { font-size: 15pt; color: #555; margin: 4px 0 26px; font-style: italic; }
+  .capa .titulo { display:inline-block; border-top:3px solid var(--ouro); border-bottom:3px solid var(--ouro); padding:10px 26px; font-size: 17pt; font-family: Georgia, serif; }
+  .capa .periodo { margin-top: 18px; font-size: 12pt; color:#444; }
+  .numeros { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin: 34px auto 0; max-width: 170mm; }
+  .num { border:1px solid var(--linha); background: var(--papel); border-radius:6px; padding:8px 4px; }
+  .num b { display:block; font-size: 18pt; font-family: Georgia, serif; color: var(--brasa); }
+  .num span { font-size: 8.5pt; color:#555; }
+  .sumario { page-break-after: always; }
+  .sumario ol { columns: 2; column-gap: 14mm; padding-left: 18px; }
+  .sumario li { margin: 3px 0; break-inside: avoid; }
+  table { width:100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; }
+  th, td { border:1px solid var(--linha); padding: 4px 6px; vertical-align: top; text-align:left; }
+  th { background: var(--ferro); color:#fff; font-weight:600; }
+  tr { page-break-inside: avoid; }
+  tbody tr:nth-child(even) td { background: #fbf9f3; }
+  .dia { border-left: 5px solid var(--ouro); background: var(--papel); padding: 6px 12px 8px; margin: 14px 0; page-break-inside: avoid; }
+  .dia h4 { margin: 0 0 3px; color: var(--brasa); font-size: 12pt; }
+  .etapa { border:1px solid var(--linha); border-radius:6px; padding: 7px 12px 9px; margin: 12px 0; page-break-inside: avoid; }
+  .etapa > h4 { margin: 0 0 3px; font-size: 11.5pt; }
+  .etapa > h4 .data { font-weight: normal; color:#666; font-size: 9pt; font-family: "Segoe UI", sans-serif; }
+  .tag { display:inline-block; font-size: 8pt; background: var(--ferro); color:#fff; border-radius:3px; padding: 0 5px; margin-left:4px; vertical-align: 1px; font-family: Consolas, monospace; }
+  .decisao { background:#fff4dd; border-left:4px solid var(--ouro); padding: 4px 10px; margin: 6px 0; font-size: 9.8pt; }
+  .bug { background:#fdeeea; border-left:4px solid var(--pend); padding: 4px 10px; margin: 6px 0; font-size: 9.8pt; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .pend { color: var(--pend); font-weight: 600; }
+  .caixa { border:1px solid var(--linha); background: var(--papel); border-radius:6px; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  .check li { list-style: none; margin-left: -18px; padding-left: 20px; position: relative; }
+  .check li::before { content: "☐"; position:absolute; left:0; color: var(--pend); font-size: 11pt; }
+  .feito li { list-style: none; margin-left: -18px; padding-left: 20px; position: relative; }
+  .feito li::before { content: "✔"; position:absolute; left:0; color: var(--ok); }
+  .quebra { page-break-before: always; }
+  .rodape { margin-top: 30px; font-size: 8.5pt; color:#777; border-top:1px solid var(--linha); padding-top: 6px; text-align:center; }
+  .peq { font-size: 9pt; color:#555; }
+  @media print { a { color: inherit; text-decoration: none; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  @media screen { body { background:#e9e5da; } .pagina { background:#fff; padding: 12mm 14mm; box-shadow: 0 2px 14px rgba(0,0,0,.25); margin: 14px auto; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<!-- ===================== CAPA ===================== -->
+<div class="capa">
+  <p class="marca">TROPEIROS <b>DE AÇO</b></p>
+  <p class="sub">O Caminho das Tropas</p>
+  <div class="titulo">Histórico completo do projeto<br><span style="font-size:12pt">tudo o que foi feito, dia a dia, desde o primeiro dia</span></div>
+  <p class="periodo">De 04/12/2026 (primeiro commit) a 16/12/2026 · documento gerado em 16/12/2026</p>
+  <div class="numeros">
+    <div class="num"><b>61</b><span>commits do jogo</span></div>
+    <div class="num"><b>26</b><span>commits do workspace</span></div>
+    <div class="num"><b>45</b><span>etapas marcadas (tags)</span></div>
+    <div class="num"><b>10</b><span>fases jogáveis</span></div>
+    <div class="num"><b>10</b><span>chefões com luta própria</span></div>
+    <div class="num"><b>58</b><span>scripts GDScript</span></div>
+    <div class="num"><b>31 mil</b><span>linhas de código</span></div>
+    <div class="num"><b>145</b><span>modelos 3D (.glb) no jogo</span></div>
+    <div class="num"><b>71</b><span>faixas de música</span></div>
+    <div class="num"><b>354</b><span>checagens do autoteste</span></div>
+    <div class="num"><b>0</b><span>falhas no baseline</span></div>
+    <div class="num"><b>~116</b><span>FPS (RTX 3060)</span></div>
+  </div>
+</div>
+
+<!-- ===================== SUMÁRIO ===================== -->
+<div class="sumario">
+  <h2 style="margin-top:0">Sumário</h2>
+  <ol>
+    <li>O que é o jogo (visão geral)</li>
+    <li>Linha do tempo, dia a dia</li>
+    <li>O jogo, etapa por etapa (Etapas 0 a 37b)</li>
+    <li>As 10 fases</li>
+    <li>Os 10 chefões</li>
+    <li>Sistemas e mecânicas criados</li>
+    <li>Fendas e Dimensão dos Puzzles</li>
+    <li>Arte e modelos 3D (Blender)</li>
+    <li>Música, efeitos e narração</li>
+    <li>Textos, roteiro e documentos</li>
+    <li>Desempenho e perfis de qualidade</li>
+    <li>EXE do Windows e APK do Android</li>
+    <li>Automação, testes e o PC de teste</li>
+    <li>Git, GitHub e licença</li>
+    <li>Bugs encontrados e corrigidos</li>
+    <li>Decisões tomadas pelo usuário</li>
+    <li>Evolução dos números de teste</li>
+    <li>O que está pendente</li>
+  </ol>
+  <div class="caixa" style="margin-top:14px">
+    <b>Como ler.</b> Este documento junta o que está nos <b>dois repositórios git</b> (o jogo e o workspace), nas notas
+    de cada etapa do <code>Tropeiros de Aço/CLAUDE.md</code> e no <code>CLAUDE.md</code> da raiz. Onde uma etapa diz
+    <i>rascunho do Claude</i>, o texto ainda não passou pelo olho do usuário. Onde diz <i>ouvido do usuário</i>, o
+    Claude não pode conferir (não escuta o áudio).
+  </div>
+  <div class="caixa">
+    <b>Sobre as datas.</b> O primeiro commit é de <b>04/12/2026</b>. As Etapas 0 a 10b foram construídas antes do git
+    e <b>reconstruídas em 06/12/2026</b> a partir dos backups — por isso as tags delas têm todas a mesma hora.
+    Não há commits em 11, 13 e 14/12.
+  </div>
+</div>
+
+<!-- ===================== 1. VISÃO GERAL ===================== -->
+<h2>1. O que é o jogo</h2>
+<p><b>Tropeiros de Aço: O Caminho das Tropas</b> é um jogo 3D em <b>Godot 4.7.2 (GDScript)</b>, com o mundo gerado por código e
+modelos feitos no <b>Blender 5.3</b>. Público: jovens de <b>12+</b>. Tom de mistério e aventura, com a história real dos tropeiros do sul do Brasil.</p>
+<ul>
+  <li><b>Enredo:</b> em 1871, o velho tropeiro <b>Joaquim</b> sumiu, perseguido pelo bando do <b>Corvo</b>. O jogador (o <b>Chico</b>, um sapo tropeiro) segue as pistas do diário dele. A carta do Joaquim fecha com “Vai, Chico. Conta as léguas.”</li>
+  <li><b>Conceito:</b> o jogo virou uma <b>viagem no tempo em 10 fases</b> (de 1701 a 1935 e além). Vencer o chefão de cada fase dispara o <b>salto temporal</b> para a era seguinte, sem tela de carregamento.</li>
+  <li><b>Ciclo de cada fase:</b> achar 10 acampamentos escondidos (pistas, nunca fumaça visível), cumprir o desafio de cada toca, juntar a página do diário e a pintura, e enfrentar o chefão na 10ª toca.</li>
+  <li><b>Nome do jogo:</b> era “Caminho das Tropas”; o <b>re-branding para Tropeiros de Aço</b> foi feito em 06–07/12/2026 (Etapa 12).</li>
+  <li><b>Plataformas:</b> Windows (EXE de um arquivo só, com versão “PC básico” em OpenGL) e Android (APK gerado a partir de um espelho da pasta do jogo).</li>
+  <li><b>Crédito:</b> turminhadacultura.com.br, criado por Elton Brizola (título, EXE, formulário de teste).</li>
+</ul>
+
+<!-- ===================== 2. LINHA DO TEMPO ===================== -->
+<h2 class="quebra">2. Linha do tempo, dia a dia</h2>
+
+<div class="dia"><h4>04/12/2026 — o primeiro commit e a fase do mundo e dos modelos</h4>
+<ul>
+  <li>Primeiro commit do jogo (“adicionando arquivos”, 06:34).</li>
+  <li><b>Etapa 9 (modelos do Blender):</b> placa da trilha, toca, fogueira, suprimentos, araucárias (4 tipos), capão (arbustos, samambaia, jeriva), sapo tropeiro, mula, mula de carga, ranchos dos pousos.</li>
+  <li><b>A “Oficina”</b> do Blender: o Claude escreve receitas em Python e o Blender monta o modelo passo a passo, com janela (<code>Oficina.bat</code> e <code>OficinaAoVivo.bat</code>).</li>
+  <li><b>Grande leva de modelos</b> (sem desenho do usuário): 17 objetos dos desafios, pistas da trilha, bichos (garça, curucaca, quero-quero, jararaca, onça…), Joaquim e bando do Corvo.</li>
+  <li><b>Investigação “a tela pisca e trava ao virar o mouse”</b>: causa real = névoa volumétrica corrompida (retângulos chapados). Névoa volumétrica desligada; F11 passou a alternar tela cheia exclusiva.</li>
+</ul></div>
+
+<div class="dia"><h4>05/12/2026 — modelos ligados, EXE e PC básico</h4>
+<ul>
+  <li>Ligadas <b>todas as peças 🟡 da lista</b> de modelos: trilha, toca, pouso, paisagem (ponte, gruta, placa-seta), objetos, bichos e personagens.</li>
+  <li><b>EXE para compartilhar:</b> <code>GerarEXE.bat</code> → <code>gerar_exe.py</code> instala os export templates e exporta um EXE de um arquivo só.</li>
+  <li><b>Perfis de qualidade baixa/média/alta</b> (<code>qualidade.gd</code>) e <b>segundo EXE “PC básico”</b> forçado em OpenGL: 212 FPS contra 64,6 do Forward+ no mesmo notebook.</li>
+  <li>Achado e contornado o <b>bug do Godot #125906</b> (mata inteira preta no OpenGL).</li>
+</ul></div>
+
+<div class="dia"><h4>06/12/2026 — git por etapas, a pintura volta, nasce “Tropeiros de Aço”</h4>
+<ul>
+  <li><b>Repositório reconstruído:</b> 13 etapas (<code>etapa0</code> … <code>etapa10b</code>) a partir dos backups. Regra: <b>uma etapa = um commit + uma tag</b>.</li>
+  <li>Criada a <b>especificação “Tropeiros de Aço — Documento do Jogo”</b> (md + html) e o <b>CLAUDE.md</b> do workspace.</li>
+  <li>Criada a <b>automação do Claude Code</b>: hook de sintaxe, hook do autoteste, skill <code>/etapa</code> e agente <code>revisor</code>.</li>
+  <li><b>Etapa 11:</b> as 10 pinturas voltam como ilustração da página do diário; código morto dos cavaletes removido.</li>
+  <li><b>Etapa 12 (início):</b> re-branding, folha de rota, HUD em léguas, Diário de Tropeiro com 5 abas.</li>
+</ul></div>
+
+<div class="dia"><h4>07/12/2026 — as fases viram dados; Trilhos; o PC de teste</h4>
+<ul>
+  <li><b>Etapa 12</b> fechada (05:20). <b>Etapa 13:</b> <code>fases.json</code> + <code>fase.gd</code> (as 10 fases como dados). <b>Etapa 14:</b> o <b>salto temporal</b> (clarão, frase do Chico, contador de ano). <b>Etapa 15:</b> renumeração (Viamão = Fase 1).</li>
+  <li><b>Etapa 16:</b> a Fase 2 (Caminho dos Trilhos) — ferrovia, trem fatal com horário, estações, ponte de ferro, túneis, sucata. <b>Etapa 16b:</b> o desafio da travessia da linha.</li>
+  <li><b>Reorganização do workspace:</b> o jogo em <code>Tropeiros de Aço/</code>, o resto em <code>Conteúdo/</code>.</li>
+  <li><b>PC de teste:</b> os testes passam a rodar no desktop RTX 3060, com pedido e resposta por arquivo via OneDrive.</li>
+  <li>Documento do Jogo ganha “10 desafios por fase” e as imagens por fase; <b>roteiro de produção</b> reescrito (+971 linhas).</li>
+</ul></div>
+
+<div class="dia"><h4>08/12/2026 — o dia mais pesado: do Peabiru ao Guartelá</h4>
+<ul>
+  <li><b>Etapa 18:</b> o combate. Chefões <b>Zé Espora</b> (F1), <b>Maquinista Caldeira</b> (F2) e <b>Guardião de Pedra</b> (F3).</li>
+  <li><b>Etapa 17:</b> a Fase 3 (Peabiru). <b>Etapa 17b:</b> as <b>fendas</b>, a Dimensão dos Puzzles e o Equilíbrio da Bruaca. <b>Etapa 18d:</b> junção de tudo.</li>
+  <li><b>Etapa 19:</b> a Fase 4 (Furnas do Espelho) com a gravidade que oscila e a cascata que sobe. <b>19b:</b> chefão Reflexo de Aço. <b>19c:</b> trilha sonora das fases 1–4. <b>19d:</b> correção do salto temporal.</li>
+  <li><b>Etapas 20 a 25:</b> pacotes iniciais das Fases 5 a 10 (Iapó, Capão Alto, Arenitos, Vila Nova, Geada Negra, Guartelá) e seus chefões. <b>20b:</b> natação contra a correnteza.</li>
+  <li><b>Etapa 26:</b> final secreto, Novo Jogo+ e galeria. <b>Etapa 27:</b> a integração das Fases 5–10 (o jogo nem compilava). <b>27b:</b> corredeira corrigida. <b>27c:</b> o golem travado.</li>
+  <li>Baseline do autoteste corrigido para <b>0 falhas</b>.</li>
+</ul></div>
+
+<div class="dia"><h4>09/12/2026 — tropeiro novo, Android, trilha completa, licença</h4>
+<ul>
+  <li><b>Etapa 28:</b> o tropeiro refeito pelo desenho novo do usuário (sapo baixinho e troncudo, poncho azul, cajado).</li>
+  <li><b>Etapa 29:</b> a enchente do Iapó só na Fase 1; pouso do vau achado pelos dados.</li>
+  <li><b>Etapa 30:</b> a trilha das Fases 5–10 (15 faixas novas, 39 no total), pasta de efeitos e <b>lista de 64 efeitos sonoros</b>. Limpeza de 342 MB.</li>
+  <li><b>Espelho Android sincronizado</b> (Fases 5 a 10), APK de 111 MB; <b>Manual do Jogo</b> em HTML; README do GitHub com fotos; <b>licença “todos os direitos reservados”</b>.</li>
+</ul></div>
+
+<div class="dia"><h4>10/12/2026 — os primeiros efeitos gravados</h4>
+<ul>
+  <li><b>Etapa 31:</b> água e chuva gravadas ligadas ao jogo (corredeira, cascata, monção). <code>Ambience.efeito()</code> vira o caminho único para novos efeitos.</li>
+  <li>Espelho Android re-sincronizado, APK de 147 MB.</li>
+</ul></div>
+
+<div class="dia"><h4>12/12/2026 — o APK que fechava, o formulário de teste</h4>
+<ul>
+  <li><b>Corrigido o crash do APK</b> (SIGSEGV na thread de áudio, Xiaomi/Android 15): os sons em laço leem alguns quadros além do fim — agora têm 64 quadros de folga.</li>
+  <li><b>Decisão do usuário:</b> o vento contínuo saiu; ficam só os <b>grilos</b>, à noite e em trechos.</li>
+  <li><b>Formulário de teste</b> (envio para planilha), página do projeto com downloads, crédito na tela de título e no EXE.</li>
+  <li>O usuário comitou um pacote próprio (“coloquei tudo que tinha”): narrações em MP3, canais Música/Efeitos/Narração, bichos gravados e modo aleatório da música.</li>
+</ul></div>
+
+<div class="dia"><h4>15/12/2026 — revisão dos textos, Zé Espora animado, personagens novos</h4>
+<ul>
+  <li><b>Etapa 32:</b> revisão dos textos das tocas; datas conferidas (Fase 1 em 1871). <b>32b:</b> o tropeiro-sapo novo do usuário (Sapo-V6, 15 mil triângulos) pelo otimizador de modelos.</li>
+  <li><b>Etapa 33:</b> o <b>Zé Espora a pé</b> — primeiro modelo com esqueleto e <code>AnimationPlayer</code>. 33b a 33e: peças juntas (570 → 63), regerado, número oficial na 3060 (354 OK).</li>
+  <li><b>Etapa 34:</b> os 3 corvos e os tropeiros de espera. <b>Etapa 35/35b:</b> Seu Bento e Dona Firmina, e os 5 presentes das fendas.</li>
+  <li><b>Etapa 36/36b/36c:</b> o pouso escondido da Introdução às Fendas e os 4 pousos da Fase 1 feitos no Blender.</li>
+  <li>Reorganização de <code>Conteúdo/</code> em <code>documentos/</code> e <code>arte/</code>; espelho Android sincronizado (Etapas 32 e 33, APK de 253 MB).</li>
+</ul></div>
+
+<div class="dia"><h4>16/12/2026 — a “Nova pasta” do usuário vira jogo</h4>
+<ul>
+  <li><b>Etapa 37:</b> Equilíbrio da Bruaca em 3D, fenda e fogueira apagada, mula blindada e Zé montado, trajes de inverno.</li>
+  <li><b>Etapa 37b:</b> estações da Fase 2, trem em 4 peças, relógio de bolso, pistas, saque do Capanga, gestos do sapo.</li>
+  <li>Textos da toca 10 (Fases 1 a 4) passam a falar do chefão.</li>
+  <li>Este histórico.</li>
+</ul></div>
+
+<!-- ===================== 3. ETAPAS ===================== -->
+<h2 class="quebra">3. O jogo, etapa por etapa</h2>
+<p class="peq">Cada bloco traz a tag do git quando existe. “Decisão” = escolha do usuário. “Bug” = erro achado e corrigido.</p>
+
+<h3>3.1 A base (Etapas 0 a 5b)</h3>
+<div class="etapa"><h4>Etapas 0 a 5b <span class="tag">etapa0…etapa5b</span> <span class="data">construídas antes do git, reconstruídas em 06/12</span></h4>
+<ul>
+  <li><b>0</b> ponto de partida · <b>1</b> mundo linear (a trilha) · <b>2</b> história · <b>3</b> acampamentos escondidos · <b>4</b> a mula · <b>5</b> pouso das tropas · <b>5b</b> a história do diário.</li>
+  <li>Direção: público 12+, tom de mistério; achar as tocas é trabalho do jogador (nada visível de longe, pistas, algumas falsas); ele nunca fica perdido.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 6 — o Caminho de Viamão <span class="tag">etapa6</span></h4>
+<ul class="feito">
+  <li>Esconderijos do bando 55–95 m mata adentro, sem picada visível; só brasa e nada visível além de 34 m.</li>
+  <li>Rastro de marcas de facão até cada esconderijo + rastros falsos saindo das fitas falsas.</li>
+  <li>Mais arbustos e anel de mato fechado em volta dos esconderijos.</li>
+  <li><b>Caminho de Viamão</b> (Viamão → Sorocaba): placas, 4 ranchos de pau a pique (Ponta Grossa, Santana do Iapó, Piraí, Jaguariaíva), roteiro novo.</li>
+  <li>As tropas dormem nos ranchos. <b>Enchente do Iapó</b> em ciclo aleatório, com rodas de tropeiros esperando.</li>
+  <li>Notícias (boatos e pistas) sempre, mais certeiras com o tempo de busca.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 7 e 7b — fauna e perigos <span class="tag">etapa7</span></h4>
+<ul class="feito">
+  <li>Aves com comportamento: garça foge, bando de curucacas levanta voo, quero-quero defende o ninho com rasantes.</li>
+  <li>Perigos: <b>jararaca</b> (bote + veneno lento), <b>marimbondos</b>, <b>vigias do Corvo</b> (cone de visão, moitas tapam, lanterna denuncia), <b>onça-pintada</b> (dorme de dia, segue por trás à noite), <b>salteadores</b> depois do vau.</li>
+  <li>Vida em 5 corações, desmaio (acorda no rancho mais perto), agachar [C], <b>caderno de campo</b> (conquista Naturalista).</li>
+  <li>Ciclo do dia: 1 h de jogo = 100 s; dia inteiro = 40 min.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 8 — melhorias da análise crítica <span class="tag">etapa8</span></h4>
+<ul class="feito">
+  <li>Brilho dourado como dica só depois de 150 s sem achar nada.</li>
+  <li>Pistas evoluem: bússola (tocas 1–5), sol (6–9), Cruzeiro do Sul (10). Bilhetes e assobio do Corvo.</li>
+  <li>Salteador só tira 1 coração. Falas dos tropeiros mudam com o progresso.</li>
+  <li>Final jogável: resgate do Joaquim e escolta até Jaguariaíva.</li>
+</ul></div>
+
+<h3>3.2 Arte e distribuição (Etapas 9 e 10)</h3>
+<div class="etapa"><h4>Etapa 9 e 10 — modelos 3D, perfis de qualidade e gerador de EXE <span class="tag">etapa9</span><span class="tag">etapa10</span><span class="tag">etapa10a</span><span class="tag">etapa10b</span></h4>
+<ul class="feito">
+  <li>Encaixe <code>modelos.gd</code>; pastas <code>art/desenhos</code> e <code>art/blender</code>; Oficina do Blender; exportador de <code>.glb</code>.</li>
+  <li>Primeiro modelo: <code>placa_trilha</code> (332 triângulos). Depois toca, fogueira, suprimentos, araucárias, capão, tropeiro, mula, mula de carga, ranchos e a grande leva de ~60 peças.</li>
+  <li><code>Jogar.bat</code> roda <code>--headless --import</code> antes de abrir. Trava de uma instância só (porta 47171).</li>
+  <li>Perfis de qualidade, EXE normal e EXE básico (ver seção 12).</li>
+</ul>
+<div class="decisao"><b>Decisão do usuário:</b> “vamos focar apenas no design, gerar todos com o Blender, depois alterar o game e gerar o APK”.</div></div>
+
+<h3>3.3 O novo jogo (Etapas 11 a 16b)</h3>
+<div class="etapa"><h4>Etapa 11 — as obras viram a ilustração da página <span class="tag">etapa10</span> <span class="data">06/12</span></h4>
+<ul class="feito">
+  <li>As 10 pinturas voltam como ilustração da página do diário (legenda, texto e pista da próxima toca).</li>
+  <li>Código morto fora (cavalete, <code>reveal()</code>). Mensagem errada “descubra a obra no cavalete” corrigida.</li>
+  <li>Capturas <code>--journal</code> e <code>--pagina=N</code>.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 12 — re-branding “Tropeiros de Aço” <span class="tag">etapa12</span> <span class="data">06–07/12</span></h4>
+<ul class="feito">
+  <li>Marca no código, no export, no EXE e no Android. A tela de título virou só o nome; o clique acende a <b>folha de rota</b>.</li>
+  <li><b>HUD:</b> a bússola mostra o destino em léguas; painel de objetivo em uma linha.</li>
+  <li><b>Diário de Tropeiro</b> com 5 abas: Bordo, Cartas, Pistas, Campo e Pinturas (marcadores “novo” e “pista”).</li>
+  <li>Carta nova, títulos das 9 páginas do Joaquim, certificado “Tropeiro de Aço”.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 13 — estrutura de fase <span class="tag">etapa13</span> <span class="data">07/12</span></h4>
+<ul class="feito">
+  <li><code>data/fases.json</code> com as 10 fases (época, desafio, chefão, pista, fenda, semente, paleta, clima, densidade, props) e <code>scripts/fase.gd</code>.</li>
+  <li>O <code>main.gd</code> monta o mundo a partir da fase; <b>nenhum <code>if</code> de nome de fase espalhado</b>.</li>
+  <li>Conferidos 28 parâmetros da fase antiga contra a nova: todos batem.</li>
+</ul>
+<div class="bug"><b>Bugs achados na revisão:</b> cor hex entrava errada no céu e no capim; <code>tint_capim()</code> só lia hex; chuva lia o JSON a cada quadro; limiar da moita saturava; paleta padrão duplicada em 3 lugares.</div></div>
+
+<div class="etapa"><h4>Etapa 14 — o salto temporal <span class="tag">etapa14</span> <span class="data">07/12</span></h4>
+<ul class="feito">
+  <li><code>transicao.gd</code>: clarão azul/dourado, <b>frase do Chico</b> e <b>contador de ano</b> que gira e trava na era nova.</li>
+  <li>Pulso: câmera treme, relógio acelerado e apito de trem sintetizados. O mundo é refeito <b>no lugar</b>, atrás do clarão.</li>
+  <li>Cada fase ganhou o <code>ano</code> da era e a <code>frase_salto</code>.</li>
+</ul>
+<div class="decisao"><b>Decisão do usuário:</b> o primeiro salto vai para a Fase de Trilhos e <b>o salto substitui o certificado</b>; o “Tropeiro de Aço” fica para o fim da Fase 10.</div></div>
+
+<div class="etapa"><h4>Etapa 15 — renomeação das fases <span class="tag">etapa15</span> <span class="data">07/12</span></h4>
+<ul class="feito">
+  <li><b>Viamão é a Fase 1</b>, Trilhos a Fase 2, Peabiru a Fase 3. Documentos renumerados. <code>SAVE_VERSION</code> = 4.</li>
+  <li>Corrigido um bug que fazia o <code>--shot</code> deixar a janela aberta (<code>is_position_visible</code> não existe no Godot 4).</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 16 — Fase 2, Caminho dos Trilhos <span class="tag">etapa16</span> <span class="data">07/12</span></h4>
+<ul class="feito">
+  <li><code>ferrovia.gd</code>: trilho assentado <b>no lugar da estrada</b>, ponte de treliça de ferro, bocas de túnel, sucata a vapor.</li>
+  <li><code>locomotiva.gd</code>: locomotiva, tênder e dois vagões; <b>horário fixo</b> (partidas às 6, 10, 14, 18 h rumo a Sorocaba; 8, 12, 16, 20 h rumo a Viamão); a posição é uma conta da hora.</li>
+  <li><b>Estações</b> no lugar dos pousos (Ponta Grossa, Castro, Piraí, Jaguariaíva), com quadro de horários; o trem é <b>fatal</b>.</li>
+</ul>
+<div class="decisao"><b>Decisões do usuário:</b> trilho no lugar da estrada; trem fatal (desmaia e acorda na estação); pousos viram estações; sobra uma tropa só; desafio do trem em 3 das 10 tocas.</div></div>
+
+<div class="etapa"><h4>Etapa 16b — a travessia da linha <span class="tag">etapa16b</span> <span class="data">07/12</span></h4>
+<ul class="feito">
+  <li>Cruzamento com tabuado, cruzinha e sino do guarda; <b>relógio de bolso</b> achado na estação; linha “Próximo trem: 14h50”.</li>
+  <li>Travessia na janela entre dois trens, em 3 tocas (1, 5 e 8). Se errar, o trem pega e o jogador desmaia (perde 3 h).</li>
+  <li>O save guarda o estado da era (relógio e cruzamentos).</li>
+</ul></div>
+
+<h3>3.4 Fases 3 e 4, fendas e combate (Etapas 17 a 19d)</h3>
+<div class="etapa"><h4>Etapa 17 — Fase 3, Caminho de Peabiru <span class="tag">etapa17</span> <span class="data">08/12</span></h4>
+<ul class="feito">
+  <li><code>historia_fase3.json</code>: 10 acampamentos (Clareira do Peabiru, Muro Caído, Imbuia Oca, Círculo de Pedras, Altar de Pedra…), 10 páginas educativas.</li>
+  <li><b>Gramática da pista da era:</b> marca da mão na pedra e caminho de pedras. Trilha de grama pisada.</li>
+  <li>Desafio da era: achar <b>15 vestígios dos antigos</b>. 16 ruínas pela mata.</li>
+  <li><b>Salto encadeado</b>: a fase que não está pronta não é destino de salto.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 17b — fendas e Dimensão dos Puzzles <span class="tag">etapa17</span> <span class="data">08/12</span></h4>
+<ul class="feito">
+  <li><code>fenda.gd</code>, <code>dimensao.gd</code>, <code>enigma_bruaca.gd</code>, <code>fendas.json</code> (ver seção 7).</li>
+</ul>
+<div class="bug"><b>Bugs corrigidos no port:</b> a fenda resolvida era reaberta ao recarregar; <code>Esc</code> saía sem fechar a fenda; <code>[E]</code> duas vezes abria duas Dimensões; o caso <code>"relogio"</code> não tinha <code>return</code>.</div></div>
+
+<div class="etapa"><h4>Etapa 18 — o combate <span class="tag">etapa18d</span> <span class="data">08/12</span></h4>
+<ul class="feito">
+  <li><code>combate.gd</code> (arena, barra do chefe, golpe, invulnerabilidade, lentidão), <code>chefe.gd</code> (base) e três chefões: <b>Zé Espora</b>, <b>Maquinista Caldeira</b> e <b>Guardião de Pedra</b>. Detalhes na seção 5.</li>
+  <li>Golpe: <b>clique esquerdo ou [Q]</b>. O chefão é o 10º desafio e <b>vencê-lo dispara o salto</b>.</li>
+</ul>
+<div class="decisao"><b>Decisões do usuário:</b> o golpe sempre tira vida; os 3 ataques de cada chefão; arena na última toca; cada chefão é de uma fase e é o motor do salto; fim dos worktrees (todo o trabalho na pasta do OneDrive).</div></div>
+
+<div class="etapa"><h4>Etapa 19 — Fase 4, Furnas do Espelho <span class="tag">etapa19</span> <span class="data">08/12</span></h4>
+<ul class="feito">
+  <li><b>Gravidade que oscila</b> (<code>gravidade.gd</code>, ciclo de 45 s: ar leve 0,35 / pesado 1,5): pulo de 2,02 m no leve e 0,51 m no pesado.</li>
+  <li><b>Cascata que sobe</b> (<code>cascata.gd</code>): a água forma o degrau do platô só quando o ar está leve. Cristais (22) na mata, cantil de metal flutuando.</li>
+  <li><code>historia_fase4.json</code>: 10 acampamentos; 12 peças novas; indicador do ar no HUD.</li>
+</ul>
+<div class="bug"><b>Bugs achados na revisão:</b> o eco do cristal ressoava de pé no alto da coluna de água (o desafio era contornável); colisão do paredão era uma laje lisa; o degrau de água empurrava o jogador; o <code>ending_seen</code> travava o fim da fase; o desafio da era vazava no salvamento.</div></div>
+
+<div class="etapa"><h4>Etapa 19b — O Reflexo de Aço <span class="tag">etapa19b</span> <span class="data">08/12</span></h4>
+<ul class="feito"><li>Chefão da Fase 4: a cópia sombria do Chico, que copia o pulo do jogador. 16 checagens no autoteste.</li></ul></div>
+
+<div class="etapa"><h4>Etapa 19c — a trilha sonora das Fases 1 a 4 <span class="tag">etapa19c</span> <span class="data">08/12</span></h4>
+<ul class="feito">
+  <li>24 faixas em OGG Vorbis (69 MB); <code>musica.gd</code> com dois players e fade cruzado de 2 s; momentos (título, exploração, pouso, noite, perigo, chefe, fenda, final).</li>
+</ul>
+<div class="decisao"><b>Decisão do usuário:</b> “liga a proposta das fases 1 a 4 no jogo”. Antes, o jogo só tinha o som sintetizado.</div></div>
+
+<div class="etapa"><h4>Etapa 19d — a correção do salto temporal <span class="tag">etapa19b</span> <span class="data">08/12</span></h4>
+<div class="bug"><b>Bug visto pelo usuário:</b> depois de vencer o chefão, o jogador era teleportado para o <b>fim</b> do caminho da era nova. <b>Causa:</b> o salvamento deixava a posição da fase anterior. <b>Correção:</b> o save guarda de que fase é a posição (<code>posicao_fase</code>); salvamentos antigos são reconhecidos. <code>_test_salto</code> com 7 checagens.</div></div>
+
+<h3>3.5 Fases 5 a 10 e integração (Etapas 20 a 27c)</h3>
+<div class="etapa"><h4>Etapas 20 a 25 — pacotes iniciais das Fases 5 a 10 <span class="data">08/12</span></h4>
+<table>
+<thead><tr><th>Etapa</th><th>Fase</th><th>O que entrou</th></tr></thead>
+<tbody>
+<tr><td>20 / 20b</td><td>5 · Corredeiras do Rio Iapó (1935)</td><td>Chefão <b>Balsa de Ferro</b>; desafio da era “corredeiras”; <b>natação contra a correnteza</b> (<code>corredeira.gd</code>, canal cavado no terreno)</td></tr>
+<tr><td>21</td><td>6 · Muros de Capão Alto (1760)</td><td>Chefão <b>Capataz Sombra</b>; furtividade em 4 tocas</td></tr>
+<tr><td>22</td><td>7 · Arenitos de Vila Velha (1820)</td><td>Chefão <b>Corvo-de-Aço</b>; escalada; fenda “Sombras de Pedra” (<code>EnigmaSombras</code>)</td></tr>
+<tr><td>23</td><td>8 · Vila Nova de Castro (1899)</td><td>Chefão <b>Irmãos Gatilho</b>; rotas físicas de telhado</td></tr>
+<tr><td>24</td><td>9 · Geada Negra</td><td>Chefão <b>Lobo da Cerração</b>; gelo e cerração; enigma <code>RelogioCongelado</code></td></tr>
+<tr><td>25</td><td>10 · Guartelá</td><td>Chefão <b>Comandante Corvo</b>; fissuras temporais; Joaquim libertado; fim da jornada</td></tr>
+</tbody></table>
+<p>Cada fase ganhou seu <code>historia_faseN.json</code> (10 acampamentos, rumores, bordo, páginas educativas) e seus testes (<code>--so=iapo|capao|arenitos|…</code>).</p>
+<div class="decisao"><b>Decisão do usuário:</b> o desafio da era da Fase 5 é <b>nadar contra a correnteza</b>, no lugar da variante “pedra firme quando o rio baixa”.</div></div>
+
+<div class="etapa"><h4>Etapa 26 — final secreto, Novo Jogo+ e galeria <span class="tag">etapa27</span> <span class="data">08–09/12</span></h4>
+<ul class="feito">
+  <li>As 5 fendas (Fases 1, 3, 5, 7 e 9) formam o requisito do <b>epílogo secreto</b>. Novos enigmas: trilha de pedras (F3) e sequência de tons (F5).</li>
+  <li>Epílogo em cenas retomáveis; entrega a <b>carta do Joaquim</b>; libera o <b>Novo Jogo+</b> e a <b>galeria</b> completa. 19 checagens.</li>
+</ul>
+<div class="decisao"><b>Decisão do usuário (09/12):</b> o Novo Jogo+ fica <b>sem o Traje Tropeiro Temporal</b> (a recompensa é a carta); a galeria fica no diário da fase atual.</div></div>
+
+<div class="etapa"><h4>Etapa 27 — a integração das Fases 5 a 10 <span class="tag">etapa27</span> <span class="data">08/12</span></h4>
+<p>Descobriu-se que as Fases 5–10 foram montadas em bloco, mas o <b>jogo não compilava</b> e vários desafios ficavam sem alvos (a fase nunca terminava).</p>
+<div class="bug">
+<ul>
+  <li><code>props.gd</code>: a peça <code>jornal_circulado</code> usava a variável <code>k</code> fora do laço (Parse Error).</li>
+  <li>Entradas e rastros das Fases 5–9 saíam como fita e marca de facão.</li>
+  <li>Barra do chefe sem subtítulo (<code>"title"</code> em vez de <code>"titulo"</code>) nos chefões 5 a 10.</li>
+  <li>Desafios das Fases 5–10 <b>sem alvos</b>: agora qualquer coisa a observar vira alvo, com poste de observação como reserva.</li>
+  <li>Sons novos nos desafios (água, sino da vila, passo no gelo, pulso de máquina, engrenagem, fissura).</li>
+  <li>A pista final da Fase 10 caía num caixote: agora é o Joaquim de verdade.</li>
+  <li>Variável <code>destino</code> declarada duas vezes; função <code>_test_final_secreto()</code> chamada sem existir.</li>
+</ul></div></div>
+
+<div class="etapa"><h4>Etapa 27b — a corredeira corrigida <span class="tag">etapa27c</span> <span class="data">08/12</span></h4>
+<div class="bug">
+<ul>
+  <li>O canal era cavado num ponto alto: virava um <b>poço de 7 m</b> com parede de 71° e o jogador caía sem sair. Passou para onde a trilha cruza o riacho, com rampa larga.</li>
+  <li>A base do nó da corredeira ficava espelhada (metade das corredeiras).</li>
+  <li>A travessia era contornável: agora guarda de que lado entrou, se nadou e se saiu pelo outro lado.</li>
+  <li>O teste “atravessar pelo raso não vale” não testava nada — refeito (16 checagens).</li>
+  <li>A natação valia em todas as fases; a correnteza empurrava com o jogo pausado.</li>
+</ul></div></div>
+
+<div class="etapa"><h4>Etapa 27c — o golem travado ao lado do pilar <span class="tag">etapa27c</span> <span class="data">08/12</span></h4>
+<div class="bug">As 7 falhas “de ritmo” do Guardião de Pedra eram um <b>bug real</b>: com coordenadas grandes, o <code>float</code> deixava o golem a 2,2000001 m do pilar e ele ficava parado para sempre — <b>travava a luta do chefão da Fase 3</b>. Correção: folga de 2 cm (<code>CHEGOU_FOLGA</code>), também no Reflexo. <i>Lição: falha em bloco que não some rodando em outra fase não é ritmo.</i></div></div>
+
+<h3>3.6 Personagens, áudio e Android (Etapas 28 a 31)</h3>
+<div class="etapa"><h4>Etapa 28 — o tropeiro novo, pelo desenho do usuário <span class="tag">etapa28</span> <span class="data">09/12</span></h4>
+<ul class="feito">
+  <li>Sapo baixinho e troncudo, olhos dourados, chapéu com pena, <b>poncho azul</b> com faixa em zigue-zague, guaiaca, mochila com pelego, <b>cajado na mão direita</b>; o lampião passou para a mão esquerda.</li>
+  <li>Junto: a toca conclui também quando o desafio da era é o último; gelo cumprido no save; escada física de 7 degraus nos telhados da Fase 8.</li>
+  <li>Autoteste completo: <b>344 OK, TUDO OK</b>.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 29 — a enchente só na Fase 1 <span class="tag">etapa29</span> <span class="data">09/12</span></h4>
+<ul class="feito">
+  <li>O pouso do vau passou a ser achado pelos dados do mundo, não pelo nome “Iapó” (na Fase 2 é “Estação de Castro”). A enchente e as rodas de espera existem só na Fase 1.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 30 — a trilha das Fases 5 a 10 <span class="tag">etapa30</span> <span class="data">09/12</span></h4>
+<ul class="feito">
+  <li>As Fases 5–10 <b>tocavam música nenhuma</b>. Agora 39 faixas (107 MB): 15 novas convertidas de MP3.</li>
+  <li>As 18 faixas antigas renomeadas (<code>git mv</code>) para o <b>nome da música</b>, para uma faixa servir a várias fases sem ser copiada.</li>
+  <li>Pasta <code>audio/efeitos/</code> e conversor <code>efeito_para_ogg.py</code>; <b>lista de compras de 64 efeitos</b> (37 sintetizados a trocar + 27 que não existem + 4 vinhetas).</li>
+  <li><b>Limpeza da pasta (342 MB):</b> clone aninhado, <code>build/</code>, <code>__pycache__</code>, 83 <code>.blend1</code>, fotos da oficina, nota vencida <code>CONTINUAR-AQUI.md</code>.</li>
+  <li>Número oficial: <b>344 OK, TUDO OK</b>; bench 117,8 FPS.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 31 — os primeiros efeitos gravados <span class="tag">etapa31</span> <span class="data">09–10/12</span></h4>
+<ul class="feito">
+  <li><code>Ambience.efeito(nome)</code> carrega o <code>.ogg</code> ou cai no sintetizado. Ligados: <b>chuva</b>, <b>monção</b> (Fase 5), <b>correnteza</b> (som 3D na corredeira) e <b>cascata</b> (volume acompanha o nível da água).</li>
+  <li>Os 4 sons são do PacDV, que pede crédito. Autoteste: <b>347 OK, TUDO OK</b>; bench 115,0 FPS.</li>
+</ul></div>
+
+<div class="etapa"><h4>Correção do Android e grilos sem vento <span class="data">12/12</span></h4>
+<div class="bug">O APK fechava ~2 s depois da tela de título (SIGSEGV na thread <code>AudioTrack</code>). Achado com APKs de diagnóstico: os <code>AudioStreamWAV</code> sintetizados em laço iam até o último quadro e o mixer lê além. Correção: <code>Ambience._wav</code> grava 64 quadros de folga.</div>
+<div class="decisao"><b>Decisão do usuário:</b> o vento contínuo saiu; ficam só grilos, à noite e em trechos (canta 8–20 s, quieto 15–45 s).</div></div>
+
+<h3>3.7 Textos, Zé Espora animado e personagens novos (Etapas 32 a 36c)</h3>
+<div class="etapa"><h4>Etapa 32 — revisão dos textos das tocas <span class="tag">etapa32</span> <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li>Gerado o <code>ROTEIRO-DAS-TOCAS-POR-FASE.md</code> (espelho legível dos JSON). Typos corrigidos (“Atravessiar”, “As Asa do Corvo”).</li>
+  <li>Tiradas 10 notas <code>[Revisar: …]</code> da Fase 4 que <b>apareciam para o jogador</b>.</li>
+  <li><b>Datas conferidas:</b> a Fase 1 mostrava 1771 na tela, mas a carta diz 1871 — corrigido. A Fase 2 fica em 1901; folha de rota já não diz “a última estação da linha”. Fatos da Fase 2 conferidos (ferrovia 1880–1885, Feira de Sorocaba, lenha).</li>
+  <li>Música sorteada só na exploração; carta própria por fase.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 32b — o tropeiro-sapo novo do usuário <span class="tag">etapa32</span> <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li><code>tropeiro.glb</code> agora é o <b>Sapo-V6</b>: chapéu com pena, poncho com losangos, cruzado de couro, bruacas, bombachas, botas e cajado. <b>Nenhuma linha de código mudou</b> (mesmas 8 peças).</li>
+  <li><b>Otimizador de modelos</b> (Blender sem janela): junta peças por junta, põe em pose de descanso, tira a animação, troca materiais procedurais por cor lisa e reduz a 15 mil triângulos (53 005 → 14 996).</li>
+  <li>Bench igual (116,5 FPS) mesmo com o dobro de triângulos.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 33 — o Zé Espora a pé <span class="tag">etapa33</span><span class="tag">33b</span><span class="tag">33c</span><span class="tag">33d</span><span class="tag">33e</span> <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li>Primeiro modelo com <b>esqueleto e AnimationPlayer</b> no jogo (<code>npc/ze_a_pe.gd</code>): 9 animações do Mixamo convertidas por direção de osso. Na derrota o Zé cai, olha e foge <b>correndo de costas</b>.</li>
+  <li>Peças juntas por osso e material: <b>570 → 63</b> malhas, 3,7 MB.</li>
+  <li>Nova opção <code>--fps=&lt;segundos&gt;</code> para medir cenas paradas. Custo medido: −14% a −16% no notebook, aceitável.</li>
+  <li><b>Número oficial na 3060: 354 OK, TUDO OK; bench 115,8 a 116,7 FPS.</b></li>
+</ul>
+<div class="bug">Armadilha do exportador: os materiais procedurais saíam <b>todo brancos</b> no <code>.glb</code>; o passo 3 troca cada rampa pela cor média.</div></div>
+
+<div class="etapa"><h4>Etapa 34 — os 3 corvos e os tropeiros de espera <span class="tag">etapa34</span> <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li><code>corvo_vigia</code>, <code>corvo_capanga</code> e <code>corvo_mateiro</code> (salteadores, em revezamento); <code>tropeira_espera</code> e <code>tropeiro_espera</code> (Iapó, em revezamento).</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 35 e 35b — Seu Bento, Dona Firmina e os 5 presentes <span class="tag">etapa35</span><span class="tag">35b</span> <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li><code>npc/especial.gd</code>; <code>curiosidades_especiais.json</code> (5 curiosidades de tropeirismo para cada um).</li>
+  <li><b>Os 5 presentes</b>, um por fenda (só vêm depois de a fenda ser resolvida): <b>F1 Borduna</b> (arma da mão nas lutas), <b>F3 Botas de morro</b> (a subida cansa bem menos), <b>F5 Mula madrinha</b> (a mula atende mais depressa, ×1,6, e de mais longe, ×1,8), <b>F7 Arreio</b> (só o item; é a arma que o usuário quer desenvolver depois), <b>F9 Facão</b> (+1 de dano no golpe; para o Comandante Corvo).</li>
+</ul>
+<div class="decisao"><b>Decisões do usuário:</b> os dois são “especiais”, perto de onde haverá uma fenda, contam uma só curiosidade e cada fenda sorteia um; o especial fica mais longe da fenda; cada fenda dá um presente; a mula madrinha <b>não aparece como mula nova</b>.</div></div>
+
+<div class="etapa"><h4>Etapa 36, 36b e 36c — o pouso da Introdução às Fendas <span class="data">15/12</span></h4>
+<ul class="feito">
+  <li><b>36:</b> a animação <code>Introducao-as-Fendas.blend</code> (12 s: tropeira, tropeiro, mula, barraca e fogueira num pouso à noite) vira <code>pouso_fendas.glb</code> (36 mil triângulos), escondido na mata no começo da Fase 1.</li>
+  <li><b>36b:</b> o pouso aparece em <b>todas as fases com fenda</b> (1, 3, 5, 7, 9) como sinal; os dois NPCs são o <b>Seu Bento</b> (pista de <i>onde</i>: esconderijo, rumo e passos) e a <b>Dona Firmina</b> (pista do <i>enigma</i>). Substituiu o “especial parado ao lado da fenda”. Falas em <code>pouso_fendas.json</code> (<b>rascunho do Claude</b>).</li>
+  <li><b>36c:</b> os <b>4 pousos da Fase 1 feitos no Blender</b> (<code>pouso_viamao</code>, <code>pouso_iapo</code>, <code>pouso_madeira</code>, <code>pouso_mista</code>), com casa, galpão, palanque, cerca, bandeirolas e rede.</li>
+</ul>
+<div class="bug">Armadilha: <code>export_animation_mode="SCENE"</code> gerou ~300 animações duplicadas; <code>"ACTIVE_ACTIONS"</code> gera uma só.</div></div>
+
+<h3>3.8 A “Nova pasta” do usuário (Etapas 37 e 37b)</h3>
+<div class="etapa"><h4>Etapa 37 — Equilíbrio da Bruaca, fenda, mula do Zé e trajes de inverno <span class="data">16/12</span></h4>
+<ul class="feito">
+  <li><b>Equilíbrio da Bruaca</b> em 3D: 12 <code>.glb</code> (7 cargas, 2 cestos, cangalha, cavalete, couro). <code>Modelos.criar_sem_giro</code>.</li>
+  <li><b>Fenda:</b> a fogueira apagada (com moitas, pedras e capim num raio de 5 m) e o <code>fenda_rasgo.glb</code> (zigue-zague azul) no lugar do quadro com shader.</li>
+  <li><b>Mula blindada e Zé montado:</b> <code>mula_v5_blindada.glb</code> + <code>ze_montaria.glb</code> (montar e desmontar, 5,33 s) → <code>npc/mula_ze.gd</code>. Na derrota o Zé desmonta e o Zé a pé entra no lugar. Com escala de reserva: mula blindada por peças, depois a mula de código.</li>
+  <li><b>Trajes de inverno:</b> capa e poncho; nas fases com neve (hoje só a 9) todo tropeiro comum veste um dos dois.</li>
+</ul></div>
+
+<div class="etapa"><h4>Etapa 37b — estações, trem, relógio, pistas, saque e gestos <span class="tag">etapa37b</span> <span class="data">16/12</span></h4>
+<ul class="feito">
+  <li><b>Estações da Fase 2:</b> Ponta Grossa (grande), Castro e Jaguariaíva (trilhos), Piraí (pequena), com colisão, porta de dormir, quadro de horários e mesa do mestre.</li>
+  <li><b>Trem em 4 peças</b> (locomotiva, tênder, vagão de passageiros e de carga); rodas e bielas giram. <code>Ferrovia.BITOLA</code> 1,0 → 1,42.</li>
+  <li><b>Relógio de bolso</b> (19,6 mil triângulos). <b>Pistas de Viamão</b> reexportadas (ferradura, bilhete, fita, marca de facão).</li>
+  <li><b>Saque do Capanga:</b> <code>sacar_arma()</code>/<code>guardar_arma()</code>; o Capanga saca ao gritar “Alto lá!” e guarda 4,5 s depois (45 quadros, 24 fps).</li>
+  <li><b>Gestos do sapo:</b> aceno, apontar, conversar, entregar. Ligados: a tropa acena no primeiro cumprimento; o Joaquim aponta em “Por aqui”.</li>
+  <li>Textos da toca 10 (Fases 1 a 4) agora falam do chefão.</li>
+</ul></div>
+
+<!-- ===================== 4. FASES ===================== -->
+<h2 class="quebra">4. As 10 fases</h2>
+<table>
+<thead><tr><th>#</th><th>Fase</th><th>Era</th><th>Mecânica da era (desafio extra)</th><th>Chefão</th><th>Fenda</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Caminho de Viamão</b></td><td>1871 · tropeiros</td><td>Enchente do Iapó (só aqui); vigias, onça, salteadores, jararaca</td><td>Zé Espora</td><td>Equilíbrio da Bruaca ✔</td></tr>
+<tr><td>2</td><td><b>Caminho dos Trilhos</b></td><td>1901 · ferro</td><td>Trem fatal com horário; <b>travessia da linha</b> (relógio, quadro, cruzamento)</td><td>Maquinista Caldeira</td><td>—</td></tr>
+<tr><td>3</td><td><b>Caminho de Peabiru</b></td><td>1701 · antigos</td><td><b>15 vestígios</b> dos antigos; ruínas; trilha de grama</td><td>Guardião de Pedra</td><td>Trilha das Pedras</td></tr>
+<tr><td>4</td><td><b>Furnas do Espelho</b></td><td>—</td><td><b>Gravidade que oscila</b> (ar leve/pesado, 45 s); cascata que sobe; cristais</td><td>O Reflexo de Aço</td><td>—</td></tr>
+<tr><td>5</td><td><b>Corredeiras do Rio Iapó</b></td><td>1935</td><td><b>Nadar contra a correnteza</b> (4 canais); monção</td><td>Balsa de Ferro</td><td>Sequência de tons</td></tr>
+<tr><td>6</td><td><b>Muros de Capão Alto</b></td><td>1760 · fazenda</td><td><b>Furtividade</b> em 4 tocas</td><td>Capataz Sombra</td><td>—</td></tr>
+<tr><td>7</td><td><b>Arenitos de Vila Velha</b></td><td>1820</td><td><b>Escalada</b> em 4 tocas</td><td>Corvo-de-Aço</td><td>Sombras de Pedra</td></tr>
+<tr><td>8</td><td><b>Vila Nova de Castro</b></td><td>1899</td><td><b>Rota de telhados</b> (escada de 7 degraus)</td><td>Irmãos Gatilho</td><td>—</td></tr>
+<tr><td>9</td><td><b>Geada Negra</b></td><td>—</td><td><b>Gelo e cerração</b>; tropeiros com trajes de inverno</td><td>Lobo da Cerração</td><td>Relógio Congelado</td></tr>
+<tr><td>10</td><td><b>Guartelá</b></td><td>—</td><td>Fim da jornada; Joaquim libertado</td><td>Comandante Corvo</td><td>—</td></tr>
+</tbody></table>
+<p class="peq">As Fases 6 e 7 ainda não passaram pela revisão do usuário. As Fases 2, 4 e os textos de vários chefões são rascunho do Claude. O epílogo secreto exige as 5 fendas (Fases 1, 3, 5, 7, 9).</p>
+<p>Cada fase tem: 10 acampamentos com desafio, emblema e página educativa; rumores; bordo (anotações datadas do Chico); carta e folha de rota próprias; paleta, clima, densidade e semente próprias; frase do salto; e ano da era.</p>
+
+<!-- ===================== 5. CHEFÕES ===================== -->
+<h2>5. Os 10 chefões</h2>
+<p>Todos herdam de <code>chefe.gd</code> e são escolhidos pelo <code>id</code> do <code>chefoes.json</code>. Cada ataque tem aviso visível (faixa ou círculo vermelho no chão). Vida 12; golpe −1 (+1 com o facão); ponto fraco −3. Cada chefão é o <b>10º desafio</b> da fase (só sai depois dos 9 anteriores) e <b>vencê-lo dispara o salto</b>.</p>
+<table>
+<thead><tr><th>Fase</th><th>Chefão</th><th>Ataques</th><th>Como se vence</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Zé Espora</b> (mula de sela com chapas de ferro)</td><td>Investida, laço, coice</td><td>Atrair a investida para um <b>mourão</b>: a mula fica tonta e a fita da sela fica à mostra; romper 3 fitas</td></tr>
+<tr><td>2</td><td><b>Maquinista Caldeira</b> (locomotiva)</td><td>Arrancada, vapor, sucata</td><td><b>Desvio e válvula:</b> com a chave puxada [E], a arrancada entra no ramal e bate no para-choque; fechar 3 válvulas</td></tr>
+<tr><td>3</td><td><b>Guardião de Pedra</b> (golem de 3,3 m)</td><td>Tremor, raízes, pedra</td><td>O <b>pilar que cai</b> nele: junto de um pilar, o golem o soca, o jogador sai, o pilar tomba; apagar 3 runas</td></tr>
+<tr><td>4</td><td><b>O Reflexo de Aço</b> (cópia sombria do Chico)</td><td>Cópia, Estilhaço, Flutuação</td><td><b>Espelho do Ar:</b> ele copia o pulo; as rachaduras só abrem enquanto ele está no alto; o golpe só alcança se o ar está leve</td></tr>
+<tr><td>5</td><td><b>Balsa de Ferro</b></td><td>Correnteza, rede, redemoinho</td><td>Prendê-la numa âncora e atingir as 3 válvulas da hélice</td></tr>
+<tr><td>6</td><td><b>Capataz Sombra</b></td><td>Chicote, círculos de luz, chamada de vigia</td><td>3 fechos do portão</td></tr>
+<tr><td>7</td><td><b>Corvo-de-Aço</b></td><td>Mergulho, plumas de metal, turbina</td><td>Sombra dourada o prende; 3 válvulas nas asas</td></tr>
+<tr><td>8</td><td><b>Irmãos Gatilho</b></td><td>Tiros sincronizados, linha de fogo, reencontro</td><td>3 cartuchos trocados</td></tr>
+<tr><td>9</td><td><b>Lobo da Cerração</b></td><td>Investida no gelo, nevasca, garras</td><td>3 cristais</td></tr>
+<tr><td>10</td><td><b>Comandante Corvo</b></td><td>Fissuras temporais, pulso da máquina, sombras</td><td>4 núcleos da máquina; o Joaquim é libertado</td></tr>
+</tbody></table>
+<p><b>Armas do jogador:</b> rebenque (padrão) → <b>borduna</b> (presente da Fase 1) → <b>facão</b> (presente da Fase 9, tem prioridade, +1 de dano). O <b>Arreio</b> (Fase 7) é a arma que o usuário quer desenvolver depois.</p>
+<p><b>Apresentação do combate:</b> barra do chefe com nome, subtítulo, vida, pontos fracos e recarga de cada ataque (vermelha com “⚠” no aviso); corações piscando por 2,5 s de invulnerabilidade; dicas na primeira vez de cada coisa; sons de zunido, ferro, fita estourando; a luta pausa se o jogador foge e retoma sem perder o progresso.</p>
+
+<!-- ===================== 6. SISTEMAS ===================== -->
+<h2 class="quebra">6. Sistemas e mecânicas criados</h2>
+<table>
+<thead><tr><th>Sistema</th><th>O que faz</th><th>Arquivo</th></tr></thead>
+<tbody>
+<tr><td>Mundo gerado</td><td>Trilha, vale, mata, rio, esconderijos, pousos; tudo por semente da fase</td><td><code>worldgen.gd</code>, <code>vegetation.gd</code></td></tr>
+<tr><td>Fases como dados</td><td>As 10 fases lidas de <code>fases.json</code></td><td><code>fase.gd</code></td></tr>
+<tr><td>Salto temporal</td><td>Pulso, frase do Chico, contador de ano, mundo refeito atrás do clarão</td><td><code>transicao.gd</code>, <code>main.gd</code></td></tr>
+<tr><td>Ciclo dia/noite</td><td>1 h de jogo = 100 s; paleta por fase</td><td><code>day_cycle.gd</code></td></tr>
+<tr><td>Perigos e fauna</td><td>Vigia, salteador, onça, jararaca, marimbondos; garça, curucaca, quero-quero</td><td><code>perigos.gd</code>, <code>fauna.gd</code></td></tr>
+<tr><td>Vida e desmaio</td><td>5 corações; acorda no rancho/estação mais perto</td><td><code>main.gd</code></td></tr>
+<tr><td>Diário de Tropeiro</td><td>5 abas, páginas ilustradas, pistas, caderno de campo</td><td><code>game_ui.gd</code></td></tr>
+<tr><td>Montaria</td><td>Assobio chama a mula; a mula madrinha acelera e alcança mais longe</td><td><code>montaria.gd</code></td></tr>
+<tr><td>Combate</td><td>Arena, barra, golpe, invulnerabilidade, armas</td><td><code>combate.gd</code>, <code>chefe*.gd</code></td></tr>
+<tr><td>Ferrovia e trem</td><td>Trilho, ponte, túneis, locomotiva com horário fixo, estações, sucata</td><td><code>ferrovia.gd</code>, <code>locomotiva.gd</code></td></tr>
+<tr><td>Gravidade</td><td>Ciclo leve/pesado de 45 s</td><td><code>gravidade.gd</code></td></tr>
+<tr><td>Cascata</td><td>Parede de água que sobe e desce, platô, cristal de eco</td><td><code>cascata.gd</code></td></tr>
+<tr><td>Natação e corredeira</td><td>Corpo boia; correnteza empurra; travessia só vale nadando</td><td><code>corredeira.gd</code>, <code>player.gd</code></td></tr>
+<tr><td>Enchente</td><td>Cheia do Iapó em ciclo (só Fase 1)</td><td><code>enchente.gd</code></td></tr>
+<tr><td>Fendas e Dimensão</td><td>Rasgo no tempo; espaço dos puzzles; 5 enigmas</td><td><code>fenda.gd</code>, <code>dimensao.gd</code>, <code>enigma_*.gd</code></td></tr>
+<tr><td>Música</td><td>2 players, fade cruzado, prioridade de momentos, modo aleatório</td><td><code>musica.gd</code></td></tr>
+<tr><td>Áudio</td><td>Sons sintetizados + efeitos gravados + narração</td><td><code>audio.gd</code></td></tr>
+<tr><td>Qualidade</td><td>Perfis baixa/média/alta, queda automática abaixo de 24 FPS</td><td><code>qualidade.gd</code></td></tr>
+<tr><td>Modelos</td><td>Encaixe de <code>.glb</code> com reserva em código; peças, juntas, esqueleto</td><td><code>modelos.gd</code>, <code>flora.gd</code></td></tr>
+<tr><td>Chuva</td><td>Chuva por fase com som gravado (chuva ou monção)</td><td><code>chuva.gd</code></td></tr>
+<tr><td>Trava de instância</td><td>Impede dois jogos abertos (porta 47171)</td><td><code>main.gd</code></td></tr>
+<tr><td>Tela cheia</td><td>F11 / Alt+Enter, lembrada</td><td><code>main.gd</code></td></tr>
+</tbody></table>
+<p>Quantidades: <b>58 scripts</b> (31 mil linhas), <b>21 arquivos de dados</b> JSON (fases, 10 histórias, chefões, fendas, curiosidades, pouso das fendas, saque do Capanga, 4 gestos, obras), <b>145 modelos 3D</b>.</p>
+
+<!-- ===================== 7. FENDAS ===================== -->
+<h2>7. Fendas e Dimensão dos Puzzles</h2>
+<ul>
+  <li><b>A fenda</b> é um rasgo no tempo escondido em 1 de 3 lugares (sorteado pela semente), visível só de perto: tique-taque abafado, faíscas azuladas, vaga-lumes voando de ré. A fenda fica a 1,9 m atrás do esconderijo.</li>
+  <li><b>A Dimensão dos Puzzles</b> é um espaço suspenso, bem no alto (0, 6000, 0), com engrenagens de latão, neblina dourada e mapas antigos. <b>O tempo da fase fica parado</b>; a volta é no mesmo lugar e na mesma hora.</li>
+  <li><b>Os 5 enigmas:</b> Fase 1 <b>Equilíbrio da Bruaca</b> (a cangalha pende para o lado mais pesado; igualar as 7 cargas), Fase 3 <b>Trilha das Pedras</b>, Fase 5 <b>Sequência de tons</b>, Fase 7 <b>Sombras de Pedra</b> (alinhar Taça, Camelo e Bota), Fase 9 <b>Relógio Congelado</b>.</li>
+  <li><b>Recompensa:</b> cartão de curiosidade no Bordo, dica extra nas Pistas e, com o pouso da Introdução às Fendas, o presente entregue pelo Seu Bento.</li>
+  <li>As 5 fendas juntas liberam o <b>epílogo secreto</b>, a carta do Joaquim e o Novo Jogo+.</li>
+  <li>Esconderijos da fenda: fogueira apagada, carroça quebrada, cocho de sal (e variações por fase; 15 no total, nomeados em <code>pouso_fendas.json</code>).</li>
+</ul>
+
+<!-- ===================== 8. ARTE ===================== -->
+<h2>8. Arte e modelos 3D (Blender)</h2>
+<h3>8.1 Do desenho ao jogo</h3>
+<ul>
+  <li><b>A Oficina:</b> o usuário põe desenhos em <code>art/desenhos/&lt;grupo&gt;/</code>; o Claude escreve a receita Python; o Blender (com janela) monta o modelo passo a passo e exporta o <code>.glb</code>. Ajudantes: <code>ferramentas.py</code>, <code>arvore.py</code>, <code>plantas.py</code>, <code>construcao.py</code>, <code>pecas.py</code>.</li>
+  <li><b>Oficina ao vivo:</b> o Blender fica aberto esperando; o Claude manda peças por arquivos de fila e a janela monta em tempo real.</li>
+  <li><b>Otimizador de modelos</b> (<code>otimizar_modelos.py</code>, <code>Otimizar-Modelos.bat</code>): pega os <code>.blend</code> do usuário em <code>arte/Design/</code>, junta peças por junta, põe em pose de descanso, troca materiais procedurais por cor lisa e decima. Gera <code>.glb</code> + <code>.json</code> + <code>.png</code> em <code>Modelos-Jogo/</code>.</li>
+  <li><b>Exportadores especiais:</b> <code>exportar_nova_pasta.py</code> (planos <code>equilibrio</code>, <code>fenda</code>, <code>mula_blindada</code>, <code>mula_v5</code>, <code>montaria</code>, <code>estacao_*</code>, <code>relogio</code>, <code>trem</code>, <code>pistas</code>, <code>capanga_saque</code>, <code>gesto_*</code>), <code>claude_no_blender.py</code> e <code>previa_glb.py</code>.</li>
+</ul>
+<h3>8.2 O que foi modelado</h3>
+<table>
+<thead><tr><th>Grupo</th><th>Peças</th></tr></thead>
+<tbody>
+<tr><td>Personagens</td><td>Tropeiro-sapo (V6, pelo desenho do usuário), Joaquim, Zé Espora (a pé, com esqueleto; montado), Corvo Vigia/Capanga/Mateiro, Tropeira e Tropeiro de espera, <b>Seu Bento</b>, <b>Dona Firmina</b>, mula, mula de carga, mula V5 blindada, 2 trajes de inverno, 4 gestos do sapo, saque do Capanga</td></tr>
+<tr><td>Cenário</td><td>Rancho (casa, galpão, palanque, placa), toca (barraca, fogueira, suprimentos, rede), 4 pousos da Fase 1, 3 estações de trem, pouso da Introdução às Fendas, ponte, gruta, placa-seta, cercas, bandeirolas</td></tr>
+<tr><td>Vegetação</td><td>Araucárias (adulta, gigante, jovem, seca), arbustos, samambaia, jeriva, árvore de capão, pedras, taboa, gravata, capim, chão de pinhões</td></tr>
+<tr><td>Bichos</td><td>Garça, curucaca, quero-quero, ninho, jararaca, casa de marimbondo, onça, peixe, vaga-lume</td></tr>
+<tr><td>Objetos</td><td>17 objetos dos desafios, pistas da trilha (marco, fita, marca de facão, bilhete, ferradura), poste-sinal, cavalete, relógio de bolso, 12 peças do Equilíbrio da Bruaca, fogueira apagada, rasgo da fenda, trem (4 peças)</td></tr>
+</tbody></table>
+<p>Total: <b>145 <code>.glb</code></b> no jogo. Modelos antigos que ficaram sem uso: <code>bando_corvo.glb</code>.</p>
+<h3>8.3 Fichas e desenhos do usuário</h3>
+<ul>
+  <li>Fichas de modelo (PNG) em <code>arte/Design/</code>: tropeiro-sapo em 4 vistas, mula de carga, fogueira tropeira com caldeirão, barraca tropeira, cerca rústica com fita vermelha e outras. Inventário em <code>Inventario-3D.md</code>.</li>
+  <li>Organização por personagem: <code>arte/personagens/&lt;Nome&gt;/</code> (um por pasta); animações em <code>arte/animacoes/&lt;grupo&gt;/&lt;Nome&gt;/</code> (Chefões, Mixamo, Mulas, Sapos tropeiros).</li>
+  <li>Variações do tropeiro (Brasa, Erva-Mate, Mel) existem mas o jogo ainda sorteia só cores, não modelos.</li>
+</ul>
+
+<!-- ===================== 9. ÁUDIO ===================== -->
+<h2>9. Música, efeitos e narração</h2>
+<ul>
+  <li><b>Música:</b> 71 faixas OGG em <code>audio/musica/</code>: as 39 da trilha das 10 fases e as faixas <code>tropeiros_de_aco_*</code> que o usuário trouxe em 12/12 (para o modo aleatório). Cada fase tem exploração (2 faixas alternando), pouso, noite e chefe; gerais: título, abertura, perigo, fenda, final, vitória. Música sorteada só na exploração. Volume −9 dB; baixa mais 7 dB durante narração, diário, recompensa, pausa e desafio ativo.</li>
+  <li><b>Efeitos gravados</b> (9 <code>.ogg</code> em <code>audio/efeitos/</code>): chuva, monção, correnteza e cascata (PacDV, pede crédito, Etapa 31) + curucaca, garça, quero-quero, esturro da onça e passos no gelo (trazidos pelo usuário em 12/12).</li>
+  <li><b>Sons sintetizados</b> (<code>audio.gd</code>): vento, grilos (em laço, à noite), pássaros, esturro da onça, chiado da locomotiva, relógio acelerado, apito de trem, sino de cristal, baque pesado, zunido, ferro, estrondo do golem etc.</li>
+  <li><b>Narração:</b> arquivos em <code>audio/narração/</code> (commit do usuário de 12/12), canais separados <b>Música / Efeitos / Narração</b>; gerado o <code>Roteiro de narração - Tropeiros de Aço.md</code> por <code>extrair_textos_narracao.py</code>.</li>
+  <li><b>Lista de compras de sons:</b> <code>EFEITOS-SONOROS-TROPEIROS-DE-ACO.md</code> — 37 sons sintetizados a trocar, 27 que não existem, 4 vinhetas. Conversor <code>efeito_para_ogg.py</code> (mono 22050 Hz) diz quais dos 64 ainda faltam.</li>
+  <li><b>Ferramentas de áudio:</b> <code>mp3_para_ogg.py</code> (em pedaços — gravar de uma vez derruba o libsndfile), <code>inventario_faixas.py</code> (duração, taxa, faixas idênticas).</li>
+  <li><b>Faixa trocada pelo usuário:</b> <code>fenda.ogg</code> (versão cortada por ele, 2,6 → 1,7 MB).</li>
+</ul>
+
+<!-- ===================== 10. TEXTOS ===================== -->
+<h2>10. Textos, roteiro e documentos</h2>
+<table>
+<thead><tr><th>Documento</th><th>O que é</th></tr></thead>
+<tbody>
+<tr><td><b>Tropeiros de Aço - Documento do Jogo</b> (.md/.html)</td><td>A especificação (06/12): o que o jogo é, o que existe, o que falta e em que ordem fazer. Ganhou “10 desafios por fase” e imagens por fase.</td></tr>
+<tr><td><b>roteiro_tropeiros_de_aço.md</b></td><td>Roteiro de produção (reescrito, Etapa 12): marca, protagonista, carta, abertura, HUD, diário, as 10 fases, conteúdo educativo e checklist de registro pt-BR.</td></tr>
+<tr><td><b>ROTEIRO-DAS-TOCAS-POR-FASE.md</b></td><td>Espelho legível dos <code>historia*.json</code> (os 100 acampamentos).</td></tr>
+<tr><td><b>Roteiro de narração</b></td><td>Textos para narrar, extraídos por script.</td></tr>
+<tr><td><b>EFEITOS-SONOROS-TROPEIROS-DE-ACO.md</b></td><td>Lista de compras de 64 sons.</td></tr>
+<tr><td><b>INVENTARIO-DE-ASSETS</b> (.md/.pdf)</td><td>Inventário dos assets.</td></tr>
+<tr><td><b>Manual do Jogo</b> (.html)</td><td>Manual para o jogador, gerado por <code>gerar_manual.py</code>.</td></tr>
+<tr><td><b>pagina-do-projeto.html</b></td><td>Página de apresentação, com downloads e link do formulário de teste.</td></tr>
+<tr><td><b>README.md</b> (raiz e do jogo)</td><td>Vitrine no GitHub, com 7 fotos do jogo.</td></tr>
+<tr><td><b>prompts-firefly-personagens.md</b></td><td>Prompts de imagem para personagens.</td></tr>
+<tr><td>Documentos do jogo antigo</td><td>“Caminho das Tropas”: Documento, Análise Crítica, “Criei o Caminho das Tropas”. Só consulta.</td></tr>
+</tbody></table>
+<ul>
+  <li><b>Conteúdo educativo:</b> 10 páginas por fase (100 no total), escritas “com cuidado e sem inventar”; o Peabiru, a ferrovia (1880–1905), a Feira de Sorocaba, Castro desde 1857 etc.</li>
+  <li><b>Formulário de teste</b> (<code>formulario-teste/</code>): envio para planilha com títulos curtos; página inicial leva ao formulário.</li>
+</ul>
+
+<!-- ===================== 11. DESEMPENHO ===================== -->
+<h2>11. Desempenho e perfis de qualidade</h2>
+<ul>
+  <li><b>Perfis baixa / média / alta</b> escolhidos pelo renderizador (OpenGL → baixa, mobile → média, Forward+ → alta); o jogador pode trocar na pausa (Esc); se o PC cair abaixo de 24 FPS, o jogo baixa um degrau sozinho.</li>
+  <li><b>OpenGL (PC básico):</b> sem sombra, ambiente chapado, sem FXAA/SSAO/glow/névoa, água simples (<code>water_simples.gdshader</code>). 212 FPS contra 64,6 do Forward+ no mesmo notebook.</li>
+  <li><b>Bench de referência (RTX 3060, 1600×900):</b> ~115–118 FPS médio, 1% pior ~86–89, pior quadro ~44–52 ms. As fases novas, o combate, os modelos de 15 mil triângulos e o Zé Espora não custaram desempenho na trilha.</li>
+  <li>Fase 2 roda a ~145–149 FPS; Fase 4 a ~101 (notebook).</li>
+  <li><b>Ferramentas de medida:</b> <code>--bench</code>, <code>--bench --giro --luz</code>, <code>--fps=&lt;s&gt;</code>, <code>--sem_modelos</code>.</li>
+</ul>
+
+<!-- ===================== 12. EXE/APK ===================== -->
+<h2>12. EXE do Windows e APK do Android</h2>
+<table>
+<thead><tr><th>Entrega</th><th>Como é gerada</th><th>Detalhes</th></tr></thead>
+<tbody>
+<tr><td><b>EXE normal</b></td><td><code>GerarEXE.bat</code> → <code>gerar_exe.py</code></td><td>Um arquivo só (<code>embed_pck</code>); instala os export templates (1,3 GB, com retomada); roda o autoteste e avisa; <code>TropeirosDeAco.exe</code></td></tr>
+<tr><td><b>EXE “PC básico”</b></td><td><code>gerar_exe.py --basico</code></td><td>Forçado em OpenGL trocando o <code>project.godot</code> na exportação (não usa <code>override.cfg</code>)</td></tr>
+<tr><td><b>APK</b></td><td><code>mobile/sincronizar.py --apk</code></td><td>Espelho <code>caminho-das-tropas-android</code> (não se edita à mão); SDK em <code>C:\Users\E.Brizola\AndroidTools\sdk</code></td></tr>
+</tbody></table>
+<ul>
+  <li><b>Tamanho do APK ao longo do tempo:</b> 111 MB (09/12, Fases 5–10) → 147 MB (10/12, trilha e efeitos) → 253 MB (15/12, Etapas 32 e 33).</li>
+  <li><b>Sincronizações do espelho:</b> 09/12, 10/12 e 15/12 — sempre a pedido do usuário (decisão de 07/12: só quando ele pedir). Cada uma com o autoteste do espelho <b>TUDO OK</b>.</li>
+  <li><b>O espelho NÃO tem</b> as Etapas 34 a 37b (corvos, Seu Bento/Dona Firmina, pousos, Nova pasta).</li>
+  <li><b>Aprendizados:</b> um APK de diagnóstico achou o crash do áudio (seção 3.6); o <code>AppData\Local</code> novo é virtualizado pelo app; o autoteste do espelho não pode rodar junto com outro (mesmo salvamento).</li>
+  <li><b>Telefone de teste:</b> Xiaomi 2210129SG, Android 15.</li>
+</ul>
+
+<!-- ===================== 13. AUTOMAÇÃO ===================== -->
+<h2 class="quebra">13. Automação, testes e o PC de teste</h2>
+<h3>13.1 Autoteste e bench</h3>
+<ul>
+  <li><code>godot_console --headless --path . -- --selftest</code> precisa terminar em <b>RESULTADO: TUDO OK</b>. Roda um teste só com <code>--so=&lt;nome&gt;</code> (chefe, caldeira, guardiao, reflexo, balsa, capataz, corvoaco, irmaos_gatilho, peabiru, furnas, correnteza, fenda, travessia, trem, musica, efeitos, final_secreto, salto, perigos, …).</li>
+  <li><code>--fase=N</code> roda o autoteste no mundo da fase N.</li>
+  <li><b>Capturas</b> (<code>--shot=…</code>) de praticamente tudo: <code>--title</code>, <code>--folha</code>, <code>--journal</code>, <code>--hud</code>, <code>--trem</code>, <code>--ponte</code>, <code>--tunel</code>, <code>--cruzamento</code>, <code>--furnas=…</code>, <code>--chefe=…</code>, <code>--corredeira</code>, <code>--fenda</code>, <code>--bruaca</code>, <code>--pouso_fendas</code>, <code>--arma</code>, <code>--saque</code>, <code>--gesto</code>…</li>
+</ul>
+<h3>13.2 Ferramentas do Claude Code (<code>.claude/</code>)</h3>
+<ul>
+  <li><b>checar-sintaxe.ps1:</b> depois de cada edição de <code>.gd</code>, o Godot faz o parse (0,2 s) e avisa se não compila.</li>
+  <li><b>rodar-teste.ps1:</b> no fim do trabalho, pede o autoteste ao PC de teste e compara com o baseline (<b>0 falhas</b>). Espera até 1500 s; o <code>timeout</code> do hook é 1800 s.</li>
+  <li><b>skill <code>/etapa</code>:</b> o ritual de fechar uma etapa (testar, conferir capturas, atualizar o <code>CLAUDE.md</code>, entregar os comandos do git).</li>
+  <li><b>agente <code>revisor</code>:</b> revisor de GDScript (código morto, duplicação, funções grandes, problemas de Godot). Achou bugs sérios nas Etapas 13, 16b, 19, 27b e 30.</li>
+  <li><b>Espelhos para outro agente:</b> <code>AGENTS.md</code>, <code>.codex/</code> e <code>.agents/</code> (15/12).</li>
+</ul>
+<h3>13.3 O PC de teste (a RTX 3060)</h3>
+<ul>
+  <li>Decisão de 07/12: o autoteste e o bench rodam <b>só no desktop RTX 3060</b> (<code>PC_QUARTO</code>); o notebook é <code>DESKTOP-H09BTAR</code> (RTX 3050). Os dois PCs não se enxergam na rede: o transporte é o <b>OneDrive</b> (pedido e resposta por arquivo).</li>
+  <li><code>TESTES-3060.bat</code> (guarda no desktop), <code>trabalhador.ps1</code> (atende pedidos, roda o Godot e grava a resposta), <code>pedir.ps1</code> (cliente), <code>comum.ps1</code>. O batimento tem o nome da máquina para não gerar cópia de conflito do OneDrive. O cliente reenvia o pedido a cada 120 s.</li>
+  <li>O guarda faz <code>--import</code> antes do autoteste, aceita bench sem a palavra RESULTADO e usa aspas no caminho (a pasta tem espaço).</li>
+</ul>
+<h3>13.4 Armadilhas anotadas (para não repetir)</h3>
+<ul>
+  <li>Depois de um merge com <code>class_name</code> novo, rodar <code>--import</code> antes do autoteste.</li>
+  <li><b>Nunca</b> dois autotestes ao mesmo tempo (CPU dividida e salvamento compartilhado → falha falsa “a fenda resolvida fica salva”).</li>
+  <li>O stdout do Godot headless é bufferizado: o log parece parado, mas o processo está vivo.</li>
+  <li>O notebook fica lento quando o OneDrive sincroniza (o autoteste foi de 40 s para 394 s).</li>
+  <li>O PowerShell 5.1 não aceita <code>+</code> no começo da linha para continuar uma expressão em argumento.</li>
+  <li>No headless, vários quadros de física passam num quadro de tela: esperar <code>process_frame</code>, não <code>physics_frame</code>.</li>
+  <li>O bench do notebook varia com o calor (47 → 26 FPS em rodadas seguidas): comparar alternando a ordem.</li>
+</ul>
+
+<!-- ===================== 14. GIT ===================== -->
+<h2>14. Git, GitHub e licença</h2>
+<ul>
+  <li><b>Dois repositórios:</b> o jogo (<code>Tropeiros de Aço/.git</code> → <code>github.com/turminhadacultura-dev/tropeiros-de-aco</code>, 61 commits) e o workspace (<code>PROJETO/.git</code>, sem a pasta do jogo → <code>…/tropeiros-de-aco-conteudo</code>, 26 commits). Os dois foram renomeados em 07/12 (eram <code>caminhodastropas</code> e <code>caminho-das-tropas</code>).</li>
+  <li><b>Uma etapa = um commit + uma tag.</b> 45 tags: <code>etapa0</code> … <code>etapa37b</code>, mais <code>teste-2026-12-12</code>.</li>
+  <li><b>No git:</b> código, dados, <code>.glb</code>, desenhos do usuário e fontes do Blender. <b>Fora:</b> <code>.godot/</code>, <code>build/</code>, fotos da oficina, <code>*.blend1</code>.</li>
+  <li><b>Licença (decisão de 09/12): “continuar particular”.</b> Repositórios públicos, <b>sem licença de uso</b> — <code>LICENSE.md</code> “Todos os direitos reservados” nos dois. Jogar é livre; reutilizar exige autorização. Nada de MIT/CC-BY sem conversa.</li>
+  <li><b>Fim dos worktrees</b> (08/12): todo o trabalho na pasta do OneDrive.</li>
+  <li><b>Aviso do OneDrive:</b> o git falhou duas vezes com “Invalid argument”; ligado <code>windows.appendAtomically=false</code>.</li>
+  <li><b>Estado atual do workspace (16/12):</b> há alterações <b>não commitadas</b> — o <code>Corvo-Vigia-Caminhada.blend</code> modificado e a pasta antiga <code>Design/01-personagens/mula_carga/</code> apagada da árvore (arquivos de construção V3–V5 da mula). Convém conferir antes de commitar.</li>
+  <li>Ficaram fora de commits, por não terem sido conferidos: <code>project.godot</code> (o editor tirou <code>directional_shadow/size=4096</code>; está num <code>git stash</code>), <code>addons/ziva_agent/</code>, <code>CLAUDE-PC_QUARTO.md</code>.</li>
+</ul>
+
+<!-- ===================== 15. BUGS ===================== -->
+<h2>15. Bugs encontrados e corrigidos</h2>
+<table>
+<thead><tr><th>Quando</th><th>Bug</th><th>Correção</th></tr></thead>
+<tbody>
+<tr><td>04/12</td><td>Tela pisca/trava ao virar o mouse (retângulos da cor da névoa)</td><td>Névoa volumétrica desligada; F11 para tela cheia; trava de instância</td></tr>
+<tr><td>05/12</td><td>Mata inteira preta no OpenGL (Godot #125906, MultiMesh sem cor de instância)</td><td><code>use_colors = true</code> antes de <code>instance_count</code> e cor branca em cada instância</td></tr>
+<tr><td>07/12</td><td><code>--shot</code> deixava a janela aberta (<code>is_position_visible</code> inexistente no Godot 4)</td><td>Trocado por <code>is_position_in_frustum</code></td></tr>
+<tr><td>07/12</td><td>Cor hex errada no céu e no capim (sRGB x número cru)</td><td>Três leituras de cor em <code>fase.gd</code></td></tr>
+<tr><td>07/12</td><td><code>_travessia_feita</code> devolvia falso e travava a página de todas as tocas</td><td>Devolve verdadeiro para tocas sem cruzamento</td></tr>
+<tr><td>08/12</td><td>Fenda resolvida reabria ao recarregar; Esc saía sem fechar; duas Dimensões com dois <code>[E]</code></td><td>Conferir depois das flags; trava <code>_fenda_movendo</code></td></tr>
+<tr><td>08/12</td><td>Caso <code>"relogio"</code> sem <code>return</code></td><td><code>return</code> restaurado</td></tr>
+<tr><td>08/12</td><td>Eco do cristal ressoava de pé no alto da água (desafio contornável)</td><td>Exige estar no platô (pés, não câmera)</td></tr>
+<tr><td>08/12</td><td>Salto temporal levava o jogador ao fim do caminho</td><td><code>posicao_fase</code> no salvamento</td></tr>
+<tr><td>08/12</td><td>Jogo não compilava (<code>jornal_circulado</code>, <code>destino</code> duplicado, função inexistente)</td><td>Corrigidos na Etapa 27</td></tr>
+<tr><td>08/12</td><td>Desafios das Fases 5–10 sem alvos (fase nunca terminava)</td><td>Qualquer coisa a observar vira alvo; poste de observação</td></tr>
+<tr><td>08/12</td><td>Corredeira = poço de 7 m; base espelhada; travessia contornável; natação em todas as fases</td><td>Canal no vau, base canônica, estado da travessia, <code>pode_nadar</code> só na Fase 5</td></tr>
+<tr><td>08/12</td><td>Golem parava a 2,2000001 m do pilar para sempre</td><td><code>CHEGOU_FOLGA</code> de 2 cm</td></tr>
+<tr><td>08/12</td><td>Chave <code>"title"</code> em vez de <code>"titulo"</code> nos chefões 5 a 10</td><td>Subtítulo da barra do chefe restaurado</td></tr>
+<tr><td>09/12</td><td>Rodas de espera do vau não nasciam na Fase 2 (procurava “Iapó” pelo nome)</td><td>Pouso do vau achado pelos dados do mundo</td></tr>
+<tr><td>09/12</td><td>Sons do jogo nulos no epílogo (<code>stream</code> nulo)</td><td>Sons criados antes de tocar</td></tr>
+<tr><td>12/12</td><td><b>APK fechava ~2 s depois do título</b> (SIGSEGV de áudio)</td><td>64 quadros de folga nos sons em laço</td></tr>
+<tr><td>15/12</td><td>Notas <code>[Revisar: …]</code> apareciam para o jogador (Fase 4)</td><td>Removidas; dúvidas no roteiro</td></tr>
+<tr><td>15/12</td><td>Fase 1 mostrava 1771 na tela (a carta diz 1871)</td><td>Ano corrigido; semente do mundo mantida</td></tr>
+<tr><td>15/12</td><td>Zé Espora todo branco no <code>.glb</code></td><td>Rampas de cor trocadas pela cor média</td></tr>
+<tr><td>15/12</td><td>300 animações duplicadas no pouso das fendas</td><td><code>ACTIVE_ACTIONS</code></td></tr>
+</tbody></table>
+<p><b>Testes consertados:</b> a onça (orientação herdada), o perigos (vigia dentro do raio das tocas, espera por callbacks e tweens), <code>esperas[0]</code> estourando array na Fase 2, e o teste do raso que não testava nada.</p>
+
+<!-- ===================== 16. DECISÕES ===================== -->
+<h2>16. Decisões tomadas pelo usuário</h2>
+<p class="peq">O código cuida do técnico; o que é jogo — o que é divertido, crível em 1871, não tedioso para 12+ — é sempre decisão do usuário.</p>
+<table>
+<thead><tr><th>Data</th><th>Decisão</th></tr></thead>
+<tbody>
+<tr><td>04/12</td><td>Trocar todo o design (personagens e cenário) pelos desenhos dele, no Blender; focar só no design e depois gerar o APK. As obras saem das tocas.</td></tr>
+<tr><td>06/12</td><td>As 10 pinturas voltam como ilustração da página do diário.</td></tr>
+<tr><td>07/12</td><td>Salto leva à fase seguinte e substitui o certificado. Viamão é a Fase 1. Trilho no lugar da estrada, trem fatal, pousos viram estações, uma tropa só. Desafio do trem em 3 tocas; relógio de bolso é item. Autoteste só no desktop RTX 3060. Android só sincroniza quando ele pedir.</td></tr>
+<tr><td>08/12</td><td>Golpe no clique esquerdo ou [Q]; o golpe sempre tira vida; chefão é o 10º desafio e dispara o salto; um chefão por fase. Cada chefão tem seus 3 ataques e sua regra de vitória. Gravidade que oscila e cascata que sobe na Fase 4. Natação contra a correnteza na Fase 5. Fim dos worktrees.</td></tr>
+<tr><td>09/12</td><td>Novo Jogo+ sem o Traje Tropeiro Temporal (a recompensa é a carta); galeria no diário da fase atual. Licença: continuar particular. A distância do pouso ao vau na Fase 2 não é pendência. Limpeza geral da pasta.</td></tr>
+<tr><td>12/12</td><td>Vento contínuo sai; ficam os grilos à noite, em trechos.</td></tr>
+<tr><td>15/12</td><td>Seu Bento e Dona Firmina são “especiais”; cada fenda sorteia um, dá uma curiosidade e um presente (5 presentes). A mula madrinha não aparece como mula nova. O pouso da Introdução às Fendas aparece em todas as fases com fenda. Os 4 pousos da Fase 1 usam o conjunto todo do Blender. Parar o autoteste nas Etapas 34 e 35.</td></tr>
+<tr><td>16/12</td><td>Usar a “Nova pasta” (20 <code>.blend</code>) como fonte; usar as duas mulas indicadas (<code>Mula-V5-Blindada-Ze-Espora</code> + <code>Ze-Espora-Montar-e-Desmontar</code>); reexportar os pousos (sim); trajes dos NPCs adiados.</td></tr>
+</tbody></table>
+<p><b>Decisões minhas (Claude) que o usuário ainda precisa confirmar:</b> todo tropeiro comum veste capa/poncho de inverno nas fases com neve; <code>Ferrovia.BITOLA</code> de 1,0 para 1,42 m; a “Capa de inverno” parece um vestido claro com boina azul — é isso mesmo?</p>
+
+<!-- ===================== 17. NÚMEROS ===================== -->
+<h2>17. Evolução dos números de teste</h2>
+<table>
+<thead><tr><th>Quando</th><th>Etapa</th><th>Autoteste</th><th>Bench (médio)</th></tr></thead>
+<tbody>
+<tr><td>05/12</td><td>Perfis de qualidade</td><td>baseline de 7 falhas (vigia 2, salteador 1, onça 3, desmaio 1)</td><td>64,6 (notebook); 212 no OpenGL</td></tr>
+<tr><td>07/12</td><td>12 a 15</td><td>1 falha (onça) com a máquina livre; 108 OK</td><td>~165–177 (notebook)</td></tr>
+<tr><td>07/12</td><td>16b</td><td>3060: 125 OK, 7 falhas</td><td>Fase 2: 149; Fase 1: 116</td></tr>
+<tr><td>08/12</td><td>17b / 18</td><td>152 OK · 3060: 144 → 204 OK, 7 falhas</td><td>115,2</td></tr>
+<tr><td>08/12</td><td>19d</td><td>3060: 234 OK, 7 falhas</td><td>115,3</td></tr>
+<tr><td>08/12</td><td>27</td><td>3060: 337 OK, 7 falhas</td><td>117,3</td></tr>
+<tr><td>08/12</td><td>Baseline corrigido</td><td><b>0 falhas</b></td><td>116,8</td></tr>
+<tr><td>09/12</td><td>28 e 30</td><td><b>344 OK, TUDO OK</b></td><td>116,9 → 117,8</td></tr>
+<tr><td>09/12</td><td>31</td><td><b>347 OK, TUDO OK</b></td><td>113,2 → 115,0</td></tr>
+<tr><td>15/12</td><td>33</td><td><b>354 OK, TUDO OK</b></td><td>115,8 a 116,7</td></tr>
+<tr><td>15–16/12</td><td>34 a 37b</td><td><span class="pend">não rodado</span> (o usuário mandou parar)</td><td><span class="pend">não rodado</span></td></tr>
+</tbody></table>
+<p>As checagens cresceram de <b>~106 para 354</b> sem uma falha nova. Cobertura atual: todos os chefões, todas as fases, fendas e enigmas, salto, travessia, trem, música, efeitos, final secreto e galeria.</p>
+
+<!-- ===================== 18. PENDÊNCIAS ===================== -->
+<h2 class="quebra">18. O que está pendente</h2>
+<h3>Para o olho e o ouvido do usuário</h3>
+<ul class="check">
+  <li><b>Jogar e ouvir</b>: volumes da música contra os efeitos, o laço da chuva/rio/cascata (se “estala” na emenda), fade, e se alguma faixa tem voz cantada.</li>
+  <li>Revisar os <b>textos rascunho do Claude</b>: Fase 2, Fase 4, <code>chefoes.json</code> (falas e vitórias), <code>curiosidades_especiais.json</code>, <code>pouso_fendas.json</code>, falas dos presentes, epílogo secreto.</li>
+  <li>Revisar as <b>Fases 6 e 7</b> (ainda sem revisão do usuário).</li>
+  <li>Ver o Zé Espora correndo de costas e a escala jogando; tamanho da borduna e do facão na tela; presentes e mula madrinha.</li>
+  <li>Confirmar: bitola do trem (1,42), trajes de inverno em todos os tropeiros, o que é a “Capa de inverno”.</li>
+  <li>Equilíbrio dos chefões (vida 12, ponto fraco −3, golpe −1; ciclo de 45 s, platô a 2,9 m).</li>
+  <li><b>Testar com jogadores reais</b> (os tocas estão difíceis ou fáceis demais? <code>HIDDEN_RANGE</code>, <code>VIGIA_RANGE_*</code>).</li>
+</ul>
+<h3>Código e testes</h3>
+<ul class="check">
+  <li><b>Autoteste completo e bench na RTX 3060</b> para as Etapas 34 a 37b (nada rodado depois da Etapa 33).</li>
+  <li>Conferir: porta de dormir dos pousos modelados (coordenadas estimadas); os pousos Ponta Grossa e Jaguariaíva; o pouso da Introdução às Fendas nas Fases 5, 7 e 9 (o lugar pode não achar chão); a entrega do presente no jogo.</li>
+  <li>Etapa 26: o usuário jogar o epílogo e aprovar os textos.</li>
+  <li>Decidir se o pouso das fendas some depois da fenda 1; falas da Introdução às Fendas (hoje só a cena animada).</li>
+  <li>Refatorações adiadas: <code>_test_furnas</code> grande demais; fatias do ciclo do ar são strings (virar <code>enum</code>); listas duplicadas de cascatas; <code>cantil_metal</code> sem uso como alvo.</li>
+  <li><code>conversar</code> e <code>entregar</code> (gestos do sapo) ainda sem uso; trajes dos NPCs adiados.</li>
+  <li>A <b>mula V5</b> do usuário não encaixa trocando o arquivo (pernas dentro do corpo); <code>mule.gd</code> precisa de peças separadas — ou usar o caminho da <code>MulaZe</code>.</li>
+  <li>Variações do tropeiro (Brasa, Erva-Mate, Mel) viram modelos diferentes no sorteio.</li>
+  <li>O <b>Arreio</b> (Fase 7) virar a arma que o usuário quer desenvolver.</li>
+  <li>O script de exportação dos 4 pousos da Etapa 36c e o da Introdução às Fendas não estão no repositório.</li>
+</ul>
+<h3>Áudio</h3>
+<ul class="check">
+  <li>Baixar e converter os <b>64 efeitos</b> da lista (37 a trocar + 27 inexistentes, entre eles tiros dos Irmãos Gatilho, chicote do Capataz, Corvo-de-Aço, Lobo da Cerração); ligar cada um com <code>Ambience.efeito()</code>.</li>
+  <li>4 vinhetas de música (salto, desmaio, ferro/vapor da Fase 2) e os 2 conflitos de faixa (Duelo na Fronteira, Noite das Lanternas).</li>
+  <li>Se o APK pesar demais (253 MB): música em mono ou taxa menor — mexe nas faixas já aprovadas.</li>
+</ul>
+<h3>Entrega</h3>
+<ul class="check">
+  <li><b>Sincronizar o espelho Android</b> com as Etapas 34 a 37b e gerar APK novo (só a pedido do usuário). Medir no celular o custo do Zé Espora animado.</li>
+  <li>Commitar o estado atual do workspace (Vigia modificado, pasta <code>mula_carga/</code> removida) depois de conferir; decidir o que fazer com o <code>git stash</code> do <code>project.godot</code> e com <code>addons/ziva_agent/</code>.</li>
+  <li>Publicar as tags novas no GitHub (o <code>push</code> fica a cargo do usuário).</li>
+</ul>
+
+<div class="rodape">
+  Tropeiros de Aço: O Caminho das Tropas · Histórico completo do projeto · 04/12/2026 a 16/12/2026<br>
+  Fontes: <code>git log</code> dos dois repositórios, <code>Tropeiros de Aço/CLAUDE.md</code> e <code>CLAUDE.md</code> do workspace · criado por Elton Brizola · turminhadacultura.com.br
+</div>
+
+</div>
+</body>
+</html>
