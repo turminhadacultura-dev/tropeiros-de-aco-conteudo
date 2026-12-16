@@ -1,0 +1,7 @@
+SAPO TROPEIRO — Pousos, fases 03 a 10
+
+24 modelos .blend editáveis gerados e reabertos em Blender 4.3.2.
+Cada fase tem 3 variantes; os modelos contêm materiais e PORTA_DORMIR.
+A geometria foi verificada para o círculo livre de 3 m, limites de triângulos e quantidade de objetos. Ver validacao.json.
+São modelos low-poly iniciais, interpretados a partir das fichas: alguns acessórios e elementos arquitetônicos são simplificados ou ausentes, ainda sem validação visual e sem integração no Godot.
+Extraia na pasta GPT do seu projeto.

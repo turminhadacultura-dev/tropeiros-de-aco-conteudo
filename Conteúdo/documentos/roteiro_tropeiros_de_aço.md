@@ -845,32 +845,56 @@ está chamando alguém.
 
 **Condição:** ter resolvido **as 5 fendas** antes de derrotar o Comandante Corvo.
 
-> *Após a queda do Comandante Corvo e o resgate de Joaquim nos paredões do Guartelá, a Máquina
-> começa a emitir um zumbido calmo — não mais de sobrecarga, mas de sintonia. As cinco engrenagens
-> coletadas nas fendas brilham no alforje de Chico e flutuam até se encaixarem no núcleo da máquina.*
+> *O zumbido da Máquina baixa até virar um tique-taque calmo. As cinco engrenagens flutuam do alforje do Chico, giram uma vez no ar e se encaixam no núcleo. Uma fenda dourada, firme como porta de casa, se abre.*
 >
-> *Uma fenda dourada e estável se abre. Dela sai um homem alto, de sobretudo empoeirado, óculos de
-> latão e um relógio de bolso no coleto: **Dunkfield Jones**.*
+> *Sai dela um homem alto, de sobretudo empoeirado, óculos de latão e um relógio de bolso no coleto.*
 >
-> **Dunkfield Jones:** *"Impressionante... achei que ninguém jamais juntaria os cinco fragmentos
-> do meu calibrador. Ainda mais no meio dos Campos Gerais."*
+> **Dunkfield Jones:** *"Cinco fragmentos. Achei que a trilha ia engolir todos."*
 >
-> **Joaquim:** *(ajeitando o chapéu, com um meio sorriso)* *"Eu disse pro senhor, seu Jones...
-> tropeiro velho nunca esquece uma trilha, nem quando ela rasga o tempo."*
+> **Joaquim:** *(ajeitando o chapéu)* *"Eu avisei o senhor, seu Jones. Tropeiro velho não esquece caminho, nem quando ele rasga o tempo."*
 >
-> **Chico Léguas:** *"Espera aí, Joaquim... você já conhecia esse sujeito?!"*
+> **Chico:** *"Joaquim... o senhor conhecia esse homem esse tempo todo?"*
 >
-> **Dunkfield Jones:** *"Há muitos anos, minha máquina caiu nesta região durante um teste de salto.
-> Foi Joaquim quem me ajudou a escondê-la para que não caísse em mãos erradas — e por isso o Bando
-> do Corvo precisava dele para decifrar as rotas de energia dos Campos Gerais. Estas terras são um
-> ponto natural de convergência do tempo."*
+> **Dunkfield Jones:** *"Minha máquina caiu aqui num teste de salto, muito antes de você nascer. Seu amigo me ajudou a escondê-la. Esta terra dobra o tempo: os caminhos das tropas se cruzam aqui desde antes de haver estrada."*
 >
-> *Jones estende um pequeno relógio de aço gravado com o símbolo dos Tropeiros.*
+> **Dunkfield Jones:** *(olhando o Corvo caído)* *"O Comandante não queria roubar nada. Queria **desfazer**. Sem tropa e sem feira, a ferrovia nunca teria o dinheiro para chegar. Sem ferrovia, o mundo dele não acabaria."*
 >
-> **Dunkfield Jones:** *"Você provou que sabe andar entre eras sem perder o rumo, Chico. Guarde
-> isso. Se o tempo voltar a sair dos trilhos... os Campos Gerais vão precisar de um Tropeiro de Aço."*
+> **Joaquim:** *"Por isso eu menti pra ele sobre Jaguariaíva, menino. Um tropeiro que engana o ladrão salva mais gente que um que luta com ele."*
 >
-> *A tela escurece com o som de um relógio batendo em compasso firme.*
+> **Chico:** *"Então a máquina me chamou por causa disso?"*
+>
+> **Dunkfield Jones:** *"Chamou, por causa disto."* *(Aponta a ferradura no peito do Chico. Ela brilha fraco.)* *"A máquina reconhece a trilha de quem a carrega. Não fui eu quem escolheu você, rapaz. Ela escolheu."*
+>
+> *Jones estende um relógio de aço gravado com o símbolo dos Tropeiros.*
+>
+> **Dunkfield Jones:** *"Ela costuma chamar uma vez por geração. Se o tempo sair dos trilhos de novo, o relógio vai bater diferente. Aí você saberá que chegou a hora."*
+>
+> *A fenda se fecha. O relógio dá uma batida firme. A tela escurece.*
+
+**O gancho:** a última linha deixa a máquina aberta. No Novo Jogo+ o relógio de aço bate em momentos aleatórios nas fases, o que pode virar pista para uma continuação.
+
+**O plano do Corvo (decisão de 16/12/2026):** impedir que a ferrovia chegue aos Campos Gerais, porque o Bando só vive enquanto existirem tropas e estradas de mula. O dinheiro das tropas da feira paga o ferro dos trilhos; a mentira do Joaquim sobre Jaguariaíva salvou essas tropas. A ferradura é o "fio de aço" que a máquina reconhece, e é por isso que ela chama o Chico.
+
+#### 10.2.1 As pistas do final secreto, plantadas nas Cartas
+
+O plano e o Jones não são revelados do nada: cada Carta do Joaquim (`carta.texto` de cada fase) ganhou um parágrafo curto, antes do caminho. Na primeira jogada parecem tempero; depois do final secreto, o jogador percebe que estavam todas lá. O Joaquim nunca diz o plano inteiro (o Corvo poderia ler as páginas).
+
+| Fase | Pista na Carta (voz do Joaquim) |
+|---|---|
+| 1. Caminho de Viamão, 1871 | *Uma coisa me incomoda, rapaz: ele não quer o dinheiro das tropas para gastar. Quer que ele não chegue aonde vai. Ainda não entendi por quê.* |
+| 2. Caminho dos Trilhos, 1901 | *Vi um mapa dobrado no bolso do Corvo, com uma linha de ferro desenhada de Ponta Grossa para baixo. Estava riscada a carvão, de ponta a ponta.* |
+| 3. Caminho de Peabiru, 1701 | *Este chão é mais velho que tropa, que estrada, que tudo. Esta terra dobra o tempo, e a máquina sabe disso. Não foi por acaso que ela nos trouxe justo para cá.* |
+| 4. Furnas do Espelho, 1884 | *Vi o Corvo num espelho, e o reflexo dele sorria. Dizia baixinho: "Sem tropa que pague, não tem trilho. Sem trilho, não tem fim para nós."* |
+| 5. Corredeiras do Iapó, 1935 | *Vi as tropas paradas na outra margem, esperando a água baixar. O dinheiro que elas levam um dia vira trilho de ferro. Que não passe na mão errada.* |
+| 6. Muros de Capão Alto, 1760 | *Os fazendeiros daqui vendem muita mula para a feira. Se a feira some, some o ferro que ainda nem nasceu. O Corvo pensa no tempo como quem corta uma corda.* |
+| 7. Arenitos de Vila Velha, 1820 | *Escutei na pedra um tique-taque que não é do Corvo: um relógio de bolso, velho, batendo calmo. Conheço esse som. Foi com ele que tudo começou.* |
+| 8. Vila Nova de Castro, 1899 | *Num jornal, a data da inauguração da linha estava circulada a tinta. Ele quer chegar antes dessa data. Quer que a ferrovia nunca saia do papel.* |
+| 9. Bosque da Geada Negra, 1953 | *A geada parou um relógio velho preso numa araucária. Mesmo parado, ele aponta o rumo. Tem coisa que o tempo não consegue apagar.* |
+| 10. Paredões do Guartelá, 1871 | *Se juntaste as cinco peças do calibrador, a máquina vai te escutar. Há um homem do outro lado dela, e ele não é teu inimigo.* |
+
+A Fase 7 é a única que aponta para o Jones (o tique-taque que volta no final). A Fase 10 só faz sentido pleno para quem resolveu as 5 fendas.
+
+**No jogo (16/12/2026):** a cena acima está na lista `CENAS_FINAL_SECRETO` do `main.gd` (11 cenas, a última é a carta do Joaquim) e as pistas estão nos `historia*.json`. Falta ouvir/jogar e aprovar os textos, e decidir se o moço do bando aparece atrás do Jones, sem falas.
 
 ### 10.3 O que o final destrava
 

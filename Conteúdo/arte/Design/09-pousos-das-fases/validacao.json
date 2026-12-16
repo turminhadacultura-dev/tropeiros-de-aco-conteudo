@@ -1,0 +1,458 @@
+[
+  {
+    "modelo": "peabiru_oca_comprida",
+    "triangulos": 2688,
+    "objetos": 5,
+    "dimensoes": [
+      9.34,
+      7.04,
+      3.71
+    ],
+    "porta": [
+      0,
+      3.4,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.23
+  },
+  {
+    "modelo": "peabiru_casa_subterranea",
+    "triangulos": 566,
+    "objetos": 5,
+    "dimensoes": [
+      9.81,
+      5.0,
+      3.3
+    ],
+    "porta": [
+      0,
+      3.925,
+      1.2
+    ],
+    "ajuste_y": 0.525,
+    "abertura_blender": "OK",
+    "limite_tri": 4000,
+    "distancia_terreiro_conservadora_m": 3.025
+  },
+  {
+    "modelo": "peabiru_abrigo_laje",
+    "triangulos": 164,
+    "objetos": 6,
+    "dimensoes": [
+      7.87,
+      3.93,
+      5.0
+    ],
+    "porta": [
+      0,
+      3.4,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.645
+  },
+  {
+    "modelo": "furnas_cupula_cristal",
+    "triangulos": 192,
+    "objetos": 5,
+    "dimensoes": [
+      9.3,
+      5.59,
+      4.63
+    ],
+    "porta": [
+      0,
+      3.8250000953674315,
+      1.2
+    ],
+    "ajuste_y": 0.425,
+    "abertura_blender": "OK",
+    "limite_tri": 4000,
+    "distancia_terreiro_conservadora_m": 3.025
+  },
+  {
+    "modelo": "furnas_cabana_reflexo",
+    "triangulos": 1372,
+    "objetos": 15,
+    "dimensoes": [
+      7.32,
+      3.4,
+      6.04
+    ],
+    "porta": [
+      0,
+      3.2800000000000002,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.281
+  },
+  {
+    "modelo": "furnas_boca_furna",
+    "triangulos": 1356,
+    "objetos": 14,
+    "dimensoes": [
+      9.94,
+      3.76,
+      6.55
+    ],
+    "porta": [
+      0,
+      4.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 4.18
+  },
+  {
+    "modelo": "iapo_trapiche_palafita",
+    "triangulos": 1180,
+    "objetos": 18,
+    "dimensoes": [
+      11.39,
+      3.97,
+      5.53
+    ],
+    "porta": [
+      0,
+      3.5586960190323156,
+      2.9
+    ],
+    "ajuste_y": 0.279,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.027
+  },
+  {
+    "modelo": "iapo_casa_barqueiro",
+    "triangulos": 948,
+    "objetos": 18,
+    "dimensoes": [
+      8.8,
+      3.85,
+      3.8
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4800,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "iapo_galpao_balsa",
+    "triangulos": 848,
+    "objetos": 17,
+    "dimensoes": [
+      9.15,
+      4.14,
+      5.0
+    ],
+    "porta": [
+      2,
+      3.98,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5500,
+    "distancia_terreiro_conservadora_m": 3.457
+  },
+  {
+    "modelo": "capao_capela_taipa",
+    "triangulos": 792,
+    "objetos": 17,
+    "dimensoes": [
+      9.6,
+      3.6,
+      6.3
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "capao_paiol",
+    "triangulos": 1120,
+    "objetos": 18,
+    "dimensoes": [
+      8.41,
+      4.02,
+      4.55
+    ],
+    "porta": [
+      0,
+      3.4440626031488963,
+      1.9
+    ],
+    "ajuste_y": 0.264,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.027
+  },
+  {
+    "modelo": "capao_casa_agregado",
+    "triangulos": 844,
+    "objetos": 16,
+    "dimensoes": [
+      10.33,
+      4.44,
+      4.75
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "arenito_lapa_acampamento",
+    "triangulos": 953,
+    "objetos": 8,
+    "dimensoes": [
+      9.24,
+      4.49,
+      5.93
+    ],
+    "porta": [
+      0,
+      3.4,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.44
+  },
+  {
+    "modelo": "arenito_rancho_encostado",
+    "triangulos": 1688,
+    "objetos": 16,
+    "dimensoes": [
+      9.35,
+      4.76,
+      5.46
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4800,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "arenito_abrigo_torre",
+    "triangulos": 961,
+    "objetos": 4,
+    "dimensoes": [
+      4.75,
+      4.66,
+      6.37
+    ],
+    "porta": [
+      0,
+      3.6250000953674317,
+      1.2
+    ],
+    "ajuste_y": 0.425,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.025
+  },
+  {
+    "modelo": "vila_sobrado_sacada",
+    "triangulos": 1096,
+    "objetos": 18,
+    "dimensoes": [
+      8.12,
+      4.07,
+      6.7
+    ],
+    "porta": [
+      0,
+      3.5049999523162843,
+      1.2
+    ],
+    "ajuste_y": 0.325,
+    "abertura_blender": "OK",
+    "limite_tri": 5200,
+    "distancia_terreiro_conservadora_m": 3.025
+  },
+  {
+    "modelo": "vila_casa_pasto",
+    "triangulos": 860,
+    "objetos": 18,
+    "dimensoes": [
+      9.6,
+      3.6,
+      5.18
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "vila_estalagem_patio",
+    "triangulos": 1004,
+    "objetos": 17,
+    "dimensoes": [
+      10.46,
+      4.28,
+      3.8
+    ],
+    "porta": [
+      -2,
+      3.8800000000000003,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5500,
+    "distancia_terreiro_conservadora_m": 3.88
+  },
+  {
+    "modelo": "geada_cabana_toras",
+    "triangulos": 1388,
+    "objetos": 18,
+    "dimensoes": [
+      9.45,
+      3.6,
+      5.38
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "geada_abrigo_serraria",
+    "triangulos": 1000,
+    "objetos": 16,
+    "dimensoes": [
+      10.47,
+      4.14,
+      4.3
+    ],
+    "porta": [
+      3,
+      3.98,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5500,
+    "distancia_terreiro_conservadora_m": 3.457
+  },
+  {
+    "modelo": "geada_rancho_pinhao",
+    "triangulos": 948,
+    "objetos": 16,
+    "dimensoes": [
+      9.45,
+      3.6,
+      3.4
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 4500,
+    "distancia_terreiro_conservadora_m": 3.181
+  },
+  {
+    "modelo": "guartela_gruta_fachada",
+    "triangulos": 1512,
+    "objetos": 16,
+    "dimensoes": [
+      11.01,
+      4.16,
+      7.64
+    ],
+    "porta": [
+      0,
+      3.93,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.93
+  },
+  {
+    "modelo": "guartela_plataforma_cornija",
+    "triangulos": 1361,
+    "objetos": 6,
+    "dimensoes": [
+      9.94,
+      5.2,
+      6.55
+    ],
+    "porta": [
+      0,
+      4,
+      3.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.183
+  },
+  {
+    "modelo": "guartela_abrigo_quatro_eras",
+    "triangulos": 932,
+    "objetos": 17,
+    "dimensoes": [
+      6.89,
+      3.77,
+      5.42
+    ],
+    "porta": [
+      0,
+      3.18,
+      1.2
+    ],
+    "ajuste_y": 0,
+    "abertura_blender": "OK",
+    "limite_tri": 5000,
+    "distancia_terreiro_conservadora_m": 3.181
+  }
+]
