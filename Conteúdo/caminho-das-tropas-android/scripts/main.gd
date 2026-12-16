@@ -626,6 +626,13 @@ func _generate() -> void:
 	if _chegou_pelo_salto:
 		# A cena nasceu por causa de um salto: o jogador entra direto na era
 		# nova, sem a tela de título.
+		if _carta_propria:
+			# A era nova tem a folha de rota e a carta do Joaquim dela: a folha
+			# acende sobre o título, e depois dela vem a carta (_start_game).
+			_set_flag("carta_lida", false)
+			_set_state(State.TITLE)
+			_abrir_folha()
+			return
 		_set_flag("carta_lida", true)
 		_set_state(State.PLAYING)
 		ui.show_toast("%s · %d — o tempo virou outra vez." % [
@@ -761,11 +768,13 @@ func _load_story(fase_id: int = 1) -> void:
 	# A fase pode ter a historia dela: os 10 desafios, os textos e o diario
 	# dela (data/historia_faseN.json). O que ela nao trouxer continua valendo a
 	# historia base (a carta do Joaquim, o resgate, o fim da jornada).
+	_carta_propria = false
 	var ef := FileAccess.open("res://data/historia_fase%d.json" % fase_id, FileAccess.READ)
 	if ef:
 		var parsed2: Variant = JSON.parse_string(ef.get_as_text())
 		if parsed2 is Dictionary:
 			var d := parsed2 as Dictionary
+			_carta_propria = d.has("carta") and d.has("folha_rota")
 			for k in d:
 				historia[k] = d[k]
 			camps = historia.get("acampamentos", []) as Array
@@ -3591,7 +3600,8 @@ func _show_letter() -> void:
 	ui.show_story("Carta", str(carta.get("titulo", "Uma carta")), text, "", "", "Pegar a trilha   [E]")
 	_story_kind = "carta"
 	_set_state(State.NARRATION)
-	_say(text, "carta")
+	# A gravação é a carta da Fase 1; as outras fases leem o texto delas.
+	_say(text, "carta" if _fase.id_atual == 1 else "")
 
 
 ## Página do diário achada no pouso i: conta a história e
@@ -4562,6 +4572,8 @@ func _congelar_mundo(parar: bool) -> void:
 ## O mundo está nascendo por causa de um salto: o jogador entra direto na
 ## era nova, sem a tela de título.
 var _chegou_pelo_salto := false
+## A fase traz a carta do Joaquim e a folha de rota dela (historia_faseN.json).
+var _carta_propria := false
 ## Para onde o salto está levando (0 = nenhum salto pendente). Vive no
 ## `Fase.salto_para` enquanto a cena é recriada e passa para cá quando a
 ## cena nova acorda.
@@ -5870,6 +5882,20 @@ func _test_musica() -> bool:
 	ok = _check(faltam_aleatorias.is_empty(), "música: a seleção aleatória tem arquivos para todas as faixas %s" % str(faltam_aleatorias)) and ok
 	ok = _check(Musica.FAIXAS_JOGO.size() >= 45, "música: a seleção aleatória mistura as faixas antigas e novas") and ok
 	m.free()
+	# Decisão do usuário (15/12/2026): o sorteio é só na exploração. Chefão,
+	# noite, pouso, perigo e fenda tocam as faixas da fase.
+	var mr := Musica.new()
+	add_child(mr)
+	mr.pedir("exploracao", 1, false, 0.1)
+	ok = _check(mr.momento == "aleatoria", "música: na exploração a faixa é sorteada") and ok
+	mr.pedir("chefe", 1, false, 0.1)
+	ok = _check(mr.momento == "chefe" and mr._lista == mr.faixas_de("chefe", 1), "música: o chefão sai do sorteio e toca a faixa da fase") and ok
+	mr.pedir("exploracao", 1, false, Musica.FIRME + 0.1)
+	mr.pedir("exploracao", 1, false, 0.1)
+	mr.pedir("noite", 1, false, Musica.FIRME + 0.1)
+	mr.pedir("noite", 1, false, 0.1)
+	ok = _check(mr.momento == "noite" and mr._lista == mr.faixas_de("noite", 1), "música: a noite sai do sorteio e toca a faixa da fase") and ok
+	mr.queue_free()
 	var st0 := state
 	state = State.SALTO
 	ok = _check(_momento_musica() == "silencio", "música: no salto, silêncio") and ok
@@ -6682,6 +6708,29 @@ func _run_bench() -> void:
 	var worst := 1.0 / times[times.size() - 1]
 	print("BENCH  quadros=%d  FPS médio=%.1f  1%% pior=%.1f  pior quadro=%.1f  GPU=%s" % [times.size(), avg, p99, worst, RenderingServer.get_video_adapter_name()])
 	get_tree().quit()
+
+
+## Mede o FPS com a câmera parada olhando uma cena montada (--shot --chefe=<modo> --fps=<segundos>):
+## serve para comparar uma cena (o Zé Espora a pé fugindo) com outra (o chefão montado).
+func _medir_fps_parado(secs: float) -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var times: Array[float] = []
+	var t := 0.0
+	var last := Time.get_ticks_usec()
+	while t < secs:
+		await get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		var dt := (now - last) / 1000000.0
+		last = now
+		t += dt
+		times.append(dt)
+	times.sort()
+	var total := 0.0
+	for x in times:
+		total += x
+	print("FPS-PARADO  modo=%s  quadros=%d  FPS médio=%.1f  1%% pior=%.1f  pior quadro=%.1f  GPU=%s" % [
+		str(_args.get("chefe", "")), times.size(), times.size() / total,
+		1.0 / times[int(times.size() * 0.99)], 1.0 / times[times.size() - 1], RenderingServer.get_video_adapter_name()])
 
 
 var _luz_n := 0
@@ -9129,6 +9178,8 @@ func _run_shot() -> void:
 					if modo == "flutuacao":
 						rf3._alvo = ch.global_position + c.rumo * 3.0
 			await get_tree().process_frame
+		if _args.has("fps"):
+			await _medir_fps_parado(float(_args["fps"]))
 	if _args.has("site"):
 		var s := sites[int(_args["site"])]
 		if _args.has("reveal"):

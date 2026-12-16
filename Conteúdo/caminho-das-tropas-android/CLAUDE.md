@@ -92,7 +92,7 @@ Ver a seção "Etapa 6" no fim deste arquivo (atualizada a cada passo concluído
 - [x] autoteste TUDO OK; bench 64.4 / 49.2
 - O ciclo do dia: 1 h de jogo = 100 s (`day_cycle.gd`), dia inteiro = 40 min.
 
-## Etapa 8 (melhorias baratas da análise crítica: `..\Caminho das Tropas - Analise Critica de Game Design.md`)
+## Etapa 8 (melhorias baratas da análise crítica: `..\Conteúdo\documentos\Caminho das Tropas - Analise Critica de Game Design.md`)
 - [x] backup `backups\etapa8-antes-das-melhorias`
 - [x] brilho dourado só como dica depois de 150 s sem achar nada (`challenge.gd`)
 - [x] pistas evoluem: bússola (tocas 1–5), sol (6–9), Cruzeiro do Sul (10) (`_clue_mode`, `_rumo_ceu`)
@@ -300,13 +300,13 @@ mostrava só cartões de texto. Sobravam código morto e uma mensagem errada.
       (a página aberta). As duas conferidas.
 - [x] autoteste: as mesmas **7 falhas do baseline** (vigia 2, salteador 1, onça 3, desmaio 1),
       nenhuma nova. Bench 62.0 médio / 47.8 no 1% pior (faixa normal do notebook).
-- **Os textos do diário e a página do HTML** (`..\Conteúdo\Caminho das Tropas - Documento do Jogo.md`)
+- **Os textos do diário e a página do HTML** (`..\Conteúdo\documentos\Caminho das Tropas - Documento do Jogo.md`)
       ainda podem falar de "achar a pintura na toca" — vale conferir e ajustar, para a história
       do jogo e o texto do diário contarem a mesma coisa.
 
 ## Etapa 12 (06-07/12/2026 — re-branding: Tropeiros de Aço)
 O jogo agora se chama **Tropeiros de Aço: O Caminho das Tropas**. A marca e o texto novo
-estão em `..\Conteúdo\roteiro_tropeiros_de_aço.md`, que manda no que o jogador lê.
+estão em `..\Conteúdo\documentos\roteiro_tropeiros_de_aço.md`, que manda no que o jogador lê.
 - [x] **Marca no código**: `project.godot` (nome e descrição), `export_presets.cfg` (produto,
       empresa, descrição e caminho do EXE), `gerar_exe.py` (`TropeirosDeAco.exe` /
       `TropeirosDeAcoBasico.exe`), `LEIAME.md`, `mobile/sincronizar.py` (nome do APK) e o
@@ -1694,7 +1694,7 @@ fases 5 a 10 tocavam música nenhuma** (só o som sintetizado do `audio.gd`). E 
   salva" — as duas mexem no mesmo salvamento). **Antes de rodar de novo, conferir com
   `Get-Process Godot*` se não há outro autoteste vivo.**
 - **Próxima**: ligar os efeitos sonoros no jogo, à medida que o usuário trouxer os arquivos
-  (`audio/efeitos/`, a lista em `Conteúdo/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md`).
+  (`audio/efeitos/`, a lista em `Conteúdo/documentos/EFEITOS-SONOROS-TROPEIROS-DE-ACO.md`).
 
 ## Etapa 31 (09/12/2026 — os primeiros efeitos gravados: a água e a chuva)
 **O pedido do usuário**: ligar os sons. Os 4 sons de água do acervo (PacDV), convertidos na
@@ -1732,4 +1732,106 @@ Fase 4 eram **mudas**, e a chuva era um chiado sintetizado.
   gerado a pedido do usuário.
 - **Próxima**: os efeitos que o usuário baixar (`..\..\..\Conteúdo\_tools\audio\baixados\` →
   `efeito_para_ogg.py`), ligados pelo mesmo `Ambience.efeito()`.
+
+
+## Correção do Android e grilos sem vento (12/12/2026)
+- **O APK fechava sozinho ~2 s depois da tela de título** (Xiaomi 2210129SG, Android 15):
+  SIGSEGV na thread `AudioTrack`. Achado com APKs de diagnóstico e um registro dos sons
+  tocando: todos os `AudioStreamWAV` sintetizados em laço iam até o último quadro
+  (`loop_end` = tamanho), e o mixer do Godot lê alguns quadros além (interpolação) — no PC
+  passa, no Android sai da memória. **Não era** a música, nem os bichos gravados, nem os
+  canais de áudio, nem o gerador do vento. Correção: `Ambience._wav` grava `FOLGA` (64)
+  quadros a mais no fim (o começo repetido no laço, silêncio fora dele).
+- **Decisão do usuário**: o vento contínuo saiu; ficam **só os grilos, à noite e em
+  trechos** (canta 8–20 s, quieto 15–45 s, entra e sai em ~2,5 s). O canto virou um laço
+  pronto (`Ambience.make_crickets_loop`), não mais um `AudioStreamGenerator`.
+- Testado: espelho sincronizado, autoteste do espelho **TUDO OK**, o APK abre e fica de pé
+  no telefone. O autoteste oficial na RTX 3060 ainda não rodou com essa mudança.
+- **Cuidado**: o commit `19616e8` ("coloquei tudo que tinha", do usuário) trouxe as narrações
+  MP3, os canais Musica/Efeitos/Narração, os bichos gravados e o modo aleatório da música;
+  ainda não tem seção própria aqui.
+
+## Etapa 32 (15/12/2026 — revisão dos textos das tocas)
+
+Só **dados** (nenhum `.gd` mexido por esta etapa). Gerado o `Conteúdo/documentos/ROTEIRO-DAS-TOCAS-POR-FASE.md`
+(espelho legível dos `data/historia*.json`; a fonte da verdade continua sendo o JSON) e revisado:
+- `fases.json`: "Atravessiar" → "Atravessar" (desafio da Fase 5).
+- `historia_fase7.json`: "As Asa do Corvo" → "A Asa do Corvo".
+- `historia_fase4.json`: tiradas as 10 notas `[Revisar: ...]`, que **apareciam para o jogador**
+  nas páginas educativas (as dúvidas ficaram anotadas no roteiro).
+- `historia_fase2.json` (rascunho do Claude, **ainda sem revisão do usuário**): reescritos os textos
+  de descoberta das tocas 6, 7, 8 e 9 e os diários das tocas 6 e 8, que repetiam a Fase 1.
+- `historia_fase3.json`: reescrito o texto de descoberta da toca 2 (repetia as pegadas da Fase 1).
+- **Testado:** autoteste **TUDO OK** (rodado no notebook `DESKTOP-H09BTAR`, headless; o guarda da 3060
+  não estava de pé — batimento de 12/12). **Bench não rodado** (só texto). Número oficial na 3060 pendente.
+- **Para a próxima:** *(conferido em 15/12/2026: a carta do Joaquim e a folha de rota **já são próprias em cada fase 2 a 10**,
+  cada uma com a data e o registro da era; este aviso estava velho)*; fatos da Fase 2 **conferidos em 15/12/2026** (ferrovia 1880–1885, Feira de Sorocaba até 1897, lenha nas locomotivas: todos corretos).
+- **Datas conferidas (15/12/2026):** (1) a Fase 1 mostrava **1771** na tela (`fases.json`, `ano`, lido por `ano_da`) enquanto a carta, os 7 diários e o
+  roteiro mestre dizem **1871**: corrigido para 1871 (a `semente` do mundo continua 1771, para o mapa não mudar). (2) A Fase 2 fica em **1901**: a estação de
+  Castro é de dez/1899 e a de Ponta Grossa de 1894/1900, mas os trilhos só chegaram a Jaguariaíva em 1905: a folha de rota da Fase 2 já não diz
+  "a última estação da linha" e passou a dizer que os trilhos ainda estão em obras (Piraí tirada da lista: a data da estação não foi achada).
+  (3) O desafio da era da Fase 2 (travessia) é uma camada sobre as tocas 2, 6 e 9, não um desafio que as substitui: não há erro.
+- **Fora desta etapa** (já estavam modificados antes): `scripts/main.gd`, `scripts/musica.gd`,
+  `project.godot` e `addons/ziva_agent/`. Não entram no commit abaixo sem o usuário conferir.
+
+## Etapa 32b (15/12/2026 — o tropeiro-sapo novo do usuário, pelo otimizador de modelos)
+**O que mudou**: o `art/modelos/personagens/tropeiro.glb` agora é o **Sapo-V6** que o usuário
+modelou no Blender (chapéu com pena, poncho com losangos, cruzado de couro, bruacas, bombachas,
+botas e cajado). **Nenhuma linha de código mudou**: o modelo novo tem as mesmas 8 peças
+(`corpo`, `cabeca`, `coxa_e/d`, `canela_e/d`, `braco_e/d`) e os mesmos nomes de material que o
+`tropeiro.gd` tinge (`pele*`, `poncho*`, `chapeu*`).
+- **De onde vem**: a fonte **não** está em `art/blender/` nem é a receita `oficina/receitas/
+  personagens/tropeiro.py` — está em `..\Conteúdo\Design\01-personagens\tropeiro\Sapo-V6.blend`
+  (feito pelos `Criar-V*.py` de lá, que partem da receita do jogo). O `.glb` sai do
+  `..\Conteúdo\Otimizar-Modelos.bat` (`Conteúdo/_tools/modelos/otimizar_modelos.py`), em
+  `Conteúdo/Modelos-Jogo/01-personagens/tropeiro/sapo.glb`, e foi **copiado à mão** para cá.
+- **O otimizador** (Blender sem janela): junta as peças de cada junta (os 559 objetos viraram 8),
+  põe na pose de descanso (cada junta volta para onde estava quando as peças foram presas nela:
+  o inverso do `matrix_parent_inverse` dos filhos), tira a animação (o jogo anima pelo código),
+  troca os materiais procedurais por cor lisa (a média da rampa de cor; o nome fica) e reduz a
+  15 mil triângulos. As juntas que o jogo não tem vão para a que as carrega: `pe_d/pe_e` →
+  `canela_d/canela_e`, `punho/cajado` → `braco_d` (o cajado na mão direita, o lampião na esquerda).
+- **Números**: 53.005 → **14.996 triângulos** (o antigo tinha 6.475); 23 materiais; 1,1 MB (era 0,24 MB).
+  O Joaquim e o Bando do Corvo continuam com os modelos antigos.
+- **Validação (RTX 3060, `PC_QUARTO`, depois do `--import`)**: autoteste completo **TUDO OK**;
+  bench **116,5 FPS médio**, 1% pior 87,7, pior quadro 50,3 (4662 quadros) — igual às medições
+  anteriores (115,0–117,8), mesmo com o dobro de triângulos.
+- **Capturas conferidas**: o tropeiro a pé antes e depois (`--hour=16.5 --tropa=0 --member=0 --dist=3.5`),
+  de perto (`--hour=11 --dist=2.0`) e o pouso à noite junto ao fogo (`--hour=21 --pouso=0`).
+- **Para a próxima**: a **mula** do usuário (`Conteúdo/Design/01-personagens/mula_carga/Mula-V5.blend`)
+  não encaixa trocando o arquivo — as pernas estão dentro do corpo inteiriço (com esqueleto), e o
+  `mule.gd` precisa de `cabeca`, `pescoco`, `perna_*`, `canela_*` e `cauda` em peças separadas.
+  As variações **Brasa, Erva-Mate e Mel** (mesma pasta) podem virar tropeiros diferentes — hoje o
+  jogo só sorteia cores, não modelos. O Android não foi sincronizado.
+
+## Etapa 33 (15/12/2026 — o Zé Espora a pé: o primeiro modelo com esqueleto no jogo)
+O sapo do Zé Espora (`Conteúdo/arte/personagens/Ze-Espora/`: `1-Montar.py` → `animacoes/Chefoes/Ze Espora/2-Animar.py`
+(converte 9 animações do Mixamo, por direção de osso) → `3-Exportar.py`) virou `art/modelos/personagens/ze_espora.glb`
+(esqueleto `mixamorig:*`, 18 ossos, 570 malhas, ~4 MB). O passo 3 copia o `.glb` para o jogo.
+- **`scripts/npc/ze_a_pe.gd` (novo, `class_name ZeAPe`)**: carrega o modelo por `Modelos.criar` e toca as
+  animações (`tocar(nome)`; `parado_olhando`, `andar_de_costas` e `correr_de_costas` em laço). Tem `say()` como o
+  `Tropeiro`. **É o primeiro uso de `AnimationPlayer` no jogo.**
+- **`chefe_ze_espora.gd`**: na derrota (`derrotar()`), o `Tropeiro` por código some e o `ZeAPe` entra no lugar: cai
+  com `reacao_golpe_direita`, olha (`parado_olhando`) e foge **correndo de costas, de frente para a arena**
+  (`_fugir_ze_a_pe`). Sem o `.glb`, tudo volta ao `Tropeiro` de antes (`_criar_ze_a_pe` devolve null). A luta
+  **montada** continua com o `Tropeiro` procedural em cima da mula.
+- **Armadilha do exportador**: os materiais de pele, couro, calça, camisa e chapéu usam nós procedurais (mistura +
+  rampa de 2 cores) e o `.glb` saía **todo branco**. O passo 3 troca cada rampa pela cor média antes de exportar.
+- **Peças juntas (15/12/2026)**: o modelo tinha 570 `MeshInstance3D` (uma por peça, cada uma presa a um osso). O passo 3
+  agora junta, **em memória**, as peças do mesmo osso e do mesmo material (`bpy.ops.object.join`): **570 → 63**,
+  glb de 3,7 MB, animação e cores intactas (conferido em cena isolada).
+- **`--fps=<segundos>`** (novo, junto de `--shot --chefe=<modo>`): depois de montar a cena, mede o FPS com a câmera
+  parada (`_medir_fps_parado` no `main.gd`) e imprime `FPS-PARADO modo=… FPS médio=… 1% pior=…`. Para comparar cenas:
+  `godot_console --path . -- --shot=x.png --chefe=tonto --espera=10 --fps=14` (chefão montado) contra `--chefe=vitoria`
+  (queda e fuga do Zé a pé). Use `--espera` pequeno com `vitoria` (ele vale quadros e segundos). **O guarda da 3060
+  só roda os modos fixos (autoteste e bench)**: esta medição é à mão.
+- **Custo medido (notebook, RTX 3050)**: montado 69,5 FPS contra 58,3 a pé (**−16%**) com 570 peças; com 63 peças,
+  64,1 contra 54,9 (**−14%**; o notebook oscila entre rodadas). Juntar as peças ajudou pouco: o custo não vem só da
+  contagem de peças. No PC é aceitável (a cena dura segundos). Bench da trilha na 3060: 116,7 e 115,2 FPS
+  (Etapa 30: 117,8), sem a cena do chefão.
+- **Autoteste do chefão** (`--so=chefe`): TUDO OK. **Autoteste completo na 3060 (15/12/2026): TUDO OK, 354 OK, 0 falhas**
+  (rodado antes de juntar as peças). **Repetido depois de regerar o `.glb` com as peças juntas (15/12/2026, 3060): TUDO OK,
+  354 OK, 0 falhas; bench 116,7 FPS médio (1% pior 87,9).** (O guarda marca `codigo=4` no bench por não achar a palavra
+  `RESULTADO`, que o bench não imprime: é alarme falso, a rodada termina.) **Falta**: o olho do usuário (a corrida de
+  costas e a escala jogando) e a medição no celular.
 

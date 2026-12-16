@@ -2,12 +2,95 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Tropeiros de Aço</title>
-<meta http-equiv="refresh" content="0; url=formulario/">
-<link rel="canonical" href="formulario/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tropeiros de Aço — versão de teste</title>
+<meta name="description" content="Baixe a versão de teste do Tropeiros de Aço (Windows e Android) e conte o que achou no formulário.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1f17;--card:#16301f;--line:#2b4a35;--ink:#eef0e6;--mute:#b3c0ae;--terra:#d8653a;--lat:#e0b04f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:var(--lat)}
+.hero{position:relative;min-height:min(52vh,460px);display:flex;align-items:flex-end;background:#0a140f url(formulario/capa.jpg) center 35%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,31,23,.05) 30%,var(--bg) 100%)}
+.hero div{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;padding:24px 16px}
+.hero h1{font-size:clamp(36px,7vw,60px);color:#fff;text-shadow:0 2px 12px #000}
+.hero h1 span{color:var(--lat)}
+.hero p{margin:8px 0 0;max-width:60ch;font-size:18px;color:#f2efe2;text-shadow:0 1px 6px #000}
+main{max-width:900px;margin:0 auto;padding:0 16px 48px}
+section{margin:32px 0}
+h2{font-size:28px;color:var(--lat);margin-bottom:6px}
+.d{margin:0 0 14px;color:var(--mute)}
+.passos{counter-reset:p;display:grid;gap:12px}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.passo h3{margin:0 0 10px;font-size:19px}
+.passo h3::before{counter-increment:p;content:counter(p);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--lat);color:#1a1a12;font-weight:700}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;font-weight:700;font-size:17px;color:#1a1a12;background:var(--lat);border-radius:10px;padding:12px 18px}
+.btn small{font-weight:400;font-size:13px;opacity:.8}
+.btn.terra{background:var(--terra);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.passo p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px;font-size:15px;color:var(--mute)}
+kbd{font:600 13px "Source Sans 3",sans-serif;background:#0b1811;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ink)}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.fotos img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+footer{text-align:center;font-size:13px;color:var(--mute);padding:24px 16px 40px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+</style>
 </head>
-<body style="font-family:Arial,sans-serif;background:#0f1f17;color:#e0b04f;text-align:center;padding:60px">
-<p>Indo para o formulário do teste… Se não abrir, <a href="formulario/" style="color:#fff">clique aqui</a>.</p>
-<p style="font-size:13px;opacity:.75;margin-top:40px">© 2026 turminhadacultura.com.br · Todos os direitos reservados · Criado por Elton Brizola</p>
+<body>
+<header class="hero"><div>
+<h1>TROPEIROS <span>DE AÇO</span></h1>
+<p>O velho Joaquim sumiu nas trilhas dos tropeiros. Siga o diário dele por dez épocas do Paraná. Esta é uma versão de teste, e a sua opinião ajuda a terminar o jogo.</p>
+</div></header>
+<main>
+<section>
+<h2>Como testar</h2>
+<p class="d">São três passos: baixar, jogar e contar o que achou (o formulário leva uns 10 minutos).</p>
+<div class="passos">
+<div class="passo">
+<h3>Baixe o jogo</h3>
+<div class="botoes">
+<a class="btn" href="https://github.com/turminhadacultura-dev/tropeiros-de-aco/releases/latest/download/TropeirosDeAco.exe">Windows<small>TropeirosDeAco.exe · 338 MB</small></a>
+<a class="btn" href="https://github.com/turminhadacultura-dev/tropeiros-de-aco/releases/latest/download/TropeirosDeAco.apk">Android<small>TropeirosDeAco.apk · 250 MB</small></a>
+</div>
+<p><b>Windows:</b> dê dois cliques no arquivo; não precisa instalar. Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e depois em "Executar assim mesmo" (o jogo não tem assinatura digital).</p>
+<p><b>Android:</b> abra o arquivo baixado no celular. O Android vai pedir para permitir "instalar apps desconhecidos" para o navegador: permita só para isso e instale.</p>
+</div>
+<div class="passo">
+<h3>Jogue</h3>
+<div class="keys">
+<span><kbd>WASD</kbd> andar</span><span><kbd>Shift</kbd> correr</span><span><kbd>Espaço</kbd> pular</span>
+<span><kbd>C</kbd> agachar</span><span><kbd>E</kbd> pegar / interagir</span><span><kbd>F</kbd> lanterna</span>
+<span><kbd>Q</kbd> ou clique: golpear</span><span><kbd>R</kbd> chamar a mula</span><span><kbd>Tab</kbd> diário</span>
+<span><kbd>Esc</kbd> pausa</span><span><kbd>F11</kbd> tela cheia</span>
+</div>
+<p>O jogo salva sozinho. Se ficar lento, troque a qualidade para "baixa" na pausa (<kbd>Esc</kbd>).</p>
+</div>
+<div class="passo">
+<h3>Conte o que achou</h3>
+<div class="botoes">
+<a class="btn terra" href="formulario/">Responder o formulário<small>uns 10 minutos · não precisa de conta</small></a>
+</div>
+<p>Responda só o que você jogou. Se o envio der erro, use o botão "Copiar como texto" no fim do formulário e mande as respostas por WhatsApp.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>Um pouco do caminho</h2>
+<div class="fotos">
+<img src="img/caminho-de-viamao.jpg" alt="O Caminho de Viamão entre as araucárias" loading="lazy">
+<img src="img/tropa.jpg" alt="Uma tropa de mulas na trilha" loading="lazy">
+<img src="img/noite.jpg" alt="O pouso dos tropeiros à noite" loading="lazy">
+<img src="img/caminho-dos-trilhos.jpg" alt="O Caminho dos Trilhos, com o trem" loading="lazy">
+<img src="img/corredeira-iapo.jpg" alt="As corredeiras do rio Iapó" loading="lazy">
+<img src="img/diario.jpg" alt="O diário do tropeiro" loading="lazy">
+</div>
+</section>
+</main>
+<footer>© 2026 <a href="https://turminhadacultura.com.br">turminhadacultura.com.br</a> · Todos os direitos reservados<br>Criado por Elton Brizola · Versão de teste: por favor, não repasse os arquivos.</footer>
 </body>
 </html>

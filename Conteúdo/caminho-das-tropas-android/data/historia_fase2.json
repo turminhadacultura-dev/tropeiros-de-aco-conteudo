@@ -1,0 +1,416 @@
+{
+  "fase": 2,
+  "titulo": "Caminho dos Trilhos",
+  "epoca": "Era ferroviária (virada do século XX)",
+  "rumores": [
+    "O trem sai de manhã, às 6 e às 8, e de tarde, às 14 e às 16. Tem outros, mas esses eu sei de cor.",
+    "Atravessar a linha fora do cruzamento é pedir para ser levado pela máquina. Olha o quadro de horários da estação.",
+    "Tem um apito que não é de trem. É o assobio de um homem de poncho preto, de noite, na beira da mata.",
+    "O pagamento da companhia viaja de trem. Dizem que o bando do Corvo está de olho nele.",
+    "Aqui ainda passa tropa, mas é uma só: a do Seu Bento. O resto foi para o vagão.",
+    "Sucata de caldeira velha, roda de ferro, engrenagem: tem muito ferro largado no mato. Ninguém sabe de onde veio.",
+    "O Joaquim deixou uma fita vermelha amarrada no mourão da estação. A fita certa tem o nó dele.",
+    "Pé de bota ferrada na brita não é ferroviário. Ferroviário usa bota de sola lisa.",
+    "A ponte de ferro do Iapó aguenta o trem, mas treme. Atravessa a pé, e rápido.",
+    "O apito soa duas vezes antes de sair do túnel. Se ouvir, saia da linha.",
+    "Quem tem relógio de bolso sabe a hora do próximo trem. Procura um com o mestre da estação.",
+    "Um maquinista que gritava com a caldeira como quem fala com gente: dizem que ele trabalha para o Corvo."
+  ],
+  "bordo": [
+    {
+      "titulo": "Bordo — 1901, a primeira noite",
+      "quando": "carta",
+      "texto": "Fui atrás do Joaquim pela fenda e caí num chão que não conheço: brita, ferro e um apito que não é de berrante. A chuva não para. A primeira fita vermelha estava amarrada num poste. Vou seguir."
+    },
+    {
+      "titulo": "Bordo — a linha",
+      "quando": "paginas:1",
+      "texto": "Primeira página. Levaram o Joaquim de novo, pela máquina do Jones. Aqui o ferro canta e a mula virou lembrança. O bando do Corvo já aprendeu a andar de trem. Eu vou aprender a andar na linha."
+    },
+    {
+      "titulo": "Bordo — o relógio do trem",
+      "quando": "paginas:3",
+      "texto": "Três páginas. O trem passa na hora, e quem não sabe a hora vai embora com ele. O Joaquim mandou olhar o quadro de horários e atravessar na folga. Eu tenho pegado o relógio com o mestre da estação. Estou contando os trens como contava os marcos."
+    },
+    {
+      "titulo": "Bordo — a mentira de novo",
+      "quando": "paginas:5",
+      "texto": "Cinco páginas. O Corvo quer saber em que trem viaja o pagamento, e o Joaquim mentiu outra vez. Mentira boa. Mentira que me dá tempo, de novo."
+    },
+    {
+      "titulo": "Bordo — o silêncio",
+      "quando": "paginas:7",
+      "texto": "Sete páginas. O Joaquim ouviu um trem passar e ficou quieto. O moço do bando tem pena dele. Não sei se isso é sorte ou armadilha. A mata cala antes do apito, e isso eu aprendi."
+    },
+    {
+      "titulo": "Bordo — a última toca",
+      "quando": "paginas:9",
+      "texto": "Nove páginas. Falta a última, que está na toca do Corvo: um ramal morto, uma máquina acesa. Ele mandou olhar o céu do sul, de noite. Eu tenho o céu. Eu tenho o relógio. Vou buscar."
+    }
+  ],
+  "resgate": {
+    "titulo": "Joaquim, nos trilhos",
+    "texto": "Atrás da caldeira apagada, amarrado a um poste do ramal, um velho de chapéu desabado levanta a cabeça e sorri. \"Sabia que tu vinhas.\" Você corta as cordas.\n\n\"O Corvo me trouxe para um tempo em que o dinheiro anda de trem\", diz o Joaquim, esfregando os pulsos. \"Mas a máquina do Jones não para: ela vai nos puxar de novo. Olha o relógio de bolso do maquinista: ele marca a hora do próximo salto.\"",
+    "objetivo": "Guarde o relógio de bolso: ele marca a hora do próximo salto."
+  },
+  "final_completion": {
+    "title": "Tropeiro dos Trilhos",
+    "message": "A caldeira esfria, o vapor some e o Caldeira foge a pé pela mata. No chão da cabine, entre a sucata, o relógio de bolso quebrado tiquetaqueia sozinho, e os ponteiros parados começam a andar.\n\nO Joaquim olha para a hora que o relógio marca. \"É a hora do próximo salto, Chico. Segura firme.\"\n\nA folha de rota ganha uma linha nova, com a mão do Chico: TROPEIRO DE AÇO — CAMINHO DOS TRILHOS.",
+    "rewards": []
+  },
+  "acampamentos": [
+    {
+      "id": 1,
+      "title": "O Aterro do Corvo",
+      "narration": "A chuva fina bate na brita do aterro, e a toca fica logo abaixo, escondida num capão de mato que o corte da linha deixou de pé. Cinza ainda morna, uma lona remendada e cheiro de carvão: o bando esteve aqui e saiu com pressa. No barro em volta, ficou o que eles não quiseram levar.",
+      "challenge": {
+        "title": "Rastro no Aterro",
+        "instruction": "O bando revirou as coisas do Joaquim e largou o que não quis. Recupere o lampião, a corda e a ferradura.",
+        "type": "find_objects",
+        "required_items": [
+          "lampiao",
+          "corda_tropeiro",
+          "ferradura"
+        ],
+        "required_count": 3
+      },
+      "completion_text": "A ferradura está achatada, como se uma roda de ferro tivesse passado por cima. Mas na parte de dentro, riscado a faca, ficou o J.A. O Joaquim esteve aqui, preso, e não faz muito tempo.",
+      "reward": {
+        "badge": {
+          "id": "sinaleiro",
+          "title": "Sinaleiro",
+          "icon": "🏮"
+        },
+        "educational_page": {
+          "title": "A estrada de ferro chega",
+          "text": "A Estrada de Ferro Paranaguá–Curitiba foi construída entre 1880 e 1885 e subia a Serra do Mar por túneis e pontes. Foi uma das obras mais ousadas do Brasil no século XIX: carga e passageiros venciam em horas o que as tropas levavam dias para vencer. Onde o trilho chegava, o caminho das tropas começava a perder trabalho."
+        }
+      },
+      "diario": {
+        "titulo": "A mula de ferro",
+        "texto": "Acordei no meio de um barulho que eu nunca tinha ouvido: ferro batendo em ferro e um apito que parecia rasgar o céu. Me puxaram pela máquina do tal Jones e eu caí num chão de brita, entre duas linhas retas de ferro. O Corvo ria. Disse que daqui para a frente o dinheiro não anda mais em lombo de mula: anda de trem. Ouvi eles falando da próxima toca.\n\n{pista}"
+      }
+    },
+    {
+      "id": 2,
+      "title": "A Brita do Lastro",
+      "narration": "Esta toca fica do outro lado da linha. Para chegar, é preciso atravessar os trilhos, e o jeito certo é pelo cruzamento de tábuas, de relógio na mão e olho no quadro de horários da estação. Na brita da entrada, marcas frescas de bota com cravos de ferro.",
+      "challenge": {
+        "title": "Rastro na Brita",
+        "instruction": "Na beira do lastro, ache as 5 pegadas de bota ferrada. Elas dizem quantos são e para onde foram.",
+        "type": "find_tracks",
+        "required_count": 5
+      },
+      "completion_text": "A brita não guarda pegada limpa, mas o pé arrastado do bando está lá, e entre as marcas, outras menores e desencontradas: alguém sendo puxado. O Joaquim passou por aqui faz menos de uma hora.",
+      "reward": {
+        "badge": {
+          "id": "rastreador_do_ferro",
+          "title": "Rastreador do Ferro",
+          "icon": "👣"
+        },
+        "educational_page": {
+          "title": "Por que a linha leva brita",
+          "text": "Debaixo dos trilhos ficam os dormentes, vigas de madeira, e debaixo deles um leito de pedra britada, o lastro. A brita espalha o peso do trem, deixa a água da chuva escorrer e impede que a linha afunde no barro. Por isso não se vê mato crescendo no meio de uma linha bem cuidada."
+        }
+      },
+      "diario": {
+        "titulo": "A hora do trem",
+        "texto": "Hoje o Corvo me fez contar os apitos. Aqui o trem passa na hora marcada, nem antes nem depois, e a gente só atravessa a linha na folga entre dois trens. Que povo estranho, que anda pelo relógio! Se um dia tiver de cruzar essa linha, Chico, olha o quadro de horários da estação e atravessa no cruzamento, na folga. Trem não desvia.\n\n{pista}"
+      }
+    },
+    {
+      "id": 3,
+      "title": "A Água da Caldeira",
+      "narration": "A toca fica ao lado de um açude de ferrovia, onde a locomotiva vem encher o tanque. A água tem um brilho de óleo na beirada. O Joaquim dizia que bicho é o melhor químico: onde ele vive, a água ainda presta.",
+      "challenge": {
+        "title": "Água Boa, Água de Ferro",
+        "instruction": "Confirme se a água do açude ainda presta: encontre o sapo na margem, a libélula e o peixe.",
+        "type": "find_animals",
+        "required_animals": [
+          "sapo",
+          "libelula",
+          "peixe"
+        ]
+      },
+      "completion_text": "Sapo, libélula e peixe: a água está viva, mesmo com a máquina bebendo dela. Os ferroviários da Estação de Castro ficaram sabendo que você procura o Joaquim e passaram o recado de estação em estação.",
+      "reward": {
+        "badge": {
+          "id": "sentinela_das_aguas",
+          "title": "Sentinela das Águas",
+          "icon": "💧"
+        },
+        "educational_page": {
+          "title": "A locomotiva bebe",
+          "text": "Uma locomotiva a vapor é uma caldeira sobre rodas: queima-se lenha ou carvão para esquentar a água do tanque até virar vapor, e o vapor empurra os pistões. Por isso as estações têm caixa d'água ao lado da linha, e muitos trechos foram traçados perto de rio. Sapos, libélulas e peixes mostram se a água ainda é limpa, e os biólogos usam esses bichos como indicadores até hoje."
+        }
+      },
+      "diario": {
+        "titulo": "O Iapó, de longe",
+        "texto": "Vi de longe o rio Iapó, e uma ponte de ferro por cima dele. Antes, para passar, a gente esperava a água baixar. Agora o trem passa por cima e nem olha para baixo. Não sei se isso é progresso ou o fim do nosso ofício. O Corvo disse que é as duas coisas. Foi a primeira vez que concordei com ele.\n\n{pista}"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Lenha para a Caldeira",
+      "narration": "Aqui o bando fez fogo grande: machado cravado num toco, toras empilhadas e cheiro de resina. É a toca mais longe da linha até agora, e o Joaquim vai precisar de força para o que vem. A lenha que sobrou está espalhada pelo mato.",
+      "challenge": {
+        "title": "Lenha da Mata",
+        "instruction": "Os mantimentos acabaram e a próxima toca é longe. Junte 5 achas de lenha para a fogueira.",
+        "type": "collect_items",
+        "item": "lenha_fazenda",
+        "required_count": 5
+      },
+      "completion_text": "Cinco achas dão para a noite inteira. Do outro lado da mata, um apito longo: o trem também come o que o mato dá.",
+      "reward": {
+        "badge": {
+          "id": "lenhador_da_linha",
+          "title": "Lenhador da Linha",
+          "icon": "🪓"
+        },
+        "educational_page": {
+          "title": "O trem que comia mato",
+          "text": "Nas primeiras ferrovias do Brasil, muitas locomotivas queimavam lenha, e cada trecho precisava de um depósito ao lado da linha. Cortar mata para alimentar as caldeiras foi uma das causas da derrubada de grandes áreas de floresta no século XIX. Muitas ferrovias passaram a queimar também carvão, e só a partir dos anos 1950 o diesel foi substituindo o vapor."
+        }
+      },
+      "diario": {
+        "titulo": "Os homens do carvão",
+        "texto": "O moço mais novo do bando me trouxe água e um pedaço de pão. Perguntou se eu tinha medo de trem. Disse que tinha medo de quem manda no trem. Ele riu baixo e olhou para trás, para ver se alguém ouvia. Esse rapaz não é do Corvo: é do medo do Corvo.\n\n{pista}"
+      }
+    },
+    {
+      "id": 5,
+      "title": "A Hora do Sol",
+      "narration": "A chuva abre numa fresta e o Sol aparece baixo, entre as nuvens. Na árvore da toca, o bando pendurou um relógio de parede parado, de estação. Antes do trem, cada cidade acertava a hora pelo Sol do lugar. Agora todo mundo olha o relógio.",
+      "challenge": {
+        "title": "A Hora do Sol e a Hora do Trem",
+        "instruction": "Observe com atenção o Sol, uma nuvem e o relógio: três jeitos de saber que horas são.",
+        "type": "observe_objects",
+        "required_targets": [
+          "sol",
+          "nuvem",
+          "relogio_vila"
+        ]
+      },
+      "completion_text": "O Sol diz que é quase meio-dia; o relógio diz que o trem vai passar. É a mesma hora, dita de dois jeitos. O tropeiro sabe pelo Sol, o ferroviário pelo relógio. Para atravessar uma linha, o melhor é saber os dois.",
+      "reward": {
+        "badge": {
+          "id": "dono_da_hora",
+          "title": "Dono da Hora",
+          "icon": "⏱️"
+        },
+        "educational_page": {
+          "title": "A hora que o trem inventou",
+          "text": "Antes das ferrovias, cada cidade acertava o relógio pelo meio-dia do Sol local, e duas cidades vizinhas podiam ter horas diferentes por alguns minutos. Com o trem, que saía e chegava em horários marcados, foi preciso um relógio comum a todos. É daí que vem a ideia de hora oficial."
+        }
+      },
+      "diario": {
+        "titulo": "A mentira",
+        "texto": "O Corvo quer saber em que trem viaja o pagamento da companhia. Menti outra vez: disse que vai no da madrugada, e ele vai ficar esperando um trem vazio. Ganho tempo. Que alguém leia isto antes que ele descubra.\n\n{pista}"
+      }
+    },
+    {
+      "id": 6,
+      "title": "A Marmita do Vagão",
+      "narration": "Um vagão de carga tombado fora da linha serve de toca. Na porta aberta, as coisas de quem morou ali: a marmita de um ferroviário, uma cuia que não é de ferroviário e uma chave torta. A linha passa rente, e é preciso atravessá-la pelo cruzamento certo.",
+      "challenge": {
+        "title": "Objetos do Vagão",
+        "instruction": "Encontre a panela, a cuia e a chave torta. Descubra o que aconteceu aqui.",
+        "type": "find_objects",
+        "required_items": [
+          "panela",
+          "cuia",
+          "chave_torta"
+        ],
+        "required_count": 3
+      },
+      "completion_text": "A marmita está lustrosa de tanto uso, e a cuia, com as iniciais J.A. riscadas, guarda um pano vermelho enrolado. A chave torta foi entortada de propósito: o Joaquim passou por aqui e quer ser achado.",
+      "reward": {
+        "badge": {
+          "id": "guarda_do_vagao",
+          "title": "Guarda do Vagão",
+          "icon": "🚃"
+        },
+        "educational_page": {
+          "title": "Cuia e marmita",
+          "text": "Quem trabalhava na linha levava a comida de casa numa marmita de lata; o tropeiro tinha a sua cuia de chimarrão. As duas contam a mesma coisa: comida simples, que aguenta o dia, e uma pausa para conversar. O costume de beber chimarrão passou do lombo da mula para o vagão."
+        }
+      },
+      "diario": {
+        "titulo": "A cuia",
+        "texto": "Me deixaram ficar com a cuia. Aqui, onde tudo cheira a carvão e ferro quente, ela é a única coisa que ainda cheira a erva e a campo. Enrolei nela um pedaço da fita do bando. Quem vier atrás vai entender: estou vivo, e passei por este vagão.\n\n{pista}"
+      }
+    },
+    {
+      "id": 7,
+      "title": "O Silêncio Antes do Apito",
+      "narration": "A toca fica numa grota, de onde a linha é só uma vibração no chão. Tropeiro experiente ouve com o corpo: quando os bichos se calam de repente, ou vem alguém, ou vem algo que anda sobre ferro.",
+      "challenge": {
+        "title": "Ouvido de Ferroviário",
+        "instruction": "Fique quieto e localize os três sons da mata: o vento, o grilo e a gralha-azul.",
+        "type": "identify_sounds",
+        "required_sounds": [
+          "vento",
+          "grilo",
+          "passaro"
+        ]
+      },
+      "completion_text": "Vento, grilo e gralha: os três sons estão aí. Agora repare no que vem antes do apito: os bichos se calam e o chão começa a tremer. Quem aprende a escutar esse silêncio sabe, de olhos fechados, que a máquina vem vindo.",
+      "reward": {
+        "badge": {
+          "id": "ouvido_de_trilho",
+          "title": "Ouvido de Trilho",
+          "icon": "👂"
+        },
+        "educational_page": {
+          "title": "O trilho conta",
+          "text": "O som viaja muito mais depressa pelo ferro do que pelo ar. Por isso se dizia que, encostando o ouvido no trilho, dava para saber que um trem vinha vindo muito antes de ele aparecer. Era um truque de quem trabalhava na linha. Hoje é perigoso e ninguém deve fazer: o seguro é conhecer o horário."
+        }
+      },
+      "diario": {
+        "titulo": "O apito",
+        "texto": "Passou um trem perto daqui, e eu fiquei sentado em silêncio, sentindo o chão tremer. O Corvo tapou a minha boca até o apito sumir. Faltam poucas tocas até a dele.\n\n{pista}"
+      }
+    },
+    {
+      "id": 8,
+      "title": "Marcos da Linha",
+      "narration": "Montes de pedra em volta da toca e, ao lado da linha, um marco com um número riscado: o marco do quilômetro. Para quem sabe ler, os dois dizem a mesma coisa: por aqui passou muita gente, e alguém marcou o caminho.",
+      "challenge": {
+        "title": "Marcos da Linha",
+        "instruction": "Encontre as duas pilhas de pedra e o marco do quilômetro. Juntos, eles mostram o rumo.",
+        "type": "find_landmarks",
+        "required_landmarks": [
+          "pedra_empilhada_1",
+          "pedra_empilhada_2",
+          "marco_antigo"
+        ]
+      },
+      "completion_text": "O número do marco diz a distância até a estação, e por cima dele, riscado a faca, ficou um recado: 'J.A. passou. A linha leva até a toca.' O que o tropeiro marcava com pedras, o ferroviário marca com ferro e número.",
+      "reward": {
+        "badge": {
+          "id": "mestre_da_linha",
+          "title": "Mestre da Linha",
+          "icon": "🧭"
+        },
+        "educational_page": {
+          "title": "Quilômetro a quilômetro",
+          "text": "Nas ferrovias, um marco ou uma placa a cada quilômetro diz onde o trem está, e é por esse número que ainda hoje se localiza um trecho de linha. Os tropeiros já faziam algo parecido com as léguas e os marcos de pedra. A medida mudou, mas a ideia é a mesma: quem sabe onde está não se perde."
+        }
+      },
+      "diario": {
+        "titulo": "O marco do quilômetro",
+        "texto": "Risquei um recado no marco do quilômetro e quase fui pego. Se foi tu quem leu: a toca do Corvo está perto, e ele já desconfia da minha mentira sobre o trem do pagamento. Vai de noite e olha o céu do sul.\n\n{pista}"
+      }
+    },
+    {
+      "id": 9,
+      "title": "O Céu Sem Lampião",
+      "narration": "A noite nos Campos Gerais ainda é escura, mesmo com os lampiões da estação lá longe. Quando a lua some, só as estrelas mostram o caminho, e os vaga-lumes piscam como se respondessem aos sinaleiros. Para chegar aqui é preciso cruzar a linha de noite, no cruzamento: o maquinista não enxerga ninguém.",
+      "challenge": {
+        "title": "O Céu do Sul",
+        "instruction": "Encontre a Lua e o Cruzeiro do Sul e junte 5 vaga-lumes. Com o Cruzeiro você descobre onde fica o sul, mesmo sem bússola.",
+        "type": "find_night_elements",
+        "required_targets": [
+          "lua",
+          "cruzeiro_do_sul"
+        ],
+        "required_fireflies": 5
+      },
+      "completion_text": "Sem lampião e sem bússola, o céu ainda ensina o rumo: com o Cruzeiro do Sul às costas, você olha para o norte, a direção da linha. A toca da máquina é a próxima, e o Corvo espera lá.",
+      "reward": {
+        "badge": {
+          "id": "viajante_da_noite",
+          "title": "Viajante da Noite",
+          "icon": "⭐"
+        },
+        "educational_page": {
+          "title": "A lanterna do sinaleiro",
+          "text": "À noite, os ferroviários se comunicavam com lanternas coloridas: o vermelho mandava parar, o verde pedia cuidado e o branco dizia que a via estava livre. Sem eletricidade, a luz da lanterna era a voz da linha. Para quem andava a pé, o céu fazia o mesmo serviço: o Cruzeiro do Sul aponta o sul para quem sabe procurá-lo."
+        }
+      },
+      "diario": {
+        "titulo": "A última página",
+        "texto": "Última página. Amanhã o Corvo me leva para a toca dele, a mais funda de todas. Vou esconder lá a última página. Quem juntar todas vai entender o que eu carrego, e por que a máquina do Jones não pode ficar na mão dele.\n\n{pista}"
+      }
+    },
+    {
+      "id": 10,
+      "title": "A Toca da Máquina",
+      "narration": "A toca do Corvo é um ramal morto: um desvio de linha que acaba num para-choque, no meio da mata. Ninguém à vista, mas a caldeira está quente. Nas cinzas, alguém riscou com carvão os nomes das tocas, todos fora de ordem.",
+      "challenge": {
+        "title": "A Rota do Joaquim",
+        "instruction": "Organize as tocas na ordem da viagem. Só quem fez o caminho inteiro sabe a sequência certa, e é ela que revela o segredo.",
+        "type": "sort_images",
+        "required_order": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "completion_text": "Na ordem certa, as páginas do diário formam o mapa da linha, de estação em estação: os desvios, as pontes, as horas dos trens. Era isso que o Corvo queria: com esse mapa, ele saberia onde parar o trem do pagamento.",
+      "reward": {
+        "badge": {
+          "id": "tropeiro_do_ferro",
+          "title": "Tropeiro do Ferro",
+          "icon": "🚂"
+        },
+        "educational_page": {
+          "title": "Do lombo da mula ao trilho",
+          "text": "Quando a ferrovia chegou, o transporte de carga passou da mula para o vagão. A Feira de Sorocaba, destino dos tropeiros, foi parada obrigatória, e a última grande feira foi em 1897. As cidades que nasceram dos pousos de tropeiros passaram a crescer em volta das estações, e o ofício foi mudando com o tempo."
+        },
+        "certificate_unlock": true
+      },
+      "diario": {
+        "titulo": "O relógio parado",
+        "texto": "O maquinista deixou na cabine um relógio de bolso, parado numa hora que eu não esqueço. A máquina do Jones marca o salto pelo ponteiro: o ponteiro parado diz a hora do próximo. Se alguém achou, guarde.\n\n{pista}"
+      }
+    }
+  ],
+  "carta": {
+    "titulo": "Deixada no chão da linha",
+    "texto": "Caminho dos Trilhos, 1901.\n\nSe leste isto, o salto te trouxe. Sou eu, Joaquim. A máquina do Jones me jogou num tempo em que o ferro canta e a mula virou lembrança, e o Corvo veio atrás, rindo.\n\nOlha o que te ensino, que aqui é questão de vida: o trem não desvia, não para e não escuta. Quem atravessa a linha atravessa no cruzamento de tábuas, na folga entre dois trens, e antes olha o quadro de horários da estação. Procura o mestre da estação: ele guarda um relógio de bolso para quem pede com educação.\n\nO bando continua marcando as tocas com fita vermelha e riscando os mourões a facão. Mas aqui a fita falsa também se pendura em poste de telégrafo, e quem não olha duas vezes se perde. Confia na página, não no que se vê.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Conta os trens.\n\n— Joaquim"
+  },
+  "folha_rota": {
+    "titulo": "COMPANHIA DE TROPAS E TRILHOS",
+    "subtitulo": "Guia de Linha nº 2 — Estações do Caminho de Ferro",
+    "campos": [
+      [
+        "Portador",
+        "Chico Léguas"
+      ],
+      [
+        "Equipe",
+        "um tropeiro e uma mula de carga"
+      ],
+      [
+        "Carga",
+        "o diário do Joaquim e uma ferradura marcada a ferro"
+      ],
+      [
+        "Destino",
+        "Jaguariaíva, aonde os trilhos ainda não chegaram: a linha avança em obras"
+      ],
+      [
+        "Estações",
+        "Ponta Grossa e Castro"
+      ]
+    ],
+    "caminho": "caminho: Ponta Grossa → Castro → (trilhos em obras) → Jaguariaíva",
+    "instrucoes": [
+      "A linha é do trem. Atravesse só no cruzamento de tábuas, na folga entre dois horários.",
+      "O quadro de horários fica na estação. Quem não lê o quadro acaba lendo o apito, e o apito costuma ser tarde.",
+      "Procure o mestre da estação: ele guarda um relógio de bolso, e o relógio guarda a hora do próximo trem.",
+      "A fita vermelha continua sendo do Corvo. A fita com o nó do Joaquim é outra coisa.",
+      "Se o trem apitar duas vezes, saia da linha. Com ferro não se discute."
+    ],
+    "observacoes": "Se encontrar um homem alto, de sobretudo empoeirado e óculos de latão, não converse. Ele olha o relógio como quem confere uma conta, e a conta não bate com a hora desta linha.",
+    "assinatura": "Ponta Grossa, 1901 — o chefe de linha não assinou."
+  }
+}

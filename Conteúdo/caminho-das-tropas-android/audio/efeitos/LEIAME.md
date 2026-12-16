@@ -7,7 +7,7 @@ novas (a correnteza do Iapó, os tiros dos Irmãos Gatilho, a cascata da Fase 4)
 de todo**: essas partes do jogo estão mudas.
 
 **A lista completa do que baixar está em
-`..\..\..\Conteúdo\EFEITOS-SONOROS-TROPEIROS-DE-ACO.md`** — com o nome exato do arquivo, o
+`..\..\..\Conteúdo\documentos\EFEITOS-SONOROS-TROPEIROS-DE-ACO.md`** — com o nome exato do arquivo, o
 que é o som, onde ele entra no jogo e a duração.
 
 ## Como colocar um efeito aqui

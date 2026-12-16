@@ -57,6 +57,9 @@ var _poeira: GPUParticles3D
 
 # O Zé, a pé, depois de cair.
 var _fuga_t := 0.0
+## O modelo do Blender (ze_espora.glb) que entra no lugar do Tropeiro por código na queda.
+## Fica null se o arquivo não existe: aí o Tropeiro cai e foge como antes.
+var _ze_pe: ZeAPe
 
 
 func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, sounds: Dictionary) -> void:
@@ -358,24 +361,36 @@ func derrotar() -> void:
 	_mat_fita.emission_energy_multiplier = 0.0
 	for f in fitas:
 		f.visible = false
-	rider.say("Ai! A sela!", 2.5)
 	var gt := rider.global_transform
 	rider.get_parent().remove_child(rider)
 	add_child(rider)
 	rider.global_transform = gt
 	rider.set_riding(false)
+	_ze_pe = _criar_ze_a_pe(gt)
+	var quem: Node3D = _ze_pe if _ze_pe != null else rider
+	_voz().say("Ai! A sela!", 2.5)
+	if _ze_pe != null:
+		_ze_pe.tocar("reacao_golpe_direita")
 	var lado := global_basis.x * 1.3
 	var chao := global_position + lado
 	chao.y = world.height_at(chao.x, chao.z) if world else global_position.y
 	var tw := create_tween()
-	tw.tween_property(rider, "global_position", chao, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(rider, "rotation:z", -1.45, 0.7)
+	tw.tween_property(quem, "global_position", chao, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	if _ze_pe == null:
+		tw.parallel().tween_property(rider, "rotation:z", -1.45, 0.7)
 	tw.tween_interval(1.4)
-	tw.tween_property(rider, "rotation:z", 0.0, 0.6)
+	if _ze_pe == null:
+		tw.tween_property(rider, "rotation:z", 0.0, 0.6)
+	else:
+		# De pé de novo, olha para o jogador um instante e sai correndo de costas.
+		tw.tween_callback(func() -> void: _ze_pe.tocar("parado_olhando"))
+		tw.tween_interval(0.6)
 	tw.tween_callback(func() -> void:
 		estado = "vencido"
 		_fuga_t = 8.0
-		rider.say("O Corvo vai saber disso!", 3.0))
+		_voz().say("O Corvo vai saber disso!", 3.0)
+		if _ze_pe != null:
+			_ze_pe.tocar("correr_de_costas"))
 	# As chapas caem da mula.
 	for c in _chapas:
 		var g := c.global_transform
@@ -430,7 +445,7 @@ func _sair_tonto() -> void:
 
 func _falar(t: String) -> void:
 	if rider != null:
-		rider.say(t, 2.8)
+		_voz().say(t, 2.8)
 
 
 func _mirar(p: Vector3) -> void:
@@ -674,4 +689,40 @@ func _fugir(delta: float) -> void:
 	if _fuga_t <= 0.0:
 		return
 	_fuga_t -= delta
+	if _ze_pe != null:
+		_fugir_ze_a_pe(delta)
+		return
 	_fugir_a_pe(rider, delta, _fuga_t)
+
+
+## O Zé do modelo novo foge correndo de costas, de frente para a arena.
+func _fugir_ze_a_pe(delta: float) -> void:
+	if not _ze_pe.visible:
+		return
+	var fora := _ze_pe.global_position - centro
+	fora.y = 0.0
+	fora = fora.normalized() if fora.length() > 0.1 else Vector3.FORWARD
+	var p := _ze_pe.global_position + fora * 3.4 * delta
+	p.y = world.height_at(p.x, p.z) if world else p.y
+	_ze_pe.global_position = p
+	_ze_pe.global_rotation.y = atan2(fora.x, fora.z)
+	if _fuga_t <= 0.0:
+		_ze_pe.visible = false
+
+
+## Troca o Tropeiro por código pelo modelo do Blender, no mesmo lugar. Null se não há .glb.
+func _criar_ze_a_pe(onde: Transform3D) -> ZeAPe:
+	var z := ZeAPe.new()
+	z.name = "ZeEspora_a_pe"
+	if not z.build():
+		z.free()
+		return null
+	add_child(z)
+	z.global_transform = onde
+	rider.visible = false
+	return z
+
+
+## Quem fala: o modelo novo (depois da queda) ou o Tropeiro por código.
+func _voz():
+	return _ze_pe if _ze_pe != null else rider

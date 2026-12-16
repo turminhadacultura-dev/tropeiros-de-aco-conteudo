@@ -124,18 +124,14 @@ func pedir(m: String, p_fase: int, abafar: bool, delta: float) -> void:
 		return
 	fase = p_fase
 	_abafar = abafar
-	if _modo_aleatorio and m != "silencio" and m != "titulo" and m != "abertura" and m != "final":
-		_fanfarra_t = 0.0
+	# Na exploração a música é sorteada (decisão do usuário, 15/12/2026): troca de
+	# faixa a cada TROCA_MIN..TROCA_MAX s. Qualquer outro momento sai do sorteio
+	# pelo caminho normal (com a espera de FIRME s, ou na hora se for urgente).
+	if _modo_aleatorio and m == "exploracao" and _perigo_t <= 0.0:
+		_pedido = ""
 		_tempo_troca -= delta
 		if _tempo_troca <= 0.0 or _lista.is_empty():
 			_tocar_aleatoria()
-		return
-	if _modo_aleatorio:
-		_modo_aleatorio = false
-		_fanfarra_t = 0.0
-		momento = ""
-		_pedido = ""
-		_tocar_lista(faixas_de(m, fase), m)
 		return
 	if _fanfarra_t > 0.0:
 		_fanfarra_t -= delta
@@ -166,7 +162,6 @@ func fanfarra(nome: String, segundos: float) -> void:
 	_modo_aleatorio = false
 	_tocar_lista([nome], nome)
 	_fanfarra_t = segundos
-	_modo_aleatorio = true
 
 
 ## As faixas de um momento nesta fase (vazio = silêncio).
@@ -183,10 +178,11 @@ func faixas_de(m: String, p_fase: int) -> Array:
 
 func _trocar(m: String) -> void:
 	_pedido = ""
-	if m in ["exploracao", "noite", "pouso", "chefe", "perigo", "fenda"]:
+	if m == "exploracao":
 		_modo_aleatorio = true
 		_tocar_aleatoria()
 		return
+	_modo_aleatorio = false
 	var nova := faixas_de(m, fase)
 	if nova == _lista and not nova.is_empty():
 		momento = m   # mesma música (por exemplo: pouso numa fase sem música de pouso)
