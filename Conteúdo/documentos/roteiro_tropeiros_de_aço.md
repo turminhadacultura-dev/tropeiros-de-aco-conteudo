@@ -697,6 +697,7 @@ Tudo abaixo é **literalmente** o que o jogo deve usar:
 | **récua** | Fileira de bestas de carga umas atrás das outras. E, por extensão, **a água que vai à frente da récua, servindo de guia** — por isso o primeiro animal da fila é quem "acha" o caminho. |
 | **cangalha** | Armação de madeira para a besta levar carga dos dois lados. |
 | **bruaca** | Saco de couro que vai no lombo da mula. Daí "bruaqueiro". |
+| **bocó** | Bolsa ou saco levado a tiracolo, de boca aberta e sem tampa. É o inventário do Chico no jogo (tecla [I]); a bruaca fica para a carga da mula. |
 | **azémola / azémela** | Besta de carga. (Figurado) cavalgadura velha e estropiada. |
 | **baia** | Divisória para o cavalo na cavalariça. |
 | **arrieiro** | De "arre", a interjeição que se usa para instigar os animais a andar. |
