@@ -62,9 +62,10 @@ São **dois** repositórios:
    "gerar o APK com os modelos novos"), não uma lista.
 2. **Antes de mudar:** ler `Tropeiros de Aço/CLAUDE.md` (estado da etapa) e, se a
    mudança for de conteúdo, o `Documento do Jogo.md`.
-3. **Depois de mudar, sempre:** rodar o autoteste (`--selftest`), o bench (`--bench`) e
-   as capturas, como manda o `Tropeiros de Aço/CLAUDE.md`. O baseline oficial atual na
-   RTX 3060 é **0 falhas**.
+3. **Testes só quando o usuário pedir** (decisão de 16/12/2026). Depois de mudar código,
+   **não** rodar autoteste, bench nem capturas por iniciativa própria: dizer o que mudou e
+   oferecer o teste. Quando pedido, seguir o `Tropeiros de Aço/CLAUDE.md`. O baseline
+   oficial atual na RTX 3060 é **0 falhas**.
 4. **Fechar a etapa:** atualizar `Tropeiros de Aço/CLAUDE.md` com o que mudou,
    commitar e taguear.
 5. **Não mexer** no `Conteúdo/caminho-das-tropas-android/` na mão.
