@@ -250,9 +250,20 @@ fase inventa uma mecânica nova do zero — só reaproveita e combina.
 
 Como a máquina está instável, cada salto do Corvo deixa **microfendas temporais**
 escondidas na mata. Em **5 das 10 fases**, o jogador pode explorar o cenário para
-encontrar uma fenda, que surge em **1 de 3 esconderijos possíveis**, sinalizada por
-pistas sutis (vaga-lumes voando de ré, faíscas azuladas na folhagem, um tique-taque
-abafado).
+encontrar uma fenda, que surge em **1 de 3 esconderijos possíveis**.
+
+**Os sinais (decisão de 17/12/2026: a descoberta tem de ser intuitiva, para quase todo
+jogador perceber que há algo escondido):**
+
+- **Nos 3 esconderijos** aparecem os **vaga-lumes voando de ré**, visíveis de **longe**
+  (60 m ou mais), para o jogador ver "ali tem alguma coisa" e ir olhar. Só **um** dos três
+  tem a fenda de verdade; nos outros dois é só o cenário (a clareira e a peça do esconderijo).
+- **Só onde está a fenda** há o **tique-taque abafado** e as **faíscas azuladas**. É o
+  que separa o lugar certo dos falsos quando o jogador chega perto.
+- Quando a fenda é **resolvida**, os vaga-lumes dos 3 lugares se apagam (senão o jogador
+  acharia que ainda falta algo).
+- **O jogador fica sabendo que são cinco:** ao resolver cada fenda, o Bordo do diário
+  anota "Engrenagem N de 5".
 
 Ao atravessar a fenda, o tempo da fase congela e Chico vai para a **Dimensão dos
 Puzzles**: um espaço suspenso entre eras, com engrenagens flutuantes, neblina dourada e
@@ -347,7 +358,9 @@ para. Ela está chamando alguém.
 
 ### 9.2 O final secreto
 
-**Condição:** ter resolvido **as 5 fendas** antes de derrotar o Comandante Corvo.
+**Condição:** ter resolvido **as 5 fendas**, antes de derrotar o Comandante Corvo **ou
+depois, voltando às eras** (§9.3). O final secreto toca assim que a quinta engrenagem é
+encaixada; o Corvo não precisa ser vencido de novo.
 
 > *Após a queda do Comandante Corvo e o resgate de Joaquim nos paredões do Guartelá, a
 > Máquina começa a emitir um zumbido calmo — não mais de sobrecarga, mas de sintonia.
@@ -378,7 +391,30 @@ para. Ela está chamando alguém.
 >
 > *A tela escurece com o som de um relógio batendo em compasso firme.*
 
-### 9.3 O que o final destrava
+### 9.3 Quando o jogador termina sem as 5 fendas: o Mapa das Eras (decisão de 17/12/2026)
+
+**O problema:** o salto de fase é de mão única, não há seleção de fase e o Novo Jogo+ só
+vem *do* final secreto. Quem perdeu uma fenda não tinha como saber nem como voltar.
+
+**A solução:** no **certificado** (fim normal), se faltam engrenagens, o jogo diz quais:
+
+> *A máquina zumbe fora de compasso, como quem espera peças que ficaram pelo caminho.*
+> *Faltam 2 engrenagens: ( ) Peabiru  ( ) Vila Velha.*
+
+(O aviso não fala do relógio de aço: ele só existe depois que o Jones o entrega.)
+> `[Voltar às eras]`  `[Continuar]`
+
+- **Voltar às eras** abre o **Mapa das Eras**: lista só as **fases já vencidas**, cada uma
+  com a engrenagem que falta. Ao escolher uma, o jogo monta o mundo dela (mesma semente) e
+  o jogador procura a fenda que ficou para trás, com os mesmos sinais do §6.1.
+- O que já foi resolvido em cada fase **fica salvo**: a fenda resolvida não reaparece
+  aberta e o progresso da fase (tocas, páginas, chefão) não é refeito.
+- **Ao encaixar a quinta engrenagem, o final secreto toca ali mesmo.**
+- Quem já tem as 5 fendas não vê o Mapa; o fluxo é o de hoje.
+- **Fora do escopo:** a trilha de cartões animados com curiosidades sobre os Tropeiros de
+  Aço e o tropeirismo nos Campos Gerais (ideia do usuário, para depois).
+
+### 9.4 O que o final destrava
 
 - **Modo Novo Jogo+**: a recompensa é a **carta do Joaquim**, guardada no diário
   (decisão de 09/12/2026: sem o Traje Tropeiro Temporal).

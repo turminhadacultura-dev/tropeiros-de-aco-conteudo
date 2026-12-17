@@ -592,8 +592,13 @@ desafios. São 100 desafios no jogo todo.
 
 Como a máquina está instável, cada salto do Corvo deixa **microfendas temporais** escondidas na
 mata. Em **5 das 10 fases**, o jogador pode explorar o cenário para encontrar uma fenda, que
-surge em **1 de 3 esconderijos possíveis**, sinalizada por pistas sutis (vaga-lumes voando de ré,
-faíscas azuladas na folhagem, um tique-taque abafado).
+surge em **1 de 3 esconderijos possíveis**.
+
+**Os sinais (decisão de 17/12/2026):** os **vaga-lumes voando de ré** aparecem **nos 3
+esconderijos**, visíveis de longe (60 m ou mais), para o jogador perceber que há algo ali. Só
+**um** tem a fenda de verdade. O **tique-taque abafado** e as **faíscas azuladas** aparecem
+**só onde a fenda está**: é o que separa o lugar certo dos falsos. Resolvida a fenda, os
+vaga-lumes dos 3 lugares se apagam. Cada fenda resolvida anota no Bordo: *"Engrenagem N de 5."*
 
 Ao atravessar a fenda, o tempo da fase congela e Chico vai para a **Dimensão dos Puzzles**: um
 espaço suspenso entre eras, com engrenagens flutuantes, neblina dourada e fragmentos de mapas
@@ -846,7 +851,9 @@ está chamando alguém.
 
 ### 10.2 O final secreto
 
-**Condição:** ter resolvido **as 5 fendas** antes de derrotar o Comandante Corvo.
+**Condição:** ter resolvido **as 5 fendas**, antes de derrotar o Comandante Corvo **ou depois,
+voltando às eras** (§10.2.2). Ao encaixar a quinta engrenagem, a cena abaixo toca; o Corvo não
+precisa ser vencido de novo.
 
 > *O zumbido da Máquina baixa até virar um tique-taque calmo. As cinco engrenagens flutuam do alforje do Chico, giram uma vez no ar e se encaixam no núcleo. Uma fenda dourada, firme como porta de casa, se abre.*
 >
@@ -898,6 +905,23 @@ O plano e o Jones não são revelados do nada: cada Carta do Joaquim (`carta.tex
 A Fase 7 é a única que aponta para o Jones (o tique-taque que volta no final). A Fase 10 só faz sentido pleno para quem resolveu as 5 fendas.
 
 **No jogo (16/12/2026):** a cena acima está na lista `CENAS_FINAL_SECRETO` do `main.gd` (11 cenas, a última é a carta do Joaquim) e as pistas estão nos `historia*.json`. Falta ouvir/jogar e aprovar os textos, e decidir se o moço do bando aparece atrás do Jones, sem falas.
+
+#### 10.2.2 O aviso no certificado e o Mapa das Eras (decisão de 17/12/2026)
+
+Quem termina a Fase 10 sem as 5 fendas vê, no certificado, uma linha que mostra o que ficou
+para trás e abre o caminho de volta. **Texto-rascunho** (o usuário precisa aprovar):
+
+> *A máquina zumbe fora de compasso, como quem espera peças que ficaram pelo caminho.*
+> *Faltam {N} engrenagens: {lista de fases}.*
+> `[Voltar às eras]`  `[Continuar]`
+
+- O aviso **não** fala do "relógio de aço": esse relógio só existe depois que o Jones o entrega.
+  Quem fala é a máquina, que o jogador já conhece.
+- Com **uma** engrenagem faltando: *"Falta uma engrenagem: {fase}."*
+- Quem tem as 5 não vê o aviso.
+- **Mapa das Eras:** lista as fases vencidas, cada uma com a engrenagem que falta (acesa ou
+  apagada). Escolher uma fase monta o mundo dela, com os mesmos sinais de longe do §8.2. A
+  quinta engrenagem encaixada toca o final secreto ali mesmo.
 
 ### 10.3 O que o final destrava
 
