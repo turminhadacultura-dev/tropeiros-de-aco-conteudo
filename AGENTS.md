@@ -1,5 +1,10 @@
 # Tropeiros de Aço — mapa do workspace
 
+
+## Pousos e tocas do Corvo
+
+Cada fase tem pousos junto à trilha, com identidade do lugar e da época. São pontos de descanso e retorno após desmaio. As tocas do Corvo são esconderijos com desafios e pistas que conduzem Chico Léguas à próxima toca. Ao alterar roteiro ou arte, confira a seção 4.1 do Documento do Jogo e indique se a peça pertence ao pouso, à toca ou à arena.
+
 Este arquivo é a porta de entrada. Ele diz **onde está cada coisa** e **como se trabalha**.
 O detalhe técnico do jogo está em `Tropeiros de Aço/AGENTS.md` — **leia esse arquivo
 também** antes de mexer em código (ele tem as decisões de design, os testes e o estado

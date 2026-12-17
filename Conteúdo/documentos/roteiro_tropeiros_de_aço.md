@@ -83,6 +83,8 @@ por `mobile/sincronizar.py` — **não se edita à mão**.
 
 ## 3. O protagonista: Chico Léguas
 
+Em todas as dez fases há dois tipos de lugar. Os **pousos** são pontos de parada da trilha, com descanso e retorno após desmaio. Cada pouso deve ter identidade própria, baseada no lugar e na época da fase. Na era ferroviária, as estações cumprem essa função. As **tocas do Corvo** são esconderijos do bando, acessados pela picada. Nelas, Chico Léguas cumpre desafios e segue as pistas de Joaquim para encontrar a próxima toca. A última leva ao confronto e à pista final da fase.
+
 ### 3.1 O nome
 
 **Chico** é o diminutivo de **Sebastião** em todo o Brasil — o apelido que o

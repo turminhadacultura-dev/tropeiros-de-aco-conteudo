@@ -1,5 +1,7 @@
 # Tropeiros de Aço — as 10 tocas de cada fase
 
+Em todas as dez fases há dois tipos de lugar. Os **pousos** são pontos de parada da trilha, com descanso e retorno após desmaio. Cada pouso deve ter identidade própria, baseada no lugar e na época da fase. Na era ferroviária, as estações cumprem essa função. As **tocas do Corvo** são esconderijos do bando, acessados pela picada. Nelas, Chico Léguas cumpre desafios e segue as pistas de Joaquim para encontrar a próxima toca. A última leva ao confronto e à pista final da fase.
+
 Gerado a partir dos arquivos `data/historia*.json`, `fases.json` e `chefoes.json` em 15/12/2026. A fonte da verdade continua sendo o JSON; este documento serve para **ler a história inteira de uma vez** e revisar.
 
 **Como ler:** cada fase tem 10 tocas. O jogador acha as tocas pelas pistas do diário do Joaquim, cumpre o desafio de cada uma e ganha uma página do diário, uma insígnia e uma página educativa. A 10ª toca é a arena do chefão (vencê-lo dispara o salto para a fase seguinte). Os textos da **Fase 2** são rascunho do Claude, para o usuário revisar.

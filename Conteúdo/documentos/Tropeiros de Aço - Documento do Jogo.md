@@ -150,6 +150,8 @@ fase: é um dos 10 passos de uma fase.
 
 ### 4.1 A anatomia de uma fase
 
+Em todas as dez fases há dois tipos de lugar. Os **pousos** são pontos de parada da trilha, com descanso e retorno após desmaio. Cada pouso deve ter identidade própria, baseada no lugar e na época da fase. Na era ferroviária, as estações cumprem essa função. As **tocas do Corvo** são esconderijos do bando, acessados pela picada. Nelas, Chico Léguas cumpre desafios e segue as pistas de Joaquim para encontrar a próxima toca. A última leva ao confronto e à pista final da fase.
+
 Toda fase tem **a mesma espinha dorsal**, para o motor não ter 10 casos especiais:
 
 1. **Chegada** — o jogador entra na fase num ponto de entrada; a máquina dispara.

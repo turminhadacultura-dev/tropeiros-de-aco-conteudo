@@ -114,6 +114,9 @@ o **rio** (`river-1.mp3` → `correnteza.ogg`), a **cascata** (`cachoeira-1.mp3`
 | B25 | `desmaio.ogg` | O tropeiro desmaiando / o corpo caindo | **falta** — o desmaio (a `_desmaio()` do `main.gd`) | 2 s |
 | B26 | `morte.ogg` | A derrota (o tropeiro morre) | **falta** — não há som de derrota | 3 s |
 | B27 | `tique_relogio.ogg` | O tique do relógio de Jones | **falta** — o relógio que o Joaquim deixa (o objeto do diário) | loop de 2 s |
+| B28 | `relincho_mula.ogg` | Relincho da mula (a madrinha chama o Chico) | **falta** — `montaria.gd` (`_relinchar`): quando ele se afasta demais ou ela recusa um perigo. **O jogo já carrega o arquivo se ele estiver em `audio/efeitos/`** | 1,5 a 2 s |
+| B29 | `mula_bufo.ogg` | Bufo / respiração curta da mula (o afago, o milho) | **falta** — `montaria.gd` (`afagar`), tecla [G] | 0,8 s |
+| B30 | `mula_bebendo.ogg` | A mula bebendo água (goles e focinho na água) | **falta** — `montaria.gd`, quando ela vai beber no riacho | 3 a 4 s |
 
 ## C. As faixas de música que ainda faltam
 

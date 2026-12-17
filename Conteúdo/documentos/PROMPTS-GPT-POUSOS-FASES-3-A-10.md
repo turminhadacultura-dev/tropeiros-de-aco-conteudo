@@ -6,7 +6,7 @@ Na **Fase 1** a parada do jogador é o **pouso** (rancho de taipa/madeira dos tr
 
 ## Como o jogo usa um pouso (para o modelo encaixar)
 
-O `rancho.gd` monta 4 paradas por fase (`POUSOS` / `ESTACOES` no `main.gd`). Cada uma é o lugar onde o jogador **dorme ([E])**, **volta quando desmaia**, onde as **tropas pousam** e onde o **nome da parada** fica numa placa. O modelo precisa de: um **terreiro livre na origem** (fogueira e mulas), a **porta de dormir** e só. Na Fase 1 são 4 paradas com 4 modelos (`pouso_viamao`, `pouso_iapo`, `pouso_madeira`, `pouso_mista`); na Fase 2, 3 modelos (`estacao_grande`, `estacao_pequena`, `estacao_trilhos`, esta usada duas vezes). **Por isso 3 versões por fase bastam**: a quarta parada repete uma delas, com outra cor/placa.
+O `rancho.gd` monta 4 paradas por fase (`POUSOS` / `ESTACOES` no `main.gd`). Cada uma é o lugar onde o jogador **dorme ([E])**, **volta quando desmaia**, onde as **tropas pousam** e onde o **nome da parada** fica numa placa. O modelo precisa de: um **terreiro livre na origem** (fogueira e mulas), a **porta de dormir** e só. Na Fase 1 são 4 paradas com 4 modelos (`pouso_viamao`, `pouso_iapo`, `pouso_madeira`, `pouso_mista`); na Fase 2, 3 modelos (`estacao_grande`, `estacao_pequena`, `estacao_trilhos`, esta usada duas vezes). Há três bases de modelo em várias fases. A quarta parada pode reutilizar uma base, com composição, cores ou elementos próprios da localidade. A identidade visual dos quatro pousos deve ser conferida no mapa da fase.
 
 ## A proposta: um "pouso" por era
 

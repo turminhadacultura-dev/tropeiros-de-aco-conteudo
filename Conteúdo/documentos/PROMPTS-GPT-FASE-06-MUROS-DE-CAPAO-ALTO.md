@@ -5,6 +5,8 @@
 Mesmo método da Fase 2: o GPT escreve **um script Python do Blender 5.3 (`bpy`) por item**. Antes de começar, abra **`PROMPTS-GPT-00-REGRAS-E-CATALOGO.md`** e cole o bloco *REGRAS TÉCNICAS DO JOGO* no GPT **uma vez** (use a mesma conversa nas fases seguintes). Depois cole só o bloco de cada item abaixo.
 
 ## As 10 tocas da fase
+
+A lista descreve os esconderijos e seus desafios. As construções grandes da fazenda ficam nos pousos da trilha. O portão do Capataz fica na arena da toca 10.
 - 1 Lampião Apagado (lampião, pegada na taipa)
 - 2 Taipa Úmida (3 pegadas na taipa)
 - 3 Lenha e Pegada (3 lenhas)
@@ -31,7 +33,7 @@ Mesmo método da Fase 2: o GPT escreve **um script Python do Blender 5.3 (`bpy`)
 ## Itens NOVOS desta fase
 
 ### Muro de taipa (trecho de 4 m)
-*Arquivo: `muro_taipa` · Onde entra: props da fase: muros · Medidas: 4 x 0,5 x 2,6 m*
+*Arquivo: `muro_taipa` · Onde entra: galeria dos pousos · Medidas: 4 x 0,5 x 2,6 m*
 
 ```
 {REGRAS TÉCNICAS DO JOGO (arquivo 00)}
@@ -122,7 +124,7 @@ Origem em uma ponta.
 ```
 
 ### Curral com porteira
-*Arquivo: `curral_porteira` · Onde entra: toca 7 · Medidas: 5 x 4 x 1,5 m*
+*Arquivo: `curral_porteira` · Onde entra: pouso 2 · Medidas: 5 x 4 x 1,5 m*
 
 ```
 {REGRAS TÉCNICAS DO JOGO (arquivo 00)}
@@ -135,7 +137,7 @@ DESCRIÇÃO: Cercado de tábuas grossas e mourões, porteira de madeira com tran
 ```
 
 ### Casa grande da fazenda (casa do capataz)
-*Arquivo: `casarao_fazenda` · Onde entra: toca 9 · Medidas: 9 x 6 x 5 m*
+*Arquivo: `casarao_fazenda` · Onde entra: pouso 3 · Medidas: 9 x 6 x 5 m*
 
 ```
 {REGRAS TÉCNICAS DO JOGO (arquivo 00)}
@@ -148,7 +150,7 @@ Tri máx. 3.500.
 ```
 
 ### Barracão
-*Arquivo: `barracao_fazenda` · Onde entra: toca 5 · Medidas: 6 x 4 x 3,5 m*
+*Arquivo: `barracao_fazenda` · Onde entra: pouso 1 · Medidas: 6 x 4 x 3,5 m*
 
 ```
 {REGRAS TÉCNICAS DO JOGO (arquivo 00)}

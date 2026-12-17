@@ -1,5 +1,9 @@
 # Prompts para o GPT: regras gerais e catálogo (Fases 2 a 10)
 
+Em todas as dez fases há dois tipos de lugar. Os **pousos** são pontos de parada da trilha, com descanso e retorno após desmaio. Cada pouso deve ter identidade própria, baseada no lugar e na época da fase. Na era ferroviária, as estações cumprem essa função. As **tocas do Corvo** são esconderijos do bando, acessados pela picada. Nelas, Chico Léguas cumpre desafios e segue as pistas de Joaquim para encontrar a próxima toca. A última leva ao confronto e à pista final da fase.
+
+Ao cadastrar uma peça, indique se ela entra no pouso da trilha, no esconderijo do Corvo ou na arena.
+
 Este arquivo vale para os 9 arquivos de fase (`PROMPTS-GPT-FASE-2-...` e `PROMPTS-GPT-FASE-03` a `-10`). O GPT escreve **scripts Python do Blender 5.3**; você roda, confere e me entrega os `.blend`.
 
 ## Como usar
@@ -119,9 +123,9 @@ PERSONAGENS: sapos antropomórficos (pele verde lisa com pintas, olhos grandes, 
 | `chave_portao` | Fase 6 |
 | `fecho_tropa` | Fase 6 |
 | `corrente_ferro` | Fase 6 |
-| `curral_porteira` | Fase 6 |
-| `casarao_fazenda` | Fase 6 |
-| `barracao_fazenda` | Fase 6 |
+| `curral_porteira` | Pousos da Fase 6 |
+| `casarao_fazenda` | Pousos da Fase 6 |
+| `barracao_fazenda` | Pousos da Fase 6 |
 | `chicote_correntes` | Fase 6 |
 | `capataz_sombra` | Fase 6 |
 | `arenito_pilar` | Fase 7 |
