@@ -186,6 +186,7 @@ func _add_pick(id: String, group: String, pos: Vector3, verb: String, hide: bool
 	if node.name == "CaixoteGenerico":
 		# Não há peça própria para esta coisa da era: fica a marca (o poste
 		# com o nome), para o alvo existir e o desafio poder ser cumprido.
+		node.free()
 		node = Props.marca_observacao()
 		var lb := Label3D.new()
 		lb.text = label_for(id)
@@ -364,6 +365,7 @@ func _build_observe(id: String) -> void:
 			var obj := Props.make(id)
 			var tem_peca := obj.name != "CaixoteGenerico"
 			if not tem_peca:
+				obj.free()
 				obj = Props.marca_observacao()
 			add_child(obj)
 			obj.global_position = p2

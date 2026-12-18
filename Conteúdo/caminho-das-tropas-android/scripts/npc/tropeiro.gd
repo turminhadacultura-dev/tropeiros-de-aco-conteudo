@@ -43,9 +43,31 @@ var poncho_override := Color(0, 0, 0, 0)
 var hat_override := Color(0, 0, 0, 0)
 ## Qual modelo do Blender usar: "tropeiro", "joaquim" ou "bando_corvo".
 var modelo_nome := "tropeiro"
+## Os trajes de inverno (Capa de Inverno e Poncho de Inverno, do Blender): nas fases com neve o
+## `main.gd` põe aqui os nomes dos modelos, e todo tropeiro comum (o de modelo "tropeiro") veste
+## um deles, escolhido pela semente. Vazio = o traje de sempre.
+static var trajes: Array[String] = []
 
 var _move := 0.0
 var _t := 0.0
+## O saque do Capanga (Capanga-Saque-V2.blend): o braço direito, o cotovelo, o punho e o revólver saem de
+## `corvo_capanga_saque.glb` e andam pelas posições gravadas em `data/saque_capanga.json` (quadro a quadro,
+## já no referencial do corpo). Parado, a mão fica no coldre (quadro 1); `sacar_arma()` leva ao último quadro
+## (apontando) e `guardar_arma()` volta. Só o modelo `corvo_capanga` tem isso.
+const SAQUE_JSON := "res://data/saque_capanga.json"
+static var _saque_dados := {}
+var _saque_nos: Dictionary = {}
+var _saque_t := 0.0
+var _saque_alvo := 0.0
+
+## Gestos do sapo (aceno, apontar, conversar, entregar): o corpo inteiro vem de `gesto_<nome>.glb` e anda pelas
+## posições de `data/gesto_<nome>.json` (quadro a quadro). Enquanto dura, o corpo por código fica escondido.
+static var _gesto_dados := {}
+var _gesto_raiz: Node3D = null
+var _gesto_nos: Dictionary = {}
+var _gesto_nome := ""
+var _gesto_t := 0.0
+var _cores_gesto: Dictionary = {}
 var _look_yaw := 0.0
 var _look_target := 0.0
 var _bubble_tw: Tween
@@ -54,6 +76,10 @@ var _rng := RandomNumberGenerator.new()
 
 func build(seed_value: int) -> void:
 	_rng.seed = seed_value
+	if modelo_nome == "tropeiro" and not trajes.is_empty():
+		var traje := trajes[seed_value % trajes.size()]
+		if Modelos.tem("personagens/" + traje):
+			modelo_nome = traje
 	var skin: Color = SKINS[_rng.randi() % SKINS.size()]
 	var poncho: Color = PONCHOS[_rng.randi() % PONCHOS.size()]
 	var hat: Color = HATS[_rng.randi() % HATS.size()]
@@ -197,7 +223,10 @@ func _usar_modelo(skin: Color, poncho: Color, hat: Color) -> void:
 		["braco_e", arms[0], Vector3(-SHOULDER_X, SHOULDER_Y, 0)],
 		["braco_d", arms[1], Vector3(SHOULDER_X, SHOULDER_Y, 0)],
 	]
+	var com_saque := modelo_nome == "corvo_capanga" and _ler_saque()
 	for j in juntas:
+		if com_saque and j[0] == "braco_d":
+			continue   # o braço direito é o do saque (abaixo)
 		var peca: Variant = pecas.get(j[0])
 		if peca == null:
 			continue
@@ -206,14 +235,172 @@ func _usar_modelo(skin: Color, poncho: Color, hat: Color) -> void:
 		var empurra: Vector3 = j[3] if j.size() > 3 else Vector3.ZERO
 		mi.transform = Transform3D(Basis(), j[2]).affine_inverse() * (Transform3D(Basis(), empurra) * (peca[1] as Transform3D))
 		(j[1] as Node3D).add_child(mi)
-		var mesh: Mesh = peca[0]
-		for s in mesh.get_surface_count():
-			var m0 := mesh.surface_get_material(s)
-			var nome := m0.resource_name.to_lower() if m0 else ""
-			for chave: String in cores:
-				if nome.begins_with(chave):
-					mi.set_surface_override_material(s, _mat_dupla(cores[chave]))
-					break
+		_pintar(mi, cores)
+	_cores_gesto = cores
+	if com_saque:
+		_montar_saque(cores)
+
+
+## Tinge as superfícies de uma peça pelas famílias de material (pele, poncho, chapéu).
+func _pintar(mi: MeshInstance3D, cores: Dictionary) -> void:
+	var mesh: Mesh = mi.mesh
+	for s in mesh.get_surface_count():
+		var m0 := mesh.surface_get_material(s)
+		var nome := m0.resource_name.to_lower() if m0 else ""
+		for chave: String in cores:
+			if nome.begins_with(chave):
+				mi.set_surface_override_material(s, _mat_dupla(cores[chave]))
+				break
+
+
+## Lê (uma vez) as posições do saque e as peças do braço. false se faltar algum dos dois.
+static func _ler_saque() -> bool:
+	if _saque_dados.is_empty() and FileAccess.file_exists(SAQUE_JSON):
+		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAQUE_JSON))
+		if j is Dictionary:
+			_saque_dados = j
+	return not _saque_dados.is_empty() and _ler_modelo("corvo_capanga_saque")
+
+
+func _montar_saque(cores: Dictionary) -> void:
+	var pecas: Dictionary = _pecas["corvo_capanga_saque"]
+	for nome: String in ["braco_d", "cotovelo", "punho", "revolver"]:
+		var peca: Variant = pecas.get(nome)
+		if peca == null:
+			continue
+		var no := Node3D.new()
+		no.name = "Saque_" + nome
+		pelvis.add_child(no)
+		var mi := MeshInstance3D.new()
+		mi.mesh = peca[0]
+		no.add_child(mi)
+		_pintar(mi, cores)
+		_saque_nos[nome] = no
+	_saque_t = 0.0
+	_saque_alvo = 0.0
+	_aplicar_saque()
+
+
+## Saca o revólver (a mão sobe do coldre e aponta para a frente).
+func sacar_arma() -> void:
+	if not _saque_nos.is_empty():
+		_saque_alvo = float(int(_saque_dados["quadros"]) - 1) / float(_saque_dados["fps"])
+
+
+## Guarda o revólver (a animação volta ao coldre).
+func guardar_arma() -> void:
+	_saque_alvo = 0.0
+
+
+## Para capturas e testes: o saque parado no segundo `seg`.
+func pose_do_saque(seg: float) -> void:
+	_saque_t = seg
+	_saque_alvo = seg
+	if not _saque_nos.is_empty():
+		_aplicar_saque()
+
+
+func com_arma_na_mao() -> bool:
+	return _saque_t > 0.01 or _saque_alvo > 0.0
+
+
+func _aplicar_saque() -> void:
+	var fps := float(_saque_dados["fps"])
+	var n := int(_saque_dados["quadros"])
+	var f := clampf(_saque_t * fps, 0.0, float(n - 1))
+	var i0 := int(floorf(f))
+	var i1 := mini(i0 + 1, n - 1)
+	var w := f - float(i0)
+	for nome: String in _saque_nos:
+		var quadros: Array = _saque_dados["pecas"][nome]
+		var a := _quadro_saque(quadros[i0])
+		var b := _quadro_saque(quadros[i1])
+		(_saque_nos[nome] as Node3D).transform = a.interpolate_with(b, w) if w > 0.0 else a
+
+
+## Um quadro gravado: 9 números da base (por colunas) e 3 da origem, no referencial do corpo.
+func _quadro_saque(q: Array) -> Transform3D:
+	var bs := Basis(Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]), Vector3(q[6], q[7], q[8]))
+	return Transform3D(bs, Vector3(q[9], q[10] - HIP_Y, q[11]))
+
+
+## Faz um gesto ("aceno", "apontar", "conversar", "entregar") uma vez e volta ao normal. false se faltar o modelo.
+func gesto(nome: String) -> bool:
+	if riding or sitting or _cores_gesto.is_empty() or not _ler_gesto(nome):
+		return false
+	parar_gesto()
+	var pecas: Dictionary = _pecas["gesto_" + nome]
+	_gesto_raiz = Node3D.new()
+	_gesto_raiz.name = "Gesto"
+	add_child(_gesto_raiz)
+	for junta: String in _gesto_dados[nome]["juntas"]:
+		var peca: Variant = pecas.get(junta)
+		if peca == null:
+			continue
+		var no := Node3D.new()
+		_gesto_raiz.add_child(no)
+		var mi := MeshInstance3D.new()
+		mi.mesh = peca[0]
+		no.add_child(mi)
+		_pintar(mi, _cores_gesto)
+		_gesto_nos[junta] = no
+	_gesto_nome = nome
+	_gesto_t = 0.0
+	pelvis.visible = false
+	_aplicar_gesto()
+	return true
+
+
+func parar_gesto() -> void:
+	if _gesto_raiz != null:
+		_gesto_raiz.queue_free()
+	_gesto_raiz = null
+	_gesto_nos.clear()
+	_gesto_nome = ""
+	pelvis.visible = true
+
+
+func fazendo_gesto() -> bool:
+	return _gesto_raiz != null
+
+
+## Para capturas e testes: o gesto parado no segundo `seg`.
+func pose_do_gesto(nome: String, seg: float) -> void:
+	if gesto(nome):
+		_gesto_t = seg
+		_aplicar_gesto()
+
+
+static func _ler_gesto(nome: String) -> bool:
+	if not _gesto_dados.has(nome):
+		var arq := "res://data/gesto_%s.json" % nome
+		if not FileAccess.file_exists(arq):
+			return false
+		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(arq))
+		if not (j is Dictionary):
+			return false
+		_gesto_dados[nome] = j
+	return _ler_modelo("gesto_" + nome)
+
+
+func _aplicar_gesto() -> void:
+	var d: Dictionary = _gesto_dados[_gesto_nome]
+	var n := int(d["quadros"])
+	var f := _gesto_t * float(d["fps"])
+	if f >= float(n - 1):
+		parar_gesto()
+		return
+	var i0 := int(floorf(f))
+	var w := f - float(i0)
+	for junta: String in _gesto_nos:
+		var q: Array = d["juntas"][junta]
+		var a := _quadro_gesto(q[i0])
+		(_gesto_nos[junta] as Node3D).transform = a.interpolate_with(_quadro_gesto(q[i0 + 1]), w) if w > 0.0 else a
+
+
+func _quadro_gesto(q: Array) -> Transform3D:
+	var bs := Basis(Vector3(q[0], q[1], q[2]), Vector3(q[3], q[4], q[5]), Vector3(q[6], q[7], q[8]))
+	return Transform3D(bs, Vector3(q[9], q[10], q[11]))
 
 
 ## Material de cor lisa visto dos dois lados (o lenço-poncho é uma folha só).
@@ -315,6 +502,12 @@ func animate(dist: float, dt: float, detail: bool) -> void:
 		return
 	head.rotation.y = _look_yaw
 	head.rotation.x = sin(_t * 0.8) * 0.03
+	if _gesto_raiz != null:
+		_gesto_t += dt
+		_aplicar_gesto()
+	if not _saque_nos.is_empty() and not is_equal_approx(_saque_t, _saque_alvo):
+		_saque_t = move_toward(_saque_t, _saque_alvo, dt * (1.0 if _saque_alvo > _saque_t else 1.4))
+		_aplicar_saque()
 	if riding:
 		return
 	if sitting:

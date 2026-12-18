@@ -6,6 +6,10 @@ A pasta fica no OneDrive e é aberta em dois PCs (notebook RTX 3050 e desktop RT
 
 ## Rodar e testar (sempre depois de mudar código)
 
+Em todas as dez fases há dois tipos de lugar. Os **pousos** são pontos de parada da trilha, com descanso e retorno após desmaio. Cada pouso deve ter identidade própria, baseada no lugar e na época da fase. Na era ferroviária, as estações cumprem essa função. As **tocas do Corvo** são esconderijos do bando, acessados pela picada. Nelas, Chico Léguas cumpre desafios e segue as pistas de Joaquim para encontrar a próxima toca. A última leva ao confronto e à pista final da fase.
+
+No código, pousos usam `Rancho` e `world.pouso_points`. Tocas usam `CampSite` e `world.site_points`.
+
 O Godot vem do winget (`winget install GodotEngine.GodotEngine`). O console fica em
 `%LOCALAPPDATA%\Microsoft\WinGet\Packages\GodotEngine...\Godot_v4.7.2-stable_win64_console.exe`.
 
@@ -1733,3 +1737,101 @@ Fase 4 eram **mudas**, e a chuva era um chiado sintetizado.
 - **Próxima**: os efeitos que o usuário baixar (`..\..\..\Conteúdo\_tools\audio\baixados\` →
   `efeito_para_ogg.py`), ligados pelo mesmo `Ambience.efeito()`.
 
+## Fase 6 — construções de Capão Alto (16/12/2026)
+
+- Os quatro pousos da trilha recebem anexos laterais em `ambiente_trilha.gd`.
+  A sequência é barracão, curral, casarão e galpão, com muros de taipa na
+  galeria existente e colisão pelas malhas. Os esconderijos do Corvo conservam
+  seu cenário original.
+- O portão da arena do Capataz conserva a largura, a passagem e os três alvos.
+- Autoteste e bench pendentes para a noite na RTX 3060.
+
+## Identidade dos quatro pousos de cada fase (16/12/2026)
+
+- A Fase 1 já usa quatro bases diferentes. Nas outras fases, as bases repetidas
+  recebem anexos ou marcos da era, fora do terreiro e do acesso à porta.
+- As capturas dos quatro pousos de uma fase são geradas com
+  `--fase=N --hour=12 --shot=build/pousos/fN.png --todos_pousos`.
+- Autoteste e bench solicitados ao PC_QUARTO pelo pedido 20261216-192400-867.
+
+
+## Terrenos e provisões (16/12/2026, em validação)
+
+- As fases usam `terreno.forma` de `data/fases.json`. O vale original continua na Fase 1. As outras formas em `worldgen.gd` seguem a trilha. A altura da picada é preparada antes dos canais, fendas e arena. `paisagem_eras.gd` monta quarteirões, marcos de relevo e escadas. O shader projeta rocha também nos planos verticais.
+- Pousos e estações oferecem charque uma vez e água à vontade. Cada toca vencida entrega comida. O fogo de pouso ou toca permite assar pinhão. As arenas conservam os chefões existentes. Durante a luta os medidores e as penalidades ficam suspensos.
+- Tocas 4, 7 e 9 do Guartelá ficam no alto. A pé, use E nos mourões vermelhos para subir ou descer. A travessia é assistida. Os núcleos das tocas 2, 4, 7 e 9 são ativados por aproximação e salvos. A arena está no fundo. Há dicas de busca após 150 segundos nas fases novas.
+- I abre a bruaca, B bebe um dos quatro goles, E coleta, enche ou assa. Fome em 15 minutos e sede em 12, gasto 25% maior correndo. Dormir custa 55 segundos de provisões. Sem comida ou água o ritmo cai e a vida não regenera. O poncho vem na bruaca na Fase 9 e precisa ser equipado para afastar a lentidão do frio. Os ícones são provisórios.
+- Inventário e necessidades viajam nas flags. O carregamento lê as flags antigas de botas, borduna, facão e madrinha. Para saves anteriores à mudança de relevo nas fases 2–10, a posição retorna ao trecho mais próximo da trilha mantendo o progresso.
+- Capturas com `--shot=build/f9.png --fase=9 --inventario` e `--shot=build/corda.png --fase=10 --corda=0` (ou com `--descer`). A opção `--bruaca` segue reservada ao puzzle da fenda.
+- Importação, parse, capturas das dez fases, medição da geometria e conferência isolada do ConfigFile realizadas no notebook. Faltam o percurso jogado, o autoteste e o bench na RTX 3060, a cargo do usuário. Filtros novos do autoteste: `--so=terreno` com `--fase=N`, `--so=inventario` e `--so=necessidades`. Não houve sincronização Android, commit ou tag.
+
+## Etapa 43 — Ler a picada (17/12/2026)
+
+- **Tocas** (§4.1). Em `main.gd`, `leitura_rastro.gd` e `game_ui.gd`, a carta indica trecho e lado. Chegar a 3 m da entrada ou a 4 m de uma marca muda o painel. O número identifica a marca do caminho, sem exigir coleta. Há aviso de desvio, trecho ultrapassado e chamariz. A ajuda aos 150 s também vale na primeira fase. O diário mantém a pista inteira e a bússola continua sem alvo. A leitura é transitória, sem mudança de salvamento.
+- **Arte das entradas**. A fita animada usa `fita_picada.glb` e conserva o modelo anterior como reserva. No Blender 5.3, abrir `art/blender/cenario/fita.blend` com `fita_picada.py`, ou `marca_facao.blend` com `exportar_marca.py`, a partir da raiz do jogo. O X do mourão voltou a ter material próprio. A mão no arenito virou para a trilha, com fonte `pedra_mao.blend`. Em `props.gd` os sinais das Fases 5–9 receberam suportes. As versões dos objetos avulsos nos desafios permanecem separadas. Sinais falsos e verdadeiros usam o mesmo desenho.
+- **Pousos**. A página da terceira toca da Fase 1 conta a origem de Castro no Pouso do Iapó. A terceira toca das Fases 1 e 2 separa observar fauna de reconhecer água potável. Fontes e proposta de teste em `docs/revisao-etapa43.md`. Nenhuma mudança nas arenas, no retorno por desmaio ou na posição dos pousos.
+- **Bruaca**. `icone_bruaca.gd` desenha os 11 itens, `bolsa_ui.gd` mostra o ganho aproveitável de cada porção e nomeia as barras como saciedade, hidratação e calor. Em `challenge.gd` duas substituições de caixotes agora liberam os nós descartados. Na captura da Fase 9 desapareceram os avisos de 10 instâncias vazadas.
+- **Como conferir**. Combinar `--shot=build/exemplo.png` com `--busca --gate=0 --back=3 --aim=0 --fase=N`, `--busca --marca=1` (índice a partir de zero na primeira picada) ou `--fase=9 --inventario --viagem` (oito minutos simulados). Conferidas as entradas de abertura das dez fases, a bruaca e as duas páginas de recompensa. Caderno local em `build/critica/Caderno.html`, fora do Git.
+- **RTX 3060, qualidade alta, 1600 × 900**. Com autoteste em segundo plano, FPS médio e 1% pior foram 109,2 e 65,9 na Fase 1, 65,7 e 49,2 na Fase 3, 87,9 e 59,5 na Fase 5, 132,6 e 69,9 na Fase 10. São amostras de percurso, sem comparação controlada entre versões.
+- **Validação**. O guarda da RTX 3060 concluiu três rodadas durante a etapa, cada uma com 397 OK e zero falhas. A última, 20261216-215257-696, inclui o código final e cinco verificações novas de rastreamento. A pedra foi reexportada durante essa rodada e validada depois com captura e `--selftest --fase=3 --so=peabiru` (10 OK). O bench isolado do Peabiru deixou de responder em uma tentativa. Com áudio Dummy marcou 66,1 / 49,8 e avisou de quatro instâncias e dois recursos na saída. Repetição com áudio normal e `--verbose` terminou em 64,1 / 49,3 sem reproduzir o travamento ou os avisos de recursos. Causa da interrupção não determinada.
+- **Próximos passos**. Medir tempo até a primeira toca com jogadores novos, avaliar a repetição da busca e substituir os postes provisórios de observação. O percurso completo não foi jogado manualmente. Sem sincronização Android, commit ou tag.
+
+
+## Etapa 44 — O conselho do pouso e as arenas (17/12/2026)
+
+- **Pouso**. Perto de um pouso ou estação, abra a bruaca com I. Antes de vencer o chefe, Chico pode guardar as provisões ou dividir um charque em troca de um conselho. O botão mostra o custo e o benefício. A lista opcional `inventario.conselhos` guarda as fases atendidas, sem cobrança dupla. O diário de bordo registra a dica da fase. É uma escolha ficcional de preparação, sem alterações nos acontecimentos históricos, saltos ou finais.
+- **Trilha e tocas**. Em `perigos.gd` os vigias e salteadores viram para o último contato visual ou sonoro e podem vasculhar o setor por 2,6 s. O ruído só eleva a suspeita até 72%, a captura exige visão. É possível romper a linha de visão e mudar de lugar agachado. O HUD distingue procura de contato visual. A ativação de um vigia não deixa o callback de uma fuga antiga escondê-lo.
+- **Arenas 1–10**. O relógio do estado passou à classe Chefe. O HUD usa o tempo da luta para orientar a reação e o contra-ataque. Com o conselho, os avisos duram 0,5 s a mais. Zé Espora e o Reflexo também travam a mira com mais antecedência. O benefício é local à fase e não altera dados de ataque de outras partidas.
+- **Arenas 5–10**. Após o primeiro ponto fraco, os ataques secundários selecionados projetam 0,45 s do movimento horizontal, até 2,5 m. A mira fica fixa durante o aviso. Os ataques que abrem oportunidades conservam sua geometria. O corpo pode ser desgastado até 1 de vida, a finalização exige um golpe no ponto fraco. A indicação prioriza o ponto exposto mais próximo ao abrir a oportunidade.
+- **Arena 10**. Dentro do disco, saltar o pulso no instante do impacto abre os núcleos por 8 s. Sair do disco dá 6 s. Receber o impacto dá 3,5 s. Continua valendo um núcleo por abertura. A regra de vitória aceita também zerar a vida acertando um núcleo.
+- **Conferência**. O modo de captura monta a faixa antes de congelar o aviso. Exemplos para `--shot=build/exemplo.png` incluem `--inventario --partilha=nao`, `--inventario --partilha=sim`, `--fase=10 --chefe=pulso` e `--fase=10 --chefe=travado`. Capturas das dez arenas, da ronda e da escolha de provisões em `build/etapa44`. O guia local `Guia.html` usa as imagens ao lado, todas fora do Git. Testes individuais com `--so=inventario`, `--so=perigos`, `--so=balsa` e `--so=comandante_corvo`.
+- **RTX 3060**. Autoteste completo com 409 OK, zero falhas, 12 verificações novas. Bench isolado da Fase 1 em qualidade alta com 109,6 FPS médios e 74,4 no 1% pior. O ajuste final na montagem de capturas foi conferido pelo modo de foto. Guia testado com 14 cenas no navegador. Próximo teste com jogadores deve avaliar se o conselho compensa uma porção, se a antecipação é perceptível e se os tempos do pulso permitem alcançar um núcleo. Sem sincronização Android, commit ou tag.
+
+## Etapa 44b — recompensas e cinto (17/12/2026, validação oficial pendente)
+
+- `data/recompensas.json` e `scripts/inventario.gd` registram bônus por fenda e espólio por arena. O recibo nas flags impede repor itens gastos. Os presentes originais continuam com o personagem da fenda. Os achados das tocas são apenas referências. Entradas com implementado falso não entram no bocó.
+- Pouso ou estação — trocar equipamento, guardar o laço e preparar uma provisão junto ao fogo. Poncho no corpo, capacete na cabeça, botas ou alpargatas nos pés. A manta reduz a perda de calor pela metade. O bocó não tem limite, então a bruaca extra segue pendente.
+- Trilha — `scripts/cinto.gd`, T alterna, U usa. Só o laço está ativo. Vigias ativos entram na mira. Chaves e toras futuras precisam do grupo alvo_laco, metadado tipo_laco e método receber_laco(posicao). Falta integrar nas arenas. Sal e lenha são materiais. Caco, garra, pederneira e insígnia aguardam suas etapas.
+- Arena — conselho e mate somam até 0,8 s. A primeira pancada pode ser bloqueada pelo capacete. Vitória e diário registram os prêmios. Não foram alterados os padrões individuais dos chefões.
+- Godot 4.7.2 no notebook — compilação, conferência isolada de salvamento, efeitos e alcance e git diff --check passaram. Capturas conferidas em build/etapa44b (boco.png, arena.png, cinto.png em 960 × 540). Opções de --shot com --premios e --inventario, --espolio ou --compacto --hud=5. Sem teste no Android. Não houve sincronização.
+- Novos filtros --so=recompensas e --so=ferramentas. Pedido 20261217-083539-353 via .claude/testes/pedir.ps1 sem resposta da RTX 3060. Faltam autoteste completo, bench e conferência jogável. Sem commit ou tag.
+
+## Etapa 44c — três atos nas arenas (17/12/2026, validação oficial pendente)
+
+- `scripts/combate.gd` usa o maior avanço entre vida perdida e fração de pontos fracos rompidos. O Comandante mantém quatro núcleos. Entre atos, chefe e golpes param por dois segundos de jogo. Chico pode se reposicionar. A faixa dá uma dica da mecânica atual. Sair da arena encerra o intervalo e preserva o ato.
+- Finalização em 38% da velocidade por 0,7 s. Restaura a escala anterior ao pausar ou sair da cena. O prêmio aguarda jogo ativo. `scripts/game_ui.gd`, `scripts/main.gd` e `scripts/player.gd` incluem preferência salva na pausa para reduzir tremor e desligar câmera lenta. Corações passam a ter brilho fixo durante a invulnerabilidade com a opção ativa.
+- A música baixa no intervalo. Instrumentos em camadas, recuos próprios, objetos de Joaquim no chão e novas regras de cada ato ficam para as etapas individuais. O modo Mestre continua pendente.
+- Filtro --so=atos e esperas nos testes dos chefões 1 a 4. Notebook com Godot 4.7.2 — compilação e conferência isolada das dez configurações, pausa, intervalo, prêmio único, conforto e saída passaram. Capturas em build/etapa44c com --chefe=luta --ato=2 --transicao, --chefe_fase=10 --ato=3, --chefe=vitoria e --pausa. A captura do Comandante usa a arena de teste montada no mundo da Fase 1.
+- Pedido 20261217-084410-770 sem resposta da RTX 3060. Autoteste completo e bench oficiais estão pendentes. Sem sincronização Android, commit ou tag.
+
+## Etapas 45 a 54 — primeiras versões jogáveis das dez arenas, 17/12/2026
+
+As ações novas são alternativas aos caminhos originais. Todas as peças de pecas_arena.gd pertencem à arena da última toca. A ampulheta vem da toca 9 da Fase 4, também reconhecida pela vitória antiga nessa fase. O cinto é organizado no pouso ou estação. O bocó mantém três ferramentas no cinto, com T para alternar e U para usar.
+
+- 45. Zé Espora. Dois mourões com E, corda armada tarde a partir do segundo ato, ronda em círculo no terceiro. Sal da fenda no chão como isca.
+- 46. Caldeira. E mirando a máquina sinaliza freio ou aceleração. O sinal cessa no ato final. O laço alcança a chave.
+- 47. Guardião. Q no pilar atrai o soco mesmo após Chico sair de perto. Tons diferentes e abrigo junto aos pilares contra o tremor nos atos seguintes.
+- 48. Reflexo. No ar leve ele também inicia o salto nos atos II e III. O mate prolonga a oportunidade. Caco de espelho no bocó.
+- 49. Balsa. Três jangadas, cheia e vazante afetam largura da correnteza e duração da abertura. Madrinha, caco ou laço ajudam.
+- 50. Capataz. Ruído de deslocamento, luz da lanterna, alpargatas e pedras de distração.
+- 51. Corvo-de-Aço. Espelhos orientados por E, segundo feixe automático no ato II e reflexo na turbina no III. Arreio e caco prolongam a janela.
+- 52. Irmãos. Sino desvia a linha de tiro, Janela Azul reduz a área e relógio inicia um saque com nova tentativa. A garra dá impulso e alcança sinais.
+- 53. Lobo. Três fogueiras com lenha local, pederneira com lenha do bocó, círculos de calor e nevasca que exige reacender a partir do segundo ato.
+- 54. Comandante. Quatro ecos com afastamento, sinal no aviso, salto e permanência junto ao fogo. Ampulheta recupera posição de cinco segundos antes uma vez por ato e recarrega com salto preciso. Insígnia libera a opção Tropeiro Mestre na pausa para ocultar as marcas vermelhas.
+- Escopo. Sem inversão da câmera, vagão adicional, simulação de nado na arena, telhados novos ou reversão integral do tempo. As novas peças são malhas geradas no Godot. A direção de arte e o equilíbrio na campanha ainda precisam de revisão.
+- Conferência em Godot 4.7.2 na RTX 3050 com --shot=build/etapas45-54/arena.png --arenas. Dez ações confirmadas em arenas temporárias na Fase 1, sem erros no log. scripts/conferir_arenas.gd também alimenta --so=arenas. Guia ilustrado em build/etapas45-54/Guia.html. Conferência isolada de recebimento retroativo, consumo de sal e lenha, limite e troca no cinto passou. A ordem automática no salvamento antigo completo foi laço, caco e garra.
+- Pedido 20261217-085714-393 para a RTX 3060 sem resposta. Autoteste oficial, bench, partidas completas e Android pendentes. Não houve commit nem tag. A etapa 44c ainda está no mesmo conjunto de alterações locais. Não usar git add -A para fechar só uma etapa.
+
+## Etapa 55 — direção de arte das dez arenas (17/12/2026, local)
+
+- Peças de arena, sem alterações nos pousos ou tocas. Fonte em art/blender/arenas/Dez_Arenas.blend e oficina_arenas.py. Dez conjuntos GLB em art/modelos/arenas. scripts/visual_arena.gd monta a arquitetura, os acessórios, o piso ajustado aos triângulos do terreno, as partículas e as partes mecânicas. scripts/gesto_arena.gd acrescenta poses por estado aos esqueletos. Sem colisões novas.
+- Capturas da RTX 3050 em build/etapa55/Galeria.html. Godot com --resolution 1280x720 -- --shot=build/etapa55/arena.png --arenas --paisagem --hour=16. Para os retratos usar --fixed-fps 24 --resolution 1280x720 -- --shot=build/etapa55/retrato.png --arenas --galeria --filme --hour=15.4. A galeria oculta marcadores e reposiciona personagens só para a foto. Dez ações confirmadas em cada rodada com arenas temporárias na clareira da Fase 1. A conferência não cobre as campanhas completas.
+- Pedido 20261217-091442-114 sem resposta da RTX 3060. Autoteste e bench oficiais pendentes. Sem Android, commit ou tag. Separar antes as etapas 44c e 45 a 54. Comandos em build/etapa55/Git.md.
+
+## Correções de perigos, mira e observação (17/12/2026)
+
+- Na Vila Nova de Castro, a procura por mata para jararacas e marimbondos alcança 160 m da trilha, além das ruas. A fase voltou a gerar 18 cobras e 10 ninhos.
+- Na espreita, a fase aleatória da onça desloca apenas a oscilação lateral. O teste verifica a posição atrás de Chico antes de ele se virar, com patrulhas ativas.
+- Fora das arenas, o caco só mira vigias até 3 m. O laço mantém seus alvos e alcance de 8 m.
+- O autoteste da toca 9 observa os alvos a partir da própria toca, conforme o desafio. Confere dois astros na fase 1 e três objetos na fase 9.
+- Godot 4.7.2 na RTX 3060, autotestes completos em sequência, zero falhas. Fase 1 com 452 OK, fase 8 com 438, fases 9 e 10 com 404 cada. Bench de 114,4 FPS médios e 84,2 no 1% pior. Capturas conferidas da vila, da toca na neve e da onça no cânion. Sem sincronização Android, commit ou tag.

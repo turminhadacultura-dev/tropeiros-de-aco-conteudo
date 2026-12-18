@@ -31,7 +31,13 @@ const DIR := "dir"
 ## Onde ficam as coisas (o enigma olha para +Z, onde está a câmera).
 const BRACO_Y := 1.32       ## a altura do eixo da cangalha
 const BRUACA_X := 0.98      ## a distância de cada bruaca até o eixo
-const COURO_Z := 1.05       ## o couro com as cargas, na frente do cavalete
+const COURO_Z := 1.23       ## o couro com as cargas, na frente do cavalete
+## Onde cada carga repousa no couro (x, z): são as posições do Blender (Equilibrio-da-Bruaca.blend).
+const CHAO_POS := {
+	"sal_grande": Vector2(-0.99, 1.50), "sal": Vector2(-0.54, 1.54), "charque": Vector2(0.02, 1.53),
+	"charque_pequeno": Vector2(0.51, 1.55), "ferramentas": Vector2(-0.67, 0.98),
+	"panela": Vector2(0.11, 1.01), "rapadura": Vector2(0.85, 1.26),
+}
 const INCLINA := 0.055      ## quanto a cangalha pende por arroba de diferença
 const INCLINA_MAX := 0.32
 
@@ -166,8 +172,8 @@ func _alvo_na_tela(tela: Vector2, cam: Camera3D) -> String:
 		return melhor
 	# As bruacas e o couro são alvos grandes: vale tocar perto deles.
 	var grandes := {
-		ESQ: (_bruacas[ESQ] as Node3D).global_position + Vector3(0, -0.3, 0),
-		DIR: (_bruacas[DIR] as Node3D).global_position + Vector3(0, -0.3, 0),
+		ESQ: (_bruacas[ESQ] as Node3D).global_position + Vector3(0, -0.45, 0),
+		DIR: (_bruacas[DIR] as Node3D).global_position + Vector3(0, -0.45, 0),
 		CHAO: to_global(Vector3(0, 0.05, COURO_Z)),
 	}
 	melhor_d = raio * 2.6
@@ -216,9 +222,9 @@ func _arrumar() -> void:
 		if lugar == CHAO:
 			if n.get_parent() != self:
 				n.reparent(self, false)
-			var x := -1.38 + float(k) * 0.46
-			n.position = Vector3(x, 0.04, COURO_Z + (0.12 if k % 2 == 0 else -0.08))
-			n.rotation = Vector3(0, 0.25 * sin(float(k) * 2.3), 0)
+			var pos: Vector2 = CHAO_POS[str(it["id"])]
+			n.position = Vector3(pos.x, 0.0, pos.y)
+			n.rotation = Vector3.ZERO
 			n.scale = Vector3.ONE
 			rotulo.visible = true
 			fila += 1
@@ -229,7 +235,7 @@ func _arrumar() -> void:
 			var j := int(pilha[lugar])
 			pilha[lugar] = j + 1
 			# Em cima da boca da bruaca, em camadas (a carga aparece por cima).
-			n.position = Vector3((float(j % 3) - 1.0) * 0.15, -0.36 + floorf(j / 3.0) * 0.12, (0.05 if j % 2 == 0 else -0.06))
+			n.position = Vector3((float(j % 3) - 1.0) * 0.15, -0.42 + floorf(j / 3.0) * 0.13, (0.05 if j % 2 == 0 else -0.06))
 			n.rotation = Vector3(0, float(j) * 0.7, 0)
 			n.scale = Vector3.ONE * 0.62
 			rotulo.visible = false
@@ -244,6 +250,8 @@ func _arrumar() -> void:
 # ---------------------------------------------------------------- peças
 
 func _montar_cavalete() -> void:
+	if _montar_cavalete_modelado():
+		return
 	var b := MeshBuf.new()
 	var madeira := Color(0.45, 0.32, 0.2)
 	# O cavalete: dois pés em A e a trave de cima.
@@ -283,6 +291,30 @@ func _montar_cavalete() -> void:
 		gancho.add_child(_bruaca())
 
 
+## O cavalete, a cangalha e os dois cestos feitos no Blender (Equilibrio-da-Bruaca.blend).
+## Devolve false se faltar algum, e aí vale a montagem por código.
+func _montar_cavalete_modelado() -> bool:
+	var cav := Modelos.criar_sem_giro("objetos/bruaca_cavalete")
+	var cang := Modelos.criar_sem_giro("objetos/bruaca_cangalha")
+	var cestos := {ESQ: Modelos.criar_sem_giro("objetos/bruaca_cesto_esq"), DIR: Modelos.criar_sem_giro("objetos/bruaca_cesto_dir")}
+	if cav == null or cang == null or cestos[ESQ] == null or cestos[DIR] == null:
+		return false
+	add_child(cav)
+	_braco = Node3D.new()
+	_braco.name = "Cangalha"
+	_braco.position = Vector3(0, BRACO_Y, 0)
+	add_child(_braco)
+	_braco.add_child(cang)
+	for lado in [ESQ, DIR]:
+		var gancho := Node3D.new()
+		gancho.name = "Bruaca_" + lado
+		gancho.position = Vector3((-1.0 if lado == ESQ else 1.0) * BRUACA_X, 0, 0)
+		_braco.add_child(gancho)
+		_bruacas[lado] = gancho
+		gancho.add_child(cestos[lado])
+	return true
+
+
 ## A bruaca: a mala de couro cru, com o pelo para fora, as correias e a boca aberta.
 func _bruaca() -> Node3D:
 	var b := MeshBuf.new()
@@ -299,6 +331,10 @@ func _bruaca() -> Node3D:
 
 
 func _montar_couro() -> void:
+	var modelo := Modelos.criar_sem_giro("objetos/bruaca_couro")
+	if modelo != null:
+		add_child(modelo)
+		return
 	var b := MeshBuf.new()
 	# O couro estendido no chão, onde as cargas esperam.
 	Props.ell(b, Vector3(0, 0.0, COURO_Z), Vector3(1.75, 0.02, 0.36), Color(0.52, 0.36, 0.22))
@@ -308,9 +344,11 @@ func _montar_couro() -> void:
 ## A peça de cada carga, feita por código (ou o modelo do Blender, se houver
 ## art/modelos/objetos/bruaca_<id>).
 func _carga(id: String) -> Node3D:
-	var m := Modelos.criar("objetos/bruaca_" + id)
+	var m := Modelos.criar_sem_giro("objetos/bruaca_" + id)
 	if m != null:
-		return m
+		var raiz := Node3D.new()
+		raiz.add_child(m)
+		return raiz
 	var b := MeshBuf.new()
 	match id:
 		"sal_grande", "sal":

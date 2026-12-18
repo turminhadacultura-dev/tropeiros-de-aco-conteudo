@@ -12,6 +12,7 @@ uniform vec3 shallow : source_color = vec3(0.16, 0.24, 0.22);
 uniform vec3 deep : source_color = vec3(0.05, 0.10, 0.11);
 
 varying vec3 wpos;
+uniform bool iapo = false;
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -26,6 +27,12 @@ void fragment() {
 	// Ondulação larga: onde a água "brilha" mais, ela fica mais escura.
 	float wave = sin(wpos.x * 0.35 + wpos.z * 0.22 + TIME * 0.7) * 0.5 + 0.5;
 	vec3 col = mix(shallow, deep, wave * 0.7);
+	if (iapo) {
+		vec3 corrente = texture(normal_a, uv2 + vec2(0.0, TIME * 0.12)).rgb;
+		float crista = smoothstep(0.60, 0.77, corrente.g + NORMAL_MAP.r * 0.18);
+		col = mix(col, vec3(0.68, 0.82, 0.79), crista * 0.78);
+		NORMAL_MAP_DEPTH = 1.15;
+	}
 	ALBEDO = col;
 	ALPHA = 0.86;
 	ROUGHNESS = 0.10;

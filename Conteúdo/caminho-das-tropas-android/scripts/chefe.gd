@@ -22,6 +22,36 @@ var dados: Dictionary = {}
 
 ## Ligado na luta; o autoteste desliga e força os ataques.
 var ia := true
+## Chico ouviu no pouso como reconhecer o começo dos ataques desta era.
+var ato := 1
+var bolsa: Inventario
+var avisado := false
+
+
+func montar_arena(_fase: int) -> void:
+	pass
+
+
+func dica_arena() -> String:
+	return ""
+
+
+func golpe_cenario(_pos: Vector3, _frente: Vector3) -> bool:
+	return false
+
+
+func ferramenta(_id: String, _alcance: float) -> bool:
+	return false
+
+
+func avisos_visiveis(ativos: bool) -> void:
+	var m := get("_mat_aviso") as StandardMaterial3D
+	if m != null:
+		m.albedo_color.a = 0.5 if ativos else 0.0
+
+var aviso_mate := 0.0
+## Relógio do estado atual. A interface lê o próprio tempo da simulação.
+var _t := 0.0
 ## O jogo está em outra tela (diário, pausa): o chefe espera.
 var pausado := false
 ## guarda, rondando, aviso, <ataques>, <travado>, caindo, vencido
@@ -103,7 +133,30 @@ func pronto(a: String) -> float:
 
 func _ataque(a: String, k: String, padrao: float) -> float:
 	var ats := dados.get("ataques", {}) as Dictionary
-	return float((ats.get(a, {}) as Dictionary).get(k, padrao))
+	var valor := float((ats.get(a, {}) as Dictionary).get(k, padrao))
+	return valor + minf(0.8, aviso_mate + (0.5 if avisado else 0.0)) if k == "aviso" else valor
+
+
+const REACOES := {
+	"investida": "Atraia a mula ao mourão", "laco": "Agache [C]", "coice": "Saia da garupa",
+	"arrancada": "Saia do trilho", "vapor": "Afaste-se da caldeira", "sucata": "Saia dos círculos",
+	"tremor": "Pule no impacto", "raizes": "Saia da linha", "pedra": "Saia do círculo",
+	"soco": "Afaste-se do pilar", "copia": "Desvie de lado", "estilhaco": "Saia dos círculos",
+	"flutuacao": "Afaste-se da sombra", "vigia": "Agache no portão [C]", "reunir": "Entre no círculo verde",
+	"pulso": "Salte no impacto", "mergulho": "Saia de perto do cristal", "investida_gelo": "Desvie junto à pedra"
+}
+
+
+func _contagem(texto: String) -> String:
+	return "%s  ·  %s s" % [texto, ("%.1f" % (ceilf(maxf(_t, 0.0) * 10.0) / 10.0)).replace(".", ",")]
+
+
+func leitura_luta() -> String:
+	if estado == "aviso":
+		return _contagem(str(REACOES.get(ataque, "Saia da área vermelha")))
+	if vulneravel():
+		return _contagem("Golpeie agora [Q]") if estado in ["tonto", "travado", "atordoado"] else "Golpeie no ar [Q]"
+	return ""
 
 
 func _dizer(tipo: String) -> void:

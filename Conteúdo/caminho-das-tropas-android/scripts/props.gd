@@ -830,7 +830,9 @@ static func nuvem() -> Node3D:
 static func fita() -> Node3D:
 	# Modelo do Blender (art/modelos/cenario/fita): estaca com a fita amarrada.
 	# A fita vem à parte ("Fita") para o jogo poder balançá-la.
-	var mod := Modelos.criar("cenario/fita")
+	var mod := Modelos.criar("cenario/fita_picada")
+	if mod == null:
+		mod = Modelos.criar("cenario/fita")
 	if mod != null:
 		Modelos.peca(mod, "Fita")
 		return mod
@@ -930,6 +932,10 @@ static func marca_facao(seed_value: int) -> Node3D:
 ## Uma pedra de pé com a mão aberta gravada e pintada de vermelho de ocre —
 ## o sinal dos antigos, que não usavam pano nem facão.
 static func marca_mao() -> Node3D:
+	# Modelo do Blender (art/modelos/cenario/pedra_mao), se existir.
+	var mod := Modelos.criar("cenario/pedra_mao")
+	if mod != null:
+		return mod
 	var b := MeshBuf.new()
 	var pedra := Color(0.46, 0.43, 0.37)
 	var sombra := Color(0.33, 0.31, 0.27)
@@ -1244,13 +1250,56 @@ static func entrada(id: String) -> Node3D:
 		"marca_mao": return marca_mao()
 		"marca_espelho": return marca_espelho()
 		"fita": return fita()
-		# A entrada de cada era: a folha molhada, o lampião apagado, a pena.
-		"folha_rota": return folha_rota()
-		"lampiao_apagado": return lampiao_apagado()
-		"pena_metal": return pena_metal()
-		"lacre_preto": return lacre_preto()
-		"pinhao_gelo": return pinhao_gelo()
+		"folha_rota", "lampiao_apagado", "pena_metal", "lacre_preto", "pinhao_gelo":
+			return _sinal_da_era(id)
 	return fita()
+
+
+## Suportes exclusivos da entrada da picada. Os objetos soltos nos desafios
+## continuam com o tamanho original. A frente local aponta para a estrada.
+static func _sinal_da_era(id: String) -> Node3D:
+	var b := MeshBuf.new()
+	var madeira := Color("74432d")
+	var papel := Color("f7dda1")
+	var ferro := Color("392c2a")
+	var tinta := Color("a23121")
+	match id:
+		"folha_rota":
+			box(b, Vector3(0,0.68,0), Vector3(0.065,0.81,0.06), madeira)
+			box(b, Vector3(0,1.2,0), Vector3(0.31,0.045,0.05), madeira)
+			box(b, Vector3(0,1.11,-0.08), Vector3(0.22,0.31,0.014), papel)
+			tube(b, PackedVector3Array([Vector3(-0.12,0.87,-0.1), Vector3(0.1,1.02,-0.1), Vector3(-0.09,1.15,-0.1), Vector3(0.12,1.29,-0.1)]), 0.016, tinta)
+			ell(b, Vector3(0,1.36,-0.1), Vector3(0.033,0.02,0.02), ferro)
+		"lampiao_apagado":
+			for k in 4:
+				box(b, Vector3(0,0.11+k*0.26,0.18), Vector3(0.54-k*0.04,0.128,0.15), Color("bc905f").darkened(0.06*(k%2)))
+			box(b, Vector3(0,1.08,0), Vector3(0.04,0.04,0.2), ferro)
+			tube(b, PackedVector3Array([Vector3(-0.14,0.83,-0.18), Vector3(0,1.1,-0.18), Vector3(0.14,0.83,-0.18)]), 0.018, ferro)
+			for h in [0.37,0.83]:
+				box(b, Vector3(0,h,-0.18), Vector3(0.2,0.04,0.18), ferro)
+			ell(b, Vector3(0,0.6,-0.18), Vector3(0.15,0.22,0.14), Color("819992"))
+			for lado in [-1,1]:
+				box(b, Vector3(0.15*lado,0.6,-0.3), Vector3(0.018,0.24,0.018), ferro)
+		"pena_metal":
+			ell(b, Vector3(0,0.24,0), Vector3(0.51,0.51,0.36), Color("96472c"), Basis(), 4, 7)
+			tube(b, PackedVector3Array([Vector3(-0.1,0.54,0), Vector3(0.19,1.52,0)]), 0.022, ferro)
+			for k in 6:
+				for lado in [-1,1]:
+					var pos := Vector3(0.074*lado-0.01+k*0.03,0.91+0.1*k,0)
+					ell(b, pos, Vector3(0.062,0.158,0.032), Color("dbe8dd") if lado > 0 else Color("739897"), Basis(Vector3.BACK,-0.28-lado*0.52),4,6)
+		"lacre_preto":
+			var incl := Basis(Vector3.RIGHT,-0.2)
+			box(b, Vector3(0,0.16,0), Vector3(0.37,0.3,0.26), Color("aa9177"), incl)
+			box(b, Vector3(0,0.22,-0.285), Vector3(0.21,0.16,0.018), papel, incl)
+			for lado in [-1,1]:
+				box(b, Vector3(0.05*lado,0.17,-0.318), Vector3(0.038,0.13,0.015), tinta, Basis(Vector3.BACK,0.35*lado))
+			ell(b, Vector3(0,0.27,-0.33), Vector3(0.103,0.103,0.04), Color("15151b"))
+		"pinhao_gelo":
+			for lado in [-1,1]:
+				ell(b, Vector3(0.18*lado,0.28,0), Vector3(0.2,0.5,0.18), Color("8cb3ce"), Basis(Vector3.BACK,-0.26*lado),4,5)
+			ell(b, Vector3(0,0.59,-0.16), Vector3(0.13,0.31,0.1), Color("81301c"), Basis(Vector3.BACK,-0.45))
+			ell(b, Vector3(0.09,0.8,-0.16), Vector3(0.115,0.1,0.095), papel)
+	return _node(b)
 
 
 ## O rastro que leva da trilha até o esconderijo, como a era o chama: a

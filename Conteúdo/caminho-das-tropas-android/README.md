@@ -1,170 +1,111 @@
-<div align="center">
+<h1 align="center"><img src="docs/img/tropeiros.svg" width="100%" alt="Tropeiros de Aço — O Caminho das Tropas"></h1>
 
-# Tropeiros de Aço
-### *O Caminho das Tropas*
+<p align="center"><strong>Aventura em primeira pessoa nos Campos Gerais do Paraná</strong><br>
+Windows &nbsp; · &nbsp; Português do Brasil &nbsp; · &nbsp; Godot 4.7</p>
 
-**Exploração 3D em primeira pessoa por uma floresta de araucárias nos Campos Gerais.**
-Uma jornada em dez eras, do tropeiro de 1871 ao fim do tempo.
+<p align="center">
+  <a href="#jogar"><strong>Como jogar</strong></a> &nbsp; ✦ &nbsp;
+  <a href="#estrada">Na estrada</a> &nbsp; ✦ &nbsp;
+  <a href="#eras">As dez eras</a> &nbsp; ✦ &nbsp;
+  <a href="#controles">Controles</a> &nbsp; ✦ &nbsp;
+  <a href="#oficina">Por dentro do jogo</a>
+</p>
 
-[![Godot](https://img.shields.io/badge/Godot-4.7-478cbf?logo=godot&logoColor=white)](https://godotengine.org)
-[![GDScript](https://img.shields.io/badge/GDScript-2d6d4f?logo=Godot&logoColor=white)](https://docs.godotengine.org)
-![Plataforma](https://img.shields.io/badge/plataforma-Windows%20%7C%20Android-3f6f4e)
-![Idioma](https://img.shields.io/badge/idioma-portugu%C3%AAs-b5764a)
+## A carta é de Joaquim. E a fita vermelha?
 
-</div>
+**Caminho de Viamão, 1871.** O bando do Corvo levou o velho tropeiro Joaquim. Você é **Chico Léguas** e tem nas mãos uma carta dele. Na primeira bifurcação, uma fita vermelha chama a atenção. Pode ser uma armadilha. Antes de entrar na mata, procure um corte de facão na madeira.
 
----
+![Uma fita vermelha marca a entrada da picada entre as araucárias](docs/img/fita.png)
 
-<div align="center">
-<img src="docs/img/capa-titulo.jpg" alt="Tela de título do jogo" width="880">
-</div>
+<p align="center"><em>O que você faria se, na volta, encontrasse uma linha de trem no lugar da trilha?</em></p>
 
-**Caminho de Viamão, 1871.** A estrada das tropas que ia dos campos de Viamão (RS) à feira de
-Sorocaba (SP), passando pelos pousos dos Campos Gerais. O bando do **Corvo** levou o velho
-tropeiro **Joaquim** e o arrasta de toca em toca no meio da mata.
+<a name="jogar"></a>
 
-O jogador começa com uma carta dele e segue as pistas: cada página do diário diz onde está a
-toca seguinte. Em cada toca cumpre um desafio, descobre a pintura da viagem e recupera uma
-página. Na Toca do Corvo, monta a rota do Joaquim e o liberta — e então o tempo o leva para
-outra era.
+## Como jogar no Windows
 
-Feito em **Godot 4.7** (GDScript + shaders). Quase tudo é gerado por código: relevo, árvores,
-grama, céu, sons e as criaturas.
-
-<div align="center">
-<table>
-<tr>
-<td width="50%"><img src="docs/img/vale-aereo.jpg" alt="Vista aérea do vale de araucárias"></td>
-<td width="50%"><img src="docs/img/caminho-de-viamao.jpg" alt="O caminho de terra batida entre as araucárias"></td>
-</tr>
-<tr>
-<td align="center"><em>O vale, visto de cima</em></td>
-<td align="center"><em>O caminho de Viamão</em></td>
-</tr>
-<tr>
-<td><img src="docs/img/folha-de-rota.jpg" alt="A folha de rota impressa que abre o jogo"></td>
-<td><img src="docs/img/tropa.jpg" alt="A tropa de tropeiros na estrada"></td>
-</tr>
-<tr>
-<td align="center"><em>A folha de rota — o que o jogador lê primeiro</em></td>
-<td align="center"><em>A tropa do Seu Bento</em></td>
-</tr>
-</table>
-</div>
-
----
-
-## 🎮 O jogo
-
-| | |
-|---|---|
-| **Gênero** | Exploração em primeira pessoa, investigação por pistas, aventura |
-| **Público** | Jovens e adolescentes (12+) |
-| **Tom** | Mistério e aventura, com a história real dos tropeiros do Brasil |
-| **Sessão** | Dias de jogo curtos; o progresso é salvo sozinho |
-| **Plataformas** | Windows (EXE) e Android (APK) |
-
-### O que o jogador faz
-
-- **Lê a pista e acha a toca.** O jogo não aponta o caminho: quem acha a toca é o jogador.
-  Nenhuma toca é visível de longe — só quando se chega perto. Mas ninguém fica perdido:
-  só precisa andar mais. As fitas vermelhas do Corvo incluem **14 falsas**, e só a pista decide.
-- **Cumpre o desafio de cada acampamento** — achar a sela e a ferradura, seguir o som do
-  vento, ler o céu, observar a Lua e o Cruzeiro do Sul, e assim por diante.
-- **Encontra os bichos e os perigos** — a garça, a curucaca, o quero-quero, a jararaca, o
-  marimbondo, a onça-pintada e os vigias do bando.
-- **Vence o chefão da era**, e o tempo o joga na era seguinte.
-
-### As dez eras
-
-| # | Fase | Ano | Época | O desafio da era | O chefão |
-|---|---|---|---|---|---|
-| 1 | Caminho de Viamão | 1771 | Era dos tropeiros | as pistas do diário | Zé Espora |
-| 2 | Caminho dos Trilhos | 1901 | Era ferroviária | atravessar a linha entre dois trens | Maquinista Caldeira |
-| 3 | Caminho de Peabiru | 1701 | Passado ancestral | achar os vestígios dos antigos | Guardião de Pedra |
-| 4 | Furnas do Espelho | 1884 | Dimensão alternativa | a cascata que sobe com o ar leve | O Reflexo de Aço |
-| 5 | Corredeiras do Rio Iapó | 1935 | Convergência fluvial | nadar contra a correnteza | A Balsa de Ferro |
-| 6 | Muros de Capão Alto | 1760 | Eras das grandes fazendas | furtividade em área construída | Capataz Sombra |
-| 7 | Arenitos de Vila Velha | 1820 | Passado geológico | escalada | Corvo-de-Aço |
-| 8 | Noite na Vila Nova de Castro | 1899 | Virada do XIX para o XX | andar de telhado em telhado | Os Irmãos Gatilho |
-| 9 | Bosque da Geada Negra | 1953 | Inverno dos Campos Gerais | o gelo | O Lobo da Cerração |
-| 10 | Paredões do Cânion Guartelá | 1871 | Clímax | a luta final | Comandante Corvo |
-
-Cada era muda o **mundo inteiro**: a semente do gerador, a paleta do céu e da folhagem, o
-clima, a densidade da mata, a gramática das pistas e o vocabulário do diário. O **salto
-temporal** é o motor da jornada — vencendo o chefão, o mundo é refeito atrás de um clarão
-azul e dourado, e o contador trava no ano da era nova.
-
-### Fendas e enigmas
-
-Cinco vezes, o Corvo deixa para trás um **rasgo no tempo**, escondido em um de três lugares
-possíveis — sempre o mesmo entre partidas. De longe ele se denuncia por pistas sutis: um
-tique-taque abafado, faíscas azuladas na folhagem, vaga-lumes voando de ré. Atravessá-lo
-leva à **Dimensão dos Puzzles**, um espaço suspenso entre eras com engrenagens de latão
-flutuando — onde o tempo da fase fica parado.
-
-Resolver os cinco enigmas abre o **epílogo secreto**.
-
-### Galeria
-
-<div align="center">
-<table>
-<tr>
-<td width="33%"><img src="docs/img/acampamento.jpg" alt="O acampamento do bando, com a fogueira e a bandeira"></td>
-<td width="33%"><img src="docs/img/combate.jpg" alt="A luta contra o Zé Espora"></td>
-<td width="33%"><img src="docs/img/mula.jpg" alt="A mula do jogador"></td>
-</tr>
-<tr>
-<td align="center"><em>O acampamento do Corvo</em></td>
-<td align="center"><em>Zé Espora, o batedor</em></td>
-<td align="center"><em>A mula</em></td>
-</tr>
-<tr>
-<td><img src="docs/img/caminho-dos-trilhos.jpg" alt="A locomotiva na linha de ferro"></td>
-<td><img src="docs/img/corredeira-iapo.jpg" alt="A corredeira do Rio Iapó"></td>
-<td><img src="docs/img/fenda-oculta.jpg" alt="A fenda oculta no tempo"></td>
-</tr>
-<tr>
-<td align="center"><em>Caminho dos Trilhos, 1901</em></td>
-<td align="center"><em>Corredeiras do Iapó, 1935</em></td>
-<td align="center"><em>A fenda oculta</em></td>
-</tr>
-<tr>
-<td><img src="docs/img/diario.jpg" alt="O diário do tropeiro aberto"></td>
-<td><img src="docs/img/noite.jpg" alt="A trilha de noite"></td>
-<td></td>
-</tr>
-<tr>
-<td align="center"><em>O diário do tropeiro</em></td>
-<td align="center"><em>À noite, na mata</em></td>
-<td></td>
-</tr>
-</table>
-</div>
-
----
-
-## 🕹️ Como jogar
-
-| Tecla | Ação |
-|---|---|
-| `WASD` / setas | andar |
-| `Shift` | correr |
-| `Espaço` | pular |
-| `C` / `Ctrl` | agachar e levantar |
-| `E` | pegar, olhar, escutar, interagir |
-| `F` | lanterna |
-| `Q` / clique esquerdo | golpear (no combate) |
-| `R` | assobiar para a mula vir |
-| `Tab` / `J` | diário do tropeiro (5 abas) |
-| `Esc` | pausa (qualidade, volume, sair) |
-| `F11` | tela cheia |
-
-O progresso é salvo sozinho a cada descoberta e a cada 30 s. A narração em voz alta (voz do
-Windows em português) pode ser desligada na pausa.
+1. Instale o **Godot 4.7** pelo WinGet. O projeto foi testado com a versão **4.7.2**.
+2. No GitHub, escolha **Code → Download ZIP** e extraia a pasta do jogo.
+3. Abra **[Jogar.bat](Jogar.bat)** na pasta extraída. Na primeira vez, aguarde a importação dos modelos e da trilha sonora.
 
 <details>
-<summary><b>Diário do tropeiro — as cinco abas</b></summary>
+<summary><strong>Prefere usar Git e PowerShell?</strong></summary>
+
+```powershell
+winget install GodotEngine.GodotEngine
+git clone https://github.com/turminhadacultura-dev/tropeiros-de-aco.git
+cd tropeiros-de-aco
+.\Jogar.bat
+```
+
+Se você instalou o Godot por outro caminho, abra o editor, importe [project.godot](project.godot) e pressione **F5**.
+
+</details>
+
+<a name="estrada"></a>
+
+## Na estrada
+
+| **O pouso** | **A toca do Corvo** |
+| :--- | :--- |
+| ![Chico encontra a tropa na estrada](docs/img/tropa.jpg) | ![Fogueira no esconderijo do bando](docs/img/acampamento.jpg) |
+| Descanse junto à trilha. Se Chico desmaiar, é para cá que ele volta. | Siga a picada, resolva o desafio e recupere a página que aponta para a próxima toca. |
+
+**Vale dividir o último pedaço de charque?** No pouso, abra a bruaca com **I**. Se repartir uma porção, Chico recebe um conselho. Na arena daquela fase, você ganha **meio segundo** de aviso antes do ataque do chefão.
+
+![Zé Espora prepara a investida na arena, com a trajetória marcada no chão](docs/img/investida.png)
+
+**Na arena de Zé Espora**, repare na faixa vermelha no chão. Saia da linha da investida e aproveite a brecha para revidar. Na mata, perder um vigia de vista também exige cuidado. Ele vai procurar Chico no último lugar em que o viu.
+
+<a name="eras"></a>
+
+## As dez eras
+
+A viagem mistura a história do tropeirismo com uma aventura de ficção. A cada vitória, Chico atravessa o tempo. No Iapó, a água que dita o ritmo da tropa numa época corre sob os trilhos em outra. O que acontece com o ofício de tropeiro quando chega o trem?
+
+| **1901 · Caminho dos Trilhos** | **Entre as eras · Fenda oculta** |
+| :--- | :--- |
+| ![Locomotiva se aproxima entre as encostas](docs/img/caminho-dos-trilhos.jpg) | ![Uma fenda luminosa surge entre as árvores](docs/img/fenda-oculta.jpg) |
+
+Ouviu um relógio no meio da mata? Há **cinco fendas opcionais** na campanha. Resolva os cinco enigmas para abrir o **epílogo secreto**.
+
+<details>
+<summary><strong>Abrir o mapa da campanha</strong> · revela os dez chefões</summary>
+
+| Etapa | Lugar | Ano no jogo | Desafio | Chefão |
+| ---: | --- | ---: | --- | --- |
+| 1 | Caminho de Viamão | 1871 | as pistas do diário | Zé Espora |
+| 2 | Caminho dos Trilhos | 1901 | atravessar a linha entre dois trens | Maquinista Caldeira |
+| 3 | Caminho de Peabiru | 1701 | achar os vestígios dos antigos | Guardião de Pedra |
+| 4 | Furnas do Espelho | 1884 | a cascata que sobe com o ar leve | O Reflexo de Aço |
+| 5 | Corredeiras do Rio Iapó | 1935 | nadar contra a correnteza | A Balsa de Ferro |
+| 6 | Muros de Capão Alto | 1760 | furtividade em área construída | Capataz Sombra |
+| 7 | Arenitos de Vila Velha | 1820 | escalada | Corvo-de-Aço |
+| 8 | Noite na Vila Nova de Castro | 1899 | andar de telhado em telhado | Os Irmãos Gatilho |
+| 9 | Bosque da Geada Negra | 1953 | o gelo | O Lobo da Cerração |
+| 10 | Paredões do Cânion Guartelá | 1871 | a luta final | Comandante Corvo |
+
+</details>
+
+<a name="controles"></a>
+
+## Controles
+
+| Tecla | Ação | Tecla | Ação |
+| --- | --- | --- | --- |
+| **WASD** ou setas | Andar | **E** | Interagir |
+| **Shift** | Correr | **F** | Lanterna |
+| **Espaço** | Pular | **I** | Abrir a bruaca |
+| **C** ou **Ctrl** | Agachar | **B** | Beber |
+| **Q** ou clique esquerdo | Golpear | **R** | Chamar a mula |
+| **Tab** ou **J** | Diário | **Esc** | Pausar e ajustar opções |
+| **F11** | Tela cheia | | |
+
+O progresso é salvo a cada descoberta e a cada 30 segundos. Você pode desligar a narração no menu de pausa.
+
+<details>
+<summary><strong>Conheça o diário de Chico</strong></summary>
+
+![Diário aberto nas anotações de bordo](docs/img/diario.jpg)
 
 | Aba | O que tem |
 |---|---|
@@ -176,40 +117,18 @@ Windows em português) pode ser desligada na pausa.
 
 </details>
 
----
+<a name="oficina"></a>
 
-## 🚀 Rodar
+## Por dentro do jogo
 
-### O jogo pronto (Windows)
+O relevo, as picadas e a vegetação dos Campos Gerais nascem de código em **GDScript**. Os desenhos de Elton Brizola guiam a modelagem no **Blender**. No Godot, a luz, a água e o vento mudam o aspecto do caminho ao longo do dia.
 
-```
-GerarEXE.bat             # gera build\TropeirosDeAco.exe
-GerarEXE.bat --testar    # gera e ainda abre o EXE numa captura de tela
-GerarEXE.bat --basico    # gera também a versão "PC básico" (OpenGL)
-```
+![Vista aérea da trilha que serpenteia pelo vale](docs/img/vale-aereo.jpg)
 
-O script acha o Godot 4.7, instala os export templates (1,3 GB **só na primeira vez**),
-importa o projeto, roda o autoteste e exporta o EXE com o jogo inteiro dentro (`embed_pck`).
+[Manual técnico](LEIAME.md) · [Desenhos originais](art/desenhos/) · [Oficina do Blender](art/blender/) · [Roteiro e materiais de produção](https://github.com/turminhadacultura-dev/tropeiros-de-aco-conteudo)
 
-### Do código
-
-```bash
-git clone https://github.com/turminhadacultura-dev/tropeiros-de-aco.git
-cd tropeiros-de-aco
-godot --path .            # abre o jogo
-```
-
-Ou use os atalhos: **`Jogar.bat`** (joga) e **`Editar.bat`** (abre no editor do Godot).
-
-**Requisitos:** Godot 4.7 ou superior. O jogo detecta o hardware sozinho e escolhe entre três
-perfis de qualidade — *baixa* (OpenGL, PC mais fraco), *média* (celular) e *alta* (Vulkan).
-Se o PC não chegar a 24 quadros por segundo, a qualidade baixa um degrau sozinha.
-
----
-
-## 🧱 Como o jogo é feito
-
-Quase nada é um arquivo binário: o mundo é **gerado por código**.
+<details>
+<summary><strong>Arquitetura, arte e arquivos de dados</strong></summary>
 
 | Arquivo | O que faz |
 |---|---|
@@ -217,7 +136,7 @@ Quase nada é um arquivo binário: o mundo é **gerado por código**.
 | `scripts/terrain_builder.gd` | Malha do terreno em 6 × 40 blocos, colisão e água |
 | `scripts/flora.gd`, `mesh_buf.gd` | Geração procedural das araucárias (candelabro e jovem), arbustos, pedras e capim |
 | `scripts/vegetation.gd` | Espalha milhares de instâncias em MultiMesh por célula, com LOD por distância e colisão nos troncos |
-| `scripts/fase.gd` + `data/fases.json` | A fase decide o mundo: semente, paleta, clima, densidade, pistas e desafio. **Nenhum `if` de nome de fase espalhado pelo código** |
+| `scripts/fase.gd` + `data/fases.json` | A fase decide o mundo: semente, paleta, clima, densidade, pistas e desafio. |
 | `scripts/challenge.gd` | O desafio de cada acampamento: cria e posiciona os alvos, o foco, o olhar fixo e o progresso |
 | `scripts/combate.gd` + `scripts/chefe_*.gd` | O sistema de combate genérico e os dez chefões, cada um com a sua classe e os seus ataques |
 | `scripts/game_ui.gd`, `compass.gd` | Título, folha de rota, HUD com bússola em léguas, diário de tropeiro em cinco abas, narração, medalha e certificado |
@@ -241,7 +160,7 @@ art/obra_*.jpg    as dez pinturas da viagem
 
 ### Os dados
 
-O texto do jogo **não está no código**: vive em JSON, em `data/`.
+Os arquivos em `data/` reúnem os textos e as configurações da campanha.
 
 | Arquivo | O que tem |
 |---|---|
@@ -251,12 +170,25 @@ O texto do jogo **não está no código**: vive em JSON, em `data/`.
 | `data/historia.json` | a folha de rota, a carta, os capítulos, o bordo e o final |
 | `data/historia_faseN.json` | a história de cada era, por cima da base |
 | `data/obras.json` | os textos das dez pinturas |
+</details>
 
----
+<details>
+<summary><strong>Abrir o editor, gerar o executável e testar</strong></summary>
 
-## 🧪 Testes
+Use [Editar.bat](Editar.bat) para abrir o projeto. Para exportar no Windows, execute [GerarEXE.bat](GerarEXE.bat) na pasta do jogo.
+
+```
+GerarEXE.bat             # gera build\TropeirosDeAco.exe
+GerarEXE.bat --testar    # gera e ainda abre o EXE numa captura de tela
+GerarEXE.bat --basico    # gera também a versão "PC básico" (OpenGL)
+```
+
+O script acha o Godot 4.7, instala os export templates (1,3 GB **só na primeira vez**),
+importa o projeto, roda o autoteste e exporta o EXE com o jogo inteiro dentro (`embed_pck`).
 
 ```bash
+godot_console --headless --path . --import
+
 # Autoteste completo (sem janela) — tem de terminar em "RESULTADO: TUDO OK"
 godot_console --headless --path . -- --selftest
 
@@ -272,43 +204,12 @@ godot_console --path . -- --bench
 godot_console --path . -- --shot=C:/temp/foto.png --hour=18.5 --site=3 --reveal
 ```
 
-A lista completa das opções está no **[`LEIAME.md`](LEIAME.md)** — o manual técnico do
-projeto: cada tecla, cada bicho, cada arquivo, e como gerar o EXE e o APK.
+</details>
 
 ---
 
-## 📐 O projeto
+<p align="center"><strong>Uma criação de Elton Brizola</strong><br>
+<a href="https://turminhadacultura.com.br">Turminha da Cultura</a> · Conceito, roteiro, desenhos e modelos 3D<br>
+Feito com <a href="https://godotengine.org">Godot Engine</a></p>
 
-O jogo vive no **repositório do jogo**; o **workspace** (documentos, roteiro, ferramentas e
-o espelho Android) fica no repositório ao lado:
-
-| Repositório | O que tem |
-|---|---|
-| [`tropeiros-de-aco`](https://github.com/turminhadacultura-dev/tropeiros-de-aco) | o jogo — código, dados, modelos, desenhos e fontes do Blender |
-| [`tropeiros-de-aco-conteudo`](https://github.com/turminhadacultura-dev/tropeiros-de-aco-conteudo) | documentos, roteiro de produção, ferramentas e o espelho Android |
-
-O histórico é **uma etapa por commit e uma tag** (`etapa19`, `etapa27`, `etapa29`…):
-`git checkout etapa27` volta o jogo para aquele estado, `git diff etapa27 etapa28` mostra o
-que mudou.
-
----
-
-## ✍️ Créditos
-
-**Turminha da Cultura** — conceito, roteiro, desenhos e modelos 3D.
-
-Feito com [Godot Engine](https://godotengine.org) 4.7.
-
----
-
-## 🔒 Licença
-
-© 2026 [turminhadacultura.com.br](https://turminhadacultura.com.br) — todos os direitos reservados. Criado por **Elton Brizola**.
-
-**Todos os direitos reservados** — este repositório está no GitHub para consulta e para
-mostrar o progresso, **não há licença de uso**. O código, os modelos 3D, os desenhos, as
-pinturas, os textos e a trilha sonora não podem ser copiados, modificados ou republicados
-sem autorização do autor.
-
-Jogar o jogo é livre. Para usar qualquer parte em outro trabalho, peça permissão — as
-instruções estão no [`LICENSE.md`](LICENSE.md).
+**© 2026 · Todos os direitos reservados.** Jogar é livre. Para copiar, modificar, redistribuir ou usar o código, os modelos, os desenhos, as pinturas, os textos ou a trilha sonora em outro projeto, solicite autorização ao autor. Consulte os [termos de uso](LICENSE.md).

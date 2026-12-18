@@ -9,6 +9,7 @@ uniform vec3 shallow : source_color = vec3(0.18, 0.26, 0.22);
 uniform vec3 deep : source_color = vec3(0.03, 0.07, 0.08);
 
 varying vec3 wpos;
+uniform bool iapo = false;
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -29,6 +30,12 @@ void fragment() {
 	vec3 col = mix(shallow, deep, d);
 	float foam = (1.0 - smoothstep(0.0, 0.22, diff)) * 0.5;
 	col = mix(col, vec3(0.75, 0.75, 0.7), foam);
+	if (iapo) {
+		vec3 corrente = texture(normal_a, uv2 + vec2(0.0, TIME * 0.12)).rgb;
+		float crista = smoothstep(0.60, 0.77, corrente.g + NORMAL_MAP.r * 0.18);
+		col = mix(col, vec3(0.68, 0.82, 0.79), crista * 0.78);
+		NORMAL_MAP_DEPTH = 1.15;
+	}
 	ALBEDO = col;
 	ALPHA = clamp(0.45 + d * 0.5 + foam, 0.0, 0.97);
 	ROUGHNESS = 0.06;

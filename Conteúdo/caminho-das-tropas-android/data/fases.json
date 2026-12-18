@@ -1,6 +1,7 @@
 [
  {
   "id": 1,
+  "terreno": {"forma": "vale"},
   "titulo": "Caminho de Viamão",
   "epoca": "Era dos tropeiros (XVIII–XIX)",
   "ano": 1871,
@@ -104,6 +105,7 @@
  },
  {
   "id": 2,
+  "terreno": {"forma": "ferrovia"},
   "titulo": "Caminho dos Trilhos",
   "epoca": "Era ferroviária / steampunk (virada do XX)",
   "ano": 1901,
@@ -166,6 +168,7 @@
  },
  {
   "id": 3,
+  "terreno": {"forma": "mata_ruinas"},
   "titulo": "Caminho de Peabiru",
   "epoca": "Passado ancestral (pré-colonial)",
   "ano": 1701,
@@ -233,6 +236,7 @@
  },
  {
   "id": 4,
+  "terreno": {"forma": "furnas"},
   "titulo": "Furnas do Espelho",
   "epoca": "Dimensão alternativa (reflexo invertido)",
   "ano": 1884,
@@ -301,6 +305,7 @@
  },
  {
   "id": 5,
+  "terreno": {"forma": "corredeira"},
   "titulo": "Corredeiras do Rio Iapó",
   "epoca": "Retorno / convergência fluvial",
   "ano": 1935,
@@ -364,6 +369,7 @@
  },
  {
   "id": 6,
+  "terreno": {"forma": "planalto_muros"},
   "titulo": "Muros de Capão Alto",
   "epoca": "Era das grandes fazendas (XVIII)",
   "ano": 1760,
@@ -428,6 +434,7 @@
  },
  {
   "id": 7,
+  "terreno": {"forma": "arenito"},
   "titulo": "Arenitos de Vila Velha",
   "epoca": "Passado geológico / weird west",
   "ano": 1820,
@@ -490,6 +497,7 @@
  },
  {
   "id": 8,
+  "terreno": {"forma": "vila"},
   "titulo": "Noite na Vila Nova de Castro",
   "epoca": "Virada do XIX para XX",
   "ano": 1899,
@@ -554,6 +562,7 @@
  },
  {
   "id": 9,
+  "terreno": {"forma": "bosque_gelo"},
   "titulo": "Bosque da Geada Negra",
   "epoca": "Inverno dos Campos Gerais (anomalia)",
   "ano": 1953,
@@ -617,10 +626,12 @@
  },
  {
   "id": 10,
+  "terreno": {"forma": "canion"},
   "titulo": "Paredões do Cânion Guartelá",
   "epoca": "Clímax — convergência de eras",
   "ano": 1871,
   "desafio": "A luta final",
+  "desafio_era": {"tipo": "canion", "tocas": [1, 3, 6, 8]},
   "proxima": 0,
   "pronta": true,
   "resgate": false,

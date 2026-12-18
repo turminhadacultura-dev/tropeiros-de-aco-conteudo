@@ -18,6 +18,11 @@ signal reward_closed
 signal sort_done
 signal voice_toggled(on: bool)
 signal ending_closed
+## O jogador quer voltar às eras (o aviso do certificado ou o botão da pausa).
+signal eras_pressed
+## Escolheu uma era no Mapa das Eras (0 = voltar à era final).
+signal era_escolhida(fase_id: int)
+signal mapa_fechado
 signal quality_changed(nivel: String)
 signal folha_closed
 
@@ -47,6 +52,8 @@ var prompt: Label
 ## O estado do ciclo da gravidade (a Fase 4): "ar leve" ou "ar pesado".
 var grav_label: Label
 var toast: Label
+## A fala solta do Chico (legenda de baixo, em itálico de aspas), separada do aviso do meio da tela.
+var fala_label: Label
 var viewer: Control
 var viewer_tex: TextureRect
 var viewer_cap: Label
@@ -56,6 +63,8 @@ var viewer_num: Label
 var journal: Control
 var journal_grid: GridContainer
 var pause: Control
+var conforto := CheckButton.new()
+var mestre := CheckButton.new()
 var sens_slider: HSlider
 var music_slider: HSlider
 var effects_slider: HSlider
@@ -85,9 +94,15 @@ var eye_label: Label
 var journal_caderno: Label
 
 var _toast_tw: Tween
+var _fala_tw: Tween
 var _story_labels := {}
 var _reward_labels := {}
 var _cert_labels := {}
+var _cert_eras_btn: Button
+## O Mapa das Eras (Documento do Jogo §9.3) e o botão da pausa que o abre.
+var mapa: Control
+var pause_eras_btn: Button
+var _mapa_lista: VBoxContainer
 var _folha_labels := {}
 var _journal_tabs: Array[Button] = []
 var _journal_pages := {}
@@ -132,6 +147,7 @@ func _ready() -> void:
 	_build_journal()
 	_build_pause()
 	_build_ending()
+	_build_mapa()
 	_build_story()
 	_build_reward()
 	_build_sorter()
@@ -275,7 +291,7 @@ func _build_title() -> void:
 	music_slider = title_sliders["musica"]
 	effects_slider = title_sliders["efeitos"]
 	narration_slider = title_sliders["narracao"]
-	var keys := _label("WASD  andar      Shift  correr      Espaço  pular      C  agachar      E  interagir\nF  lanterna      R  assobiar para a mula      Tab  diário do tropeiro      Esc  pausa      F11  tela cheia", 18, Color(0.75, 0.7, 0.62), HORIZONTAL_ALIGNMENT_LEFT)
+	var keys := _label("WASD  andar      Shift  correr      Espaço  pular      C  agachar      E  interagir\nF  lanterna    R  assobiar    I  bocó    B  beber    Tab  diário    Esc  pausa    F11  tela cheia", 18, Color(0.75, 0.7, 0.62), HORIZONTAL_ALIGNMENT_LEFT)
 	keys.position = Vector2(110, 0)
 	keys.anchor_top = 1.0
 	keys.anchor_bottom = 1.0
@@ -442,15 +458,29 @@ func _build_hud() -> void:
 	grav_label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	grav_label.visible = false
 	hud.add_child(grav_label)
-	toast = _label("", 28, ACCENT)
+	toast = _label("", 21, INK)
+	var aviso := StyleBoxFlat.new()
+	aviso.bg_color = Color("121d1cdb")
+	aviso.set_corner_radius_all(6)
+	aviso.set_content_margin_all(10)
+	toast.add_theme_stylebox_override("normal", aviso)
 	toast.anchor_left = 0.5
 	toast.anchor_right = 0.5
-	toast.anchor_top = 0.25
-	toast.offset_left = -500
-	toast.offset_right = 500
+	toast.anchor_top = 0.16
+	toast.offset_left = -300
+	toast.offset_right = 300
 	toast.modulate.a = 0.0
 	toast.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hud.add_child(toast)
+	fala_label = _label("", 26, Color(0.98, 0.92, 0.8))
+	fala_label.anchor_left = 0.5
+	fala_label.anchor_right = 0.5
+	fala_label.anchor_top = 0.80
+	fala_label.offset_left = -480
+	fala_label.offset_right = 480
+	fala_label.modulate.a = 0.0
+	fala_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hud.add_child(fala_label)
 	var dot := ColorRect.new()
 	dot.color = Color(1, 1, 1, 0.5)
 	dot.size = Vector2(4, 4)
@@ -467,7 +497,9 @@ func _build_hud() -> void:
 
 	objective = PanelContainer.new()
 	var osb := StyleBoxFlat.new()
-	osb.bg_color = Color(0.06, 0.045, 0.03, 0.55)
+	osb.bg_color = Color("151e1de3")
+	osb.border_width_left = 4
+	osb.border_color = Color("df9a50")
 	osb.set_corner_radius_all(6)
 	osb.set_content_margin_all(14)
 	objective.add_theme_stylebox_override("panel", osb)
@@ -477,9 +509,9 @@ func _build_hud() -> void:
 	var ov := VBoxContainer.new()
 	ov.add_theme_constant_override("separation", 6)
 	objective.add_child(ov)
-	_obj_title = _label("", 22, ACCENT, HORIZONTAL_ALIGNMENT_LEFT)
+	_obj_title = _label("", 18, Color("ffcb83"), HORIZONTAL_ALIGNMENT_LEFT)
 	ov.add_child(_obj_title)
-	_obj_lines = _label("", 21, INK, HORIZONTAL_ALIGNMENT_LEFT)
+	_obj_lines = _label("", 20, INK, HORIZONTAL_ALIGNMENT_LEFT)
 	_obj_lines.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_obj_lines.custom_minimum_size = Vector2(412, 0)
 	ov.add_child(_obj_lines)
@@ -543,10 +575,15 @@ func _build_hud() -> void:
 
 
 func set_objective(title_text: String, lines: Array[String]) -> void:
-	objective.visible = title_text != "" or lines.size() > 0
+	var corpo := "\n".join(lines)
+	var mostrar := title_text != "" or not lines.is_empty()
+	if objective.visible == mostrar and _obj_title.text == title_text and _obj_lines.text == corpo:
+		return
+	objective.visible = mostrar
 	_obj_title.text = title_text
 	_obj_title.visible = title_text != ""
-	_obj_lines.text = "\n".join(PackedStringArray(lines))
+	_obj_lines.text = corpo
+	objective.reset_size()
 
 
 ## O estado do ciclo da gravidade (a Fase 4): o texto e a cor do ar.
@@ -573,11 +610,13 @@ func set_poison(a: float) -> void:
 
 
 ## Desconfiança do vigia mais atento (0..1).
-func set_detect(m: float) -> void:
+func set_detect(m: float, investigando := false) -> void:
 	if m < 0.08:
 		eye_label.text = ""
 		return
 	eye_label.text = "👁  " + ("Um vigia do Corvo está olhando para cá!" if m > 0.35 else "Cuidado: um vigia por perto...")
+	if investigando:
+		eye_label.text = "Procurando seu rastro. Mude de lugar agachado [C]."
 	eye_label.modulate = Color(1.0, lerpf(0.9, 0.2, m), lerpf(0.4, 0.1, m), clampf(m * 2.5, 0.3, 1.0))
 
 
@@ -594,6 +633,19 @@ func show_toast(text: String, seconds: float = 4.0) -> void:
 	_toast_tw.tween_property(toast, "modulate:a", 1.0, 0.6)
 	_toast_tw.tween_interval(seconds)
 	_toast_tw.tween_property(toast, "modulate:a", 0.0, 1.2)
+
+
+## A legenda de uma fala solta ("Chico: ..."). Some sozinha; dura conforme o tamanho do texto.
+func show_fala(quem: String, texto: String, seconds: float = 0.0) -> void:
+	fala_label.text = "%s
+“%s”" % [quem, texto]
+	var dura := seconds if seconds > 0.0 else clampf(2.5 + float(texto.length()) * 0.055, 3.5, 9.0)
+	if _fala_tw:
+		_fala_tw.kill()
+	_fala_tw = create_tween()
+	_fala_tw.tween_property(fala_label, "modulate:a", 1.0, 0.5)
+	_fala_tw.tween_interval(dura)
+	_fala_tw.tween_property(fala_label, "modulate:a", 0.0, 1.0)
 
 
 func _build_viewer() -> void:
@@ -861,12 +913,16 @@ func _build_pause() -> void:
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.add_theme_constant_override("separation", 16)
+	box.add_theme_constant_override("separation", 9)
 	pause.add_child(box)
 	box.add_child(_label("Pausa", 52, ACCENT))
 	var cont := _button("Continuar")
 	cont.pressed.connect(func() -> void: resume_pressed.emit())
 	box.add_child(cont)
+	pause_eras_btn = _button("Mapa das Eras")
+	pause_eras_btn.pressed.connect(func() -> void: eras_pressed.emit())
+	pause_eras_btn.visible = false
+	box.add_child(pause_eras_btn)
 	box.add_child(_label("Sensibilidade do mouse", 18))
 	sens_slider = HSlider.new()
 	sens_slider.min_value = 0.0005
@@ -883,6 +939,15 @@ func _build_pause() -> void:
 	voice_check.add_theme_color_override("font_color", INK)
 	voice_check.toggled.connect(func(on: bool) -> void: voice_toggled.emit(on))
 	box.add_child(voice_check)
+	conforto.text = "Reduzir tremor e desligar câmera lenta"
+	conforto.add_theme_font_size_override("font_size", 18)
+	conforto.add_theme_color_override("font_color", INK)
+	box.add_child(conforto)
+	mestre.text = "Tropeiro Mestre · sem faixas vermelhas"
+	mestre.add_theme_font_size_override("font_size", 18)
+	mestre.add_theme_color_override("font_color", INK)
+	box.add_child(mestre)
+	mestre.hide()
 	box.add_child(_label("Qualidade dos gráficos", 18))
 	var qrow := HBoxContainer.new()
 	qrow.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -922,10 +987,50 @@ func _build_ending() -> void:
 	box.add_child(_cert_labels["badges"])
 	_cert_labels["date"] = _paper_label("", 20, PAPER_ACCENT)
 	box.add_child(_cert_labels["date"])
+	# O aviso das engrenagens que faltam (só aparece se faltar alguma).
+	_cert_labels["aviso"] = _paper_label("", 22, PAPER_ACCENT)
+	box.add_child(_cert_labels["aviso"])
+	_cert_eras_btn = _button("Voltar às eras")
+	_cert_eras_btn.pressed.connect(func() -> void: eras_pressed.emit())
+	_cert_eras_btn.visible = false
+	box.add_child(_cert_eras_btn)
+	_cert_eras_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var b := _button("Continuar explorando   [E]")
 	b.pressed.connect(func() -> void: ending_closed.emit())
 	box.add_child(b)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+
+## O Mapa das Eras: a lista das eras já vencidas a que falta uma engrenagem.
+func _build_mapa() -> void:
+	mapa = _full(Control.new())
+	mapa.add_child(_dim(0.8))
+	var box := _paper_panel(mapa, 900)
+	box.add_child(_paper_label("M A P A   D A S   E R A S", 26, PAPER_ACCENT))
+	box.add_child(_paper_label("Escolha a era onde falta uma engrenagem.", 22, PAPER_INK))
+	_mapa_lista = VBoxContainer.new()
+	_mapa_lista.add_theme_constant_override("separation", 8)
+	box.add_child(_mapa_lista)
+
+
+## Mostra o mapa. `itens`: [{"fase", "titulo"}]; `visitando`: já está numa era revisitada
+## (então há o botão de voltar à era final).
+func show_mapa(itens: Array, visitando: bool) -> void:
+	for c in _mapa_lista.get_children():
+		c.queue_free()
+	for it in itens:
+		var d := it as Dictionary
+		var fase_id := int(d.get("fase", 0))
+		var b := _button("( ) %s" % str(d.get("titulo", "")))
+		b.pressed.connect(func() -> void: era_escolhida.emit(fase_id))
+		_mapa_lista.add_child(b)
+	if visitando:
+		var v := _button("Voltar à era final")
+		v.pressed.connect(func() -> void: era_escolhida.emit(0))
+		_mapa_lista.add_child(v)
+	var f := _button("Fechar   [Esc]")
+	f.pressed.connect(func() -> void: mapa_fechado.emit())
+	_mapa_lista.add_child(f)
 
 
 ## Marca no menu de pausa qual perfil de qualidade está em uso.
@@ -938,7 +1043,10 @@ func set_qualidade(nivel: String) -> void:
 		b.modulate = Color(1, 1, 1) if escolhido else Color(0.7, 0.7, 0.7)
 
 
-func show_certificate(title_text: String, msg: String, badges: Array[String]) -> void:
+func show_certificate(title_text: String, msg: String, badges: Array[String], aviso: String = "") -> void:
+	(_cert_labels["aviso"] as Label).text = aviso
+	(_cert_labels["aviso"] as Label).visible = aviso != ""
+	_cert_eras_btn.visible = aviso != ""
 	(_cert_labels["title"] as Label).text = title_text
 	(_cert_labels["msg"] as Label).text = msg
 	(_cert_labels["badges"] as Label).text = " ".join(PackedStringArray(badges))

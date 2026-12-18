@@ -1,0 +1,55 @@
+{
+  "_leia": "RASCUNHO do Claude, ainda sem a revisão do usuário (fatos e tom). Cada fenda sorteia UM destes dois personagens e UMA das curiosidades dele (scripts/npc/especial.gd). Chave = nome do modelo em art/modelos/personagens/. Depois que a fenda é resolvida, o especial entrega o presente da fase (\"_presentes\", chave = número da fase): vira a flag item_<id> no salvamento.",
+  "_presentes": {
+    "1": {
+      "id": "borduna",
+      "nome": "Borduna",
+      "fala": "Resolveu o enrosco, hein? Leva esta borduna: é boa de mão quando o caminho aperta.",
+      "efeito": "É a sua arma na luta com os chefões."
+    },
+    "3": {
+      "id": "botas",
+      "nome": "Botas de morro",
+      "fala": "Essas botas de sola grossa aguentam qualquer barranco. Toma, que tu vai precisar nos morros.",
+      "efeito": "Você sobe os morros bem mais depressa."
+    },
+    "5": {
+      "id": "madrinha",
+      "nome": "Mula madrinha",
+      "fala": "A madrinha guia a tropa pelo cincerro. Agora ela guia a tua mula também.",
+      "efeito": "A sua mula atende o assobio de mais longe e vem mais depressa."
+    },
+    "7": {
+      "id": "arreio",
+      "nome": "Arreio",
+      "fala": "Este arreio é de couro bom, feito para quem encara o que vem. Guarda, que um dia serve.",
+      "efeito": "Uma arma que ainda vamos desenvolver."
+    },
+    "9": {
+      "id": "facao",
+      "nome": "Facão",
+      "fala": "Leva este facão. O Comandante Corvo não espera por ninguém: tu precisa do ferro na mão.",
+      "efeito": "Seu golpe fica mais forte, principalmente contra o Comandante Corvo."
+    }
+  },
+  "seu_bento": {
+    "nome": "Seu Bento",
+    "curiosidades": [
+      "A mula madrinha leva um cincerro no pescoço. As outras andam atrás do som, como quem segue uma voz conhecida.",
+      "Daqui as tropas levavam muares até a Feira de Sorocaba, em São Paulo. Era lá que as mulas mudavam de dono.",
+      "O pouso se escolhe pela água e pelo pasto. Mula sem capim não anda no dia seguinte.",
+      "Uma tropa grande tinha algumas centenas de mulas. Todo fim de tarde alguém contava as cabeças, uma por uma.",
+      "Sal, couro, erva-mate, tecido... o que a tropa levava e trazia dava um livro inteiro."
+    ]
+  },
+  "dona_firmina": {
+    "nome": "Dona Firmina",
+    "curiosidades": [
+      "Mula não é teimosa à toa: é esperta. Só pisa onde acha que o chão aguenta.",
+      "A carga se reparte igual dos dois lados da cangalha. Peso torto machuca o lombo e deixa a mula assustada.",
+      "Tropeiro que se preza olha o casco das mulas toda noite. Ferradura solta é um dia perdido.",
+      "Muita vila do Paraná nasceu de um pouso: a tropa parava para descansar e o rancho virava povoado.",
+      "O fogo é a primeira coisa que se acende no pouso e a última que se apaga."
+    ]
+  }
+}

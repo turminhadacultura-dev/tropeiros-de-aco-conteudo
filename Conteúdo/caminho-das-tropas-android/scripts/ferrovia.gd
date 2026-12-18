@@ -12,7 +12,7 @@ extends Node3D
 
 const EXT := 85.0            # trecho reto além de cada ponta da trilha
 const TUNEL := 45.0          # do fim da linha até a boca do túnel
-const BITOLA := 1.0          # bitola métrica (Companhia São Paulo–Rio Grande)
+const BITOLA := 1.42         # a bitola do trem modelado no Blender (as rodas a ±0,71 m); era 1,0 (métrica)
 const LEITO_Y := 0.12        # topo da brita acima do chão
 const DORMENTE_PASSO := 0.7
 const CHUNK := 40            # pontos da linha por pedaço de malha
@@ -29,6 +29,18 @@ const PEDRA_ESCURA := Color(0.36, 0.35, 0.32)
 const FERRUGEM := Color(0.45, 0.22, 0.1)
 const FERRUGEM_ESCURA := Color(0.28, 0.14, 0.07)
 const LATAO := Color(0.66, 0.5, 0.22)
+
+# Modelos do Blender (feitos pelo GPT, Etapa 39). Sem eles, ficam as peças por código.
+const M_TUNEL := "cenario/tunel_boca"
+const M_PONTE := "cenario/ponte_ferro"
+const M_SUCATA := "cenario/sucata_vapor"
+const M_ENGRENAGEM := "objetos/engrenagem_latao"
+## Escalas dos modelos para a bitola de 1,42 m e para o trem de 11 m caberem.
+const TUNEL_ESC := 1.35      # vão de 3,0 x 4,2 m no Blender vira 4,1 x 5,6 m
+const PONTE_ESC_X := 1.35    # a bitola do modelo (1,06 m) vira 1,42 m
+const PONTE_ESC_Y := 1.7     # a treliça sobe 4,2 m acima dos trilhos (o trem passa por dentro)
+const PONTE_VAO := 11.86     # comprimento de um módulo da ponte no Blender (a treliça)
+const PONTE_TRILHO_Z := 2.01 # altura do topo dos trilhos no modelo da ponte
 
 var world: WorldGen
 ## A linha do trem: pontos (altura do topo do trilho) e distância acumulada.
@@ -234,6 +246,11 @@ func _no_tunel(i: int) -> bool:
 	return cum[i] < boca(true) - 1.0 or cum[i] > boca(false) + 1.0
 
 
+## A ponte usa o modelo do Blender (módulos de treliça) em vez da treliça por código?
+func _ponte_de_modelo() -> bool:
+	return ponte_ini >= 0 and Modelos.tem(M_PONTE)
+
+
 func _na_ponte(i: int) -> bool:
 	return ponte_ini >= 0 and i > ponte_ini and i < ponte_fim
 
@@ -272,6 +289,9 @@ func _dormentes(b: MeshBuf, s0: float, s1: float) -> void:
 	s1 = minf(s1, boca(false) + 1.0)
 	var s := ceilf(s0 / DORMENTE_PASSO) * DORMENTE_PASSO
 	while s < s1:
+		if _ponte_de_modelo() and s > cum[ponte_ini] and s < cum[ponte_fim]:
+			s += DORMENTE_PASSO   # a ponte do Blender já traz os seus dormentes e trilhos
+			continue
 		var p := ponto(s)
 		var d := direcao(s)
 		var bs := base_ao_longo(d)
@@ -283,6 +303,8 @@ func _dormentes(b: MeshBuf, s0: float, s1: float) -> void:
 func _trilhos(b: MeshBuf, i0: int, i1: int) -> void:
 	for i in range(i0, i1):
 		if _no_tunel(i) or _no_tunel(i + 1):
+			continue
+		if _ponte_de_modelo() and i >= ponte_ini and i + 1 <= ponte_fim:
 			continue
 		var a := pts[i]
 		var c := pts[i + 1]
@@ -309,6 +331,7 @@ func _ponte(mat: Material) -> void:
 	var s1 := cum[ponte_fim]
 	var meia := 2.15
 	var alto := 5.2
+	var modelo := _ponte_de_modelo()
 	# Tabuleiro (com colisão: dá para atravessar a pé).
 	var s := s0
 	while s < s1:
@@ -319,8 +342,9 @@ func _ponte(mat: Material) -> void:
 		var bs := base_ao_longo(d)
 		var meio := (a + c) * 0.5 - Vector3(0, 0.27, 0)
 		var half := Vector3(meia - 0.1, 0.08, d.length() * 0.5 + 0.05)
-		Props.box(b, meio, half, DORMENTE, bs)
-		Props.box(b, meio - Vector3(0, 0.3, 0), Vector3(meia, 0.22, half.z), FERRO, bs)
+		if not modelo:   # com o modelo, só a colisão: o tabuleiro vem do Blender
+			Props.box(b, meio, half, DORMENTE, bs)
+			Props.box(b, meio - Vector3(0, 0.3, 0), Vector3(meia, 0.22, half.z), FERRO, bs)
 		var cs := CollisionShape3D.new()
 		var sh := BoxShape3D.new()
 		sh.size = half * 2.0
@@ -332,7 +356,9 @@ func _ponte(mat: Material) -> void:
 	var passo := 4.0
 	var nseg := maxi(int(round((s1 - s0) / passo)), 1)
 	passo = (s1 - s0) / nseg
-	for sd in [-1.0, 1.0]:
+	if modelo:
+		_ponte_modulos(s0, s1)
+	for sd in ([] if modelo else [-1.0, 1.0]):
 		var prev_b := Vector3.ZERO
 		var prev_t := Vector3.ZERO
 		for q in nseg + 1:
@@ -354,7 +380,7 @@ func _ponte(mat: Material) -> void:
 			prev_b = pb
 			prev_t = pt
 	# Travessas por cima (o trem passa por dentro da treliça).
-	for q in nseg + 1:
+	for q in (0 if modelo else nseg + 1):
 		var sq := s0 + q * passo
 		var p := ponto(sq) - Vector3(0, 0.3, 0)
 		var lado := base_ao_longo(direcao(sq)).x
@@ -375,6 +401,23 @@ func _ponte(mat: Material) -> void:
 	add_child(mi)
 
 
+## A ponte do Blender, em módulos de treliça ao longo da linha (a linha é reta entre as pontas da ponte).
+func _ponte_modulos(s0: float, s1: float) -> void:
+	var n := maxi(int(round((s1 - s0) / PONTE_VAO)), 1)
+	var passo := (s1 - s0) / n
+	for q in n:
+		var a := ponto(s0 + q * passo)
+		var c := ponto(s0 + (q + 1) * passo)
+		var d := c - a
+		var bs := base_ao_longo(d)
+		var base := Basis(bs.x * PONTE_ESC_X, bs.y * PONTE_ESC_Y, bs.z * (d.length() / PONTE_VAO))
+		var mod := Modelos.criar(M_PONTE)
+		if mod == null:
+			return
+		add_child(mod)
+		mod.transform = Transform3D(base, (a + c) * 0.5 - bs.y * (PONTE_TRILHO_Z * PONTE_ESC_Y))
+
+
 func _viga(b: MeshBuf, a: Vector3, c: Vector3, r: float, col: Color) -> void:
 	var d := c - a
 	if d.length() < 0.01:
@@ -393,11 +436,16 @@ func _tunel(s_boca: float, mat: Material) -> void:
 	var bs := base_ao_longo(fora)
 	var b := MeshBuf.new()
 	var chao := p.y - 0.45
-	# Fachada de pedra com o vão escuro.
-	for sd in [-1.0, 1.0]:
-		Props.box(b, p + bs.x * (3.4 * sd) + Vector3(0, 3.6 - (p.y - chao), 0.0), Vector3(1.6, 4.2, 0.8), PEDRA, bs)
-	Props.box(b, p + Vector3(0, 6.6 - (p.y - chao), 0) , Vector3(5.0, 1.3, 0.8), PEDRA, bs)
-	Props.box(b, p + Vector3(0, 7.95 - (p.y - chao), 0), Vector3(5.4, 0.15, 0.9), PEDRA_ESCURA, bs)
+	# Fachada de pedra com o vão escuro: o modelo do Blender (a frente olha para fora do túnel), ou a de código.
+	var fachada := Modelos.criar(M_TUNEL)
+	if fachada != null:
+		add_child(fachada)
+		fachada.transform = Transform3D(bs.scaled_local(Vector3.ONE * TUNEL_ESC), p - Vector3(0, 0.25, 0))
+	else:
+		for sd in [-1.0, 1.0]:
+			Props.box(b, p + bs.x * (3.4 * sd) + Vector3(0, 3.6 - (p.y - chao), 0.0), Vector3(1.6, 4.2, 0.8), PEDRA, bs)
+		Props.box(b, p + Vector3(0, 6.6 - (p.y - chao), 0) , Vector3(5.0, 1.3, 0.8), PEDRA, bs)
+		Props.box(b, p + Vector3(0, 7.95 - (p.y - chao), 0), Vector3(5.4, 0.15, 0.9), PEDRA_ESCURA, bs)
 	# O túnel por dentro: escuro, até o fim da linha.
 	var fundo := EXT - TUNEL + 4.0
 	var dentro := p + fora * (fundo * 0.5)
@@ -469,6 +517,9 @@ func _sucata(tipo: String, sd: int, mat: Material) -> Node3D:
 	var b := MeshBuf.new()
 	var raio := 1.0
 	var ferr := FERRUGEM.lerp(FERRUGEM_ESCURA, rng.randf())
+	var feita := _sucata_de_modelo(tipo)
+	if feita != null:
+		return feita
 	match tipo:
 		"caldeira":
 			# Caldeira deitada, meio enterrada, com a chaminé torta.
@@ -522,6 +573,40 @@ func _sucata(tipo: String, sd: int, mat: Material) -> Node3D:
 	mi.mesh = b.to_mesh(mat)
 	mi.visibility_range_end = 260.0
 	root.add_child(mi)
+	# Colisão simples: um cilindro do tamanho da peça.
+	var body := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var sh := CylinderShape3D.new()
+	sh.radius = raio * 0.8
+	sh.height = 1.6
+	cs.shape = sh
+	cs.position = Vector3(0, 0.8, 0)
+	body.add_child(cs)
+	root.add_child(body)
+	return root
+
+
+## A caldeira e a engrenagem da sucata vêm do Blender; os outros tipos continuam por código.
+func _sucata_de_modelo(tipo: String) -> Node3D:
+	var nome := ""
+	var esc := 1.0
+	var raio := 1.8
+	match tipo:
+		"caldeira":
+			nome = M_SUCATA
+			esc = 1.4
+		"engrenagem":
+			nome = M_ENGRENAGEM
+			esc = 3.0
+			raio = 1.1
+		_:
+			return null
+	var mod := Modelos.criar(nome)
+	if mod == null:
+		return null
+	mod.scale = Vector3.ONE * esc
+	var root := Node3D.new()
+	root.add_child(mod)
 	# Colisão simples: um cilindro do tamanho da peça.
 	var body := StaticBody3D.new()
 	var cs := CollisionShape3D.new()

@@ -339,7 +339,7 @@
   },
   "carta": {
     "titulo": "Deixada no gelo",
-    "texto": "Bosque da Geada Negra, 1953.\n\nChico, o inverno aqui não é inverno: é anomalia. Sou eu, Joaquim. Um bosque de araucária com gelo na casca, cerração que anda, e uma fera que ninguém soube nomear, mas que os antigos dizem que é um lobo que a máquina estragou.\n\nGuarda isto: não pisa no gelo liso. Procura a pedra grossa, que dá pé, e anda de uma para outra sem pressa. Pinha cai de cima quando o vento muda, então olha para cima de vez em quando. Na cerração, marca o caminho com o que tiver, que a névoa apaga o que o olho guarda. E lembra: o pinhão que tu achares preso no gelo é entrada de toca.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Pisa na pedra.\n\n— Joaquim"
+    "texto": "Bosque da Geada Negra, 1953.\n\nChico, o inverno aqui não é inverno: é anomalia. Sou eu, Joaquim. Um bosque de araucária com gelo na casca, cerração que anda, e uma fera que ninguém soube nomear, mas que os antigos dizem que é um lobo que a máquina estragou.\n\nGuarda isto: não pisa no gelo liso. Procura a pedra grossa, que dá pé, e anda de uma para outra sem pressa. Pinha cai de cima quando o vento muda, então olha para cima de vez em quando. Na cerração, marca o caminho com o que tiver, que a névoa apaga o que o olho guarda. E lembra: o pinhão que tu achares preso no gelo é entrada de toca.\n\nA geada parou um relógio velho preso numa araucária. Mesmo parado, ele aponta o rumo. Tem coisa que o tempo não consegue apagar.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Pisa na pedra.\n\n— Joaquim"
   },
   "folha_rota": {
     "titulo": "REGISTRO DA GEADA",

@@ -10,6 +10,9 @@ const HIP_Y := 0.95
 const COATS := [Color(0.36, 0.25, 0.17), Color(0.27, 0.2, 0.15), Color(0.46, 0.37, 0.28), Color(0.21, 0.17, 0.15), Color(0.4, 0.3, 0.22)]
 
 var kind := "carga"
+## Modelo próprio no lugar do mula.glb (o do chefão: "personagens/mula_blindada"). Ponha ANTES do `build`.
+## Com ele, vale a sela do modelo (a de código não é montada) e as cores do Blender.
+var modelo_proprio := ""
 var body: Node3D
 var legs: Array[Node3D] = []
 var knees: Array[Node3D] = []
@@ -102,12 +105,14 @@ func build(p_kind: String, seed_value: int, sounds: Dictionary) -> void:
 	var modelo := "personagens/mula"
 	if kind != "madrinha" and kind != "sela" and Modelos.tem("personagens/mula_carga"):
 		modelo = "personagens/mula_carga"
-	var com_carga := modelo == "personagens/mula_carga" and _usar_modelo(modelo, juntas, {"pelo_escuro": dark, "pelo": coat, "focinho": muzzle, "manta": blanket_col})
-	if not com_carga:
+	# O chefão (a mula blindada do Zé Espora) tem o modelo dele, com as cores e a sela do Blender.
+	var com_proprio := modelo_proprio != "" and _usar_modelo(modelo_proprio, juntas, {})
+	var com_carga := not com_proprio and modelo == "personagens/mula_carga" 			and _usar_modelo(modelo, juntas, {"pelo_escuro": dark, "pelo": coat, "focinho": muzzle, "manta": blanket_col})
+	if not com_carga and not com_proprio:
 		_usar_modelo("personagens/mula", juntas, {"pelo_escuro": dark, "pelo": coat, "focinho": muzzle})
 
 	# Arreios e carga
-	if not com_carga:
+	if not com_carga and not com_proprio:
 		part(body, I, box(Vector3(0.86, 0.05, 0.85), blanket_col), Transform3D(Basis(), Vector3(0, 1.47, 0.0)))
 	match kind:
 		"madrinha":
@@ -118,8 +123,9 @@ func build(p_kind: String, seed_value: int, sounds: Dictionary) -> void:
 			for s in [-1.0, 1.0]:
 				part(head, head_xf, sphere(0.04, 0.08, Color(0.85, 0.2, 0.15), 6), Transform3D(Basis(), head_base + hup * 0.17 + Vector3(s * 0.05, 0, 0)))
 		"sela":
-			part(body, I, box(Vector3(0.48, 0.14, 0.62), Color(0.3, 0.17, 0.08)), Transform3D(Basis(), Vector3(0, 1.54, 0.02)))
-			part(body, I, box(Vector3(0.12, 0.16, 0.1), Color(0.3, 0.17, 0.08)), Transform3D(Basis(), Vector3(0, 1.64, -0.26)))
+			if not com_proprio:
+				part(body, I, box(Vector3(0.48, 0.14, 0.62), Color(0.3, 0.17, 0.08)), Transform3D(Basis(), Vector3(0, 1.54, 0.02)))
+				part(body, I, box(Vector3(0.12, 0.16, 0.1), Color(0.3, 0.17, 0.08)), Transform3D(Basis(), Vector3(0, 1.64, -0.26)))
 			saddle_xf = Transform3D(Basis(), Vector3(0, 1.6, 0.05))
 		_:
 			if not com_carga:

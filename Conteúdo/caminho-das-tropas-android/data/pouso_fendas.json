@@ -1,0 +1,60 @@
+{
+  "_leia": "RASCUNHO do Claude, sem a revisao do usuario (tom e pistas). As falas do pouso escondido (scripts/npc/pouso_fendas.gd): o Seu Bento da a pista de ONDE esta a fenda ({onde} = o esconderijo, {passos} e {rumo} = a distancia e o rumo a partir do pouso); a Dona Firmina da a pista do ENIGMA da fenda (chave = numero da fase). Depois que a fenda e resolvida, o Seu Bento entrega o presente da fase (curiosidades_especiais.json, _presentes).",
+  "esconderijos": {
+    "fogueira_apagada": "uma fogueira apagada, de pouso que ninguém mais usa",
+    "carroca_quebrada": "uma carroça quebrada, de roda no chão",
+    "cocho_de_sal": "um cocho de sal esquecido",
+    "imbuia_oca": "uma imbuia oca, de tronco vazio",
+    "cortina_de_cipos": "uma cortina de cipós",
+    "circulo_de_pedras": "um círculo de pedras antigas",
+    "queda_dagua": "uma queda-d'água",
+    "raizes_de_figueira": "as raízes de uma figueira velha",
+    "gruta_de_juncos": "uma gruta de juncos",
+    "fresta_de_arenito": "uma fresta no arenito",
+    "pinheiro_solitario": "um pinheiro solitário",
+    "moita_de_caraguata": "uma moita de caraguatá",
+    "araucaria_caida": "uma araucária caída",
+    "monte_de_pinhas": "um monte de pinhas",
+    "toca_de_pedra": "uma toca de pedra"
+  },
+  "bento_pista": [
+    "Psiu... chega perto do fogo, tropeiro. Nesta mata tem um rasgo no ar, e poucos olhos o enxergam.",
+    "Procure {onde}. Fica uns {passos} passos para o {rumo} daqui, mata adentro.",
+    "O rasgo se esconde atrás dele. Se ouvir um tique-taque no meio do mato, é ele chamando."
+  ],
+  "bento_depois": [
+    "O rasgo já se fechou atrás de ti... mas o tempo, tropeiro, esse nunca fecha por inteiro.",
+    "Não conta a ninguém o que viste lá dentro. Algumas coisas só se ouvem à beira do fogo."
+  ],
+  "firmina_depois": [
+    "Resolveste o enigma. A mata sabe, e vai lembrar de ti.",
+    "Quem atravessa o rasgo uma vez nunca mais anda sozinho pela trilha."
+  ],
+  "enigmas": {
+    "1": [
+      "Do outro lado do rasgo, uma cangalha pende entre duas bruacas de couro.",
+      "Carga torta machuca o lombo da mula. Põe tudo nas bruacas, mas tem de ir igual dos dois lados.",
+      "Não verás o peso de nenhuma carga. Olha para a cangalha: ela pende para o lado mais pesado e te conta."
+    ],
+    "3": [
+      "Lá dentro há pedras que giram, como se lembrassem de um caminho muito antigo.",
+      "O caminho dos que vieram antes dos tropeiros só se refaz quando todas as pedras olham para o mesmo rumo.",
+      "Gira uma a uma e observa: quando o caminho se une, a fenda te deixa passar."
+    ],
+    "5": [
+      "No outro lado, um redemoinho chama, sempre o mesmo chamado, de novo e de novo.",
+      "Escuta primeiro. Só depois responde. Quem repete o chamado direito acalma a água.",
+      "Com pressa, o redemoinho te engole. O rio ensina a esperar."
+    ],
+    "7": [
+      "Do lado de lá, três espelhos olham para uma parede de pedra, e na parede há uma sombra.",
+      "A sombra só se mostra inteira quando os três feixes de luz viram um só.",
+      "Gira os espelhos devagar, até que a luz de um encontre a dos outros."
+    ],
+    "9": [
+      "Lá dentro, um relógio parou, com três ponteiros presos no ar.",
+      "Eles só voltam a andar numa certa ordem: o três, depois o um, depois o quatro.",
+      "Três, um, quatro. Guarda isso, que o tempo cobra de quem erra a ordem."
+    ]
+  }
+}

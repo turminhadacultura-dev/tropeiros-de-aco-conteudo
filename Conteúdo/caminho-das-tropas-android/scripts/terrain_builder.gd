@@ -53,7 +53,7 @@ static func _chunk(w: WorldGen, ci: int, cj: int, mat: Material) -> MeshInstance
 			var hu := w.heights[mini(j + 1, NZZ - 1) * NXX + i]
 			normals.append(Vector3(hl - hr, 2.0 * R, hd - hu).normalized())
 			colors.append(Color(w.trail_mask[id], w.clearing[id], w.forest[id], 1.0))
-			uvs.append(Vector2(x, z))
+			uvs.append(Vector2(w.trail_side[id], z))
 	for lj in CH:
 		for li in CH:
 			var a := lj * n + li

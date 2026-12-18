@@ -40,10 +40,12 @@ var vegetation: Vegetation
 var enabled := true
 var cobras: Array[Dictionary] = []
 var ninhos: Array[Dictionary] = []
+var ruido_passos := 1.0
 var vigias: Array[Dictionary] = []
 var oncas: Array[Dictionary] = []
 ## Maior desconfiança entre os vigias (0..1), para o HUD.
 var detect := 0.0
+var investigando := false
 var _rng := RandomNumberGenerator.new()
 var _hiss: AudioStreamWAV
 var _buzz: AudioStreamWAV
@@ -68,13 +70,17 @@ func build(w: WorldGen, p: Player, d: DayCycle, seed_value: int, sites: Array[Ca
 		var fwd := path[mini(k + 1, path.size() - 1)] - path[maxi(k - 1, 0)]
 		var side := Vector3(-fwd.z, 0, fwd.x).normalized() * _rng.randf_range(1.2, 2.2) * (1.0 if _rng.randf() < 0.5 else -1.0)
 		_add_snake(path[k] + side)
+	# A vila abre uma faixa sem mata de 107 m de cada lado do vale.
+	# Procure também na mata além das ruas, mantendo as restrições de habitat.
+	var limite_cobras := 160.0 if world.forma == "vila" else 60.0
+	var limite_ninhos := 160.0 if world.forma == "vila" else 45.0
 	var tries := 0
 	while cobras.size() < 18 and tries < 4000:
 		tries += 1
 		var c := Vector3(_rng.randf_range(-WorldGen.HALF_X + 40.0, WorldGen.HALF_X - 40.0), 0, _rng.randf_range(-WorldGen.HALF_Z + 80.0, WorldGen.HALF_Z - 80.0))
 		var td := world.trail_dist_at(c.x, c.z)
 		var fo := world.sample(world.forest, c.x, c.z)
-		if td < 7.0 or td > 60.0 or fo < 0.15 or fo > 0.7 or world.height_at(c.x, c.z) < world.water_level + 0.5:
+		if td < 7.0 or td > limite_cobras or fo < 0.15 or fo > 0.7 or world.height_at(c.x, c.z) < world.water_level + 0.5:
 			continue
 		if not _far(c, avoid, 30.0) or not _far_d(c, cobras, 60.0):
 			continue
@@ -92,7 +98,7 @@ func build(w: WorldGen, p: Player, d: DayCycle, seed_value: int, sites: Array[Ca
 		var c := Vector3(_rng.randf_range(-WorldGen.HALF_X + 40.0, WorldGen.HALF_X - 40.0), 0, _rng.randf_range(-WorldGen.HALF_Z + 80.0, WorldGen.HALF_Z - 80.0))
 		var td := world.trail_dist_at(c.x, c.z)
 		var fo := world.sample(world.forest, c.x, c.z)
-		if td < 9.0 or td > 45.0 or fo < 0.3 or world.height_at(c.x, c.z) < world.water_level + 0.8:
+		if td < 9.0 or td > limite_ninhos or fo < 0.3 or world.height_at(c.x, c.z) < world.water_level + 0.8:
 			continue
 		if not _far(c, avoid, 35.0) or not _far_d(c, ninhos, 120.0) or not _far_d(c, cobras, 15.0):
 			continue
@@ -426,7 +432,7 @@ func _add_vigia(i: int, site: CampSite) -> void:
 	t.name = "Vigia%d" % (i + 1)
 	t.poncho_override = Color(0.09, 0.08, 0.08)
 	t.hat_override = Color(0.06, 0.05, 0.05)
-	t.modelo_nome = "bando_corvo"
+	t.modelo_nome = "corvo_vigia"
 	add_child(t)
 	t.build(900 + i * 37)
 	t.global_position = pts[0]
@@ -439,6 +445,9 @@ func set_vigia_active(site: int, on: bool) -> void:
 	for v in vigias:
 		if int(v["site"]) == site and bool(v["active"]) != on:
 			v["active"] = on
+			v["busca"] = 0.0
+			v["meter"] = 0.0
+			v["said"] = false
 			var t: Tropeiro = v["n"]
 			if on:
 				t.visible = true
@@ -446,7 +455,9 @@ func set_vigia_active(site: int, on: bool) -> void:
 				t.say("Eita! Vou avisar o Corvo!", 2.0)
 				var tw := t.create_tween()
 				tw.tween_interval(2.0)
-				tw.tween_callback(func() -> void: t.visible = false)
+				tw.tween_callback(func() -> void:
+					if not v["active"]:
+						t.visible = false)
 
 
 ## Raio em que o vigia enxerga o jogador agora.
@@ -461,18 +472,40 @@ func vigia_range() -> float:
 	return r
 
 
+## O ouvido dá uma direção, mas só uma confirmação visual permite capturar.
+## Ao perder o contato, o vigia varre o último setor em vez de seguir Chico.
+func _lembrar(v: Dictionary, visto: bool, ouvido: bool, pos: Vector3, dt: float) -> void:
+	if visto or ouvido:
+		v["ultimo"] = pos
+		v["busca"] = 2.6
+	else:
+		v["busca"] = maxf(0.0, float(v.get("busca", 0.0)) - dt)
+
+
 func _vigias(dt: float, pp: Vector3) -> void:
 	detect = 0.0
+	investigando = false
 	var head := player.camera.global_position
 	var space := get_world_3d().direct_space_state
 	for v in vigias:
 		var t: Tropeiro = v["n"]
 		if not bool(v["active"]):
 			continue
+		if v.get("ofuscado", 0.0) > 0:
+			v.ofuscado -= dt
+			v.meter = 0.0
+			v.seen = false
+			v.busca = 0.0
+			continue
 		var tp := t.global_position
 		var d := tp.distance_to(pp)
 		t.set_lantern(day != null and day.night > 0.5)
 		if d > 70.0:
+			v["busca"] = 0.0
+			v["meter"] = 0.0
+			v["said"] = false
+			v["seen"] = false
+			v["cool"] = maxf(0.0, float(v.get("cool", 0.0)) - dt)
 			t.animate(0.0, dt, false)
 			continue
 		# Vê? (dentro do cone, do alcance e sem árvore no meio)
@@ -487,41 +520,56 @@ func _vigias(dt: float, pp: Vector3) -> void:
 			var hit := space.intersect_ray(q)
 			seen = hit.is_empty() and not (vegetation != null and vegetation.bush_blocks(eye, head))
 		# Ouve? (correndo perto, ou esbarrando nele)
-		var heard := enabled and ((player.is_running() and d < 8.0) or (not player.crouching and d < 2.5))
+		var heard := enabled and ((player.is_running() and d < 8.0 * ruido_passos) or (not player.crouching and d < 2.5 * ruido_passos))
 		v["seen"] = seen
 		var m := float(v["meter"])
 		var road := v.has("road")
 		var cool := maxf(float(v.get("cool", 0.0)) - dt, 0.0)
 		v["cool"] = cool
+		if cool > 0.0 or not enabled:
+			v["busca"] = 0.0
+		else:
+			_lembrar(v, seen, heard, pp, dt)
 		var rate := 0.6 if road else 1.0
 		if cool > 0.0:
 			m -= dt * 0.5
 		elif seen:
 			m += dt * (0.55 + 1.6 * (1.0 - to.length() / rng)) * rate
 		elif heard:
-			m += dt * 0.9 * rate
+			m = maxf(m, minf(0.72, m + dt * 0.9 * rate))
 		else:
 			m -= dt * 0.3
 		m = clampf(m, 0.0, 1.0)
 		v["meter"] = m
-		detect = maxf(detect, m)
+		if m > detect:
+			detect = m
+			investigando = not seen and float(v.get("busca", 0.0)) > 0.0
 		if m >= 1.0:
 			v["meter"] = 0.0
 			v["said"] = false
 			if road:
 				v["cool"] = 45.0
 				t.say("Alto lá! Essa estrada é do Corvo!", 3.0)
+				# O Capanga saca o revólver e o guarda depois de um tempo.
+				t.sacar_arma()
+				get_tree().create_timer(4.5).timeout.connect(func() -> void:
+					if is_instance_valid(t):
+						t.guardar_arma())
 				assaltado.emit(int(v["site"]))
 			else:
 				t.say("Te peguei, xereta! Volta pra estrada!", 3.0)
 				pego.emit(int(v["site"]))
 			continue
 		var moved := 0.0
-		if m > 0.3 or heard:
-			# Desconfiado: para e vira para o jogador.
-			var dir := pp - tp
-			t.rotation.y = lerp_angle(t.rotation.y, atan2(-dir.x, -dir.z), clampf(dt * (3.0 if seen else 1.5), 0.0, 1.0))
-			t.look_at_world(head, true)
+		var busca := float(v.get("busca", 0.0))
+		if busca > 0.0 and (m > 0.3 or heard or (not seen and bool(v["said"]))):
+			var ultimo: Vector3 = v["ultimo"]
+			var dir := ultimo - tp
+			var yaw := atan2(-dir.x, -dir.z)
+			if not seen and not heard:
+				yaw += 0.75 * sin((2.6 - busca) * 3.0)
+			t.rotation.y = lerp_angle(t.rotation.y, yaw, clampf(dt * (3.0 if seen else 1.5), 0.0, 1.0))
+			t.look_at_world(ultimo + Vector3.UP * 1.4, seen or heard)
 			if not bool(v["said"]) and m > 0.35:
 				v["said"] = true
 				if road:
@@ -593,7 +641,8 @@ func _add_salteador(cum: float, site: int) -> void:
 	t.name = "Salteador%d" % (vigias.size() + 1)
 	t.poncho_override = Color(0.32, 0.07, 0.06)
 	t.hat_override = Color(0.06, 0.05, 0.05)
-	t.modelo_nome = "bando_corvo"
+	# O Capanga e o Mateiro se revezam entre os salteadores.
+	t.modelo_nome = "corvo_capanga" if vigias.size() % 2 == 0 else "corvo_mateiro"
 	add_child(t)
 	t.build(1300 + vigias.size() * 41)
 	t.global_position = pts[1]
@@ -877,8 +926,10 @@ func _oncas(dt: float, pp: Vector3) -> void:
 						else:
 							dd2 -= dt * (0.45 if player.lantern_on() else 1.0)
 						o["d"] = maxf(dd2, 0.0)
-						var off := float(o["off"]) + sin(_t * 0.25 + float(o["off"])) * 0.6
-						var goal := pp - fwd_h.rotated(Vector3.UP, off * 0.5) * float(o["d"])
+						# A fase aleatória desloca a oscilação no tempo. Somá-la ao
+						# ângulo levava a onça para a frente, cruzando o jogador.
+						var desvio := sin(_t * 0.25 + float(o["off"])) * 0.3
+						var goal := pp - fwd_h.rotated(Vector3.UP, desvio) * float(o["d"])
 						moved = _onca_move(o, _ground(goal), 2.2 if in_view else 5.0, dt)
 						if dist < ONCA_BOTE + 0.6 and not player.riding:
 							o["state"] = "bote"
@@ -948,6 +999,8 @@ func calm_down() -> void:
 	for v in vigias:
 		v["meter"] = 0.0
 		v["said"] = false
+		v["busca"] = 0.0
+		v["seen"] = false
 	for o in oncas:
 		if o["state"] == "espreita" or o["state"] == "bote":
 			_onca_flee(o, 120.0)

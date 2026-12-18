@@ -1,0 +1,401 @@
+{
+ "intervalo": [
+  150,
+  270
+ ],
+ "primeira_apos": 75,
+ "falas": [
+  {
+   "id": "mata_quieta",
+   "texto": "Essa mata tá quieta demais pro meu gosto...",
+   "quando": [
+    "mata"
+   ]
+  },
+  {
+   "id": "viu_aquilo",
+   "texto": "Ô, madrinha, tu viu aquilo também?",
+   "quando": [
+    "madrinha"
+   ],
+   "evento": "susto"
+  },
+  {
+   "id": "marca_velho",
+   "texto": "O velho passou por aqui. Conheço essa marca.",
+   "quando": [
+    "toca"
+   ]
+  },
+  {
+   "id": "mais_uma_noite",
+   "texto": "Mais uma noite e nada do Joaquim...",
+   "quando": [
+    "noite"
+   ],
+   "noites_min": 1
+  },
+  {
+   "id": "noite_estrelas",
+   "texto": "Noite limpa assim, o Joaquim dizia que dava pra ler o caminho nas estrelas.",
+   "quando": [
+    "noite",
+    "aberto"
+   ]
+  },
+  {
+   "id": "noite_cincerro",
+   "texto": "Gosto de ouvir o cincerro de noite. Enquanto ele toca, eu sei que ela tá por perto.",
+   "quando": [
+    "noite",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "noite_frio",
+   "texto": "Esse frio sobe do chão. Tropeiro velho já sabia: dorme perto do fogo, nunca longe.",
+   "quando": [
+    "noite"
+   ],
+   "noites_min": 2
+  },
+  {
+   "id": "noite_sombra",
+   "texto": "Toda sombra parece gente quando a gente anda sozinho.",
+   "quando": [
+    "noite",
+    "mata"
+   ]
+  },
+  {
+   "id": "noite_lanterna",
+   "texto": "A lanterna ajuda, mas também avisa quem tá de olho. É pesar uma coisa contra a outra.",
+   "quando": [
+    "noite"
+   ]
+  },
+  {
+   "id": "noites_tres",
+   "texto": "Já perdi a conta das noites. Uma delas o Joaquim vai estar do outro lado do fogo, esperando.",
+   "quando": [
+    "noite"
+   ],
+   "noites_min": 3
+  },
+  {
+   "id": "amanhecer_neblina",
+   "texto": "Amanhecer bonito. A névoa levanta do chão como fumaça de fogão.",
+   "quando": [
+    "amanhecer"
+   ]
+  },
+  {
+   "id": "amanhecer_cafe",
+   "texto": "Falta um café de bule e um pedaço de rapadura pra esse dia começar direito.",
+   "quando": [
+    "amanhecer"
+   ]
+  },
+  {
+   "id": "entardecer_pouso",
+   "texto": "Já é hora de pensar num pouso. Tropa boa não anda no escuro por vaidade.",
+   "quando": [
+    "entardecer"
+   ]
+  },
+  {
+   "id": "entardecer_luz",
+   "texto": "Olha a cor do céu, madrinha. Dia assim a gente guarda.",
+   "quando": [
+    "entardecer",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "chuva_pesada",
+   "texto": "Se a chuva não pára, esses caminhos viram sabão. Pé firme, Chico.",
+   "quando": [
+    "chuva"
+   ]
+  },
+  {
+   "id": "chuva_madrinha",
+   "texto": "Calma, madrinha. Chuva a gente passa debaixo do poncho e do juízo.",
+   "quando": [
+    "chuva",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "chuva_rio",
+   "texto": "Chuva grossa assim, rio nenhum fica quieto por muito tempo.",
+   "quando": [
+    "chuva",
+    "agua"
+   ]
+  },
+  {
+   "id": "mata_pinhao",
+   "texto": "Pinheiro velho conhece a história toda. Só não conta pra ninguém.",
+   "quando": [
+    "mata",
+    "dia"
+   ]
+  },
+  {
+   "id": "mata_passos",
+   "texto": "Escutei um galho. Ou foi a cabeça pregando peça.",
+   "quando": [
+    "mata",
+    "a_pe"
+   ]
+  },
+  {
+   "id": "mata_madrinha",
+   "texto": "Aqui dentro a gente anda junto, madrinha. Nada de se perder pra trás.",
+   "quando": [
+    "mata",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "aberto_vento",
+   "texto": "Campo aberto, vento de frente. Dá pra ver quem vem de longe, e quem vem de longe também vê a gente.",
+   "quando": [
+    "aberto",
+    "dia"
+   ]
+  },
+  {
+   "id": "aberto_ceu",
+   "texto": "Que céu grande. Dá a impressão de que o tempo aqui anda mais devagar.",
+   "quando": [
+    "aberto",
+    "dia"
+   ]
+  },
+  {
+   "id": "agua_madrinha",
+   "texto": "Se quiser beber, madrinha, tá na hora. Água boa não se encontra todo dia.",
+   "quando": [
+    "agua",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "agua_rio",
+   "texto": "O rio sabe o caminho melhor do que qualquer mapa.",
+   "quando": [
+    "agua"
+   ]
+  },
+  {
+   "id": "pouso_fogo",
+   "texto": "Fogo aceso, bule no fogo, bicho descansando. Isso é casa.",
+   "quando": [
+    "pouso"
+   ]
+  },
+  {
+   "id": "pouso_gente",
+   "texto": "Tropeiro no pouso conta história. Quase sempre, a metade é verdade.",
+   "quando": [
+    "pouso"
+   ]
+  },
+  {
+   "id": "toca_vestigio",
+   "texto": "Isso aqui tem o jeito do Joaquim. Ele nunca deixa nada sem propósito.",
+   "quando": [
+    "toca"
+   ]
+  },
+  {
+   "id": "toca_perto",
+   "texto": "Se bem conheço aquele velho, a pista tá bem debaixo do meu nariz.",
+   "quando": [
+    "toca",
+    "dia"
+   ]
+  },
+  {
+   "id": "madrinha_orgulho",
+   "texto": "Essa madrinha vale ouro. Guia a tropa sem dizer uma palavra.",
+   "quando": [
+    "madrinha",
+    "dia"
+   ]
+  },
+  {
+   "id": "madrinha_conversa",
+   "texto": "Tu escuta mais do que eu, madrinha. Qualquer coisa, me avisa.",
+   "quando": [
+    "madrinha"
+   ]
+  },
+  {
+   "id": "madrinha_orelha",
+   "texto": "Orelha em pé, madrinha? Então eu também fico de olho.",
+   "quando": [
+    "madrinha",
+    "mata"
+   ]
+  },
+  {
+   "id": "madrinha_cansaco",
+   "texto": "Já andamos bastante hoje, né? Daqui a pouco a gente para.",
+   "quando": [
+    "madrinha",
+    "entardecer"
+   ]
+  },
+  {
+   "id": "madrinha_montado",
+   "texto": "Vamos nós dois, madrinha. Tu leva o peso, eu levo a pressa.",
+   "quando": [
+    "montado"
+   ]
+  },
+  {
+   "id": "ferido_dor",
+   "texto": "Ai... não foi nada. Nada que um pouco de descanso não resolva.",
+   "quando": [
+    "ferido"
+   ]
+  },
+  {
+   "id": "ferido_madrinha",
+   "texto": "Tá tudo bem, madrinha. Foi só um arranhão. Mais ou menos.",
+   "quando": [
+    "ferido",
+    "madrinha"
+   ]
+  },
+  {
+   "id": "susto_onca",
+   "texto": "Aquilo não era vento. Anda junto, madrinha.",
+   "evento": "susto"
+  },
+  {
+   "id": "susto_firme",
+   "texto": "Respira, Chico. O que passou, passou.",
+   "quando": [
+    "a_pe"
+   ],
+   "evento": "susto"
+  },
+  {
+   "id": "salto_tempo",
+   "texto": "Isso aqui já não é o mesmo tempo de antes... Parece que o chão mudou de ideia.",
+   "evento": "salto"
+  },
+  {
+   "id": "salto_madrinha",
+   "texto": "Ainda bem que tu veio comigo, madrinha. Não queria atravessar isso sozinho.",
+   "quando": [
+    "madrinha"
+   ],
+   "evento": "salto"
+  },
+  {
+   "id": "f1_guartela",
+   "texto": "O Guartelá é bonito de doer. É por isso que o Joaquim gostava tanto.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    1
+   ]
+  },
+  {
+   "id": "f2_trilhos",
+   "texto": "Esse ferro todo no chão... a trilha sempre foi de tropa, e agora tem outra coisa querendo mandar.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    2
+   ]
+  },
+  {
+   "id": "f3_peabiru",
+   "texto": "Peabiru. Antes de ser caminho de tropeiro foi caminho de gente que ninguém lembra.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    3
+   ]
+  },
+  {
+   "id": "f4_espelho",
+   "texto": "Tudo nesse lugar devolve a gente pra gente mesmo. Não gosto de olhar demais.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    4
+   ]
+  },
+  {
+   "id": "f5_iapo",
+   "texto": "O Iapó nunca foi manso. A gente atravessa com respeito, ou não atravessa.",
+   "quando": [
+    "agua"
+   ],
+   "fases": [
+    5
+   ]
+  },
+  {
+   "id": "f6_capao",
+   "texto": "Muro de pedra no meio do nada. Alguém queria muito guardar alguma coisa.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    6
+   ]
+  },
+  {
+   "id": "f7_vila",
+   "texto": "Esses arenitos parecem gente de pedra olhando a gente passar.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    7
+   ]
+  },
+  {
+   "id": "f8_castro",
+   "texto": "Castro de noite tem luz de gás e sombra de sobra. Boa hora pra manter a mão perto do rebenque.",
+   "quando": [
+    "noite"
+   ],
+   "fases": [
+    8
+   ]
+  },
+  {
+   "id": "f9_geada",
+   "texto": "A geada aqui é preta. Nunca vi bicho passar por ela sem ficar de olho arregalado.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    9
+   ]
+  },
+  {
+   "id": "f10_canion",
+   "texto": "Estou voltando pra onde tudo começou. E nunca me senti tão longe de casa.",
+   "quando": [
+    "dia"
+   ],
+   "fases": [
+    10
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@ extends Node3D
 ## o estado do jogo, a interação com as obras, o salvamento e o modo de
 ## captura de tela.
 
-enum State { LOADING, TITLE, PLAYING, VIEWER, JOURNAL, PAUSED, ENDING, NARRATION, REWARD, SORT, SALTO, FENDA }
+enum State { LOADING, TITLE, PLAYING, VIEWER, JOURNAL, PAUSED, ENDING, NARRATION, REWARD, SORT, SALTO, FENDA, INVENTARIO, MAPA }
 
 const SEED := 1771
 ## A fase que o jogo está mostrando. A Etapa 13+: `data/fases.json` é a fonte
@@ -14,12 +14,16 @@ const POSTGAME_PATH := "user://desbloqueios.cfg"
 const FENDAS_SECRETAS := [1, 3, 5, 7, 9]
 const CARTA_JOAQUIM := "Meu Chico,\n\nJá faz tempo que começamos a seguir as marcas do caminho. Vi você cruzar épocas, rios e matas sem esquecer que ninguém atravessa o mundo sozinho. A máquina sossegou, mas estrada nenhuma termina num último marco: sempre há mais uma curva, um pouso e alguém precisando de ajuda.\n\nGuarde o relógio de Jones e este diário. O caminho nunca para. E quem sabe, a qualquer momento, uma nova fase se abra no horizonte e nos chame para outra jornada.\n\nCom saudade e orgulho,\nJoaquim"
 const CENAS_FINAL_SECRETO := [
-	{"titulo": "A máquina em sintonia", "texto": "Depois da queda do Comandante Corvo e do resgate de Joaquim nos paredões do Guartelá, a máquina começa a emitir um zumbido calmo — não mais de sobrecarga, mas de sintonia. As cinco engrenagens das fendas brilham no alforje de Chico e flutuam até se encaixar no núcleo."},
-	{"titulo": "Uma fenda dourada", "texto": "Uma fenda dourada e estável se abre. Dela sai um homem alto, de sobretudo empoeirado, óculos de latão e um relógio de bolso no colete.", "fala_titulo": "Dunkfield Jones", "fala": "Impressionante... achei que ninguém jamais juntaria os cinco fragmentos do meu calibrador. Ainda mais no meio dos Campos Gerais."},
-	{"titulo": "Uma trilha antiga", "texto": "Joaquim ajeita o chapéu, com um meio sorriso.", "fala_titulo": "Joaquim", "fala": "Eu disse pro senhor, seu Jones... tropeiro velho nunca esquece uma trilha, nem quando ela rasga o tempo."},
-	{"titulo": "O segredo de Joaquim", "texto": "Chico olha de Joaquim para o desconhecido, sem entender.", "fala_titulo": "Chico Léguas", "fala": "Espera aí, Joaquim... você já conhecia esse sujeito?!"},
-	{"titulo": "A máquina caiu aqui", "texto": "Jones explica que a máquina caiu na região durante um teste de salto. Joaquim o ajudou a escondê-la para que não caísse em mãos erradas. Por isso o Bando do Corvo precisava do velho tropeiro: só ele conhecia as rotas de energia dos Campos Gerais, um ponto natural de convergência do tempo.", "fala_titulo": "Dunkfield Jones", "fala": "Foi Joaquim quem me ajudou a escondê-la. Estas terras são um ponto natural de convergência do tempo."},
-	{"titulo": "O relógio dos Tropeiros", "texto": "Jones estende um pequeno relógio de aço gravado com o símbolo dos Tropeiros. O tique-taque segue firme, sem pressa.", "fala_titulo": "Dunkfield Jones", "fala": "Você provou que sabe andar entre eras sem perder o rumo, Chico. Guarde isso. Se o tempo voltar a sair dos trilhos... os Campos Gerais vão precisar de um Tropeiro de Aço."},
+	{"titulo": "A máquina em sintonia", "texto": "Depois da queda do Comandante Corvo e do resgate de Joaquim nos paredões do Guartelá, o zumbido da máquina baixa até virar um tique-taque calmo. As cinco engrenagens das fendas flutuam do alforje de Chico, giram uma vez no ar e se encaixam no núcleo."},
+	{"titulo": "Uma fenda dourada", "texto": "Uma fenda dourada, firme como porta de casa, se abre. Dela sai um homem alto, de sobretudo empoeirado, óculos de latão e um relógio de bolso no colete.", "fala_titulo": "Dunkfield Jones", "fala": "Cinco fragmentos. Achei que a trilha ia engolir todos."},
+	{"titulo": "Uma trilha antiga", "texto": "Joaquim ajeita o chapéu, com um meio sorriso.", "fala_titulo": "Joaquim", "fala": "Eu avisei o senhor, seu Jones. Tropeiro velho não esquece caminho, nem quando ele rasga o tempo."},
+	{"titulo": "O segredo de Joaquim", "texto": "Chico olha de Joaquim para o desconhecido, sem entender.", "fala_titulo": "Chico Léguas", "fala": "Joaquim... o senhor conhecia esse homem esse tempo todo?"},
+	{"titulo": "A máquina caiu aqui", "texto": "Jones olha em volta, para a mata, as coxilhas e o cânion.", "fala_titulo": "Dunkfield Jones", "fala": "Minha máquina caiu aqui num teste de salto, muito antes de você nascer. Seu amigo me ajudou a escondê-la. Esta terra dobra o tempo: os caminhos das tropas se cruzam aqui desde antes de haver estrada."},
+	{"titulo": "O plano do Corvo", "texto": "Jones olha o Comandante caído, ainda de poncho preto.", "fala_titulo": "Dunkfield Jones", "fala": "O Comandante não queria roubar nada. Queria desfazer. Sem tropa e sem feira, a ferrovia nunca teria o dinheiro para chegar. Sem ferrovia, o mundo dele não acabaria."},
+	{"titulo": "A mentira de Jaguariaíva", "texto": "Joaquim balança a cabeça devagar.", "fala_titulo": "Joaquim", "fala": "Por isso eu menti pra ele sobre Jaguariaíva, menino. Um tropeiro que engana o ladrão salva mais gente que um que luta com ele."},
+	{"titulo": "Por que eu?", "texto": "Chico leva a mão à ferradura marcada a ferro no peito.", "fala_titulo": "Chico Léguas", "fala": "Então a máquina me chamou por causa disso?"},
+	{"titulo": "O fio de aço", "texto": "Jones aponta a ferradura de Chico. Ela brilha fraco, no mesmo compasso do tique-taque.", "fala_titulo": "Dunkfield Jones", "fala": "Chamou, por causa disto. A máquina reconhece a trilha de quem a carrega. Não fui eu quem escolheu você, rapaz. Ela escolheu."},
+	{"titulo": "O relógio dos Tropeiros", "texto": "Jones estende um pequeno relógio de aço gravado com o símbolo dos Tropeiros. O tique-taque segue firme, sem pressa.", "fala_titulo": "Dunkfield Jones", "fala": "Ela costuma chamar uma vez por geração. Se o tempo sair dos trilhos de novo, o relógio vai bater diferente. Aí você saberá que chegou a hora."},
 	{"titulo": "Uma carta de Joaquim", "texto": CARTA_JOAQUIM}
 ]
 var save_path := SAVE_PATH
@@ -122,6 +126,10 @@ var _sparkle_hint_shown := false
 ## pedra da mão do Peabiru) e as falsas que o bando espalha para enganar.
 var _entradas: Array[Node3D] = []
 var montaria: Montaria
+## Os comentários espontâneos do Chico (scripts/falas_chico.gd, data/falas_chico.json).
+var falas: FalasChico
+var _falas_t := 0.0
+var _hora_ant := -1.0
 var _npc_sounds := {}
 var _reward_index := -1
 
@@ -202,6 +210,12 @@ var _proximo_trem_quadro := -1
 var _fenda_lugares: Array = []
 var _esconderijos: Array[Node3D] = []
 var _fenda: Fenda
+## Os vaga-lumes de ré dos 3 esconderijos, vistos de longe; se apagam quando a fenda é resolvida.
+var _sinais_fenda: Array[GPUParticles3D] = []
+## De que tela o Mapa das Eras foi aberto (o certificado ou a pausa): para onde voltar ao fechá-lo.
+var _mapa_volta: State = State.PLAYING
+## O pouso escondido do Seu Bento e da Dona Firmina (nas fases com fenda): onde fica ({} = não há).
+var _pouso_fendas_lugar: Dictionary = {}
 var _dimensao: Dimensao
 ## A fenda está mudando de estado (entrando ou saindo): durante o clarão o
 ## [E] e o Esc não podem abrir uma segunda Dimensão.
@@ -213,6 +227,9 @@ var esperas: Array[Espera] = []
 var _flood_warn_t := 0.0
 ## Quanto tempo o jogador está procurando o esconderijo da pista atual.
 var _search_t := 0.0
+var _leitura := preload("res://scripts/leitura_rastro.gd").new()
+var _reler_em := 0.0
+var _trecho_atual := 0
 var _search_for := -1
 var _search_hint_given := false
 ## A folha de rota já foi acesa? (a abertura: o clique no título acende a folha)
@@ -383,6 +400,14 @@ func _ready() -> void:
 	_setup_input()
 	ui = GameUI.new()
 	add_child(ui)
+	add_child(_boco)
+	_boco.fechar.connect(_fechar_bolsa)
+	_boco.abrir.connect(_abrir_bolsa)
+	add_child(_cinto)
+	_cinto.usar.connect(_usar_cinto)
+	_cinto.alternar.connect(_alternar_cinto)
+	_boco.escolhido.connect(_usar_provisao)
+	_boco.partilhar.connect(_partilhar_charque)
 	_narration_player = AudioStreamPlayer.new()
 	_narration_player.bus = "Narração"
 	_narration_player.finished.connect(_on_narration_finished)
@@ -403,6 +428,13 @@ func _ready() -> void:
 	ui.restart_pressed.connect(_restart)
 	ui.new_game_plus_pressed.connect(_start_new_game_plus)
 	ui.resume_pressed.connect(_resume)
+	ui.mestre.toggled.connect(func(ativo: bool) -> void:
+		_set_flag("tropeiro_mestre", ativo)
+		if _combate != null:
+			_combate.chefe.avisos_visiveis(not ativo))
+	ui.conforto.toggled.connect(func(ativo: bool) -> void:
+		player.reduzir_movimento = ativo
+		_set_flag("reduzir_movimento", ativo))
 	ui.quit_pressed.connect(_quit)
 	ui.sensitivity_changed.connect(func(v: float) -> void: player.mouse_sens = v)
 	ui.music_volume_changed.connect(_set_music_volume)
@@ -413,6 +445,9 @@ func _ready() -> void:
 	ui.reward_closed.connect(_close_reward)
 	ui.sort_done.connect(_on_sort_done)
 	ui.ending_closed.connect(_on_ending_closed)
+	ui.eras_pressed.connect(_abrir_mapa)
+	ui.era_escolhida.connect(_ir_para_era)
+	ui.mapa_fechado.connect(_fechar_mapa)
 	ui.voice_toggled.connect(func(on: bool) -> void:
 		_voice = on
 		if not on:
@@ -619,14 +654,17 @@ func _generate() -> void:
 	if _get_profile_flag("novo_jogo_plus_pendente"):
 		_set_profile_flag("novo_jogo_plus_pendente", false)
 		_flags = {}
+		_aplicar_itens()
 		_set_state(State.PLAYING)
 		_set_flag("novo_jogo_plus", true)
 		_show_letter()
 		return
 	if _chegou_pelo_salto:
+		if falas != null:
+			falas.evento("salto")
 		# A cena nasceu por causa de um salto: o jogador entra direto na era
 		# nova, sem a tela de título.
-		if _carta_propria:
+		if _carta_propria and not _visitando():
 			# A era nova tem a folha de rota e a carta do Joaquim dela: a folha
 			# acende sobre o título, e depois dela vem a carta (_start_game).
 			_set_flag("carta_lida", false)
@@ -635,6 +673,10 @@ func _generate() -> void:
 			return
 		_set_flag("carta_lida", true)
 		_set_state(State.PLAYING)
+		if _visitando():
+			ui.show_toast("%s · %d — de volta a uma era já vencida. Falta uma engrenagem." % [
+				_fase.titulo_da(_fase.id_atual), _fase.ano_da(_fase.id_atual)], 6.0)
+			return
 		ui.show_toast("%s · %d — o tempo virou outra vez." % [
 			_fase.titulo_da(_fase.id_atual), _fase.ano_da(_fase.id_atual)], 6.0)
 		return
@@ -683,8 +725,25 @@ func _gerar_mundo(fase_id: int) -> bool:
 	# A arena do chefão abre a clareira na última toca: antes da mata nascer.
 	if Combate.existe(fase_id):
 		Combate.abrir_arena(world)
+	# Nas fases com neve a tropa veste os trajes de inverno (Capa e Poncho de Inverno).
+	var com_neve := bool((_fase.atual().get("clima", {}) as Dictionary).get("neve", false))
+	var trajes_da_fase: Array[String] = []
+	if com_neve:
+		trajes_da_fase.assign(["tropeiro_capa_inverno", "tropeiro_poncho_inverno"])
+	Tropeiro.trajes = trajes_da_fase
 	# Os esconderijos da fenda abrem clareirinhas: antes da mata nascer.
 	_fenda_lugares = Fenda.lugares(world, _semente, fase_id) if bool(_fase.atual().get("fenda", false)) else []
+	# O pouso escondido (nas fases com fenda): também abre clareira antes da mata.
+	_pouso_fendas_lugar = {}
+	if not _fenda_lugares.is_empty():
+		var longe: Array[Vector3] = []
+		for p0 in world.site_points:
+			longe.append(p0)
+		for p0 in world.pouso_points:
+			longe.append(p0)
+		for l0 in _fenda_lugares:
+			longe.append((l0 as Dictionary)["pos"] as Vector3)
+		_pouso_fendas_lugar = PousoFendas.lugar(world, _semente, longe)
 	await _step("Moldando o terreno...")
 	_make_materials()
 	_aplicar_vegetacao()
@@ -729,6 +788,13 @@ func _gerar_mundo(fase_id: int) -> bool:
 	_build_era_desafio()
 	await _step("Arreando as tropas...")
 	_build_caravans()
+	var ambiente := preload("res://scripts/ambiente_trilha.gd").new()
+	add_child(ambiente)
+	ambiente.montar(world, fase_id, _semente, ranchos, caravans, day, _fire_resources())
+	falas = FalasChico.new()
+	falas.name = "FalasChico"
+	add_child(falas)
+	falas.falou.connect(_chico_fala)
 	_build_enchente()
 	_build_fauna()
 	_build_corvo()
@@ -736,6 +802,7 @@ func _gerar_mundo(fase_id: int) -> bool:
 	ambience = Ambience.new()
 	add_child(ambience)
 	var has_save := _load_progress()
+	_aplicar_itens()
 	if has_save and bool(_get_flag("tela_cheia")) and not _args.has("shot") and not _args.has("bench"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
 	_update_plumes()
@@ -815,6 +882,7 @@ func _noise(seed_value: int, freq: float, size: int = 512, normal_map: bool = fa
 func _tree_mat(a: Color, b: Color, sway: float, start: float, span: float, rough: float, back: float, detail: Vector2) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = load("res://shaders/tree.gdshader")
+	m.set_shader_parameter("geada", _fase.id_atual == 9)
 	m.set_shader_parameter("albedo", a)
 	m.set_shader_parameter("albedo2", b)
 	m.set_shader_parameter("sway", sway)
@@ -859,6 +927,7 @@ func _make_materials() -> void:
 	# A trilha de grama pisada (o Peabiru, a Fase 3).
 	terrain.set_shader_parameter("trilha_grama", 1.0 if _fase_carregada() and _fase.trilha_grama() else 0.0)
 	_mats["terrain"] = terrain
+	terrain.set_shader_parameter("era", _fase.id_atual)
 
 	var water := ShaderMaterial.new()
 	# A água completa lê a textura de profundidade da tela (cor do fundo e espuma na
@@ -871,6 +940,7 @@ func _make_materials() -> void:
 	water.set_shader_parameter("normal_a", _noise(21, 0.02, 256, true))
 	water.set_shader_parameter("normal_b", _noise(33, 0.03, 256, true))
 	_mats["water"] = water
+	water.set_shader_parameter("iapo", _fase.id_atual == 5)
 
 	_mats["bark"] = _tree_mat(Color(0.47, 0.36, 0.29), Color(0.4, 0.31, 0.25), 0.22, 11.0, 10.0, 0.95, 0.0, Vector2(3.0, 0.7))
 	_mats["leaves"] = _tree_mat(Color(0.2, 0.31, 0.12), Color(0.29, 0.37, 0.14), 0.22, 11.0, 10.0, 0.8, 0.5, Vector2(2.0, 2.0))
@@ -1117,6 +1187,9 @@ func _build_grass() -> void:
 	_grass_mat.set_shader_parameter("grid_n", Vector2(WorldGen.NX, WorldGen.NZ))
 	_grass_mat.set_shader_parameter("spacing", GRASS_SPACING)
 	_grass_mat.set_shader_parameter("radius", GRASS_RADIUS)
+	if not world.site_points.is_empty() and Combate.existe(_fase.id_atual):
+		var centro_arena: Vector3 = Combate.lugar(world).pos
+		_grass_mat.set_shader_parameter("arena", Vector2(centro_arena.x, centro_arena.z))
 	# A fase: o quanto de capim e a cor dele.
 	if _fase_carregada():
 		_grass_mat.set_shader_parameter("grama", _fase.densidade("grama", 1.0))
@@ -1296,7 +1369,7 @@ func _build_sites() -> void:
 	shared["crackle"] = Ambience.make_crackle(3)
 	for i in obras.size():
 		var s := CampSite.new()
-		s.name = "Pouso%02d" % (i + 1)
+		s.name = "Toca%02d" % (i + 1)
 		add_child(s)
 		var c := world.site_points[i]
 		s.global_position = c
@@ -1441,7 +1514,10 @@ func _dormir(r: Rancho) -> void:
 	await tw.finished
 	day.hour = 6.0
 	day.apply()
-	vida = VIDA_MAX
+	if dangers_on:
+		_necessidades.passar(55, false)
+	if not dangers_on or not _necessidades.fraco():
+		vida = VIDA_MAX
 	_poison_t = 0.0
 	ui.set_vida(vida, VIDA_MAX)
 	var msg := "Você dormiu no %s. O dia está raiando." % r.nome
@@ -1481,10 +1557,13 @@ func _build_fauna() -> void:
 	fauna.aviso_ninho.connect(func() -> void:
 		if state == State.PLAYING:
 			ui.show_toast("Um quero-quero passou raspando na sua cabeça!\nEle está defendendo o ninho: saia de perto.", 4.0))
+	fauna.revoada.connect(func(_kind: String, _p: Vector3) -> void:
+		if montaria != null:
+			montaria.alertar(3.0))
 	fauna.revoada.connect(func(kind: String, _p: Vector3) -> void:
 		if kind == "curucaca" and state == State.PLAYING and not bool(_get_flag("dica_curucaca")):
 			_set_flag("dica_curucaca", true)
-			ui.show_toast("Curucacá! Curucacá!\nAs curucacas levantam voo gritando e avisam o campo inteiro que chegou gente.", 5.0))
+			ui.show_toast("Curucacá! O bando deu o alarme.", 5.0))
 	perigos = Perigos.new()
 	perigos.name = "Perigos"
 	add_child(perigos)
@@ -1502,6 +1581,9 @@ Vire-se e encare a onça: de lanterna acesa você a vê de longe. De costas, ela
 		if state == State.PLAYING and not bool(_get_flag("dica_onca_fugiu")):
 			_set_flag("dica_onca_fugiu", true)
 			ui.show_toast("Você encarou a onça e ela desistiu, sumindo no mato.", 4.0))
+	perigos.onca_espreita.connect(func() -> void: _susto(8.0))
+	perigos.assaltado.connect(func(_i: int) -> void: _susto(6.0))
+	perigos.vigia_desconfiou.connect(func() -> void: _susto(6.0))
 	perigos.vigia_desconfiou.connect(func() -> void:
 		if state == State.PLAYING and not bool(_get_flag("dica_agachar")):
 			_set_flag("dica_agachar", true)
@@ -1565,6 +1647,7 @@ func _start_escort(at_camp: bool) -> void:
 	_save_progress()
 	_escort_said = 20.0
 	joaquim.say("Por aqui. E de olho na beira da estrada.", 3.0)
+	joaquim.gesto("apontar")
 
 
 func _update_escort(delta: float) -> void:
@@ -1669,6 +1752,11 @@ func _chefe_vencido() -> bool:
 func _ferir_chefe(n: int, causa: String) -> bool:
 	if state != State.PLAYING or _fainting or _invuln > 0.0:
 		return false
+	if _protecao > 0:
+		_protecao -= 1
+		_invuln = Combate.INVULN
+		ui.show_toast("O capacete segurou o golpe!", 2.0)
+		return true
 	var antes := vida
 	var d := dangers_on
 	dangers_on = true   # o chefão fere mesmo com os perigos do mato desligados
@@ -1698,6 +1786,15 @@ func _on_chefe_intro() -> void:
 
 ## Na luta, os vigias do mato ficam parados (o combate é um jogo à parte).
 func _on_chefe_comecou() -> void:
+	_combate.chefe.bolsa = _bolsa
+	_combate.chefe.avisos_visiveis(not bool(_get_flag("tropeiro_mestre")))
+	_iniciar_preparo()
+	_combate.chefe.avisado = _bolsa.recebeu_conselho(_combate.fase_id)
+	if _combate.chefe.aviso_mate > 0:
+		var extra := minf(0.8, _combate.chefe.aviso_mate + (0.5 if _combate.chefe.avisado else 0.0))
+		ui.show_toast("Mate preparado · +%.1f s para reagir" % extra, 3.5)
+	elif _combate.chefe.avisado:
+		ui.show_toast("Valeu a prosa no pouso. Reconheço os ataques meio segundo antes.", 3.5)
 	if perigos != null:
 		perigos.calm_down()
 		perigos.process_mode = Node.PROCESS_MODE_DISABLED
@@ -1739,6 +1836,8 @@ func _atualizar_musica(delta: float) -> void:
 			if ch.active:
 				abafar = true
 				break
+	if _combate != null and _combate.intervalo > 0:
+		abafar = true
 	musica.pedir(_momento_musica(), _fase.id_atual, abafar, delta)
 
 
@@ -1750,14 +1849,19 @@ func _on_chefe_vencido() -> void:
 	if _combate.fase_id == 10:
 		_set_flag("final_secreto_elegivel", _todas_fendas_resolvidas())
 	_set_flag("chefe_%d" % _combate.fase_id, true)
+	var espolio := _bolsa.reconciliar(_flags)
+	if _combate.fase_id == 10:
+		_set_profile_flag("mestre_liberado", true)
+		ui.mestre.show()
 	stage[i] = 3
 	collected[i] = true
+	_bolsa.adicionar("charque" if i % 2 else "rapadura")
 	_reward_index = i
 	_save_progress()
 	_play(_fanfare)
 	musica.fanfarra("vitoria", 15.0)
 	var v := _combate.dados.get("vitoria", {}) as Dictionary
-	ui.show_reward("🐴", str(v.get("titulo", "Vitória")), str(v.get("texto", "")), {}, str(v.get("proximo", "")))
+	_mostrar_espolio(v, espolio, _combate.fase_id)
 	_set_state(State.REWARD)
 	_say(str(v.get("texto", "")))
 
@@ -1979,7 +2083,7 @@ func _update_dangers(delta: float) -> void:
 		player.speed_mult = 1.0
 		ui.set_poison(0.0)
 	# Vida volta devagar; no rancho de pouso volta depressa.
-	if vida < VIDA_MAX and _since_hurt > 15.0:
+	if vida < VIDA_MAX and _since_hurt > 15.0 and not (dangers_on and _necessidades.fraco()):
 		var fast := false
 		for r in ranchos:
 			if r.global_position.distance_to(player.global_position) < 18.0:
@@ -2006,7 +2110,7 @@ salteadores vigiam a beira da estrada. Ande agachado [C] perto deles, ou dê a v
 		if si == sites.size() - 1 and _tem_chefe():
 			ativo = false
 		perigos.set_vigia_active(si, ativo)
-	ui.set_detect(perigos.detect if state == State.PLAYING else 0.0)
+	ui.set_detect(perigos.detect if state == State.PLAYING else 0.0, perigos.investigando)
 
 
 ## Observar bichos (aves, cobra, casa de marimbondo) para o caderno de campo.
@@ -2087,10 +2191,12 @@ func _build_start_sign() -> void:
 ## Peças grandes do cenário: a ponte velha sobre o riacho, a gruta no barranco
 ## e a placa de setas no começo do caminho.
 func _build_paisagem() -> void:
+	preload("res://scripts/paisagem_eras.gd").montar(self, world)
 	_ponte_no_vau()
 	_gruta_no_barranco()
 	_placa_de_setas()
 	_build_ruinas()
+	_build_enfeites_das_tocas()
 	_build_cristais()
 
 
@@ -2162,6 +2268,44 @@ func _build_ruinas() -> void:
 		im.name = "Imbuia"
 		add_child(im)
 		im.global_position = _lugar_plano(sites[3].global_position, 9.0)
+
+
+## Enfeites feitos no Blender perto das tocas, só para dar vida ao lugar (sem regra de jogo):
+## cada linha é [toca (1 a 10), modelo, raio a partir da toca, escala, ladrilho para o lado].
+const ENFEITES_DAS_TOCAS := {
+	2: [
+		[2, "objetos/botas_morro", 6.0, 1.6, 0.3],
+		[8, "cenario/lajes_peabiru", 5.0, 1.0, 1.1],
+		[8, "cenario/ruina_arco", 11.0, 1.3, 2.0],
+		[5, "objetos/runa_pedra", 5.0, 1.8, 0.7],
+		[7, "cenario/cortina_cipos", 7.0, 1.5, 1.7],
+	],
+	1: [
+		[5, "objetos/relogio_bolso_quebrado", 4.5, 2.2, 0.5],
+	],
+}
+
+
+func _build_enfeites_das_tocas() -> void:
+	if not _fase_carregada():
+		return
+	# As chaves são a fase (1 = Fase 2, 2 = Fase 3, contando do 0) para não colidir com outras.
+	var lista: Array = ENFEITES_DAS_TOCAS.get(_fase.id_atual - 1, [])
+	for e in lista:
+		var idx := int(e[0]) - 1
+		if idx >= sites.size():
+			continue
+		var m := Modelos.criar(str(e[1]))
+		if m == null:
+			continue
+		var p := _lugar_plano(sites[idx].global_position, float(e[2]))
+		if _na_arena(p, 2.0):
+			continue
+		m.name = "Enfeite_%s" % str(e[1]).get_file()
+		add_child(m)
+		m.global_position = p
+		m.rotation.y = float(e[4]) * TAU / 2.0 + float(idx)
+		m.scale = Vector3.ONE * float(e[3])
 
 
 ## O ponto cai na arena do chefão desta fase (com `folga` metros a mais)?
@@ -2279,6 +2423,26 @@ func _build_pousos() -> void:
 		var tk := world.nearest_trail_index(world.pouso_points[i])
 		var tp := world.trail[tk]
 		var trilho_y := world.height_at(tp.x, tp.z) + Ferrovia.LEITO_Y + 0.2 - world.pouso_points[i].y
+		# Os 4 pousos da Fase 1 têm o conjunto todo feito no Blender (Rancho.POUSOS_MODELADOS).
+		if _fase.id_atual == 1 and Rancho.POUSOS_MODELADOS.has(world.pouso_names[i]):
+			var pm := str((Rancho.POUSOS_MODELADOS[world.pouso_names[i]] as Dictionary)["modelo"])
+			if Modelos.tem("cenario/" + pm):
+				r.pouso_modelo = pm
+		# Fases 3 a 10: o pouso do GPT. 3 variantes por fase, sorteadas (sempre do mesmo jeito na fase) entre as paradas.
+		elif Rancho.POUSOS_FASES.has(_fase.id_atual) and not _tem_trilho():
+			var vs := Rancho.POUSOS_FASES[_fase.id_atual] as Array
+			var ordem := range(vs.size())
+			var sorteio := RandomNumberGenerator.new()
+			sorteio.seed = 7919 * _fase.id_atual
+			for k in range(ordem.size() - 1, 0, -1):
+				var j := sorteio.randi_range(0, k)
+				var tmp: Variant = ordem[k]
+				ordem[k] = ordem[j]
+				ordem[j] = tmp
+			var v := vs[ordem[i % ordem.size()]] as Dictionary
+			if Modelos.tem("cenario/" + str(v["modelo"])):
+				r.pouso_modelo = str(v["modelo"])
+				r.pouso_porta = v["porta"]
 		r.build(world.pouso_names[i], 300 + i * 11, _tem_trilho(), trilho_y)
 		ranchos.append(r)
 
@@ -2384,7 +2548,7 @@ func _ponto_da_corredeira(acesso: Vector3, usados: Array[int]) -> int:
 			continue
 		# Passa por cima do riacho? (é onde a trilha desce ao vau)
 		var sz := world.stream_z + sin(p.x * 0.025) * 14.0 + sin(p.x * 0.07 + 1.0) * 4.0
-		var penal := 0.0 if absf(p.z - sz) < 14.0 else 4000.0
+		var penal := 0.0 if world.forma == "corredeira" or absf(p.z - sz) < 14.0 else 4000.0
 		var d := float(absi(k - k0)) + penal
 		if d < melhor_p:
 			melhor_p = d
@@ -2530,12 +2694,16 @@ func _build_era_desafio() -> void:
 			var idx := int(i)
 			if idx < 0 or idx >= sites.size():
 				continue
-			var p := sites[idx].global_position + Vector3(0.0, 2.0, 2.5)
+			var caminho := world.site_path[idx]
+			var p := caminho[maxi(0, caminho.size() - 5)]
 			p.y = world.height_at(p.x, p.z) + 2.0
 			var nucleo := Props.make("nucleo_maquina")
 			nucleo.name = "NucleoCanion%02d" % (idx + 1)
-			nucleo.global_position = p
 			add_child(nucleo)
+			nucleo.global_position = p
+			var pulso := nucleo.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+			pulso.tween_property(nucleo, "scale", Vector3.ONE * 1.35, 0.8)
+			pulso.tween_property(nucleo, "scale", Vector3.ONE, 0.8)
 			_nucleos_canion.append({"toca": idx, "node": nucleo, "feito": false})
 
 
@@ -3144,10 +3312,16 @@ func _build_pista_final() -> void:
 ## A marca da entrada da picada, como a era a chama: a estaca com fita
 ## vermelha dos tropeiros ou a pedra com a mão aberta do Peabiru.
 func _place_entrada(pos: Vector3, into: Vector3) -> Node3D:
-	var marca := Props.entrada(str(_vocab().get("entrada", "fita")))
+	var id := str(_vocab().get("entrada", "fita"))
+	var marca := Props.entrada(id)
 	add_child(marca)
 	marca.global_position = pos
 	into.y = 0.0
+	if id != "fita":
+		# A face com o desenho fica de frente para quem vem pela trilha.
+		var k := world.nearest_trail_index(pos)
+		var antes := _trail_index_at(maxf(0.0, world.trail_cum[k] - 7.0))
+		into = pos - world.trail[antes]
 	marca.rotation.y = atan2(into.x, into.z)
 	_entradas.append(marca)
 	return marca
@@ -3203,6 +3377,27 @@ func _build_clues() -> void:
 			marcos.append(m)
 			placed = true
 			break
+		if not placed and world.forma == "corredeira":
+			# Nas grandes curvas o rio cobre as duas margens. O marco fica em estacas.
+			var frente := world.trail_direction(k)
+			var apoio := world.trail[k] + Vector3(-frente.z, 0.0, frente.x) * 5.5
+			var leito := world.height_at(apoio.x, apoio.z)
+			apoio.y = maxf(leito, world.water_level + 0.25)
+			var b := MeshBuf.new()
+			for sinal in [-1, 1]:
+				var pe: Vector3 = apoio + frente * (0.37 * sinal)
+				Props.tube(b, PackedVector3Array([pe, Vector3(pe.x, leito - 0.5, pe.z)]), 0.12, Color("69442d"))
+			Props.box(b, apoio, Vector3(0.68,0.08,0.68), Color("966538"))
+			var base := MeshInstance3D.new()
+			base.mesh = b.to_mesh(Props.vc_mat())
+			add_child(base)
+			var marco := Props.marco_trilha(n)
+			marco.name = "Marco%02d" % n
+			add_child(marco)
+			marco.global_position = apoio + Vector3.UP * 0.08
+			marco.rotation.y = atan2(-frente.x, -frente.z)
+			marcos.append(marco)
+			placed = true
 		if not placed:
 			push_warning("marco %d sem lugar seco" % n)
 		n += 1
@@ -3249,20 +3444,27 @@ func _build_clues() -> void:
 			_place_marca(p, into, decoys.size() * 7 + m)
 	# Rastro verdadeiro: marcas de facão ao longo da linha do esconderijo.
 	for i in sites.size():
+		_leitura.entradas.append(world.site_gate[i])
+		var sinais := PackedVector3Array()
 		var path := world.site_path[i]
 		var walked := 0.0
 		var step := clampf((_path_len(i) - 18.0) / 4.0, 7.0, 12.0)
 		var next_at := step * 0.8
 		var n_m := 0
 		for k in range(1, path.size()):
+			if world.elevada(i) and absf(path[k].y - path[k-1].y) > 0.65:
+				continue
 			walked += path[k].distance_to(path[k - 1])
 			if walked >= next_at and path[k].distance_to(sites[i].global_position) > 12.0:
 				var fwd := path[mini(k + 1, path.size() - 1)] - path[k - 1]
 				fwd.y = 0.0
 				var off := Vector3(-fwd.z, 0, fwd.x).normalized() * (1.1 if n_m % 2 == 0 else -1.1)
-				_place_marca(path[k] + off, fwd, i * 31 + n_m)
+				var marca := _place_marca(path[k] + off, fwd, i * 31 + n_m)
+				if marca != null:
+					sinais.append(marca.global_position)
 				n_m += 1
 				next_at = walked + step
+		_leitura.rastros.append(sinais)
 		marcas_por_pouso.append(n_m)
 
 
@@ -3270,9 +3472,9 @@ var marcas: Array[Node3D] = []
 var marcas_por_pouso: Array[int] = []
 
 
-func _place_marca(p: Vector3, facing: Vector3, seed_value: int) -> void:
+func _place_marca(p: Vector3, facing: Vector3, seed_value: int) -> Node3D:
 	if not world.in_bounds(p.x, p.z, 20.0):
-		return
+		return null
 	var m := Props.rastro(str(_vocab().get("rastro", "marca_facao")), seed_value)
 	add_child(m)
 	m.global_position = Vector3(p.x, world.height_at(p.x, p.z), p.z)
@@ -3280,6 +3482,7 @@ func _place_marca(p: Vector3, facing: Vector3, seed_value: int) -> void:
 	if facing.length() > 0.01:
 		m.rotation.y = atan2(-facing.x, -facing.z)
 	marcas.append(m)
+	return m
 
 
 ## O acampamento i já tem pista: o 1º pela carta, os outros pela página anterior.
@@ -3301,7 +3504,7 @@ func _path_len(i: int) -> float:
 	var path := world.site_path[i]
 	var total := 0.0
 	for k in range(1, path.size()):
-		total += path[k].distance_to(path[k - 1])
+		total += Vector2(path[k].x - path[k-1].x, path[k].z - path[k-1].z).length() if world.elevada(i) else path[k].distance_to(path[k - 1])
 	return total + 6.0
 
 
@@ -3386,28 +3589,46 @@ func _clue_long(i: int) -> String:
 		"estrela":
 			rumo = "%s, como te ensinei" % _rumo_ceu(i)
 	var v := _vocab()
-	return "A entrada do próximo esconderijo fica %s, do lado do %s: %s. Dali, entre na mata %s, uns %d passos, seguindo %s." % [onde, p["lado"], str(v.get("entrada_nome", "")), rumo, p["passos"], str(v.get("rastro_nome", ""))]
+	return "A entrada do próximo esconderijo fica %s, do lado do %s: %s. Dali, %s %s, uns %d passos, seguindo %s." % [onde, p["lado"], str(v.get("entrada_nome", "")), _acesso_narrado(i), rumo, p["passos"], str(v.get("rastro_nome", ""))]
 
 
-## A pista no painel do HUD: uma linha só, com a origem entre parênteses e o
-## verbo primeiro — o formato da nota do KRZ (roteiro §6.3).
-func _clue_lines(i: int) -> Array[String]:
+## A carta e o diário conservam o texto completo. Na trilha, ler um sinal
+## muda a pergunta de "onde entrar?" para "como seguir?".
+func _mostrar_busca(i: int) -> void:
 	var p := _clue_parts(i)
-	var onde := str(p["trecho"])
-	if str(p["vau"]) != "":
-		onde += ", " + str(p["vau"])
-	var rumo := ""
-	if _clue_mode(i) == "bussola" or (_search_for == i and _search_t > 300.0):
-		# A bússola, e também quando o jogador já está há muito tempo procurando.
-		rumo = "rumo ao %s (%s)" % [p["rumo"], p["rumo_curto"]]
-	else:
-		match _clue_mode(i):
-			"sol":
-				rumo = "%s (sem olhar a bússola)" % _rumo_curto(i)
-			"estrela":
-				rumo = _rumo_curto(i)
 	var v := _vocab()
-	return ["(%s) Procure %s %s, do lado do %s; entre na mata %s, uns %d passos, e siga %s." % [_fonte_pista(i), str(v.get("entrada_curta", "")), onde, p["lado"], rumo, p["passos"], str(v.get("rastro_curto", ""))]]
+	var sinal := str(v.get("entrada_curta", "a marca"))
+	var rastro := str(v.get("rastro_curto", "os sinais"))
+	var titulo := "CARTA DE JOAQUIM" if i == 0 else "DIÁRIO   /   PÁGINA %02d" % i
+	var linhas: Array[String] = []
+	if _leitura.pista == i and _leitura.na_picada:
+		var rumo := "Rumo ao %s (%s)" % [p.rumo, p.rumo_curto]
+		if _clue_mode(i) != "bussola" and _search_t <= 300.0:
+			rumo = _inicial_maiuscula(_rumo_curto(i))
+		if _leitura.perdeu:
+			titulo = "RASTRO PERDIDO"
+			linhas.append("Volte à última marca e procure %s." % rastro)
+		elif _leitura.ultima >= 0:
+			titulo = "NO RASTRO   /   MARCA %02d" % (_leitura.ultima + 1)
+			linhas.append("Siga %s." % rastro)
+		else:
+			titulo = "ENTRADA ENCONTRADA"
+			linhas.append("%s. Siga %s." % [_inicial_maiuscula(_acesso_narrado(i)), rastro])
+		linhas.append("%s · cerca de %d passos desde a entrada." % [rumo, p.passos])
+	else:
+		if _leitura.pista == i and _leitura.engano:
+			titulo = "PISTA FALSA"
+			linhas.append("A marca não bate com a pista.")
+		elif _trecho_atual > int(p.a) and _search_t > 20.0:
+			titulo = "PASSOU DO TRECHO"
+			linhas.append("Volte pela trilha até o marco %d." % (int(p.a) + 1))
+		linhas.append("Procure %s %s." % [sinal, p.trecho])
+		linhas.append("Lado do %s%s." % [p.lado, " · " + str(p.vau) if p.vau else ""])
+	ui.set_objective(titulo, linhas)
+
+
+func _inicial_maiuscula(frase: String) -> String:
+	return frase.left(1).to_upper() + frase.substr(1)
 
 
 ## De onde veio a pista (a fonte entre parênteses, como no diário).
@@ -3443,16 +3664,28 @@ func _update_search(delta: float, flood_block: bool) -> void:
 	if state != State.PLAYING:
 		return
 	var k := _next_clue()
+	_reler_em -= delta
+	if k != _search_for or _reler_em <= 0.0:
+		_leitura.observar(k, player.global_position, decoys)
+		if k >= 0 and not _leitura.na_picada:
+			var indice := world.nearest_trail_index(player.global_position)
+			_trecho_atual = int(world.trail_cum[indice] / MARCO_STEP)
+		_reler_em = 0.25
 	if k != _search_for:
 		_search_for = k
 		_search_t = 0.0
 		_search_hint_given = false
 	elif k >= 0:
 		_search_t += delta
-		if _search_t > 600.0 and not _search_hint_given:
+		if _search_t > 150.0 and not _search_hint_given and not _leitura.na_picada:
 			_search_hint_given = true
-			var v := _vocab()
-			ui.show_toast("Releia a pista do diário [Tab]: conte os marcos de pedra,\nache %s do lado certo e siga %s.\nOs tropeiros da trilha também sabem das coisas." % [str(v.get("entrada_curta", "")), str(v.get("rastro_curto", ""))], 8.0)
+			var portao := world.site_gate[k]
+			var lado := str(_clue_parts(k)["lado_curto"])
+			var sinal := str(_vocab().get("entrada_curta", "a marca"))
+			if player.global_position.distance_to(portao) > 100.0:
+				ui.show_toast("Joaquim anotou: procure %s a %s. Depois, %s." % [sinal, lado, _acesso_narrado(k)], 7.0)
+			else:
+				ui.show_toast(_dica_de_perto(k), 7.0)
 	_flood_warn_t -= delta
 	if flood_block and _flood_warn_t <= 0.0 and enchente.player_dist() < 22.0:
 		_flood_warn_t = 12.0
@@ -3643,6 +3876,14 @@ func _close_story() -> void:
 	if kind == "bilhete":
 		return
 	if kind == "fenda":
+		# A 5ª engrenagem, numa era revisitada, toca o final secreto na hora (§9.3).
+		if _visitando() and _todas_fendas_resolvidas() and not bool(_get_flag("final_secreto_visto")):
+			_flags["final_secreto_elegivel"] = true
+			_flags["final_secreto_pendente"] = true
+			_flags["final_secreto_pagina"] = 0
+			_save_progress()
+			_mostrar_final_secreto(0)
+			return
 		ui.show_toast("O cartão e a dica foram para o diário [Tab].", 4.0)
 		return
 	if kind == "resgate":
@@ -3699,6 +3940,10 @@ func _complete(i: int) -> void:
 	# diário que o Joaquim escondeu na toca, com a pista da toca seguinte.
 	stage[i] = 3
 	collected[i] = true
+	_bolsa.adicionar("charque" if i % 2 else "rapadura")
+	if _fase.id_atual == 4 and i == 8:
+		_flags.item_ampulheta = true
+		_bolsa.reconciliar(_flags)
 	if i < sites.size() - 1 and c.has("diario"):
 		_pending_page = i
 	_save_progress()
@@ -3745,6 +3990,8 @@ func _spawn_mule(p: Vector3, facing: Vector3) -> void:
 		montaria.name = "Montaria"
 		add_child(montaria)
 		montaria.setup(world, player, _npc_sounds)
+		_aplicar_itens()
+		_ligar_madrinha()
 	montaria.place(p, facing)
 
 
@@ -3760,6 +4007,116 @@ func _present_mule() -> void:
 Olhe para ela e aperte [E] para montar.  [R] assobia para ela vir."
 	ui.show_toast(msg, 7.0)
 	_say("Você ganhou uma mula para a viagem! Olhe para ela e aperte E para montar. Se ela ficar para trás, aperte R para assobiar.")
+
+
+# ================================================================ a vida da madrinha e as falas do Chico
+
+## Liga a madrinha ao resto do jogo: os pousos onde ela descansa e o que ela não atravessa.
+func _ligar_madrinha() -> void:
+	if montaria == null:
+		return
+	montaria.pousos.clear()
+	for r in ranchos:
+		montaria.pousos.append(r)
+	montaria.perigo_em = Callable(self, "_perigo_para_mula")
+
+
+## O trem em cima da linha, por exemplo: a madrinha não passa por onde o ferro passa.
+func _perigo_para_mula(p: Vector3) -> bool:
+	if trem != null and trem.atinge(p):
+		return true
+	return false
+
+
+## Um susto (a onça, o vigia, o assalto): as orelhas da madrinha vão para cima e o Chico comenta depois.
+func _susto(segundos: float) -> void:
+	if montaria != null:
+		montaria.alertar(segundos)
+	if falas != null:
+		falas.evento("susto")
+
+
+## [G] diante da mula: um afago (e, de vez em quando, um punhado de milho). Nunca é obrigação.
+func _afagar_mula() -> void:
+	if montaria == null or montaria.ridden() or _focus_kind != "mule":
+		return
+	var texto := montaria.afagar()
+	if texto != "":
+		ui.show_toast(texto, 3.0)
+
+
+## Todo quadro: a vida do Chico e o estado do jogo vão para a madrinha; a cada 2 s as falas do Chico olham o momento.
+func _atualizar_vida_viva(delta: float) -> void:
+	if montaria != null:
+		montaria.vida_frac = float(vida) / float(VIDA_MAX)
+		montaria.quieta = state != State.PLAYING or (_combate != null and _combate.em_luta()) or _fainting
+	if day == null:
+		return
+	# As noites que o Chico já passou longe do Joaquim (de madrugada a manhã, o contador sobe).
+	if _hora_ant >= 0.0 and ((_hora_ant < 6.0 and day.hour >= 6.0) or day.hour < _hora_ant - 12.0 and day.hour >= 6.0):
+		_flags["noites"] = int(_flags.get("noites", 0)) + 1
+	_hora_ant = day.hour
+	if falas == null:
+		return
+	_falas_t += delta
+	if _falas_t < 2.0:
+		return
+	var dt := _falas_t
+	_falas_t = 0.0
+	var ditas: Variant = _flags.get("falas_ditas")
+	if not (ditas is Dictionary):
+		ditas = {}
+		_flags["falas_ditas"] = ditas
+	falas.usadas = ditas as Dictionary
+	var livre := state == State.PLAYING and not _fainting and not _salto_rodando and _active_narration_key == "" \
+		and not (_combate != null and _combate.em_luta()) and (perigos == null or not perigos.ameaca())
+	falas.passo(dt, _contexto_falas(), livre)
+
+
+func _contexto_falas() -> Dictionary:
+	var pp := player.global_position
+	var agua := false
+	for k in 6:
+		var a := TAU * float(k) / 6.0
+		var q := pp + Vector3(cos(a), 0.0, sin(a)) * 7.0
+		if world.height_at(q.x, q.z) < world.water_level + 0.1:
+			agua = true
+			break
+	var pouso := false
+	for r in ranchos:
+		if is_instance_valid(r) and Vector2(r.global_position.x - pp.x, r.global_position.z - pp.z).length() < 30.0:
+			pouso = true
+			break
+	var toca := false
+	for st in sites:
+		if is_instance_valid(st) and Vector2(st.global_position.x - pp.x, st.global_position.z - pp.z).length() < 40.0:
+			toca = true
+			break
+	var perto_mula := montaria != null and (montaria.ridden() or montaria.mule.global_position.distance_to(pp) < 14.0)
+	return {
+		"fase": _fase.id_atual if _fase != null else 1, "noite": day.night, "hora": day.hour, "chuva": day.rain,
+		"mata": world.sample(world.forest, pp.x, pp.z), "agua": agua, "pouso": pouso, "toca": toca,
+		"ferido": vida * 2 < VIDA_MAX, "madrinha": perto_mula and bool(_get_flag("item_madrinha")),
+		"montado": montaria != null and montaria.ridden(), "noites": int(_flags.get("noites", 0)),
+	}
+
+
+## Uma fala solta do Chico: a legenda de baixo e a voz (gravada, se houver; senão a voz do sistema).
+func _chico_fala(id: String, texto: String) -> void:
+	ui.show_fala("Chico", texto)
+	if not _voice or _narration_volume <= 0.0 or _args.has("shot") or _args.has("selftest") or _args.has("notts"):
+		return
+	for ext in ["ogg", "mp3", "wav"]:
+		var caminho := "res://audio/narração/chico/%s.%s" % [id, ext]
+		if ResourceLoader.exists(caminho):
+			var stream := load(caminho) as AudioStream
+			if stream != null and _narration_player != null:
+				_stop_voice()
+				_narration_player.stream = stream
+				_narration_player.volume_db = linear_to_db(maxf(_narration_volume, 0.0001))
+				_narration_player.play()
+				return
+	_say(texto)
 
 
 func _whistle_mule() -> void:
@@ -3838,6 +4195,9 @@ func _update_clues() -> void:
 	for k in _entradas.size():
 		var rib := _entradas[k].get_node_or_null("Fita") as Node3D
 		if rib:
+			# A estaca não tem colisão. Oculte-a quando a câmera atravessa o pano.
+			var local := _entradas[k].to_local(player.camera.global_position)
+			_entradas[k].visible = absf(local.x) > 0.28 or local.z < -0.96 or local.z > 0.96 or local.y > 2.15
 			rib.rotation = Vector3(sin(t * 2.3 + k) * 0.25, sin(t * 1.7 + k * 2.0) * 0.5, 0.0)
 
 
@@ -3874,8 +4234,13 @@ func _update_objective() -> void:
 	if state == State.LOADING:
 		ui.set_objective("", [])
 		return
-	if _tem_chefe() and _combate.em_luta():
-		ui.set_objective(str(_combate.dados.get("nome", "Chefão")), _combate.objetivo())
+	var em_luta := _tem_chefe() and _combate.em_luta()
+	ui.toast.anchor_top = 0.72 if em_luta else 0.16
+	if em_luta:
+		var sinal := _combate.chefe.leitura_luta()
+		if sinal.is_empty():
+			sinal = "Conselho do pouso  ·  +0,5 s" if _combate.chefe.avisado else str(_combate.dados.get("nome", "Chefão"))
+		ui.set_objective(sinal, _combate.objetivo())
 		return
 	if _escort and not _escort_done:
 		var goal := _escort_rancho()
@@ -3895,7 +4260,7 @@ func _update_objective() -> void:
 	if _current < 0 or _current >= sites.size() or stage[_current] >= 3:
 		var k := _next_clue()
 		if k >= 0:
-			ui.set_objective("", _clue_lines(k))
+			_mostrar_busca(k)
 		else:
 			ui.set_objective("", [])
 		return
@@ -3951,12 +4316,18 @@ func _update_objective() -> void:
 
 func _prompt_text() -> String:
 	match _focus_kind:
+		"corda": return "[E] Descer pela corda" if _descendo else "[E] Subir pela corda"
+		"agua": return "[E] Encher cantil"
+		"pinhao": return "[E] Recolher pinhão"
+		"mantimentos": return "[E] Pegar mantimentos e encher o cantil"
+		"assar": return "[E] Assar pinhão"
+		"ferver": return "[E] Ferver a água do cantil"
 		"chefe":
 			return _chefe_prompt
 		"target":
 			return _focus_ch.prompt_for(_focus_target)
 		"mule":
-			return "[E]  Montar na mula"
+			return "[E]  Montar na mula      [G]  Afagar"
 		"dismount":
 			return "[E]  Descer da mula      [Shift]  Galopar"
 		"dormir":
@@ -3996,7 +4367,7 @@ func _setup_input() -> void:
 		"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 		"jump": [KEY_SPACE], "sprint": [KEY_SHIFT], "interact": [KEY_E],
 		"journal": [KEY_TAB, KEY_J], "lantern": [KEY_F], "pause": [KEY_ESCAPE],
-		"whistle": [KEY_R], "crouch": [KEY_C, KEY_CTRL], "golpe": [KEY_Q],
+		"whistle": [KEY_R], "crouch": [KEY_C, KEY_CTRL], "golpe": [KEY_Q], "afagar": [KEY_G],
 	}
 	for action: String in map:
 		if InputMap.has_action(action):
@@ -4027,6 +4398,9 @@ func _set_state(s: State) -> void:
 	ui.journal.visible = s == State.JOURNAL
 	ui.pause.visible = s == State.PAUSED
 	ui.ending.visible = s == State.ENDING
+	ui.mapa.visible = s == State.MAPA
+	if s == State.PAUSED:
+		ui.pause_eras_btn.visible = _pode_abrir_mapa()
 	ui.story.visible = s == State.NARRATION
 	ui.reward.visible = s == State.REWARD
 	ui.sorter.visible = s == State.SORT
@@ -4035,7 +4409,7 @@ func _set_state(s: State) -> void:
 		# A folha de rota é da abertura: fora do título ela some (senão fica por
 		# cima do jogo e, sendo tela cheia, come os cliques que prendem o mouse).
 		ui.folha.visible = false
-	day.running = s != State.PAUSED and s != State.TITLE and s != State.FENDA
+	day.running = s != State.INVENTARIO and s != State.PAUSED and s != State.TITLE and s != State.FENDA
 	if playing:
 		for i in stage.size():
 			_tentar_concluir_toca(i)
@@ -4119,17 +4493,38 @@ func _alternar_tela_cheia() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _escalando:
+		return
 	# Durante o salto o mundo está sendo refeito: o jogador (e as coisas que
 	# dependem dele) podem não existir por um instante.
 	if player == null or not is_instance_valid(player):
 		return
 	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
 		var ke := event as InputEventKey
+		if state == State.PLAYING and _cinto.visible and ke.keycode in [KEY_T, KEY_U]:
+			if ke.keycode == KEY_T:
+				_alternar_cinto()
+			else:
+				_usar_cinto()
+			get_viewport().set_input_as_handled()
+			return
 		if ke.keycode == KEY_F11 or (ke.keycode == KEY_ENTER and ke.alt_pressed):
 			_alternar_tela_cheia()
 			get_viewport().set_input_as_handled()
 			return
+	if event is InputEventKey and event.pressed and not event.echo and state == State.PLAYING and player.enabled and not _fainting:
+		if event.keycode in [KEY_I, KEY_B] and not player.frozen and not _salto_rodando and not (_combate != null and _combate.em_luta()):
+			if event.keycode == KEY_I:
+				_abrir_bolsa()
+			else:
+				_usar_provisao("cantil")
+			get_viewport().set_input_as_handled()
+			return
 	match state:
+		State.INVENTARIO:
+			if event.is_action_pressed("pause") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_I):
+				_fechar_bolsa()
+				get_viewport().set_input_as_handled()
 		State.TITLE:
 			if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
 				var mb := event as InputEventMouseButton
@@ -4154,6 +4549,8 @@ func _input(event: InputEvent) -> void:
 				player.set_lantern(not player.lantern_on())
 			elif event.is_action_pressed("whistle"):
 				_whistle_mule()
+			elif event.is_action_pressed("afagar"):
+				_afagar_mula()
 			elif event.is_action_pressed("golpe") and _combate != null and _combate.em_luta():
 				_combate.golpear()
 			else:
@@ -4174,6 +4571,10 @@ func _input(event: InputEvent) -> void:
 		State.ENDING:
 			if event.is_action_pressed("interact") or event.is_action_pressed("pause"):
 				_on_ending_closed()
+				get_viewport().set_input_as_handled()
+		State.MAPA:
+			if event.is_action_pressed("pause"):
+				_fechar_mapa()
 				get_viewport().set_input_as_handled()
 		State.NARRATION:
 			if event.is_action_pressed("interact") or event.is_action_pressed("pause"):
@@ -4202,6 +4603,12 @@ func _input(event: InputEvent) -> void:
 
 func _interact() -> void:
 	match _focus_kind:
+		"corda":
+			_via_corda()
+			return
+		"agua", "pinhao", "mantimentos", "assar", "ferver":
+			_coletar_provisao()
+			return
 		"target":
 			_focus_ch.mark_found(_focus_target, true)
 			return
@@ -4229,7 +4636,10 @@ Para descer, aperte [E].", 6.0)
 			_pegar_relogio()
 			return
 		"chefe":
+			var sal_antes := _bolsa.contar("sal")
 			_combate.interagir()
+			if _bolsa.contar("sal") != sal_antes:
+				_save_progress()
 			return
 		"vestigio":
 			await _pegar_vestigio()
@@ -4324,10 +4734,24 @@ func _bordo_lista() -> Array:
 			mostrar = paginas >= int(quando.substr(8))
 		if mostrar:
 			out.append(ent)
+	if _bolsa.recebeu_conselho(_fase.id_atual):
+		out.append({"titulo": "Uma prosa no pouso", "texto": "Dividi o charque no pouso. Ganhei meio segundo para reagir. O conselho que ouvi foi este.\n" + _conselho_do_pouso()})
+	for id in _bolsa.dados.recebidos:
+		if Inventario.premios.has(id):
+			var r: Dictionary = Inventario.premios[id]
+			out.append({"titulo": r.nome, "texto": r.texto_diario})
+	if _bolsa.dados.preparo != "":
+		out.append({"titulo":"Preparo da arena", "texto":_bolsa.descricao(_bolsa.dados.preparo)})
 	# Os cartões de curiosidade das fendas resolvidas.
+	# Cada uma leva a conta das engrenagens ("Engrenagem N de 5"): o jogador fica sabendo que são cinco.
+	var engrenagem := 0
 	for f in _fendas_resolvidas():
 		var cartao := Fenda.dados(f).get("cartao", {}) as Dictionary
-		out.append({"titulo": "Cartão da fenda: %s" % str(cartao.get("titulo", "")), "texto": str(cartao.get("texto", ""))})
+		var marca := ""
+		if FENDAS_SECRETAS.has(f):
+			engrenagem += 1
+			marca = "Engrenagem %d de %d · " % [engrenagem, FENDAS_SECRETAS.size()]
+		out.append({"titulo": "%sCartão da fenda: %s" % [marca, str(cartao.get("titulo", ""))], "texto": str(cartao.get("texto", ""))})
 	if _get_profile_flag("carta_joaquim"):
 		out.append({"titulo": "Carta de Joaquim — O caminho continua", "texto": CARTA_JOAQUIM})
 	return out
@@ -4336,6 +4760,11 @@ func _bordo_lista() -> Array:
 ## Depois da última página, o final da jornada.
 func _check_ending() -> void:
 	if collected.count(false) == 0:
+		if _visitando():
+			# Numa era revisitada o que falta é a engrenagem, não a fase (já vencida).
+			ui.show_toast("Esta era já foi vencida. Procure a engrenagem que falta.", 5.0)
+			_set_state(State.PLAYING)
+			return
 		# O fim da fase com chefão ou sem resgate (a Fase 4) é o **salto
 		# temporal**, e ele não depende do `ending_seen`: aquele marca o fim
 		# da jornada (o certificado), não o fim desta fase. Sem isso, quem
@@ -4372,7 +4801,8 @@ func _show_final() -> void:
 		for b in _badges():
 			if b != "":
 				icons.append(b)
-		ui.show_certificate(str(fin.get("title", "Tropeiro Mirim")), str(fin.get("message", "")), icons)
+		var aviso := _aviso_engrenagens() if _fase.id_atual == 10 else ""
+		ui.show_certificate(str(fin.get("title", "Tropeiro Mirim")), str(fin.get("message", "")), icons, aviso)
 		_set_state(State.ENDING)
 		_play(_fanfare)
 		_say(str(fin.get("message", "")))
@@ -4415,6 +4845,108 @@ func _concluir_final_secreto() -> void:
 	_profile_flags["novo_jogo_plus"] = true
 	_save_profile_flags()
 	ui.show_toast("A carta de Joaquim foi guardada no diário. Novo Jogo+ e galeria completa desbloqueados.", 7.0)
+	if _visitando():
+		_voltar_da_visita()
+
+
+# ================================================================ o Mapa das Eras
+
+## Está numa era revisitada pelo Mapa das Eras (para buscar uma engrenagem que faltou)?
+func _visitando() -> bool:
+	return int(_get_flag("visita_era")) > 0
+
+
+## As eras já vencidas a que falta a engrenagem (a fase de onde se partiu não conta).
+func _eras_faltando() -> Array[int]:
+	var out: Array[int] = []
+	var origem := int(_get_flag("visita_origem")) if _visitando() else _fase.id_atual
+	for f in FENDAS_SECRETAS:
+		if f < origem and f != _fase.id_atual and Fenda.existe(f) and not _fenda_resolvida(f):
+			out.append(f)
+	return out
+
+
+## O Mapa das Eras só abre depois do fim da jornada (ou já dentro de uma era revisitada).
+func _pode_abrir_mapa() -> bool:
+	if bool(_get_flag("final_secreto_visto")):
+		return false
+	if not _visitando() and not (bool(_get_flag("ending_seen")) and _fase.id_atual == 10):
+		return false
+	return not _eras_faltando().is_empty() or _visitando()
+
+
+## O aviso do certificado (Documento do Jogo §9.3). Não cita o relógio de aço: a máquina é que fala.
+func _aviso_engrenagens() -> String:
+	var falta := _eras_faltando()
+	if falta.is_empty() or bool(_get_flag("final_secreto_visto")):
+		return ""
+	var nomes: Array[String] = []
+	for f in falta:
+		nomes.append("( ) " + _fase.titulo_da(f))
+	var conta := "Falta uma engrenagem: " if falta.size() == 1 else "Faltam %d engrenagens: " % falta.size()
+	return "A máquina zumbe fora de compasso, como quem espera peças que ficaram pelo caminho.\n" + conta + "  ".join(nomes) + "."
+
+
+func _abrir_mapa() -> void:
+	if state != State.ENDING and state != State.PAUSED:
+		return
+	if not _pode_abrir_mapa():
+		return
+	_mapa_volta = state
+	var itens: Array = []
+	for f in _eras_faltando():
+		itens.append({"fase": f, "titulo": "%s · %d" % [_fase.titulo_da(f), _fase.ano_da(f)]})
+	ui.show_mapa(itens, _visitando())
+	_set_state(State.MAPA)
+
+
+func _fechar_mapa() -> void:
+	if state != State.MAPA:
+		return
+	_set_state(_mapa_volta)
+
+
+## Vai a uma era onde falta a engrenagem (0 = volta à era final). A fase nasce limpa, mas o que já
+## foi resolvido (as outras fendas) fica salvo nas flags; o progresso da era final fica em "fase_anterior".
+func _ir_para_era(fase_id: int) -> void:
+	if state != State.MAPA:
+		return
+	if fase_id == 0:
+		_voltar_da_visita()
+		return
+	if not _eras_faltando().has(fase_id):
+		return
+	var ja_visitando := _visitando()
+	var origem := int(_get_flag("visita_origem")) if ja_visitando else _fase.id_atual
+	_flags["visita_era"] = fase_id
+	_flags["visita_origem"] = origem
+	_salvar_para_salto(fase_id, not ja_visitando)
+	if _em_teste or _args.has("shot"):
+		return
+	Fase.salto_para = fase_id
+	get_tree().reload_current_scene()
+
+
+## Volta à era final: devolve o progresso guardado e leva junto o que se resolveu na visita.
+func _voltar_da_visita() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(save_path) != OK or not cfg.has_section("fase_anterior"):
+		return
+	var flags := (cfg.get_value("fase_anterior", "flags", {}) as Dictionary).duplicate(true)
+	for k: String in _flags:
+		if k.begins_with("fenda_") or k.begins_with("final_secreto") or k.begins_with("item_") or k == "novo_jogo_plus":
+			flags[k] = _flags[k]
+	flags.erase("visita_era")
+	flags.erase("visita_origem")
+	flags["ending_seen"] = true
+	for k in cfg.get_section_keys("fase_anterior"):
+		cfg.set_value("progresso", k, cfg.get_value("fase_anterior", k))
+	cfg.set_value("progresso", "flags", flags)
+	cfg.erase_section("fase_anterior")
+	cfg.save(save_path)
+	if _em_teste or _args.has("shot"):
+		return
+	get_tree().reload_current_scene()   # sem salto: a cena acorda na fase do salvamento (a final)
 
 
 # ================================================================ a fenda
@@ -4422,6 +4954,7 @@ func _concluir_final_secreto() -> void:
 ## As peças dos 3 esconderijos e a fenda, no que foi sorteado. A fenda que o
 ## jogador já resolveu não volta (os esconderijos ficam: são cenário).
 func _build_fenda() -> void:
+	_build_pouso_fendas()
 	for lugar in _fenda_lugares:
 		var l := lugar as Dictionary
 		var n := Fenda.esconderijo(str(l["tipo"]))
@@ -4432,14 +4965,81 @@ func _build_fenda() -> void:
 		var rumo := l["rumo"] as Vector3
 		n.rotation.y = atan2(rumo.x, rumo.z)
 		_esconderijos.append(n)
-		if bool(l["tem_fenda"]) and not _fenda_resolvida(_fase.id_atual):
+		if _fenda_resolvida(_fase.id_atual):
+			continue
+		# A fenda fica atrás do esconderijo (do lado de quem não vem da trilha).
+		var atras := pos - rumo * 1.9
+		atras.y = world.height_at(atras.x, atras.z)
+		# Os vaga-lumes de ré aparecem nos 3 lugares, de longe, haja fenda ou não.
+		var sinal := Fenda.sinal_de_longe()
+		add_child(sinal)
+		sinal.global_position = atras + Vector3(0, 1.4, 0)
+		_sinais_fenda.append(sinal)
+		if bool(l["tem_fenda"]):
 			_fenda = Fenda.new()
 			_fenda.name = "Fenda"
 			add_child(_fenda)
-			# A fenda fica atrás do esconderijo (do lado de quem não vem da trilha).
-			var atras := pos - rumo * 1.9
-			atras.y = world.height_at(atras.x, atras.z)
 			_fenda.global_position = atras
+
+
+## O pouso escondido na mata, perto da largada das fases com fenda: o Seu Bento e a Dona
+## Firmina dão as pistas da fenda e do enigma (sinal de que há uma fenda na fase).
+func _build_pouso_fendas() -> void:
+	if _pouso_fendas_lugar.is_empty():
+		return
+	var pf := PousoFendas.new()
+	pf.name = "PousoFendas"
+	add_child(pf)
+	var pos := _pouso_fendas_lugar["pos"] as Vector3
+	var rumo := _pouso_fendas_lugar["rumo"] as Vector3
+	pf.global_position = pos
+	pf.rotation.y = atan2(-rumo.x, -rumo.z)   # a frente do pouso (−Z) olha para a trilha
+	pf.build(player, _fire_resources(), Ambience.make_crackle(23))
+	# A pista do Seu Bento: o esconderijo que guarda a fenda, e para onde ele fica daqui.
+	var fase_do_pouso := _fase.id_atual
+	for l in _fenda_lugares:
+		if bool((l as Dictionary)["tem_fenda"]):
+			var rp := PousoFendas.rumo_e_passos(pos, (l as Dictionary)["pos"] as Vector3)
+			pf.configurar(fase_do_pouso, str((l as Dictionary)["tipo"]), str(rp["rumo"]), int(rp["passos"]))
+	# O presente da fase: só depois de a fenda ser resolvida.
+	pf.presente = Especial.presente_da(fase_do_pouso)
+	pf.resolvida = func() -> bool: return _fenda_resolvida(fase_do_pouso)
+	pf.ja_tem = func() -> bool: return bool(_get_flag("item_" + str(pf.presente.get("id", ""))))
+	pf.entregou.connect(_on_especial_entregou)
+
+
+## O especial entregou o presente da fase: guarda no salvamento e liga o efeito.
+func _on_especial_entregou(id: String) -> void:
+	if id == "":
+		return
+	_set_flag("item_" + id, true)
+	var presente := Especial.presente_da(_fase.id_atual)
+	var nome := str(presente.get("nome", id))
+	var efeito := str(presente.get("efeito", ""))
+	ui.show_toast("Você ganhou: %s. %s" % [nome, efeito], 8.0)
+	_aplicar_itens()
+
+
+## Liga o efeito de cada item que o jogador já ganhou (borduna, botas, madrinha, facão).
+## Roda ao carregar o jogo, ao ganhar um item e quando a mula do jogador nasce.
+func _aplicar_itens() -> void:
+	_bolsa = Inventario.new(_flags)
+	_necessidades = Necessidades.new(_bolsa)
+	if _fase.id_atual == 9:
+		_bolsa.adicionar("inverno")
+	if player != null:
+		player.botas = _bolsa.dados.equipado.get("calçado") == "botas"
+		player.reduzir_movimento = bool(_get_flag("reduzir_movimento"))
+		ui.conforto.set_pressed_no_signal(player.reduzir_movimento)
+		ui.mestre.visible = _bolsa.contar("insignia") > 0 or _get_profile_flag("mestre_liberado") or _get_profile_flag("novo_jogo_plus")
+		ui.mestre.set_pressed_no_signal(bool(_get_flag("tropeiro_mestre")))
+	if perigos != null:
+		perigos.ruido_passos = float(Inventario.premios.alpargatas.efeito.ruido) if _bolsa.dados.equipado.get("calçado") == "alpargatas" else 1.0
+	if montaria != null:
+		montaria.com_madrinha(bool(_get_flag("item_madrinha")))
+	if _combate != null and _combate.arma != _bolsa.dados.equipado.arma:
+		_combate.equipar(_bolsa.dados.equipado.arma)
+
 
 
 ## A fenda desta fase já foi resolvida?
@@ -4506,6 +5106,9 @@ func _sair_fenda(resolveu: bool, rapido: bool = false) -> void:
 		if _fenda != null and is_instance_valid(_fenda):
 			_fenda.queue_free()
 		_fenda = null
+		for s in _sinais_fenda:
+			Fenda.apagar_sinal(s)
+		_sinais_fenda.clear()
 		var dados := Fenda.dados(_fase.id_atual)
 		var cartao := dados.get("cartao", {}) as Dictionary
 		ui.show_story("Cartão de curiosidade", str(cartao.get("titulo", "")), str(cartao.get("texto", "")),
@@ -4525,6 +5128,9 @@ func _sair_fenda(resolveu: bool, rapido: bool = false) -> void:
 
 func _on_fenda_resolvida() -> void:
 	_set_flag("fenda_%d" % _fase.id_atual, true)
+	var bonus := _bolsa.reconciliar(_flags)
+	if not bonus.is_empty():
+		ui.show_toast("Bônus da fenda · " + ", ".join(bonus), 5.0)
 	_play(_chime)
 	_save_progress()
 	if _args.has("shot"):
@@ -4655,11 +5261,11 @@ func _recomecar_cena() -> void:
 ## páginas da fase que ficou para trás são zeradas; a carta continua lida).
 ## O progresso da fase antiga não se perde: ele fica guardado na seção
 ## "fase_anterior" do mesmo arquivo.
-func _salvar_para_salto(destino: int) -> void:
+func _salvar_para_salto(destino: int, guardar_anterior: bool = true) -> void:
 	if _args.has("shot") or _em_teste:
 		return
 	var cfg := ConfigFile.new()
-	if cfg.load(save_path) == OK:
+	if cfg.load(save_path) == OK and guardar_anterior:
 		for k in cfg.get_section_keys("progresso"):
 			cfg.set_value("fase_anterior", k, cfg.get_value("progresso", k))
 	var flags := _flags.duplicate(true)
@@ -4685,6 +5291,7 @@ func _salvar_para_salto(destino: int) -> void:
 	cfg.set_value("progresso", "corredeiras", [])
 	cfg.set_value("progresso", "furtividades", [])
 	cfg.set_value("progresso", "escaladas", [])
+	cfg.set_value("progresso", "nucleos", [])
 	cfg.set_value("progresso", "telhados", [])
 	cfg.set_value("progresso", "gelo", [])
 	cfg.set_value("progresso", "atual", -1)
@@ -4850,24 +5457,34 @@ func _update_era_nova(delta: float, pp: Vector3) -> void:
 			if bool(d["feito"]):
 				continue
 			var node := d["node"] as Node3D
-			if Vector2(pp.x - node.global_position.x, pp.z - node.global_position.z).length() < 3.5:
+			if pp.distance_to(node.global_position) < 3.5:
 				d["feito"] = true
+				node.hide()
 				ui.show_toast("O núcleo da máquina respondeu ao padrão.", 4.0)
+				_save_progress()
 				_tentar_concluir_toca(int(d["toca"]))
 
 
 func _process(delta: float) -> void:
 	if state == State.LOADING or player == null:
 		return
+	if _escalando:
+		return
+	_atualizar_provisoes(delta)
+	if state == State.INVENTARIO:
+		if perigos != null:
+			perigos.enabled = false
+		return
 	_medir_fps(delta)
 	_atualizar_musica(delta)
+	_atualizar_vida_viva(delta)
 	if state == State.FENDA:
 		return   # do outro lado da fenda, o tempo da fase está parado
 	var pp := player.global_position
 	_grass.global_position = Vector3(snappedf(pp.x, GRASS_SPACING), 0.0, snappedf(pp.z, GRASS_SPACING))
 	_grass_mat.set_shader_parameter("player_pos", pp)
 	_fireflies.global_position = pp + Vector3(0, 1.5, 0)
-	_fireflies.emitting = day.night > 0.55
+	_fireflies.emitting = day.night > 0.55 and day.rain < 0.45 and _fase.id_atual != 9
 	ambience.night = day.night
 	var flood_block := enchente != null and enchente.blocked()
 	for c in caravans:
@@ -4908,7 +5525,7 @@ func _process(delta: float) -> void:
 		for i in sites.size():
 			if _tem_chefe() and i == sites.size() - 1:
 				continue   # a última toca é a arena do chefão: quem cuida é o Combate
-			if stage[i] == 0 and Vector2(sites[i].global_position.x - pp.x, sites[i].global_position.z - pp.z).length() < ARRIVE_DIST:
+			if stage[i] == 0 and absf(pp.y - sites[i].global_position.y) < 10 and Vector2(sites[i].global_position.x - pp.x, sites[i].global_position.z - pp.z).length() < ARRIVE_DIST:
 				_arrive(i)
 				return
 
@@ -5014,6 +5631,13 @@ func _process(delta: float) -> void:
 					_focus_cruz = k
 					break
 		# A fenda oculta: de perto, olhando para ela.
+		if _focus_kind == "" and player.enabled and not (montaria != null and montaria.ridden()):
+			for c in world.cordas:
+				if pp.distance_to(c.base) < 4.5 or pp.distance_to(c.topo) < 4.5:
+					_corda = c
+					_descendo = pp.distance_to(c.topo) < 4.5
+					_focus_kind = "corda"
+					break
 		if _focus_kind == "" and _fenda != null and is_instance_valid(_fenda) and not (montaria != null and montaria.ridden()):
 			if _fenda.ao_alcance(cam, fwd):
 				_focus_kind = "fenda"
@@ -5022,6 +5646,8 @@ func _process(delta: float) -> void:
 				_focus_kind = "dismount"
 			elif montaria.can_mount(cam, fwd):
 				_focus_kind = "mule"
+		if _focus_kind == "" and player.enabled and dangers_on and not (montaria != null and montaria.ridden()):
+			_foco_provisoes(pp, fwd)
 		ui.prompt.text = _prompt_text()
 		for ch in challenges:
 			if ch.active:
@@ -5082,6 +5708,7 @@ func _save_progress() -> void:
 			idx.append(i)
 	cfg.set_value("progresso", "coletadas", idx)
 	cfg.set_value("progresso", "hora", day.hour)
+	cfg.set_value("progresso", "forma", world.forma)
 	cfg.set_value("progresso", "posicao", player.global_position)
 	cfg.set_value("progresso", "rumo", player.rotation.y)
 	# De que fase é a posição guardada: cada fase tem o seu mundo, com
@@ -5140,6 +5767,11 @@ func _save_progress() -> void:
 			telhados.append(int(d["toca"]))
 	cfg.set_value("progresso", "telhados", telhados)
 	_salvar_gelo(cfg)
+	var nucleos := []
+	for d in _nucleos_canion:
+		if d.feito:
+			nucleos.append(d.toca)
+	cfg.set_value("progresso", "nucleos", nucleos)
 	cfg.save(save_path)
 
 
@@ -5214,10 +5846,14 @@ func _load_progress() -> bool:
 	# entrar pelo começo dele.
 	if _fase_da_posicao(cfg) == _fase.id_atual:
 		player.global_position = cfg.get_value("progresso", "posicao", player.global_position)
+		if cfg.get_value("progresso", "forma", "vale") != world.forma:
+			# Mantém o avanço longitudinal sem pôr Chico dentro de um novo paredão.
+			player.global_position = world.trail[world.nearest_trail_index(player.global_position)] + Vector3.UP * 0.3
 		player.rotation.y = float(cfg.get_value("progresso", "rumo", player.rotation.y))
 	if bool(cfg.get_value("progresso", "lanterna", false)):
 		player.set_lantern(true)
 	_flags = cfg.get_value("progresso", "flags", {})
+	_aplicar_itens()
 	# A fenda que o jogador já resolveu não volta: o rasgo se fecha (os
 	# esconderijos ficam: são cenário). A checagem tem de ser aqui, depois
 	# das flags, e não na hora de montar o mundo.
@@ -5284,6 +5920,10 @@ func _load_progress() -> bool:
 			if int(d["toca"]) == int(i):
 				d["feito"] = true
 	_carregar_gelo(cfg)
+	var nucleos: Array = cfg.get_value("progresso", "nucleos", [])
+	for d in _nucleos_canion:
+		d.feito = collected[d.toca] or nucleos.has(d.toca)
+		d.node.visible = not d.feito
 	if _preso_na_cheia():
 		enchente.force("cheio")
 		chuva.agora(1.0)
@@ -5355,6 +5995,14 @@ func _run_selftest() -> void:
 			"comandante_corvo": r = await _test_comandante_corvo()
 			"fenda": r = await _test_fenda()
 			"musica": r = _test_musica()
+			"terreno": r = _test_terreno()
+			"recompensas": r = _test_recompensas()
+			"arenas": r = await _conferir_arenas(false)
+			"atos": r = _test_atos()
+			"ferramentas": r = _test_ferramentas()
+			"inventario", "necessidades": r = _test_provisoes()
+			"madrinha": r = _test_madrinha()
+			"mula": r = await _test_mule()
 			"efeitos": r = _test_efeitos()
 		print("RESULTADO: " + ("TUDO OK" if r else "HÁ FALHAS"))
 		await _frames(30)
@@ -5489,22 +6137,25 @@ func _run_selftest() -> void:
 				tracks_ok = false
 		break
 	all_ok = _check(not achou_tracks or tracks_ok, "as pegadas na trilha, as que a fase pede") and all_ok
-	var gaze_ok := true
-	var night_ch := challenges[8]
-	night_ch.activate()
-	day.hour = 22.0
-	day.apply()
-	var cam0 := player.camera.global_position
-	for t in night_ch.targets:
-		if t["kind"] != "gaze":
-			continue
-		var dir := night_ch._gaze_dir(t, cam0)
-		night_ch.update_gaze(cam0, dir, 0.7)
-		night_ch.update_gaze(cam0, dir, 0.7)
-		if not t["found"]:
-			gaze_ok = false
-	all_ok = _check(gaze_ok, "à noite, olhar para a Lua e o Cruzeiro do Sul") and all_ok
-	night_ch.deactivate()
+	# A nona toca pode pedir observação de objetos locais ou do céu.
+	var observacao := challenges[8]
+	if observacao.type in ["find_night_elements", "observe_objects"]:
+		observacao.activate()
+		day.hour = 22.0 if observacao.type == "find_night_elements" else 12.0
+		day.apply()
+		var cam0 := observacao.site.global_position + Vector3.UP * 1.6
+		var vistos := 0
+		for t in observacao.targets:
+			if t["kind"] != "gaze":
+				continue
+			var dir := observacao._gaze_dir(t, cam0)
+			observacao.update_gaze(cam0, dir, 0.7)
+			observacao.update_gaze(cam0, dir, 0.7)
+			if t["found"]:
+				vistos += 1
+		var pedidos: Array = observacao.spec.get("required_targets", [])
+		all_ok = _check(vistos > 0 and vistos == pedidos.size(), "observação na toca 9: %d de %d alvos (%s)" % [vistos, pedidos.size(), observacao.spec.title]) and all_ok
+		observacao.deactivate()
 	var sort_flag := [false]
 	ui.sort_done.disconnect(_on_sort_done)
 	var on_done := func() -> void: sort_flag[0] = true
@@ -5549,7 +6200,7 @@ func _run_selftest() -> void:
 	all_ok = _check(inside, "trilha inteira dentro do vale") and all_ok
 	var ford := false
 	for tp in world.trail:
-		if absf(tp.z - world.stream_z) < 60.0 and tp.y <= world.water_level - 0.05:
+		if absf(tp.z - world.stream_z) < 60.0 and (absf(tp.y - world.water_level) < 0.25 if world.forma == "bosque_gelo" else tp.y <= world.water_level - 0.05):
 			ford = true
 	all_ok = _check(ford, "trilha cruza o riacho a vau") and all_ok
 	var hidden := true
@@ -5665,6 +6316,11 @@ func _run_selftest() -> void:
 	all_ok = await _test_travessia() and all_ok
 	all_ok = await _test_fenda() and all_ok
 	all_ok = _test_musica() and all_ok
+	all_ok = _test_terreno() and all_ok
+	all_ok = _test_atos() and all_ok
+	all_ok = _test_recompensas() and _test_ferramentas() and all_ok
+	all_ok = _test_provisoes() and all_ok
+	all_ok = _test_madrinha() and all_ok
 	all_ok = _test_efeitos() and all_ok
 	all_ok = _test_salto() and all_ok
 
@@ -5847,6 +6503,149 @@ func _test_efeitos() -> bool:
 ## A trilha sonora (Etapa 19c): cada momento de cada fase pronta tem faixa, os
 ## arquivos existem, e o jogo pede o momento certo. Não toca nada (no autoteste a
 ## música fica desligada).
+## A madrinha e o Chico: as falas soltas, a cabeça e as orelhas da mula e o que ela faz ao lado do jogador.
+## Roda com `--so=madrinha`. Tudo síncrono (o tempo é passado à mão), então não depende do ritmo do laço.
+func _test_madrinha() -> bool:
+	var ok := true
+	# --- As falas do Chico
+	var fc := FalasChico.new()
+	fc.carregar()
+	fc._espera = fc.primeira_apos   # (sem estar na árvore o _ready não roda)
+	ok = _check(fc.falas.size() >= 30, "falas: o arquivo traz as falas do Chico (%d)" % fc.falas.size()) and ok
+	var ids := {}
+	var ruins: Array[String] = []
+	var validos := ["noite", "dia", "amanhecer", "entardecer", "chuva", "mata", "aberto", "agua", "pouso", "toca", "ferido", "madrinha", "montado", "a_pe"]
+	for f: Dictionary in fc.falas:
+		var id := str(f.get("id", ""))
+		if id == "" or ids.has(id) or str(f.get("texto", "")).length() < 8 or str(f.get("texto", "")).length() > 170:
+			ruins.append(id)
+		ids[id] = true
+		for q in f.get("quando", []):
+			if not validos.has(str(q)):
+				ruins.append(id + ":" + str(q))
+		for fa in f.get("fases", []):
+			if int(fa) < 1 or int(fa) > 10:
+				ruins.append(id + ":fase")
+	ok = _check(ruins.is_empty(), "falas: ids únicos, textos de tamanho decente, rótulos e fases válidos %s" % str(ruins)) and ok
+	var ctx := {"fase": 1, "noite": 0.9, "hora": 22.0, "chuva": 0.0, "mata": 0.8, "noites": 2}
+	var ids_ctx: Array[String] = []
+	for f: Dictionary in fc.candidatas(ctx):
+		ids_ctx.append(str(f["id"]))
+	ok = _check(ids_ctx.has("mata_quieta") and ids_ctx.has("mais_uma_noite") and not ids_ctx.has("viu_aquilo"), "falas: a mata e a noite escolhem as falas certas") and ok
+	ok = _check(fc.passo(1.0, ctx, false).is_empty(), "falas: em cena ou em luta o Chico não fala") and ok
+	ok = _check(fc.passo(1.0, ctx, true).is_empty(), "falas: a primeira só vem depois de um tempo") and ok
+	var dita := fc.passo(100.0, ctx, true)
+	ok = _check(not dita.is_empty() and fc.usadas.has(str(dita["id"])), "falas: passado o tempo, ele fala uma e anota") and ok
+	ok = _check(fc.passo(10.0, ctx, true).is_empty(), "falas: depois de uma fala, o intervalo recomeça") and ok
+	var antes := fc.candidatas(ctx).size()
+	fc.usadas[str(dita["id"])] = true
+	ok = _check(fc.candidatas(ctx).size() <= antes, "falas: a que já foi dita não se repete") and ok
+	fc.evento("susto")
+	var susto := fc.candidatas({"fase": 1, "noite": 0.1, "hora": 10.0, "madrinha": true})
+	var tem_susto := false
+	for f: Dictionary in susto:
+		tem_susto = tem_susto or str(f.get("evento", "")) == "susto"
+	ok = _check(tem_susto, "falas: depois de um susto, as falas do susto entram na fila") and ok
+	fc.free()
+	# --- A cabeça e as orelhas da mula
+	var mu := MulaV5.nova("montaria", 3303)
+	ok = _check(mu is MulaV5, "madrinha: a mula do jogador é a V5 do Blender") and ok
+	if not (mu is MulaV5):
+		mu.free()
+		return ok
+	var mv := mu as MulaV5
+	add_child(mv)
+	mv.build("montaria", 3303, _npc_sounds)
+	ok = _check(mv.tem_gestos(), "madrinha: o .glb tem a cabeça (Nuca), o osso do pescoço e as duas orelhas") and ok
+	if mv.tem_gestos():
+		mv.ativar_gestos()
+		for i in 60:
+			mv.animate(0.0, 0.05, true)
+		var base := mv._no_nuca.basis
+		var orelha0 := mv._orelhas[0].basis
+		mv.cabeca_alvo = Vector2(1.0, 0.0)
+		mv.orelhas_alvo = 1.0
+		for i in 80:
+			mv.animate(0.0, 0.05, true)
+		var baixa := mv._no_nuca.basis
+		var giro := base.get_rotation_quaternion().angle_to(baixa.get_rotation_quaternion())
+		ok = _check(giro > 0.6, "madrinha: a cabeça desce quando ela bebe (%.2f rad)" % giro) and ok
+		ok = _check(mv._orelhas[0].basis.get_rotation_quaternion().angle_to(orelha0.get_rotation_quaternion()) > 0.1, "madrinha: as orelhas sobem quando ela percebe algo") and ok
+		var osso0 := mv._skel.get_bone_pose(mv._osso_nuca).basis.get_rotation_quaternion()
+		mv.cabeca_alvo = Vector2.ZERO
+		mv.orelhas_alvo = 0.0
+		for i in 120:
+			mv.animate(0.0, 0.05, true)
+		var volta := mv._no_nuca.basis.get_rotation_quaternion().angle_to(base.get_rotation_quaternion())
+		ok = _check(volta < 0.08, "madrinha: soltando o gesto a cabeça volta e não acumula giro (%.3f rad)" % volta) and ok
+		ok = _check(mv._skel.get_bone_pose(mv._osso_nuca).basis.get_rotation_quaternion().angle_to(osso0) > 0.6, "madrinha: o osso do pescoço acompanha a cabeça (a malha do pescoço dobra)") and ok
+	mv.queue_free()
+	# --- Ela ao lado do jogador
+	var p0 := player.global_position
+	var longe := p0
+	for k in 12:
+		var a := TAU * float(k) / 12.0
+		var q := p0 + Vector3(cos(a), 0.0, sin(a)) * 22.0
+		if world.in_bounds(q.x, q.z, 10.0) and world.height_at(q.x, q.z) > world.water_level + 0.5 and world.normal_at(q.x, q.z).y > 0.93:
+			longe = q
+			break
+	if longe == p0:
+		return _check(false, "madrinha: não achei chão firme a 22 m do jogador para o teste") and ok
+	_spawn_mule(longe, p0 - longe)
+	montaria.quieta = false
+	montaria.vida_frac = 1.0
+	var soar := [0, 0, 0]
+	montaria.relinchou.connect(func() -> void: soar[0] += 1)
+	montaria.recusou.connect(func() -> void: soar[1] += 1)
+	montaria.afagada.connect(func(_n: int) -> void: soar[2] += 1)
+	montaria.segue = false
+	var d0 := montaria.mule.global_position.distance_to(p0)
+	for i in 60:
+		montaria._process(0.1)
+	ok = _check(absf(montaria.mule.global_position.distance_to(p0) - d0) < 0.5, "madrinha: antes da 3ª fenda ela fica onde foi deixada") and ok
+	montaria.com_madrinha(true)
+	for i in 400:
+		montaria._process(0.1)
+	var dseg := montaria.mule.global_position.distance_to(p0)
+	ok = _check(dseg < Montaria.SEGUE_PERTO + 2.0 and dseg > 1.2, "madrinha: com a 3ª fenda ela segue e para perto do Chico (%.1f m)" % dseg) and ok
+	ok = _check(soar[0] >= 1, "madrinha: ela relincha quando o Chico se afasta demais") and ok
+	# Chico machucado: ela chega mais perto.
+	montaria.place(longe, p0 - longe)
+	montaria.vida_frac = 0.2
+	for i in 400:
+		montaria._process(0.1)
+	var dferido := montaria.mule.global_position.distance_to(p0)
+	ok = _check(dferido < Montaria.SEGUE_PERTO - 0.8, "madrinha: com o Chico machucado ela se aproxima mais (%.1f m)" % dferido) and ok
+	montaria.vida_frac = 1.0
+	# O perigo: ela recusa e não atravessa.
+	montaria.perigo_em = func(_p: Vector3) -> bool: return true
+	montaria.place(longe, p0 - longe)
+	for i in 120:
+		montaria._process(0.1)
+	# Distância no plano: `longe` herda a altura do jogador e a mula pousa no chão do lugar.
+	var mp_plano := Vector2(montaria.mule.global_position.x, montaria.mule.global_position.z)
+	var longe_plano := Vector2(longe.x, longe.z)
+	ok = _check(soar[1] >= 1 and mp_plano.distance_to(longe_plano) < 3.0, "madrinha: diante de um perigo ela para e recusa em vez de seguir (recusou %d, a %.1f m, ação %s)" % [soar[1], mp_plano.distance_to(longe_plano), montaria._acao]) and ok
+	montaria.perigo_em = Callable()
+	# O afago.
+	var txt := montaria.afagar()
+	ok = _check(txt != "" and soar[2] == 1 and montaria._acao == "afago", "madrinha: aceita carinho (%s)" % txt) and ok
+	# O pouso: ela descansa.
+	if not ranchos.is_empty():
+		_ligar_madrinha()
+		var rc := ranchos[0].global_position
+		var perto := rc + Vector3(4, 0, 4)
+		player.global_position = Vector3(perto.x, world.height_at(perto.x, perto.z) + 0.1, perto.z)
+		montaria.place(perto + Vector3(3, 0, 0), Vector3.FORWARD)
+		montaria._acao = "livre"
+		montaria._ocioso = 0.0
+		for i in 30:
+			montaria._process(0.1)
+		ok = _check(montaria._acao == "descansar", "madrinha: no pouso ela descansa (%s)" % montaria._acao) and ok
+	player.global_position = p0
+	return ok
+
+
 func _test_musica() -> bool:
 	var ok := true
 	var m := Musica.new()
@@ -6524,7 +7323,7 @@ func _test_fenda() -> bool:
 	if _fenda == null or not is_instance_valid(_fenda):
 		return false
 
-	# A regra da bruaca, sozinha.
+	# A regra da bruaca (o puzzle da fenda), sozinha.
 	var eb := EnigmaBruaca.new()
 	add_child(eb)
 	await _frames(2)
@@ -6772,6 +7571,21 @@ func _story_labels_text() -> String:
 ## trecho certo, e as fitas falsas nunca ocupam o trecho e o lado de uma verdadeira.
 func _test_clues() -> bool:
 	var ok := true
+	var leitura := preload("res://scripts/leitura_rastro.gd").new()
+	leitura.entradas = _leitura.entradas
+	leitura.rastros = _leitura.rastros
+	if leitura.rastros[0].is_empty() or decoys.is_empty():
+		return _check(false, "há sinais e pistas falsas para testar")
+	leitura.observar(0, world.site_gate[0], decoys)
+	ok = _check(leitura.na_picada and leitura.ultima == -1, "reconhece a entrada da carta") and ok
+	leitura.observar(0, leitura.rastros[0][0], decoys)
+	ok = _check(leitura.ultima == 0, "lê o primeiro sinal da picada") and ok
+	leitura.observar(0, leitura.rastros[0][0] + Vector3.UP * 22, decoys)
+	ok = _check(leitura.perdeu, "avisa quando perde o rastro") and ok
+	leitura.observar(0, decoys[0], decoys)
+	ok = _check(leitura.engano and not leitura.na_picada, "distingue a pista falsa de perto") and ok
+	leitura.observar(1, world.site_gate[0], decoys)
+	ok = _check(not leitura.engano and not leitura.na_picada, "página nova esquece o rastro anterior") and ok
 	var expected := int((world.trail_length() - 20.0) / MARCO_STEP)
 	var cums: Array[float] = []
 	var marcos_ok := marcos.size() == expected
@@ -7154,6 +7968,8 @@ func _test_chefe() -> bool:
 	await _frames(2)
 	c._golpe_cd = 0.0
 	var r := c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "golpe" and c.vida == v0 - 1, "golpe de perto tira vida do chefe (%s, %d → %d)" % [r, v0, c.vida]) and ok
 
 	# A investida no mourão: a mula fica tonta.
@@ -7171,6 +7987,8 @@ func _test_chefe() -> bool:
 	c._golpe_cd = 0.0
 	var v1 := c.vida
 	r = c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "fita" and ch.pontos_restantes() == 2 and c.vida == v1 - 3,
 		"com a mula tonta, o golpe rompe uma fita da sela (−3, sobram %d)" % ch.pontos_restantes()) and ok
 
@@ -7238,6 +8056,8 @@ func _test_chefe() -> bool:
 		await _frames(2)
 		c._golpe_cd = 0.0
 		c.golpear()
+		if c.intervalo > 0:
+			await _esperar_ato(c)
 	ok = _check(c.estado == "vencido" and ch.pontos_restantes() == 0, "três fitas rompidas: a sela cai e o Zé Espora perde") and ok
 	t_end = Time.get_ticks_msec() + 8000
 	while Time.get_ticks_msec() < t_end and state != State.REWARD:
@@ -7344,6 +8164,8 @@ func _test_caldeira() -> bool:
 	c._golpe_cd = 0.0
 	var v0 := c.vida
 	var r := c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "fita" and ch.pontos_restantes() == 2 and c.vida == v0 - 3,
 		"travada, o golpe fecha uma válvula (−3, sobram %d)" % ch.pontos_restantes()) and ok
 	ok = _check(ch.estado == "voltando" and not ch.chave, "a máquina dá ré para a ponta A e a chave volta ao normal") and ok
@@ -7358,6 +8180,8 @@ func _test_caldeira() -> bool:
 	c._golpe_cd = 0.0
 	v0 = c.vida
 	r = c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "golpe" and c.vida == v0 - 1, "fora do ramal, o golpe na chapa tira pouco (−1)") and ok
 
 	# O jato de vapor e a sucata.
@@ -7401,6 +8225,8 @@ func _test_caldeira() -> bool:
 		await _frames(2)
 		c._golpe_cd = 0.0
 		c.golpear()
+		if c.intervalo > 0:
+			await _esperar_ato(c)
 	ok = _check(c.estado == "vencido" and ch.pontos_restantes() == 0, "três válvulas fechadas: a caldeira apaga e o Caldeira perde") and ok
 	t_end = Time.get_ticks_msec() + 8000
 	while Time.get_ticks_msec() < t_end and state != State.REWARD:
@@ -7620,10 +8446,14 @@ func _test_guardiao() -> bool:
 	c._golpe_cd = 0.0
 	v0 = c.vida
 	var r := c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "fita" and ch.pontos_restantes() == 2 and c.vida == v0 - 3,
 		"atordoado, o golpe apaga uma runa (−3, sobram %d)" % ch.pontos_restantes()) and ok
-	t_end = Time.get_ticks_msec() + 5000
-	while Time.get_ticks_msec() < t_end and not bool(ch.pilares[0]["em_pe"]):
+	# Com o intervalo de ato o golem fica pausado em "levantando" enquanto o pilar (um tween)
+	# já se refez: espera os dois.
+	t_end = Time.get_ticks_msec() + 8000
+	while Time.get_ticks_msec() < t_end and not (bool(ch.pilares[0]["em_pe"]) and ch.estado == "rondando"):
 		await get_tree().physics_frame
 	ok = _check(bool(ch.pilares[0]["em_pe"]) and ch.estado == "rondando", "o golem se levanta e o pilar se refaz") and ok
 
@@ -7651,6 +8481,8 @@ func _test_guardiao() -> bool:
 		await _frames(2)
 		c._golpe_cd = 0.0
 		c.golpear()
+		if c.intervalo > 0:
+			await _esperar_ato(c)
 	ok = _check(c.estado == "vencido" and ch.pontos_restantes() == 0, "três runas apagadas: o Guardião desmorona") and ok
 	t_end = Time.get_ticks_msec() + 8000
 	while Time.get_ticks_msec() < t_end and state != State.REWARD:
@@ -7745,6 +8577,8 @@ func _test_reflexo() -> bool:
 	c._golpe_cd = 0.0
 	v0 = c.vida
 	var r := c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "fita" and ch.pontos_restantes() == 2 and c.vida == v0 - 3,
 		"com o ar leve, no alto, o golpe abre uma rachadura do peito (−3, sobram %d)" % ch.pontos_restantes()) and ok
 	ok = _check(ch._coberto, "depois da rachadura a tampa fecha (uma rachadura por pulo)") and ok
@@ -7764,6 +8598,8 @@ func _test_reflexo() -> bool:
 	c._golpe_cd = 0.0
 	v0 = c.vida
 	r = c.golpear()
+	if c.intervalo > 0:
+		await _esperar_ato(c)
 	ok = _check(r == "golpe" and ch.pontos_restantes() == 2,
 		"com o ar pesado o golpe só bate no aço (a rachadura não abre)") and ok
 
@@ -7816,6 +8652,8 @@ func _test_reflexo() -> bool:
 		_look_from(player.global_position, ch.global_position + Vector3(0, 1.4, 0))
 		c._golpe_cd = 0.0
 		c.golpear()
+		if c.intervalo > 0:
+			await _esperar_ato(c)
 	ok = _check(c.estado == "vencido" and ch.pontos_restantes() == 0,
 		"três rachaduras: o aço racha inteiro e o Reflexo cai") and ok
 	t_end = Time.get_ticks_msec() + 9000
@@ -7844,6 +8682,17 @@ func _test_reflexo() -> bool:
 
 ## A Balsa de Ferro da Fase 5: a ancora trava o motor e deixa três válvulas
 ## vulneráveis. Cada golpe fecha uma; a terceira desliga a hélice.
+## Um golpe de teste nos chefões de ciclo (Fases 5–10): abre a oportunidade, mira o
+## primeiro ponto ainda ativo (como o rebenque faz) e acerta. Um acerto = uma oportunidade.
+func _golpear_ponto_fraco(ch) -> int:
+	ch.forcar("travado", player.global_position)
+	for ponto in ch.alvos:
+		if ponto.material_override != ch._inativo:
+			ch.alvo_do_golpe(ponto.global_position, Vector3.FORWARD)
+			break
+	return ch.acertar_ponto_fraco()
+
+
 func _test_balsa() -> bool:
 	var ok := true
 	var antigo := _combate
@@ -7863,13 +8712,16 @@ func _test_balsa() -> bool:
 	ch.forcar("travado", player.global_position)
 	ok = _check(ch.vulneravel() and ch._ancora.visible,
 		"a ancora prende a balsa e deixa as válvulas à mostra") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 2,
 		"a primeira válvula fecha") and ok
-	ch.acertar_ponto_fraco()
+	var passo := ch._prever("correnteza", Vector3.ZERO, Vector3.RIGHT * 12.0)
+	ok = _check(is_equal_approx(passo.x, 2.5) and ch._prever("rede", Vector3.ZERO, Vector3.RIGHT) == Vector3.ZERO,
+		"a correnteza antecipa o passo sem deslocar a rede") and ok
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 1,
 		"a segunda válvula fecha") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 0 and ch.estado == "vencido",
 		"a terceira válvula desliga a hélice") and ok
 
@@ -7905,13 +8757,13 @@ func _test_capataz() -> bool:
 	ch.forcar("travado", player.global_position)
 	ok = _check(ch.vulneravel(),
 		"a furtividade abre uma fresta no portão") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 2,
 		"o primeiro fecho abre") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 1,
 		"o segundo fecho abre") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 0 and ch.estado == "vencido",
 		"o terceiro fecho abre e o portão cede") and ok
 
@@ -7947,13 +8799,13 @@ func _test_corvo_aco() -> bool:
 	ch.forcar("travado", player.global_position)
 	ok = _check(ch.vulneravel(),
 		"a sombra dourada prende o Corvo numa plataforma") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 2,
 		"a primeira válvula fecha") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 1,
 		"a segunda válvula fecha") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 0 and ch.estado == "vencido",
 		"a terceira válvula fecha e o Corvo cai") and ok
 
@@ -8047,13 +8899,13 @@ func _test_irmaos_gatilho() -> bool:
 	ch.forcar("travado", player.global_position)
 	ok = _check(ch.vulneravel(),
 		"a separação quebra a sincronia dos irmãos") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 2,
 		"o primeiro cartucho é revelado") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 1,
 		"o segundo cartucho é revelado") and ok
-	ch.acertar_ponto_fraco()
+	_golpear_ponto_fraco(ch)
 	ok = _check(ch.pontos_restantes() == 0 and ch.estado == "vencido",
 		"o terceiro cartucho revela a vitória") and ok
 
@@ -8125,7 +8977,7 @@ func _test_lobo_cerracao() -> bool:
 	ok = _check(ch.vulneravel(),
 		"a investida prende o lobo numa pedra") and ok
 	for n in range(3):
-		ch.acertar_ponto_fraco()
+		_golpear_ponto_fraco(ch)
 		ok = _check(ch.pontos_restantes() == 2 - n,
 			"cristal %d quebra" % (n + 1)) and ok
 	ok = _check(ch.estado == "vencido",
@@ -8177,11 +9029,31 @@ func _test_comandante_corvo() -> bool:
 	ok = _check(ch.nucleos.size() == 4 and ch.pontos_restantes() == 4,
 		"a máquina tem 4 núcleos") and ok
 	ch.ia = false
+	var inicio := player.global_position
+	var alvo := ch._chao(ch.centro + Vector3.RIGHT * 5)
+	ok = _check(c._vida_apos_golpe(1) == 1 and c._vida_apos_golpe(4) < 4, "armadura permite desgaste mas exige finalização no ponto fraco") and ok
+	var normal := ch._ataque("pulso", "aviso", 1.5)
+	ch.avisado = true
+	ch.forcar("pulso", alvo)
+	ok = _check(is_equal_approx(ch._t, normal + 0.5), "o conselho estende o aviso do pulso") and ok
+	ch.avisado = false
+	player.global_position = alvo + Vector3.UP
+	ch._process(ch._t + 0.01)
+	ok = _check(ch.vulneravel() and ch._t == 8.0, "salto dentro do pulso abre oito segundos") and ok
+	player.global_position = alvo + Vector3.RIGHT * 5
+	ch.forcar("pulso", alvo)
+	ch._process(ch._t + 0.01)
+	ok = _check(ch._t == 6.0, "esquiva por fora dá seis segundos") and ok
+	player.global_position = alvo
+	ch.forcar("pulso", alvo)
+	ch._process(ch._t + 0.01)
+	ok = _check(ch._t == 3.5, "receber o pulso encurta a oportunidade sem bloqueá-la") and ok
+	player.global_position = inicio
 	ch.forcar("travado", player.global_position)
 	ok = _check(ch.vulneravel(),
 		"o pulso expõe os núcleos da máquina") and ok
 	for n in range(4):
-		ch.acertar_ponto_fraco()
+		_golpear_ponto_fraco(ch)
 		ok = _check(ch.pontos_restantes() == 3 - n,
 			"núcleo %d é apagado" % (n + 1)) and ok
 	ok = _check(ch.estado == "vencido",
@@ -8452,6 +9324,12 @@ func _test_perigos() -> bool:
 	day.running = false
 	day.hour = 12.0
 	day.apply()
+	var memoria := {}
+	perigos._lembrar(memoria, false, true, Vector3.RIGHT, 0.1)
+	perigos._lembrar(memoria, false, false, Vector3.LEFT, 0.5)
+	ok = _check(memoria.ultimo == Vector3.RIGHT and memoria.busca > 0, "ao perder Chico o vigia só conhece o último ruído") and ok
+	perigos._lembrar(memoria, false, false, Vector3.LEFT, 3.0)
+	ok = _check(memoria.busca == 0.0, "depois da busca o vigia volta à ronda") and ok
 	var n_road := 0
 	var road_ok := true
 	var fcum := world.trail_cum[world.ford_index()]
@@ -8682,6 +9560,10 @@ func _test_perigos() -> bool:
 			if d_start - float(on["d"]) > 2.0:
 				break
 	var closer := stalk and float(on["d"]) < d_start
+	var ate_onca := onode.global_position - player.global_position
+	ate_onca.y = 0.0
+	ok = _check(player.forward().dot(ate_onca) < 0.0 and ate_onca.length() > Perigos.ONCA_BOTE,
+			"na espreita, a onça fica atrás de Chico e fora do alcance do bote") and ok
 	# Vira e encara: a onça desiste depois de 1,2 s de olhar fixo. A espera é por
 	# tempo de verdade (a IA roda no _process), não por número de quadros.
 	to_o = onode.global_position - player.global_position
@@ -9017,6 +9899,14 @@ func _run_shot() -> void:
 	day.running = false
 	day.hour = float(_args.get("hour", "17.0"))
 	day.apply()
+	if _args.has("duelo_real"):
+		var aprovado := await _filmar_duelo()
+		get_tree().quit(0 if aprovado else 1)
+		return
+	if _args.has("arenas"):
+		await _conferir_arenas(true)
+		get_tree().quit()
+		return
 	if _args.has("toca"):
 		# A toca inteira (fogueira, barraca, caixote), vista de quem chega da trilha.
 		var st := sites[int(_args["toca"])]
@@ -9026,6 +9916,15 @@ func _run_shot() -> void:
 		cp.y = world.height_at(cp.x, cp.z)
 		player.global_position = cp
 		_look_from(cp, xf * Vector3(-0.6, 0.6, 1.4))
+	if _args.has("enfeite"):
+		# De perto de um enfeite das tocas (--enfeite=botas_morro, --dist= afasta).
+		var en := get_node_or_null("Enfeite_" + str(_args["enfeite"]))
+		if en != null:
+			var alvo := (en as Node3D).global_position + Vector3(0, 0.5 * float((en as Node3D).scale.y) + 0.3, 0)
+			var cp2 := alvo + Vector3(0.0, 0.0, -float(_args.get("dist", "2.5")))
+			cp2.y = maxf(world.height_at(cp2.x, cp2.z), alvo.y - 0.5)
+			player.global_position = cp2
+			_look_from(cp2, alvo)
 	if _args.has("chefe") and _combate != null:
 		# --chefe=guarda|luta|arena|vitoria e os ataques do chefe da fase:
 		# Zé Espora (Fase 1): investida|laco|coice|tonto
@@ -9051,6 +9950,12 @@ func _run_shot() -> void:
 			c._barra.visible = modo != "arena"
 			c._rebenque.visible = modo != "arena"
 			ch.estado = "rondando"
+		if _args.has("ato"):
+			var numero := clampi(int(_args.ato), 1, 3)
+			c.vida = floori(c.vida_max * (4 - numero) / 3.0)
+			c._avancar_ato(c._total_pontos() - numero + 1)
+			if not _args.has("transicao"):
+				c._contar_intervalo(Combate.INTERVALO_ATO)
 		var cal := ch as ChefeCaldeira
 		if cal != null:
 			if _args.has("chave"):
@@ -9125,33 +10030,17 @@ func _run_shot() -> void:
 				ch.set("_t", 0.0)
 			"tonto":
 				ch.estado = "tonto"
-				ch.set("_t", 30.0)
+				ch._t = ChefeZeEspora.TONTO_TEMPO
 				(ch as ChefeZeEspora)._estrelas.visible = true
 			"travado":
-				ch.estado = "travado"
-				ch.set("_t", 30.0)
 				if cal != null:
+					ch.estado = "travado"
+					ch._t = ChefeCaldeira.TRAVADO_TEMPO
 					cal._vazamento.emitting = true
-				var balsa := ch as ChefeBalsa
-				if balsa != null:
-					balsa.forcar("travado", player.global_position)
-				var capataz := ch as ChefeCapataz
-				if capataz != null:
-					capataz.forcar("travado", player.global_position)
-				var corvo := ch as ChefeCorvoAco
-				if corvo != null:
-					corvo.forcar("travado", player.global_position)
-				var gatilhos := ch as ChefeIrmaosGatilho
-				if gatilhos != null:
-					gatilhos.forcar("travado", player.global_position)
-				var lobo := ch as ChefeLoboCerracao
-				if lobo != null:
-					lobo.forcar("travado", player.global_position)
-				var comandante := ch as ChefeComandanteCorvo
-				if comandante != null:
-					comandante.forcar("travado", player.global_position)
+				elif c.fase_id >= 5:
+					ch.forcar("travado", player.global_position)
 			"vitoria":
-				ch.derrotar()
+				c._vencer()
 		if modo in ["soco", "atordoado"]:
 			# O golem foi para junto do pilar: a câmera vai atrás.
 			var pil: Vector3 = (ch as ChefeGuardiao).pilares[0]["pos"]
@@ -9162,13 +10051,13 @@ func _run_shot() -> void:
 			cam.y = world.height_at(cam.x, cam.z) + float(_args.get("alto", "1"))
 			player.global_position = cam
 			_look_from(cam, meio + Vector3(0, 1.6, 0))
+		# Monte também a faixa das primeiras arenas antes de congelar o relógio.
+		if ataques.has(modo) or modo in ["soco", "tonto", "travado"]:
+			ch.call("_process", 0.0)
+			ch.set_process(false)
 		for f in int(_args.get("espera", "50")):
-			if ataques.has(modo):
-				ch.set("_t", 99.0)   # o aviso fica parado no ar, para a foto
-			if modo in ["tonto", "travado"] or (modo == "atordoado" and ch.estado == "atordoado"):
-				ch.set("_t", 30.0)
-			if modo == "soco":
-				ch.set("_t", 99.0)
+			if modo == "atordoado" and ch.estado == "atordoado":
+				ch.set_process(false)
 			if modo in ["aberto", "flutuacao"]:
 				# O Reflexo fica parado no ar (o peito aberto / a flutuação).
 				var rf3 := ch as ChefeReflexo
@@ -9235,6 +10124,8 @@ func _run_shot() -> void:
 		ui.show_story("Acampamento %d de %d" % [si + 1, sites.size()], str(c.get("title", "")), str(c.get("narration", "")), str(chs.get("title", "")), str(chs.get("instruction", "")))
 		ui.story.visible = true
 	dangers_on = _args.has("perigo")
+	if _args.has("arma") and _combate != null:
+		_combate.equipar(str(_args["arma"]))   # --arma=rebenque|borduna|facao (só para capturas)
 	if _args.has("bicho"):
 		# --bicho=garca|curucaca|queroquero|ninho|jararaca|marimbondo|vigia|salteador|onca [--dist=m] [--n=i]
 		# (--onca=dorme|espreita escolhe a pose da onça)
@@ -9299,6 +10190,17 @@ func _run_shot() -> void:
 			_look_from(cp, tgt + Vector3(0, look_h, 0))
 			if kind == "vigia" or kind == "salteador" or kind == "onca":
 				perigos.set_process(false)
+			if kind == "salteador" and _args.has("saque"):
+				# --saque=<s>: o Capanga parado em tal ponto do saque (0 = mão no coldre; 1,9 = apontando).
+				for v in perigos.vigias:
+					if v.has("road") and (v["n"] as Node3D).global_position.distance_to(tgt) < 0.5:
+						(v["n"] as Tropeiro).pose_do_saque(float(_args["saque"]))
+			if kind == "salteador" and _args.has("gesto"):
+				# --gesto=<nome>:<s>: o gesto do sapo parado no segundo s (teste visual).
+				var gp := str(_args["gesto"]).split(":")
+				for v in perigos.vigias:
+					if v.has("road") and (v["n"] as Node3D).global_position.distance_to(tgt) < 0.5:
+						(v["n"] as Tropeiro).pose_do_gesto(gp[0], float(gp[1]))
 			if kind == "onca":
 				# Vira a onça para a câmera.
 				var on: Node3D = perigos.oncas[nth % perigos.oncas.size()]["n"]
@@ -9315,6 +10217,23 @@ func _run_shot() -> void:
 		else:
 			enchente.force("cheio")
 			_on_flood_changed("cheio")
+	if _args.has("todos_pousos"):
+		player.set_physics_process(false)
+		for i in ranchos.size():
+			var r := ranchos[i]
+			var cp := r.to_global(Vector3(0, 0, -19))
+			cp.y = world.height_at(cp.x, cp.z) + 8.0
+			player.global_position = cp
+			_look_from(cp, r.to_global(Vector3(0, 0, 2)))
+			for frame in 8:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			var foto := get_viewport().get_texture().get_image()
+			var caminho := str(_args["shot"]).get_basename() + "-%d.png" % (i + 1)
+			if foto.save_png(caminho) != OK:
+				push_error("Não foi possível salvar " + caminho)
+		get_tree().quit()
+		return
 	if _args.has("rancho"):
 		# Da trilha, olhando o rancho i (--dist, --side para afastar/virar).
 		var r := ranchos[int(_args["rancho"])]
@@ -9483,6 +10402,16 @@ func _run_shot() -> void:
 				_look_from(cp, _fenda.global_position + Vector3(0, 1.1, 0))
 		for _i in 40:
 			await get_tree().process_frame
+	if _args.has("pouso_fendas") and not _pouso_fendas_lugar.is_empty():
+		# O pouso escondido visto de frente, de quem chega pela trilha.
+		var rumo := _pouso_fendas_lugar["rumo"] as Vector3
+		var centro := _pouso_fendas_lugar["pos"] as Vector3
+		var cp := centro + rumo * float(_args.get("dist", "7.0")) 				+ Vector3(-rumo.z, 0.0, rumo.x) * float(_args.get("lado", "0.5"))
+		cp.y = world.height_at(cp.x, cp.z)
+		player.global_position = cp
+		_look_from(cp, centro + Vector3(0, 1.0, 0))
+		for _i in 60:
+			await get_tree().process_frame
 	if _args.has("esconderijo"):
 		var k := clampi(int(_args["esconderijo"]), 0, maxi(_esconderijos.size() - 1, 0))
 		if not _esconderijos.is_empty():
@@ -9540,6 +10469,16 @@ func _run_shot() -> void:
 		var fin := historia.get("final_completion", {}) as Dictionary
 		ui.show_certificate(str(fin.get("title", "")), str(fin.get("message", "")), _badges())
 		ui.ending.visible = true
+	if _args.has("busca"):
+		_flags["carta_lida"] = true
+		_reler_em = 0.0
+		if _args.has("marca"):
+			var j := int(_args["marca"])
+			var pos := _leitura.rastros[0][j]
+			var cp := pos.move_toward(world.site_gate[0], 3.0)
+			cp.y = world.height_at(cp.x, cp.z)
+			player.global_position = cp
+			_look_from(cp, pos + Vector3.UP)
 	if _args.has("picada"):
 		# Em pé na fita, olhando picada adentro.
 		var pi := int(_args["picada"])
@@ -9675,6 +10614,10 @@ func _run_shot() -> void:
 		else:
 			var right := Vector3(-mf.z, 0, mf.x)
 			_spawn_mule(player.global_position + mf * float(_args.get("dist", "4.0")), right)
+			if _args.has("gesto"):
+				# --gesto=<cabeça desce>,<orelhas -1..1>[,<cabeça vira>]
+				var g := str(_args["gesto"]).split(",")
+				montaria.gesto_fixo = Vector3(float(g[0]), float(g[2]) if g.size() > 2 else 0.0, float(g[1]) if g.size() > 1 else 0.0)
 			_look_from(player.global_position, montaria.body_point() - Vector3(0, 0.4, 0))
 	if _args.has("view"):
 		var vi := int(_args["view"])
@@ -9684,6 +10627,39 @@ func _run_shot() -> void:
 		var pi := clampi(int(_args["pagina"]), 0, sites.size() - 1)
 		collected[pi] = true
 		_open_viewer(pi, State.JOURNAL)
+	if _args.has("corda") and not world.cordas.is_empty():
+		_corda = world.cordas[clampi(int(_args.corda), 0, world.cordas.size() - 1)]
+		_descendo = _args.has("descer")
+		player.global_position = _corda.topo if _descendo else _corda.base
+		await _via_corda()
+		player.enabled = false
+		var destino: Vector3 = world.site_points[_corda.toca] if not _descendo else world.site_gate[_corda.toca]
+		_look_from(player.global_position, destino + Vector3.UP)
+	if _args.has("pausa"):
+		_set_state(State.PAUSED)
+	if _args.has("premios"):
+		for f in ["chefe_1", "chefe_2", "chefe_3", "chefe_5", "chefe_6", "chefe_8", "chefe_9", "fenda_1", "fenda_3", "fenda_7", "fenda_9"]:
+			_flags[f] = true
+		_aplicar_itens()
+		_cinto.visible = true
+		_cinto.atualizar(0, player.camera, perigos)
+		if _args.has("espolio"):
+			_cinto.hide()
+			_mostrar_espolio(_combate.dados.vitoria, [Inventario.premios.laco.nome], 1)
+			ui.reward.visible = true
+		if _args.has("compacto"):
+			get_window().mode = Window.MODE_WINDOWED
+			get_window().size = Vector2i(960, 540)
+	if _args.has("inventario"):
+		_cinto.hide()
+		if _args.has("partilha"):
+			player.global_position = world.pouso_points[0]
+		if _args.has("viagem"):
+			_necessidades.passar(480.0, false, _fase.id_atual)
+		_set_state(State.INVENTARIO)
+		_mostrar_bolsa("Assar pinhão requer fogo. Na geada, equipe o poncho.")
+		if _args.get("partilha", "") == "sim":
+			_partilhar_charque()
 	if _args.has("journal"):
 		for i in collected.size():
 			collected[i] = i % 3 != 2
@@ -9807,7 +10783,8 @@ func _run_shot() -> void:
 		" rot=", cam.global_rotation, " proj=", cam.projection,
 		" fov=", cam.fov, " keep=", cam.keep_aspect, " near=", cam.near, " far=", cam.far)
 	var chao := Vector3(player.global_position.x, world.height_at(player.global_position.x, player.global_position.z), player.global_position.z)
-	print("DEBUGPROJ chao=", chao, " -> tela=", cam.unproject_position(chao),
+	var profundidade := (chao - cam.global_position).dot(cam.global_basis.z)
+	print("DEBUGPROJ chao=", chao, " -> tela=", cam.unproject_position(chao) if absf(profundidade) > 0.001 else Vector2.INF,
 		" frente=", cam.unproject_position(cam.global_position + cam.global_transform.basis.z * -10.0),
 		" atras=", cam.unproject_position(cam.global_position + cam.global_transform.basis.z * 10.0),
 		" atras_e_baixo=", cam.unproject_position(cam.global_position + cam.global_transform.basis.z * 10.0 - Vector3.UP * 10.0))
@@ -9859,3 +10836,672 @@ func _run_shot() -> void:
 				" cor=", l.light_color, " sombra=", l.shadow_enabled,
 				" dir=", l.global_transform.basis.z)
 	get_tree().quit()
+
+
+var _bolsa: Inventario
+var _necessidades: Necessidades
+var _cinto := preload("res://scripts/cinto.gd").new()
+var _protecao := 0
+var _corrida := 0.0
+var _boco := preload("res://scripts/bolsa_ui.gd").new()
+var _coleta := ""
+var _aviso_fome := false
+var _aviso_sede := false
+
+func _mostrar_bolsa(mensagem: String) -> void:
+	_boco.mostrar(_bolsa, mensagem, _agua_do_pouso() and not _chefe_vencido(), _bolsa.recebeu_conselho(_fase.id_atual))
+
+
+func _conselho_do_pouso() -> String:
+	if _combate == null:
+		return "Agora reconheço os ataques meio segundo antes."
+	var linhas := _combate.dados.get("objetivo", []) as Array
+	return str(linhas[1]) if linhas.size() > 1 else "Já sei como reconhecer o ataque."
+
+
+func _partilhar_charque() -> void:
+	if state != State.INVENTARIO or not _agua_do_pouso() or _chefe_vencido():
+		return
+	if _bolsa.partilhar_charque(_fase.id_atual):
+		_save_progress()
+		_mostrar_bolsa(_conselho_do_pouso())
+
+
+func _abrir_bolsa() -> void:
+	if state != State.PLAYING or not player.enabled or _escalando or _fainting:
+		return
+	if _combate != null and _combate.em_luta():
+		return
+	_set_state(State.INVENTARIO)
+	player.correnteza = Vector3.ZERO
+	_mostrar_bolsa("Assar pinhão requer fogo. Na geada, equipe o poncho.")
+
+func _fechar_bolsa() -> void:
+	_boco.fundo.hide()
+	_set_state(State.PLAYING)
+
+func _usar_provisao(id: String) -> void:
+	var mensagem: String
+	var fogo := _junto_ao_fogo(player.global_position)
+	if id in ["cuia", "fazenda", "degelo"]:
+		mensagem = _bolsa.preparar(id, _fase.id_atual, fogo and _agua_do_pouso() and not _chefe_vencido() and not (_combate != null and _combate.em_luta()))
+	elif (id in ["capacete", "alpargatas", "botas"] or _bolsa.itens[id].tipo == "ferramenta") and not _agua_do_pouso():
+		mensagem = "Troque o equipamento num pouso ou estação."
+	elif _bolsa.itens[id].tipo == "ferramenta":
+		if _bolsa.dados.cinto.has(id):
+			_bolsa.dados.cinto.erase(id)
+			_bolsa.dados.selecionada = 0
+			mensagem = "Ferramenta guardada no bocó."
+		else:
+			mensagem = "Ferramenta no cinto." if _bolsa.guardar(id) else "Cinto cheio."
+	else:
+		mensagem = _bolsa.usar(id, fogo)
+	if _bolsa.itens[id].tipo in ["arma", "calçado"]:
+		_aplicar_itens()
+	_save_progress()
+	if state == State.INVENTARIO:
+		_mostrar_bolsa(mensagem)
+	else:
+		ui.show_toast(mensagem, 3.0)
+
+func _atualizar_provisoes(delta: float) -> void:
+	var livre := state == State.PLAYING and player.enabled and not player.frozen and dangers_on \
+			and not _fainting and not _salto_rodando and _active_narration_key.is_empty() \
+			and not (_combate != null and _combate.em_luta())
+	_boco.painel.visible = livre
+	_boco.fraqueza.visible = livre and _necessidades.fraco()
+	var luta := state == State.PLAYING and _combate != null and _combate.em_luta() and not _fainting and not _escalando
+	_cinto.visible = (livre or luta or (_args.has("shot") and _args.has("premios") and not _args.has("inventario") and not _args.has("espolio"))) and not _bolsa.dados.cinto.is_empty()
+	if _cinto.visible:
+		_cinto.atualizar(delta, player.camera, perigos, _bolsa.dados.cinto[_bolsa.dados.selecionada], luta)
+	player.ritmo_viagem = 1.0
+	if state == State.PLAYING and _combate != null and _combate.em_luta() and _corrida > 0:
+		_corrida = maxf(0, _corrida - delta)
+		player.ritmo_viagem += float(Inventario.premios.fazenda.efeito.velocidade)
+	if not livre:
+		return
+	_necessidades.passar(delta, player.is_running(), _fase.id_atual, _junto_ao_fogo(player.global_position))
+	player.ritmo_viagem = _necessidades.ritmo(_fase.id_atual)
+	_boco.barras.Fome.value = _bolsa.dados.fome
+	_boco.barras.Sede.value = _bolsa.dados.sede
+	_boco.barras.Frio.value = _bolsa.dados.frio
+	_boco.barras.Frio.get_parent().visible = _fase.id_atual == 9 or _bolsa.dados.frio < 0.99
+	if _necessidades.dreno(delta) and vida > 1:
+		vida -= 1
+		_since_hurt = 0.0
+		ui.set_vida(vida, VIDA_MAX)
+		ui.flash_hurt()
+		ui.show_toast("Chico está fraco de %s." % ("sede" if _bolsa.dados.sede <= 0 else ("fome" if _bolsa.dados.fome <= 0 else "frio")), 3.0)
+	if _bolsa.dados.fome < 0.2 and not _aviso_fome:
+		ui.show_toast("Estômago roncando. Abra o bocó [I] e escolha o que comer.", 5)
+	if _bolsa.dados.sede < 0.2 and not _aviso_sede:
+		ui.show_toast("Um gole ajuda. Beba com [B] ou encha o cantil no pouso [E].", 5)
+	_aviso_fome = _bolsa.dados.fome < 0.2
+	_aviso_sede = _bolsa.dados.sede < 0.2
+	if _necessidades.frio(_fase.id_atual) and not _flags.has("avisou_geada"):
+		ui.show_toast("O frio pesa nas pernas. Abra o bocó [I] e vista o poncho.", 7.0)
+		_flags.avisou_geada = true
+
+## A água do pouso é de poço guardado e já vem fervida; a do rio é crua.
+func _agua_do_pouso() -> bool:
+	for c in world.pouso_points:
+		if player.global_position.distance_squared_to(c) < 49:
+			return true
+	return false
+
+func _junto_ao_fogo(p: Vector3) -> bool:
+	for c in world.site_points:
+		if p.distance_squared_to(c) < 25:
+			return true
+	for c in world.pouso_points:
+		if p.distance_squared_to(c) < 36:
+			return true
+	return false
+
+func _foco_provisoes(p: Vector3, olhar: Vector3) -> void:
+	if _combate != null and _combate.em_luta():
+		return
+	if _bolsa.contar("pinhao") and _junto_ao_fogo(p):
+		_focus_kind = "assar"
+		return
+	if _bolsa.dados.crua and _bolsa.dados.goles > 0 and _junto_ao_fogo(p):
+		_focus_kind = "ferver"
+		return
+	for i in world.pouso_points.size():
+		_coleta = "%d_p%d" % [_fase.id_atual, i]
+		if p.distance_squared_to(world.pouso_points[i]) < 49:
+			if not _bolsa.dados.coletas.has(_coleta):
+				_focus_kind = "mantimentos"
+				return
+			if _bolsa.dados.goles < _bolsa.capacidade():
+				_focus_kind = "agua"
+				return
+	if _bolsa.dados.goles < _bolsa.capacidade() and absf(p.y - world.water_level) < 2.5 and _fase.id_atual != 9:
+		for passo in [1, 2, 3]:
+			var q := p + olhar * float(passo)
+			if world.height_at(q.x, q.z) <= world.water_level:
+				_focus_kind = "agua"
+				return
+	var celula := Vector2i(roundi(p.x / 4), roundi(p.z / 4))
+	for dx in range(-1, 2):
+		for dz in range(-1, 2):
+			var chave := celula + Vector2i(dx, dz)
+			if not vegetation.pinheiros.has(chave):
+				continue
+			var pos: Vector3 = vegetation.pinheiros[chave]
+			if pos.distance_squared_to(p) > 10 or olhar.dot((pos - p).normalized()) < 0.45:
+				continue
+			_coleta = "%d_a%d_%d" % [_fase.id_atual, chave.x, chave.y]
+			if not _bolsa.dados.coletas.has(_coleta):
+				_focus_kind = "pinhao"
+				return
+
+func _coletar_provisao() -> void:
+	if _focus_kind == "assar":
+		_focus_kind = ""
+		_usar_provisao("pinhao")
+		return
+	if _focus_kind == "ferver":
+		_focus_kind = ""
+		_usar_provisao("cantil")
+		return
+	var no_pouso := _focus_kind == "mantimentos" or (_focus_kind == "agua" and _agua_do_pouso())
+	if _focus_kind != "agua":
+		if _bolsa.dados.coletas.has(_coleta):
+			return
+		_bolsa.dados.coletas[_coleta] = true
+		_bolsa.adicionar("pinhao" if _focus_kind == "pinhao" else "charque")
+	if _focus_kind != "pinhao":
+		_bolsa.dados.goles = _bolsa.capacidade()
+		_bolsa.dados.crua = not no_pouso
+	var cheio := "Cantil cheio. Use [B] para beber." if no_pouso else "Cantil cheio de água crua. Ferva no fogo antes de beber."
+	if _focus_kind == "mantimentos" and not _bolsa.recebeu_conselho(_fase.id_atual) and not _chefe_vencido():
+		cheio = "Cantil cheio e charque no bocó. Aqui no pouso, abra [I] para dividir a comida e ouvir um conselho."
+	ui.show_toast("Pinhão no bocó. Asse perto do fogo." if _focus_kind == "pinhao" else cheio, 3.0)
+	_focus_kind = ""
+	_save_progress()
+
+func _test_provisoes() -> bool:
+	var flags := {"item_botas": true, "item_facao": true}
+	var b := Inventario.new(flags)
+	var n := Necessidades.new(b)
+	var ok := _check(b.dados.equipado.arma == "facao" and b.contar("botas") == 1, "migração do bocó")
+	b.adicionar("pinhao", 2)
+	b.usar("pinhao", false)
+	b.usar("pinhao", true)
+	ok = _check(b.contar("assado") == 1 and b.contar("pinhao") == 1 and not b.remover("pinhao", 2), "pinhão e fogo") and ok
+	n.passar(720, false)
+	ok = _check(n.fraco() and b.dados.fome > 0, "sede antes da fome") and ok
+	b.usar("cantil", false)
+	b.usar("assado", false)
+	ok = _check(not n.fraco() and n.frio(9) and not n.frio(8), "gole e geada") and ok
+	b.adicionar("inverno")
+	b.equipar("inverno")
+	b.equipar("rebenque")
+	ok = _check(b.partilhar_charque(1) and b.contar("charque") == 0, "partilhar custa uma porção") and ok
+	ok = _check(not b.partilhar_charque(2) and not b.recebeu_conselho(2), "sem charque não se compra o aviso") and ok
+	b.adicionar("charque")
+	ok = _check(not b.partilhar_charque(1) and b.contar("charque") == 1, "o mesmo conselho não cobra de novo") and ok
+	var cfg := ConfigFile.new()
+	cfg.set_value("progresso", "flags", flags)
+	var copia := ConfigFile.new()
+	copia.parse(cfg.encode_to_text())
+	var volta := Inventario.new(copia.get_value("progresso", "flags"))
+	ok = _check(volta.recebeu_conselho(1) and not volta.recebeu_conselho(2), "conselho persiste e vale só na própria fase") and ok
+	ok = _check(volta.dados.goles == 3 and volta.dados.equipado.arma == "rebenque" and Necessidades.new(volta).ritmo(9) == 1.0, "poncho e equipamento persistem") and ok
+	# Frio e água crua (decisões de 17/12/2026)
+	var f2 := {}
+	var b2 := Inventario.new(f2)
+	var n2 := Necessidades.new(b2)
+	n2.passar(840, false, 9, false)
+	ok = _check(n2.fraco() and n2.dados.frio <= 0.001 and n2.dreno(41.0) and not n2.dreno(5.0), "frio zerado na geada drena vida") and ok
+	n2.passar(30, false, 9, true)
+	ok = _check(n2.dados.frio > 0.9, "o fogo esquenta") and ok
+	b2.dados.crua = true
+	var longe := b2.usar("cantil", false)
+	ok = _check(b2.dados.crua and b2.dados.goles == 4 and longe.contains("crua"), "água crua não se bebe") and ok
+	b2.usar("cantil", true)
+	b2.dados.sede = 0.2
+	b2.usar("cantil", false)
+	ok = _check(not b2.dados.crua and b2.dados.goles == 3 and b2.dados.sede > 0.5, "ferver no fogo e beber") and ok
+	var n3 := Necessidades.new(b2)
+	b2.adicionar("inverno")
+	b2.equipar("inverno")
+	n3.passar(840, false, 9, false)
+	ok = _check(n3.dados.frio > 0.99, "poncho segura o frio") and ok
+	return ok
+
+
+var _escalando := false
+var _descendo := false
+var _corda := {}
+
+func _via_corda() -> void:
+	_escalando = true
+	_boco.painel.hide()
+	_boco.fraqueza.hide()
+	_invuln = maxf(_invuln, 1.5)
+	player.frozen = true
+	player.enabled = false
+	var base: Vector3 = _corda.base + Vector3.UP * 0.15
+	var topo: Vector3 = _corda.topo + Vector3.UP * 0.15
+	var quina := Vector3(base.x, topo.y + 0.3, base.z)
+	var direcao := (topo - quina).normalized()
+	direcao.y = 0.0
+	var saida := base - direcao * 1.6 if _descendo else topo + direcao * 1.6
+	saida.y = world.height_at(saida.x, saida.z) + 0.15
+	ui.prompt.text = "Segure firme…"
+	var subida := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	subida.tween_property(player, "global_position", topo if _descendo else base, 0.35)
+	subida.tween_property(player, "global_position", quina, 1.4 if _descendo else 4.5)
+	subida.tween_property(player, "global_position", base if _descendo else topo, 4.5 if _descendo else 1.4)
+	subida.tween_property(player, "global_position", saida, 0.32)
+	await subida.finished
+	player.frozen = false
+	player.enabled = true
+	_escalando = false
+	_focus_kind = ""
+	_save_progress()
+
+func _acesso_narrado(i: int) -> String:
+	if world.forma == "vale":
+		return "entre na mata"
+	if world.elevada(i):
+		return "deixe a mula ao pé da corda, suba [E] e continue"
+	if world.forma == "canion":
+		if i == 9:
+			return "desça pela última corda e siga pelo fundo até a arena"
+		return "siga pela estrada no fundo do cânion" if i in world.estradas else "passe entre os paredões"
+	if i in world.estradas:
+		return "tome a estrada lateral"
+	match world.forma:
+		"ferrovia": return "siga a picada junto à linha"
+		"mata_ruinas": return "passe sob as copas"
+		"furnas": return "contorne as furnas pela terra firme"
+		"corredeira": return "acompanhe a picada da margem"
+		"planalto_muros": return "cruze o campo pela passagem"
+		"arenito": return "avance entre os arenitos"
+		"vila": return "entre pela travessa"
+		"bosque_gelo": return "siga pela neve firme"
+	return "siga a picada"
+
+
+func _dica_de_perto(i: int) -> String:
+	if world.elevada(i):
+		return "Procure a corda entre os dois mourões vermelhos. Suba a pé com [E]."
+	if i == 9:
+		return "É a última entrada. Siga as marcas até a clareira e prepare-se para o confronto."
+	var era := _fase.desafio_era(_fase.id_atual)
+	if i in era.get("tocas", []):
+		match era.get("tipo", ""):
+			"corredeiras": return "Cruze o canal a nado. A corrente empurra de lado. Mire um pouco rio acima."
+			"gelo": return "Abaixe-se com [C] perto da pedra. Passos curtos evitam que o gelo leve você."
+			"furtividade": return "Espere a ronda passar. Atrás da sombra, fique baixo com [C]."
+			"telhados": return "A escada fica junto à toca. Suba e procure o último telhado."
+			"escalada": return "Procure os degraus de pedra perto da toca. A última marca está no alto."
+			"cascata": return "Espere o ar ficar leve. A água que sobe dá impulso até o cristal."
+			"canion": return "Procure o núcleo na chegada à toca. Chegue perto para sentir o pulso."
+	return "Na entrada, %s. Siga %s até a clareira." % [_acesso_narrado(i), str(_vocab().get("rastro_curto", "as marcas"))]
+
+
+func _test_terreno() -> bool:
+	var ok := _check(world.site_points.size() == 10 and world.pouso_points.size() == 4, "terreno com dez tocas e quatro pousos")
+	var maximo := 0.0
+	for i in world.site_path.size():
+		var caminho := world.site_path[i]
+		for k in range(1, caminho.size()):
+			var a := caminho[k-1]
+			var b := caminho[k]
+			if world.elevada(i) and k >= int(caminho.size()*0.39) and k <= int(caminho.size()*0.60):
+				continue
+			var distancia := Vector2(a.x - b.x, a.z - b.z).length()
+			var altura := absf(world.height_at(a.x,a.z) - world.height_at(b.x,b.z))
+			maximo = maxf(maximo, rad_to_deg(atan2(altura, distancia)))
+	ok = _check(maximo < 50, "acessos a pé abaixo de 50 graus (%.1f)" % maximo) and ok
+	if world.forma == "canion":
+		ok = _check(world.cordas.size() == 3 and _nucleos_canion.size() == 4, "três subidas e quatro núcleos") and ok
+		for c in world.cordas:
+			ok = _check(c.topo.y - c.base.y >= 80 and _clue_long(c.toca).contains("corda"), "a pista orienta a subida até a toca %d" % (c.toca+1)) and ok
+	return ok
+
+
+func _mostrar_espolio(v: Dictionary, nomes: Array[String], fase: int) -> void:
+	var linhas := PackedStringArray()
+	if not nomes.is_empty():
+		linhas.append("No bocó · " + ", ".join(nomes))
+	for r in Inventario.premios.values():
+		if r.origem == "fenda_%d" % fase and _bolsa.dados.recebidos.has(r.id) and not Inventario.catalogo.has(r.id):
+			linhas.append("Bônus da fenda · " + r.nome)
+	var texto := str(v.get("texto", ""))
+	if not linhas.is_empty():
+		texto += "\n" + "\n".join(linhas)
+	ui.show_reward("🐴", str(v.get("titulo", "Vitória")), texto, {}, str(v.get("proximo", "")))
+
+
+func _iniciar_preparo() -> void:
+	var d := _bolsa.dados
+	_protecao = int(Inventario.premios.capacete.efeito.golpes) if d.equipado.get("cabeça") == "capacete" else 0
+	_corrida = 0.0
+	_combate.chefe.aviso_mate = 0.0
+	if d.preparo == "" or d.get("fase_preparo") != _combate.fase_id:
+		return
+	var e: Dictionary = Inventario.premios[d.preparo].efeito
+	match d.preparo:
+		"cuia":
+			_combate.chefe.aviso_mate = e.aviso
+			d.frio = minf(1, d.frio + e.calor)
+		"fazenda":
+			_corrida = e.segundos
+			d.fome = minf(1, d.fome + e.fome)
+		"degelo":
+			d.frio = e.calor
+			d.sede = e.sede
+			vida = mini(VIDA_MAX, vida + roundi(VIDA_MAX * e.vida))
+			ui.set_vida(vida, VIDA_MAX)
+	d.preparo = ""
+	_save_progress()
+
+
+func _alternar_cinto() -> void:
+	var d := _bolsa.dados
+	if not d.cinto.is_empty():
+		d.selecionada = (d.selecionada + 1) % d.cinto.size()
+		ui.show_toast(Inventario.premios[d.cinto[d.selecionada]].nome, 1.5)
+
+
+func _usar_cinto() -> void:
+	if state != State.PLAYING or not _cinto.visible or _bolsa.dados.cinto.is_empty():
+		return
+	var id: String = _bolsa.dados.cinto[_bolsa.dados.selecionada]
+	if _cinto.atual != id or _cinto.recarga > 0:
+		return
+	var efeito: Dictionary = Inventario.premios[id].efeito
+	var msg := "Sem alvo para esta ferramenta."
+	var usado := false
+	if _combate != null and _combate.em_luta():
+		if _combate.intervalo > 0:
+			return
+		usado = _combate.chefe.ferramenta(id, efeito.alcance)
+	elif id == "laco":
+		msg = _cinto.puxar(player, perigos, world)
+	elif id == "caco" and perigos != null:
+		var alvo := _cinto.buscar(player.camera, perigos)
+		for v in perigos.vigias:
+			if v.n == alvo:
+				v.ofuscado = 2.0
+				usado = true
+				break
+	if usado:
+		_cinto.recarga = efeito.recarga
+		_cinto.espera = 0
+		msg = Inventario.premios[id].nome
+		if id == "pederneira":
+			_save_progress()
+	if msg != "":
+		ui.show_toast(msg, 2.0)
+
+
+func _test_recompensas() -> bool:
+	var flags := {"fenda_1":true, "fenda_3":true, "chefe_1":true, "chefe_3":true}
+	var b := Inventario.new(flags)
+	var ok := _check(b.contar("sal") == 3 and b.capacidade() == 6 and b.contar("laco") == 1, "prêmios retroativos")
+	b.remover("sal", 3)
+	ok = _check(Inventario.new(flags).contar("sal") == 0, "sal consumido não volta") and ok
+	var chefes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/chefoes.json"))
+	var vistos := {}
+	for r in Inventario.premios.values():
+		var chave: String = r.origem + "/" + r.id
+		ok = _check(not vistos.has(chave) and r.id in Inventario.premios and r.ajuda_em.all(func(n): return chefes.has(str(int(n)))), chave) and ok
+		vistos[chave] = true
+	b.preparar("cuia", 4, true)
+	b.preparar("cuia", 4, true)
+	ok = _check(b.dados.goles == 3 and b.contar("cuia") == 4, "uma dose por luta") and ok
+	var chefe := Chefe.new()
+	chefe.avisado = true
+	chefe.aviso_mate = 0.9
+	ok = _check(is_equal_approx(chefe._ataque("", "aviso", 1.0), 1.8), "teto do conselho e mate") and ok
+	chefe.free()
+	return ok
+
+
+func _esperar_ato(c: Combate) -> void:
+	var limite := Time.get_ticks_msec() + 5000
+	while c.intervalo > 0 and Time.get_ticks_msec() < limite:
+		await get_tree().process_frame
+
+
+func _test_atos() -> bool:
+	var ok := true
+	for fase in range(1, 11):
+		var d := Combate.dados_de(fase)
+		var hp := int(d.vida)
+		var n := int(d.pontos)
+		var atos := []
+		for k in n:
+			var a := Combate.ato_por_progresso(hp, hp, n - k, n)
+			if not atos.has(a):
+				atos.append(a)
+		ok = _check(atos == [1, 2, 3] and Combate.DICAS_ATOS[fase].size() == 2, "três atos na arena %d" % fase) and ok
+	return _check(Combate.ato_por_progresso(4, 12, 3, 3) == 3, "desgaste também avança o ato") and ok
+
+
+func _test_ferramentas() -> bool:
+	var b := Inventario.new({"chefe_1":true})
+	for id in ["a", "b", "c"]:
+		b.itens[id] = {"tipo":"ferramenta", "empilha":false}
+		b.adicionar(id)
+		b.guardar(id)
+	var ok := _check(b.dados.cinto == ["laco", "a", "b"], "três ferramentas no cinto")
+	var f := Vector3.FORWARD
+	ok = _check(_cinto.aceita("vigia", f * 3, f, "caco")
+			and not _cinto.aceita("vigia", f * 4, f, "caco")
+			and not _cinto.aceita("chave", f, f, "caco"), "o caco só mira vigias a até 3 m") and ok
+	return _check(_cinto.aceita("vigia", f*8, f) and not _cinto.aceita("vigia", f*9, f) and not _cinto.aceita("pedra", f, f), "alvos e alcance do laço") and ok
+
+
+func _conferir_arenas(fotos: bool) -> bool:
+	var original := _combate
+	var pos := player.global_transform
+	var grav := player.gravity_mult
+	var vel := player.velocity
+	var congelado := player.frozen
+	var visao := player.camera.transform
+	var ok := true
+	player.frozen = true
+	if original:
+		remove_child(original)
+	for fase in range(1,11):
+		var c := Combate.new()
+		add_child(c)
+		c.setup(world, player, ui, fase, _npc_sounds)
+		_combate = c
+		ui.toast.hide()
+		player.velocity = Vector3.ZERO
+		player.gravity_mult = grav
+		player.global_position = c.centro
+		var passou := preload("res://scripts/conferir_arenas.gd").exercitar(c)
+		player.camera.transform = visao
+		if fotos:
+			ui.toast.hide()
+			print("ARENA ", fase, " ", passou)
+			var cam := c.centro + c.rumo.rotated(Vector3.UP, 0.34) * 12.0
+			cam.y = world.height_at(cam.x,cam.z) + 3.1
+			player.global_position = cam
+			_look_from(cam,c.centro + Vector3.UP)
+			if _args.has("galeria") or _args.has("paisagem"):
+				ui.hud.hide()
+				_boco.painel.hide()
+				_cinto.hide()
+				if _args.has("galeria"):
+					_enquadrar_chefe(c)
+			var destino := str(_args.shot).get_basename() + "-%02d.png" % fase
+			var filme := _args.has("filme")
+			for frame in (26 if filme else 14):
+				await get_tree().process_frame
+				if filme and frame >= 2:
+					await RenderingServer.frame_post_draw
+					var quadro := get_viewport().get_texture().get_image()
+					if quadro.save_jpg(destino.get_basename()+"-%02d.jpg" % (frame-2),.88) != OK:
+						ok = false
+				if frame == 13:
+					if not filme:
+						await RenderingServer.frame_post_draw
+					if get_viewport().get_texture().get_image().save_png(destino) != OK:
+						ok = false
+						push_error(destino)
+		else:
+			ok = _check(passou, "ação própria da arena %d" % fase) and ok
+		c._barra.free()
+		c._rebenque.free()
+		c.free()
+	_combate = original
+	if original:
+		add_child(original)
+	player.global_transform = pos
+	player.camera.transform = visao
+	player.gravity_mult = grav
+	player.velocity = vel
+	player.frozen = congelado
+	return ok
+
+
+func _enquadrar_chefe(c: Combate) -> void:
+	var ch := c.chefe
+	var alvo := ch.global_position
+	var dir := -ch.global_basis.z
+	var altura := 1.3
+	var dist := 3.65
+	match c.fase_id:
+		1:
+			dist = 4.7
+			dir = dir.rotated(Vector3.UP,0.6)
+		2:
+			dir = (ch as ChefeCaldeira).loco.global_basis.z.rotated(Vector3.UP,0.73)
+			dist = 8.8
+		3:
+			dist = 4.9
+			altura = 1.66
+		4:
+			altura = 1.52
+			dist = 3.65
+		5:
+			var barco := (ch as ChefeBalsa).balsa
+			alvo = barco.global_position
+			dir = (-barco.global_basis.z).rotated(Vector3.UP,0.8)
+			altura = 2.0
+			dist = 9.0
+		6:
+			alvo = (ch as ChefeCapataz).capataz.global_position
+			dir = c.rumo
+			altura = 0.86
+			dist = 2.6
+		7,9:
+			var corpo: Node3D = ch.corpo
+			dir = (-corpo.global_basis.z).rotated(Vector3.UP,0.38)
+			alvo = corpo.global_position
+			dist = 4.25 if c.fase_id==7 else 3.4
+			altura = .62 if c.fase_id==7 else 1.0
+		8:
+			dir = c.rumo
+			altura = .88
+			dist = 4.0
+			var dupla := ch as ChefeIrmaosGatilho
+			for cartucho in dupla.cartuchos:
+				cartucho.layers = 0
+			var lateral := dir.cross(Vector3.UP)*1.24
+			dupla.irmao_a.global_position = c.centro+lateral
+			dupla.irmao_b.global_position = c.centro-lateral
+		10:
+			alvo = c.centro + Vector3(0,0,-4)
+			(ch as ChefeComandanteCorvo).comandante.global_position = alvo
+			dir = Vector3(.24,0,-.97)
+			dist = 3.45
+			altura = 1.05
+	var pos := alvo + dir.slide(Vector3.UP).normalized()*dist
+	pos.y = alvo.y + altura + (0.95 if c.fase_id in [2,5] else -0.08) - Player.EYE
+	player.global_position = pos
+	_look_from(pos,alvo+Vector3.UP*altura)
+	for legenda in c.find_children("*","Label3D",true,false):
+		legenda.layers = 0
+	if c.fase_id >= 5:
+		ch._zona.layers = 0
+	match c.fase_id:
+		6:
+			ch._distracao = 0.0
+			ch.forcar("chicote",pos)
+			ch._olhar(ch.capataz,pos)
+		8:
+			ch._olhar(ch.irmao_a,pos)
+			ch._olhar(ch.irmao_b,pos)
+		9:
+			ch._olhar(ch.corpo,pos)
+		10:
+			ch._olhar(ch.comandante,pos)
+
+# A arena carregada pela campanha, sem substituir o mundo ou o chefe.
+func _filmar_duelo() -> bool:
+	var c := _combate
+	var f := _fase.id_atual
+	if c == null or c.fase_id != f or f != int(_args.fase):
+		push_error("Fase diferente da solicitada")
+		return false
+	var ch := c.chefe
+	dangers_on = false
+	player.frozen = true
+	player.global_position = c.centro
+	player.velocity = Vector3.ZERO
+	print("MUNDO ", f, " ", c.centro)
+	ch.recolher()
+	ch.ato = 1
+	ch.ia = false
+	c.estado = "luta"
+	ch.comecar()
+	player.global_position = c.centro + c.rumo*2.0
+	player.velocity = Vector3.ZERO
+	var lente := Camera3D.new()
+	add_child(lente)
+	lente.fov = 54
+	lente.make_current()
+	ui.hud.hide()
+	_boco.painel.hide()
+	_cinto.hide()
+	c._barra.hide()
+	c._rebenque.hide()
+	var golpe: String = ["","investida","arrancada","tremor","estilhaco","correnteza","chicote","mergulho","tiro","investida_gelo","fissura"][f]
+	var estados: Array[String] = []
+	var base := str(_args.shot).get_basename()
+	for i in range(-12,60):
+		if i == 0:
+			ch.ia = true
+			ch.forcar(golpe,player.global_position)
+		var t := clampf(i/59.0,0,1)
+		var foco := c.centro + Vector3.UP * (2.1 if f==7 else 1.1)
+		if f == 1:
+			foco = foco.lerp(ch.global_position + Vector3.UP*1.25, .55)
+		var eixo := c.rumo.rotated(Vector3.UP, .52-.65*t)
+		var distancia := 14.5-4.0*t
+		if f == 10:
+			eixo = Vector3.FORWARD.rotated(Vector3.UP, -.62+.52*t)
+			distancia -= 2.0
+		elif f in [6,9]:
+			var ator: Node3D = ch.capataz if f == 6 else ch.corpo
+			foco = foco.lerp(ator.global_position + Vector3.UP, .55)
+			distancia -= 2.8
+		lente.global_position = foco + eixo*distancia + Vector3.UP*(4.7-2.8*t)
+		lente.look_at(foco)
+		ui.toast.hide()
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		if i < 0:
+			continue
+		if estados.is_empty() or estados.back() != ch.estado:
+			estados.append(ch.estado)
+		var foto := get_viewport().get_texture().get_image()
+		if foto.save_jpg(base+"-%02d.jpg" % i,.9) != OK:
+			return false
+	print("DUELO ", f, " ", golpe, " ", estados)
+	ch.recolher()
+	player.global_position = c.centro
+	var acao := preload("res://scripts/conferir_arenas.gd").exercitar(c)
+	print("ACAO ", f, " ", acao)
+	return acao and estados.size() >= 2

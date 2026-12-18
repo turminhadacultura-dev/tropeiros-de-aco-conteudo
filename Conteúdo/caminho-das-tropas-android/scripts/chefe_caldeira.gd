@@ -66,7 +66,6 @@ var _jatos: Array[GPUParticles3D] = []
 var _vazamento: GPUParticles3D
 var _snd: AudioStreamPlayer3D
 var _snd_vapor: AudioStreamPlayer3D
-var _t := 0.0
 var _pausa := 1.5
 var _acertou_nesta := false
 var _fala_t := 5.0
@@ -428,6 +427,8 @@ func _posicionar() -> void:
 
 
 func recolher() -> void:
+	_sinal = 0.0
+	_freio = false
 	ponta = "A"
 	_caminho = _caminho_principal(true)
 	_u = PARADA
@@ -493,7 +494,36 @@ func acertar_ponto_fraco() -> int:
 
 # ---------------------------------------------------------------- a chave de desvio
 
+var _sinal := 0.0
+var _freio := false
+
+
+func dica_arena() -> String:
+	if ato == 3:
+		return "O Caldeira cortou o sinal! Use a chave de desvio."
+	if _sinal > 0:
+		return "Vermelho · freando" if _freio else "Verde · acelerando"
+	return "Mire na locomotiva e sinalize [E]. O laço puxa a chave [U]."
+
+
+func ferramenta(id: String, alcance: float) -> bool:
+	var d := alavanca_pos - player.camera.global_position
+	if id != "laco" or d.length() > alcance or d.normalized().dot(player.forward()) < 0.85:
+		return false
+	_mudar_chave()
+	return true
+
+
 func foco(cam: Vector3, fwd: Vector3) -> String:
+	var chave_perto := _foco_chave(cam, fwd)
+	if chave_perto != "":
+		return chave_perto
+	if ato < 3 and estado in ["arrancada", "aviso"] and ataque == "arrancada" and _sinal <= 0 and (global_position - cam).normalized().dot(fwd) > 0.65:
+		return "[E] Lampião verde · acelerar" if _freio else "[E] Lampião vermelho · frear"
+	return ""
+
+
+func _foco_chave(cam: Vector3, fwd: Vector3) -> String:
 	if estado in ["caindo", "vencido"]:
 		return ""
 	var to := alavanca_pos - cam
@@ -507,6 +537,16 @@ func foco(cam: Vector3, fwd: Vector3) -> String:
 
 
 func interagir() -> void:
+	if _foco_chave(player.camera.global_position, player.forward()) != "":
+		_mudar_chave()
+	elif ato < 3 and _sinal <= 0 and ataque == "arrancada":
+		_freio = not _freio
+		_sinal = 1.8
+		_tocar(Ambience.make_bell(), 0.75 if _freio else 1.35)
+		_falar("Freio!" if _freio else "A todo vapor!")
+
+
+func _mudar_chave() -> void:
 	chave = not chave
 	_mostrar_chave()
 	_tocar(Ambience.make_bell(), 1.6)
@@ -629,6 +669,7 @@ func _process(delta: float) -> void:
 	if loco == null or pausado:
 		return
 	_descontar_recargas(delta)
+	_sinal = maxf(0, _sinal - delta)
 	match estado:
 		"rondando":
 			_rondar(delta)
@@ -742,7 +783,7 @@ func _desenhar_lados() -> void:
 func _arrancar(delta: float) -> void:
 	_escolher_caminho()
 	_vel = minf(_vel + 16.0 * delta, VELOCIDADE)
-	_u += _vel * delta
+	_u += _vel * delta * ((0.28 if _freio else 1.45) if _sinal > 0 else 1.0)
 	var fim := _comprimento(_caminho)
 	var no_ramal := ponta == "A" and _caminho.size() == 3
 	var limite := fim - MEIA - 0.3 if no_ramal else fim - PARADA
@@ -753,7 +794,7 @@ func _arrancar(delta: float) -> void:
 			# Bateu no para-choque: travada, soltando vapor pelas válvulas.
 			estado = "travado"
 			ataque = ""
-			_t = TRAVADO_TEMPO
+			_t = TRAVADO_TEMPO + (2.0 if _sinal > 0 and not _freio else 0.0)
 			_vazamento.emitting = true
 			recarga["arrancada"] = _ataque("arrancada", "recarga", 5.0)
 			travou.emit(-1)

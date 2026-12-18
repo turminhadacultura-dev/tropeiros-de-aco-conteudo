@@ -29,6 +29,17 @@ const MADEIRA := Color(0.4, 0.22, 0.13)
 const VERDE := Color(0.13, 0.26, 0.19)
 const JANELA := Color(0.95, 0.78, 0.45)
 
+## Os carros feitos no Blender (locomotiva, tênder, vagão de passageiros, vagão de carga): modelo, comprimento
+## (a caixa toda, com os engates) e a folga entre um carro e o próximo (negativa: os engates se encostam).
+## Cada modelo traz `corpo`, `roda_N` e (a locomotiva) `biela_N`; o jogo gira as rodas pela distância andada.
+## Sem os 4 .glb vale o trem montado por código.
+const CARROS_MODELO := ["trem_locomotiva", "trem_tender", "trem_vagao_passageiros", "trem_vagao_carga"]
+const COMPRIMENTOS_MODELO := [11.67, 7.76, 11.21, 11.21]
+const FOLGA_MODELO := -0.3
+const CHAO_MODELO := 0.41       # o topo do trilho no modelo
+const MANIVELA := 0.125         # o raio da manivela da biela (a metade do curso)
+const RAIO_MOTRIZ := 0.75
+
 var linha: Ferrovia
 ## Os carros: [{no, meio (distância do meio do carro até a frente do trem), meia (meio comprimento)}].
 var carros: Array[Dictionary] = []
@@ -47,32 +58,43 @@ var _apitou := -1              # a partida em que o apito de chegada já tocou
 var _apitou_perto := -1
 var _apitou_saida := -1
 var _jogador_i := -1           # palpite do índice da linha mais perto do jogador
+var _rodas_giram: Array[Dictionary] = []   # [{no, raio}]
+var _bielas: Array[Dictionary] = []        # [{no, base}]
 
 
 func montar(p_linha: Ferrovia, mat: Material, fumaca_pm: Material, fumaca_quad: Mesh) -> void:
 	linha = p_linha
+	var com_modelo := _tem_modelos()
 	var specs := [["loco", 11.0], ["tender", 6.5], ["vagao", 10.0], ["vagao", 10.0]]
+	var folga := 0.9
+	if com_modelo:
+		specs = [["loco", COMPRIMENTOS_MODELO[0]], ["tender", COMPRIMENTOS_MODELO[1]],
+			["vagao", COMPRIMENTOS_MODELO[2]], ["vagao", COMPRIMENTOS_MODELO[3]]]
+		folga = FOLGA_MODELO
 	var acc := 0.0
 	for sp in specs:
 		var tipo: String = sp[0]
 		var ln: float = sp[1]
 		var no := Node3D.new()
 		no.name = tipo.capitalize()
-		var b := MeshBuf.new()
-		match tipo:
-			"loco":
-				_loco(b, ln)
-			"tender":
-				_tender(b, ln)
-			_:
-				_vagao(b, ln, carros.size())
-		var mi := MeshInstance3D.new()
-		mi.mesh = b.to_mesh(mat)
-		no.add_child(mi)
+		if com_modelo:
+			_carro_modelo(no, carros.size())
+		else:
+			var b := MeshBuf.new()
+			match tipo:
+				"loco":
+					_loco(b, ln)
+				"tender":
+					_tender(b, ln)
+				_:
+					_vagao(b, ln, carros.size())
+			var mi := MeshInstance3D.new()
+			mi.mesh = b.to_mesh(mat)
+			no.add_child(mi)
 		add_child(no)
 		carros.append({"no": no, "meio": acc + ln * 0.5, "meia": ln * 0.5})
-		acc += ln + 0.9
-	comprimento = acc - 0.9
+		acc += ln + folga
+	comprimento = acc - folga
 	var loco: Node3D = carros[0]["no"]
 	# Fumaça: solta no mundo (fica para trás quando o trem anda).
 	_fumaca = GPUParticles3D.new()
@@ -82,12 +104,12 @@ func montar(p_linha: Ferrovia, mat: Material, fumaca_pm: Material, fumaca_quad: 
 	_fumaca.process_material = fumaca_pm
 	_fumaca.draw_pass_1 = fumaca_quad
 	_fumaca.visibility_aabb = AABB(Vector3(-40, -10, -40), Vector3(80, 60, 80))
-	_fumaca.position = Vector3(0, 4.4, 4.0)
+	_fumaca.position = Vector3(0, 4.45, 4.14) if com_modelo else Vector3(0, 4.4, 4.0)
 	_fumaca.emitting = false
 	loco.add_child(_fumaca)
 	# Farol na frente (aceso à noite).
 	_farol = SpotLight3D.new()
-	_farol.position = Vector3(0, 3.0, 5.7)
+	_farol.position = Vector3(0, 3.58, 5.6) if com_modelo else Vector3(0, 3.0, 5.7)
 	_farol.rotation.y = PI    # a luz olha para -Z; a frente do carro é +Z
 	_farol.spot_range = 70.0
 	_farol.spot_angle = 22.0
@@ -96,7 +118,10 @@ func montar(p_linha: Ferrovia, mat: Material, fumaca_pm: Material, fumaca_quad: 
 	_farol.shadow_enabled = false
 	loco.add_child(_farol)
 	var fb := MeshBuf.new()
-	Props.tube(fb, PackedVector3Array([Vector3(0, 3.0, 5.55), Vector3(0, 3.0, 5.7)]), 0.2, Color(1, 1, 1), 10)
+	if com_modelo:
+		Props.tube(fb, PackedVector3Array([Vector3(0, 3.58, 5.43), Vector3(0, 3.58, 5.5)]), 0.17, Color(1, 1, 1), 10)
+	else:
+		Props.tube(fb, PackedVector3Array([Vector3(0, 3.0, 5.55), Vector3(0, 3.0, 5.7)]), 0.2, Color(1, 1, 1), 10)
 	_farol_malha = MeshInstance3D.new()
 	_farol_malha.mesh = fb.to_mesh(Props.glow_mat())
 	_farol_malha.visible = false
@@ -227,6 +252,42 @@ func _posicionar() -> void:
 		if d.length() < 0.01:
 			continue
 		no.global_transform = Transform3D(Ferrovia.base_ao_longo(d), (fr + tr) * 0.5)
+	_girar_rodas(sentido * s_frente)
+
+
+func _tem_modelos() -> bool:
+	for n: String in CARROS_MODELO:
+		if not Modelos.tem("cenario/" + n):
+			return false
+	return true
+
+
+## O carro do Blender dentro do nó do carro (a frente em +Z), com o topo do trilho em y = 0; guarda as
+## rodas e as bielas para girar.
+func _carro_modelo(no: Node3D, k: int) -> void:
+	var m := Modelos.criar_sem_giro("cenario/" + str(CARROS_MODELO[k]))
+	m.position.y = -CHAO_MODELO
+	no.add_child(m)
+	for n: Node in m.find_children("roda_*", "MeshInstance3D", true, false):
+		var mi := n as MeshInstance3D
+		var tam := mi.get_aabb().size
+		_rodas_giram.append({"no": mi, "raio": maxf(tam.y, tam.z) * 0.5})
+	for n: Node in m.find_children("biela_*", "MeshInstance3D", true, false):
+		_bielas.append({"no": n, "base": (n as Node3D).position})
+
+
+## Gira as rodas pela distância andada (rolam sem deslizar) e leva as bielas junto: a ponta da biela anda
+## na circunferência da manivela, presa à roda motriz.
+func _girar_rodas(andado: float) -> void:
+	for r in _rodas_giram:
+		(r["no"] as Node3D).rotation.x = fposmod(andado / float(r["raio"]), TAU)
+	if _bielas.is_empty():
+		return
+	var fi := fposmod(andado / RAIO_MOTRIZ, TAU)
+	var dy := -MANIVELA * sin(fi)
+	var dz := MANIVELA * (cos(fi) - 1.0)
+	for bl in _bielas:
+		(bl["no"] as Node3D).position = (bl["base"] as Vector3) + Vector3(0.0, dy, dz)
 
 
 ## O apito: ao sair do túnel, e quando chega perto de quem está na linha.

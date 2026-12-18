@@ -249,6 +249,7 @@ func tem_prop(nome: String) -> bool:
 ## O que o gerador de mundo precisa saber desta fase.
 func mundo() -> Dictionary:
 	return {
+		"forma": str(atual().get("terreno", {}).get("forma", "vale")),
 		"mata": densidade("mata", 1.0),
 		"vale": densidade("vale", 1.0),
 		"agua": densidade("agua", 0.0),

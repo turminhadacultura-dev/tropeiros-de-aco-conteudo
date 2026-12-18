@@ -121,10 +121,10 @@
     {
       "id": 3,
       "title": "A Água da Caldeira",
-      "narration": "A toca fica ao lado de um açude de ferrovia, onde a locomotiva vem encher o tanque. A água tem um brilho de óleo na beirada. O Joaquim dizia que bicho é o melhor químico: onde ele vive, a água ainda presta.",
+      "narration": "A toca fica ao lado de um açude de ferrovia, onde a locomotiva vem encher o tanque. A água tem um brilho de óleo na beirada. Lembrei do Joaquim agachado na beira do Iapó, esperando o primeiro sapo cantar. Será que ainda tem bicho por aqui?",
       "challenge": {
-        "title": "Água Boa, Água de Ferro",
-        "instruction": "Confirme se a água do açude ainda presta: encontre o sapo na margem, a libélula e o peixe.",
+        "title": "À sombra da caldeira",
+        "instruction": "Investigue o açude da estação. Encontre o sapo na margem, a libélula e o peixe.",
         "type": "find_animals",
         "required_animals": [
           "sapo",
@@ -141,7 +141,7 @@
         },
         "educational_page": {
           "title": "A locomotiva bebe",
-          "text": "Uma locomotiva a vapor é uma caldeira sobre rodas: queima-se lenha ou carvão para esquentar a água do tanque até virar vapor, e o vapor empurra os pistões. Por isso as estações têm caixa d'água ao lado da linha, e muitos trechos foram traçados perto de rio. Sapos, libélulas e peixes mostram se a água ainda é limpa, e os biólogos usam esses bichos como indicadores até hoje."
+          "text": "Uma locomotiva a vapor é uma caldeira sobre rodas: queima-se lenha ou carvão para esquentar a água do tanque até virar vapor, e o vapor empurra os pistões. Por isso as estações têm caixa d'água ao lado da linha, e muitos trechos foram traçados perto de rio. Encontrar animais no açude não garante que a água sirva para beber."
         }
       },
       "diario": {
@@ -336,7 +336,7 @@
     {
       "id": 10,
       "title": "A Toca da Máquina",
-      "narration": "A toca do Corvo é um ramal morto: um desvio de linha que acaba num para-choque, no meio da mata. Ninguém à vista, mas a caldeira está quente. Nas cinzas, alguém riscou com carvão os nomes das tocas, todos fora de ordem.",
+      "narration": "A toca do Corvo é um ramal morto: um desvio de linha que acaba num para-choque, no meio da mata. A caldeira está quente, e em cima do trilho bufa uma locomotiva blindada: o Maquinista Caldeira guarda a última toca. Para chegar à última página do Joaquim, é preciso passar por ele.",
       "challenge": {
         "title": "A Rota do Joaquim",
         "instruction": "Organize as tocas na ordem da viagem. Só quem fez o caminho inteiro sabe a sequência certa, e é ela que revela o segredo.",
@@ -354,7 +354,7 @@
           10
         ]
       },
-      "completion_text": "Na ordem certa, as páginas do diário formam o mapa da linha, de estação em estação: os desvios, as pontes, as horas dos trens. Era isso que o Corvo queria: com esse mapa, ele saberia onde parar o trem do pagamento.",
+      "completion_text": "Vencido o Maquinista Caldeira, a última página do Joaquim é sua. Juntas, as páginas do diário formam o mapa da linha, de estação em estação: os desvios, as pontes, as horas dos trens. Era isso que o Corvo queria: com esse mapa, ele saberia onde parar o trem do pagamento.",
       "reward": {
         "badge": {
           "id": "tropeiro_do_ferro",
@@ -375,7 +375,7 @@
   ],
   "carta": {
     "titulo": "Deixada no chão da linha",
-    "texto": "Caminho dos Trilhos, 1901.\n\nSe leste isto, o salto te trouxe. Sou eu, Joaquim. A máquina do Jones me jogou num tempo em que o ferro canta e a mula virou lembrança, e o Corvo veio atrás, rindo.\n\nOlha o que te ensino, que aqui é questão de vida: o trem não desvia, não para e não escuta. Quem atravessa a linha atravessa no cruzamento de tábuas, na folga entre dois trens, e antes olha o quadro de horários da estação. Procura o mestre da estação: ele guarda um relógio de bolso para quem pede com educação.\n\nO bando continua marcando as tocas com fita vermelha e riscando os mourões a facão. Mas aqui a fita falsa também se pendura em poste de telégrafo, e quem não olha duas vezes se perde. Confia na página, não no que se vê.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Conta os trens.\n\n— Joaquim"
+    "texto": "Caminho dos Trilhos, 1901.\n\nSe leste isto, o salto te trouxe. Sou eu, Joaquim. A máquina do Jones me jogou num tempo em que o ferro canta e a mula virou lembrança, e o Corvo veio atrás, rindo.\n\nOlha o que te ensino, que aqui é questão de vida: o trem não desvia, não para e não escuta. Quem atravessa a linha atravessa no cruzamento de tábuas, na folga entre dois trens, e antes olha o quadro de horários da estação. Procura o mestre da estação: ele guarda um relógio de bolso para quem pede com educação.\n\nO bando continua marcando as tocas com fita vermelha e riscando os mourões a facão. Mas aqui a fita falsa também se pendura em poste de telégrafo, e quem não olha duas vezes se perde. Confia na página, não no que se vê.\n\nVi um mapa dobrado no bolso do Corvo, com uma linha de ferro desenhada de Ponta Grossa para baixo. Estava riscada a carvão, de ponta a ponta.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Conta os trens.\n\n— Joaquim"
   },
   "folha_rota": {
     "titulo": "COMPANHIA DE TROPAS E TRILHOS",

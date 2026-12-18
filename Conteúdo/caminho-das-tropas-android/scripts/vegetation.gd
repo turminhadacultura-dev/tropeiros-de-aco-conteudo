@@ -30,6 +30,8 @@ var _bushes := {}
 var _lod_original: Array = []
 
 
+var pinheiros := {}
+
 func build(w: WorldGen, mats: Dictionary) -> void:
 	world = w
 	var bark: Material = mats["bark"]
@@ -205,6 +207,8 @@ func build(w: WorldGen, mats: Dictionary) -> void:
 				kind = outras[int(fposmod(hv * 977.0, 1.0) * outras.size())]
 				s = rng.randf_range(0.8, 1.25)
 			(kinds[kind]["list"] as Array[Transform3D]).append(_xform(rng, x, h - 0.35, z, s, 0.04))
+			if kind < adult_variants:
+				pinheiros[Vector2i(roundi(x / 4), roundi(z / 4))] = Vector3(x, h, z)
 			if kind < adult_variants or kind in arvores_com_tronco:
 				_add_trunk(Vector3(x, h, z), s)
 
@@ -223,6 +227,7 @@ func build(w: WorldGen, mats: Dictionary) -> void:
 			var s := rng.randf_range(0.8, 1.25)
 			(kinds[kind]["list"] as Array[Transform3D]).append(_xform(rng, x, h - 0.35, z, s, 0.04))
 			if not young:
+				pinheiros[Vector2i(roundi(x / 4), roundi(z / 4))] = Vector3(x,h,z)
 				_add_trunk(Vector3(x, h, z), s)
 
 	# Arbustos: sub-bosque dos capões e bordas da mata.
@@ -370,6 +375,10 @@ func bush_blocks(a: Vector3, b: Vector3, margin: float = 0.8) -> bool:
 
 func _free_spot(x: float, z: float, trail_clear: float, max_slope: float) -> bool:
 	var h := world.height_at(x, z)
+	if world.forma == "vila" and world.sample(world.clearing, x, z) > 0.08:
+		return false
+	if world.forma == "corredeira" and h < world.water_level + 3.5:
+		return false
 	if h < world.water_level + 0.35:
 		return false
 	if world.trail_dist_at(x, z) < trail_clear:

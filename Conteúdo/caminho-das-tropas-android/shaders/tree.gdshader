@@ -14,6 +14,8 @@ uniform vec2 detail_scale = vec2(2.0, 1.0);
 uniform sampler2D noise_tex : repeat_enable, filter_linear_mipmap;
 
 varying float v_tint;
+uniform bool geada = false;
+varying float topo;
 
 void vertex() {
 	vec3 wp = MODEL_MATRIX[3].xyz;
@@ -24,12 +26,17 @@ void vertex() {
 	VERTEX.x += (sin(TIME * 1.05 + ph) * 0.65 + sin(TIME * 2.4 + ph * 1.7 + VERTEX.y) * 0.2) * amp;
 	VERTEX.z += (cos(TIME * 0.85 + ph * 1.3) * 0.5 + sin(TIME * 2.1 + VERTEX.x) * 0.15) * amp;
 	v_tint = INSTANCE_CUSTOM.r;
+	topo = (MODEL_NORMAL_MATRIX * NORMAL).y;
 }
 
 void fragment() {
 	vec3 base = mix(albedo, albedo2, v_tint);
 	float n = texture(noise_tex, UV * detail_scale).r;
 	ALBEDO = base * (0.7 + 0.6 * n) * COLOR.r;
+	if (geada) {
+		float gelo = smoothstep(-0.09, 0.65, topo + (n - 0.5) * 0.72);
+		ALBEDO = mix(ALBEDO * vec3(0.75, 0.86, 1.12), vec3(0.52, 0.65, 0.77), gelo * 0.88);
+	}
 	ROUGHNESS = roughness;
 	BACKLIGHT = base * backlight;
 }

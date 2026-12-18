@@ -86,6 +86,9 @@ func apply() -> void:
 		var fog_col := dusk_fog.lerp(day_fog, day_f).lerp(night_fog, night)
 		fog_col = fog_col.lerp(Color(0.45, 0.48, 0.5) * lerpf(1.0, 0.12, night), rain * 0.8)
 		env.fog_light_color = fog_col
+		var amanhecer := smoothstep(5.3, 6.7, hour) * (1.0 - smoothstep(7.0, 9.4, hour))
+		env.fog_height = 3.0
+		env.fog_height_density = 0.085 * amanhecer
 		# A névoa da fase: o Peabiru é enevoado, o Guartelá é limpo.
 		env.fog_density = (lerpf(0.0024, 0.0038, dusk + night * 0.6) + rain * 0.007) * float(paleta["neblina_densidade"])   # sem a volumétrica: um pouco mais densa
 		env.volumetric_fog_density = lerpf(0.006, 0.018, dusk) + night * 0.006

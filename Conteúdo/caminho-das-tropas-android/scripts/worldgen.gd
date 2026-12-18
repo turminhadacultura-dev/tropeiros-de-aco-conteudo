@@ -21,10 +21,15 @@ var seed_value := 0
 var rng := RandomNumberGenerator.new()
 ## A era da fase (dados de `data/fases.json`): como o mundo é moldado.
 var era := {}
+var forma := "vale"
+var cordas: Array[Dictionary] = []
+var estradas := [0, 4, 8]
+
 
 var heights := PackedFloat32Array()
 var trail_mask := PackedFloat32Array()   # 1 = chão batido da trilha
 var trail_dist := PackedFloat32Array()   # distância até a trilha (limitada)
+var trail_side := PackedFloat32Array()   # distância lateral com sinal para os sulcos
 var clearing := PackedFloat32Array()     # 1 = clareira
 var forest := PackedFloat32Array()       # densidade de mata
 var path_dist := PackedFloat32Array()    # distância até as picadas dos acampamentos
@@ -59,6 +64,7 @@ var _n_width := FastNoiseLite.new()
 func _init(p_seed: int, p_era: Dictionary = {}) -> void:
 	seed_value = p_seed
 	era = p_era
+	forma = era.get("forma", "vale")
 	rng.seed = p_seed
 	_n_base.seed = p_seed
 	_n_base.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
@@ -120,6 +126,7 @@ func gen_layout() -> void:
 	_spline.append(_ctrl[_ctrl.size() - 1])
 
 	# Centro do vale: a trilha suavizada (a trilha passeia dentro do vale).
+	var segmento := _spline.size() - 2
 	_valley_x.resize(NZ)
 	_valley_w.resize(NZ)
 	for j in NZ:
@@ -131,6 +138,12 @@ func gen_layout() -> void:
 			acc += c.x * w
 			wsum += w
 		_valley_x[j] = acc / maxf(wsum, 0.0001)
+		if forma != "vale":
+			while segmento > 0 and _spline[segmento].y < zz:
+				segmento -= 1
+			var a := _spline[segmento]
+			var b := _spline[segmento + 1]
+			_valley_x[j] = lerpf(a.x, b.x, clampf(inverse_lerp(a.y, b.y, zz), 0, 1))
 		# A largura do vale é da fase: um vale de campos abertos ou um de mata fechada.
 		var vale := float(era.get("vale", 1.0))
 		_valley_w[j] = (62.0 + _n_width.get_noise_1d(zz) * 22.0) * vale
@@ -151,6 +164,9 @@ func raw_height(x: float, z: float, j: int) -> float:
 	# Fundo do vale: coxilhas suaves, com algumas lagoas.
 	var h := 3.0 + _n_base.get_noise_2d(x, z) * 7.0
 	h += _n_detail.get_noise_2d(x, z) * 0.8
+	if forma != "vale":
+		var topo := _relevo(x, z, x - vx, vw, h)
+		return topo + 40.0 * smoothstep(HALF_X - 45, HALF_X, absf(x)) + 60.0 * smoothstep(HALF_Z - 70, HALF_Z, absf(z))
 	# Serras atravessando a trilha.
 	for s in serras:
 		var dd := (Vector2(x - s.x, (z - s.y) * 0.8)).length() / SERRA_RAIO
@@ -174,6 +190,7 @@ func gen_heights() -> void:
 	forest.resize(total)
 	trail_mask.resize(total)
 	trail_dist.resize(total)
+	trail_side.resize(total)
 	clearing.resize(total)
 	trail_mask.fill(0.0)
 	trail_dist.fill(99.0)
@@ -191,6 +208,12 @@ func gen_heights() -> void:
 			var d := absf(x - _valley_x[j]) - _valley_w[j]
 			dens = maxf(dens, smoothstep(-15.0, 25.0, d) * 0.85)
 			# A densidade da mata é da fase (mata fechada ou campo aberto).
+			if forma == "vila":
+				var rua := minf(absf(fposmod(z, 51) - 25.5), absf(fposmod(absf(x - _valley_x[j]) - 1, 24) - 12))
+				if absf(x - _valley_x[j]) < 90:
+					clearing[id] = 0.15 + 0.32 * (1 - smoothstep(2, 4, rua))
+			if forma == "vila" and absf(x - _valley_x[j]) < 107:
+				dens = 0.0
 			forest[id] = clampf(dens * float(era.get("mata", 1.0)), 0.0, 1.0)
 
 
@@ -200,6 +223,10 @@ func gen_water() -> void:
 	var floor_h := water_level - 1.3
 	for id in heights.size():
 		var h := heights[id]
+		if forma == "bosque_gelo" and h < water_level + 0.04:
+			heights[id] = water_level + 0.04
+			forest[id] = 0.0
+			continue
 		if h < floor_h:
 			heights[id] = floor_h - (floor_h - h) * 0.08
 		if h < water_level + 0.3:
@@ -223,6 +250,8 @@ func gen_stream() -> void:
 			var h := heights[id]
 			# Só no fundo do vale: some ao subir a encosta (nasce de uma mina).
 			var dv := absf(x - _valley_x[j])
+			if forma == "canion" and dv > 21.0:
+				continue
 			var floor_f := 1.0 - smoothstep(_valley_w[j] - 5.0, _valley_w[j] + 25.0, dv)
 			# Várzea: o terreno desce suave até perto da água...
 			var meadow := (1.0 - smoothstep(9.0, 40.0, d)) * floor_f
@@ -230,6 +259,8 @@ func gen_stream() -> void:
 			# ...e o leito do riacho é cavado no meio.
 			var w := (1.0 - smoothstep(3.0, 7.5, d)) * floor_f
 			heights[id] = lerpf(h, bed, w)
+			if forma == "bosque_gelo":
+				heights[id] = maxf(heights[id], water_level + 0.04)
 			forest[id] *= smoothstep(5.0, 22.0, d)
 
 
@@ -254,7 +285,7 @@ func gen_trail() -> void:
 
 	# Vau: onde o terreno original está abaixo da água (o riacho), a trilha
 	# desce até o leito raso, com rampas suaves (inclinação máxima de 12%).
-	var ford_h := water_level - 0.3
+	var ford_h := water_level + (0.18 if forma == "bosque_gelo" else -0.3)
 	for k in raw.size():
 		if height_at(raw[k].x, raw[k].y) < water_level + 0.1:
 			th[k] = ford_h
@@ -294,6 +325,7 @@ func _stamp_path(pts: PackedVector2Array, th: PackedFloat32Array, radius: float,
 	var rc := int(ceil(radius / RES))
 	for k in pts.size():
 		var p := pts[k]
+		var eixo := (pts[mini(k + 1, pts.size() - 1)] - pts[maxi(k - 1, 0)]).normalized()
 		var ci := int(round((p.x + HALF_X) / RES))
 		var cj := int(round((p.y + HALF_Z) / RES))
 		for dj in range(-rc, rc + 1):
@@ -310,6 +342,7 @@ func _stamp_path(pts: PackedVector2Array, th: PackedFloat32Array, radius: float,
 				var id := j * NX + i
 				if d < trail_dist[id]:
 					trail_dist[id] = d
+					trail_side[id] = eixo.x * dz - eixo.y * dx
 					if theight.size() > 0:
 						theight[id] = th[k]
 
@@ -365,6 +398,12 @@ func gen_sites(count: int) -> void:
 				best = c
 				best_side = side
 		best.y = height_at(best.x, best.z)
+		if forma != "vale":
+			var base := maxf(water_level + 2.2, p.y)
+			best.y = clampf(best.y, base - 0.4, base + 6.0)
+			if forma == "canion":
+				best.y = base + (88.0 if elevada(s) else 0.0)
+			_stamp_clearing(best, 28.0 if s == count - 1 else 21.0)
 		site_points.append(best)
 		site_access.append(p)
 		var face := p - best
@@ -439,6 +478,10 @@ func gen_pousos(specs: Array) -> void:
 		pouso_cum.append(trail_cum[best_k])
 		pouso_names.append(str(d.get("nome", "Pouso")))
 		pouso_ford.append(is_ford)
+		if forma == "canion":
+			best.y = maxf(tp.y, water_level + 1.6)
+			pouso_points[-1] = best
+			_stamp_clearing(best, 26.0)
 		_stamp_clearing(best, 15.0)
 
 
@@ -469,6 +512,8 @@ func _make_picada(s: int, access: Vector3, camp: Vector3) -> void:
 		var q := a.lerp(b, t)
 		q.y = height_at(q.x, q.z)
 		pts.append(q)
+	if forma != "vale":
+		_abrir_acesso(pts, access, camp, s)
 	gate.y = height_at(gate.x, gate.z)
 	site_gate.append(gate)
 	site_path.append(pts)
@@ -494,7 +539,7 @@ func path_dist_at(x: float, z: float) -> float:
 	return sample(path_dist, x, z)
 
 
-func _stamp_clearing(c: Vector3, radius: float) -> void:
+func _stamp_clearing(c: Vector3, radius: float, plano := 0.0) -> void:
 	var rc := int(ceil(radius / RES)) + 1
 	var ci := int(round((c.x + HALF_X) / RES))
 	var cj := int(round((c.z + HALF_Z) / RES))
@@ -512,7 +557,7 @@ func _stamp_clearing(c: Vector3, radius: float) -> void:
 			if d > radius:
 				continue
 			var id := j * NX + i
-			var w := 1.0 - smoothstep(radius * 0.45, radius, d)
+			var w := 1.0 - smoothstep(maxf(plano, radius * 0.45), radius, d)
 			heights[id] = lerpf(heights[id], c.y, w)
 			clearing[id] = maxf(clearing[id], 1.0 - smoothstep(radius * 0.55, radius * 0.95, d))
 			forest[id] *= smoothstep(radius * 0.5, radius * 1.1, d)
@@ -590,6 +635,11 @@ func mask_image() -> Image:
 		bytes[o] = int(clampf(trail_mask[id], 0.0, 1.0) * 255.0)
 		bytes[o + 1] = int(clampf(clearing[id], 0.0, 1.0) * 255.0)
 		bytes[o + 2] = int(clampf(forest[id], 0.0, 1.0) * 255.0)
+		if (forma == "vila" and clearing[id] > 0.08) or (forma != "vale" and clearing[id] >= 0.35):
+			bytes[o] = 255
+		if forma in ["canion", "arenito", "furnas", "ferrovia"] and id > NX and id < heights.size() - NX:
+			if absf(heights[id+1] - heights[id-1]) > 3 or absf(heights[id+NX] - heights[id-NX]) > 3:
+				bytes[o] = 255
 		bytes[o + 3] = 255
 	return Image.create_from_data(NX, NZ, false, Image.FORMAT_RGBA8, bytes)
 
@@ -640,6 +690,9 @@ func abrir_corredeira(centro: Vector3, eixo: Vector3, frente: Vector3,
 			var id := j * NX + i
 			# Quanto cavar aqui: o canal tem fundo reto, para a agua ter
 			# profundidade de verdade em toda a travessia.
+			if forma == "corredeira":
+				var margem := (1.0 - smoothstep(7, 12, absf(d.dot(fr)))) * (1.0 - smoothstep(5, 10, absf(d.dot(ex))))
+				heights[id] = lerpf(heights[id], water_level + 0.34, margem)
 			var prof := heights[id] - fundo
 			if prof <= 0.0:
 				continue
@@ -655,3 +708,77 @@ func abrir_corredeira(centro: Vector3, eixo: Vector3, frente: Vector3,
 				continue
 			heights[id] -= prof * w
 			forest[id] *= 1.0 - w
+
+
+func _relevo(x: float, z: float, lateral: float, largura: float, h: float) -> float:
+	var d := absf(lateral)
+	var crista := _n_ridge.get_noise_2d(x, z)
+	var campo := 2.8 + (h - 3.0) * 0.42
+	var encosta := smoothstep(largura, largura + 68, d)
+	match forma:
+		"ferrovia":
+			var corte := 1.0 - smoothstep(38, 80, minf(absf(z - 657), absf(z + 426)))
+			return campo + encosta * (30 + crista * 5) + 9 * smoothstep(6, 14, d) * corte
+		"mata_ruinas":
+			return h + smoothstep(24, 105, d) * (32 + 6 * sin(z * 0.032))
+		"furnas":
+			var raio := Vector2(d - 64, fposmod(z + 95 * signf(lateral), 180) - 90).length()
+			return campo + 14 * smoothstep(24, 40, d) - 22 * (1 - smoothstep(22, 30, raio)) + 10 * encosta
+		"corredeira":
+			var rio := absf(lateral - 43 * sin(z * 0.011))
+			var banco := smoothstep(0.3, 0.7, crista) * (1 - smoothstep(0, 6, rio))
+			return lerpf(-3.1 + 3.4 * banco, campo + encosta * (19 + 5 * crista), smoothstep(8, 21, rio))
+		"planalto_muros":
+			return h + smoothstep(12, 94, d) * (9 + 4 * sin(0.025 * z + x * 0.03))
+		"arenito":
+			var torre := Vector2(fposmod(x + 26, 52) - 26, fposmod(z + 19 * floorf((x + 26) / 52), 69) - 34.5).length()
+			return campo + smoothstep(18, 38, d) * (1 - smoothstep(5 + 2 * crista, 12 + 2 * crista, torre)) * (27 + crista * 12) + 8 * encosta
+		"vila":
+			return 4.5 + z * 0.001 + 0.06 * h + 7 * smoothstep(109, 162, d)
+		"bosque_gelo":
+			var lago := smoothstep(24, 39, d) * smoothstep(0.12, 0.36, _n_base.get_noise_2d(x, z))
+			return lerpf(campo + encosta * (15 + 5 * crista), -2.5, lago)
+		"canion":
+			var margem := 20 + 3 * sin(z * 0.045)
+			var canal := absf(lateral - 12 - 2 * sin(z * 0.07))
+			var piso := lerpf(-3.0, campo, smoothstep(2, 6, canal))
+			return piso + smoothstep(margem, margem + 12, d) * (97 + 17 * crista)
+	return h
+
+func elevada(i: int) -> bool:
+	return forma == "canion" and i in [3, 6, 8]
+
+# Escolhe uma única amostra por vértice. Assim curvas próximas não somam desnível.
+func _abrir_acesso(pts: PackedVector3Array, inicio: Vector3, fim: Vector3, s: int) -> void:
+	var perto := {}
+	var largura := 9.0 if s in estradas else 7.0
+	var alto := elevada(s)
+	for k in pts.size():
+		var q := pts[k]
+		var ci := roundi((q.x + HALF_X) / RES)
+		var cj := roundi((q.z + HALF_Z) / RES)
+		for j in range(maxi(cj - 5, 0), mini(cj + 6, NZ)):
+			for i in range(maxi(ci - 5, 0), mini(ci + 6, NX)):
+				var dist := Vector2(gx(i) - q.x, gz(j) - q.z).length()
+				var id := j * NX + i
+				if dist < largura and (not perto.has(id) or dist < perto[id].x):
+					perto[id] = Vector2(dist, k)
+	var baixo := int(pts.size() * 0.39)
+	var cima := int(pts.size() * 0.60)
+	for id in perto:
+		var amostra: Vector2 = perto[id]
+		var t := amostra.y / (pts.size() - 1)
+		var peso := smoothstep(0.08, 0.76, t)
+		if alto:
+			peso = smoothstep(baixo + 4, cima - 4, amostra.y)
+		var piso := lerpf(inicio.y, fim.y, peso)
+		var w := (1 - smoothstep(3.8, largura, amostra.x)) * smoothstep(0, 5, amostra.y)
+		heights[id] = lerpf(heights[id], piso, w)
+		forest[id] *= 1.0 - w
+		if s in estradas or forma == "vila":
+			# A faixa de terra é visual. A trilha principal continua guiando a IA.
+			clearing[id] = maxf(clearing[id], 0.48 * (1.0 - smoothstep(1.5, 3.2, amostra.x)))
+	for k in pts.size():
+		pts[k].y = height_at(pts[k].x, pts[k].z)
+	if alto:
+		cordas.append({"base": pts[baixo], "topo": pts[cima], "toca": s})

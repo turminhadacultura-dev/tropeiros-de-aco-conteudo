@@ -29,13 +29,101 @@ const TRAS_Z := 0.95
 ## Os mourões da arena (onde a investida para). Estados próprios: investida,
 ## laco, coice e tonto (o travado do Zé).
 var troncos: Array[Vector3] = []
+var _no := -1
+var _outro := -1
+var _linha: MeshInstance3D
+var _armada_tarde := false
+var _sal: MeshInstance3D
+var _tempo_sal := 0.0
+
+
+func _mourao_perto() -> int:
+	for k in troncos.size():
+		if player.global_position.distance_to(troncos[k]) < 3.1:
+			return k
+	return -1
+
+
+func dica_arena() -> String:
+	if _outro >= 0:
+		return "Passe para o outro lado da corda."
+	if _no >= 0:
+		return "Feche o laço durante a investida [E]." if ato > 1 else "Amarre a outra ponta em outro mourão [E]."
+	if bolsa and bolsa.contar("sal") > 0 and estado == "rondando":
+		return "Mire no chão [E] para usar sal ou una dois mourões."
+	return "Una dois mourões com [E] para derrubar a mula."
+
+
+func foco(cam: Vector3, fwd: Vector3) -> String:
+	var k := _mourao_perto()
+	if k >= 0:
+		return "[E] Desatar a corda" if k == _no or _outro >= 0 else "[E] Amarrar a corda"
+	if bolsa and bolsa.contar("sal") > 0 and _tempo_sal <= 0 and estado == "rondando" and fwd.y < -0.4 and player.global_position.distance_to(centro) < raio - 1.5:
+		return "[E] Espalhar sal no chão ×%d" % bolsa.contar("sal")
+	return ""
+
+
+func interagir() -> void:
+	var k := _mourao_perto()
+	if k < 0:
+		if bolsa and _tempo_sal <= 0 and estado == "rondando" and bolsa.remover("sal"):
+			_sal = MeshInstance3D.new()
+			var b := MeshBuf.new()
+			Props.ell(b, Vector3.ZERO, Vector3(0.6,0.14,0.6), Color("fff5dc"))
+			_sal.mesh = b.to_mesh(Props.vc_mat())
+			get_parent().add_child(_sal)
+			_sal.global_position = player.global_position + Vector3.UP * 0.08
+			_tempo_sal = 10.0
+		return
+	if k == _no or _outro >= 0:
+		_desatar()
+	elif _no < 0:
+		_no = k
+	else:
+		_outro = k
+		_armada_tarde = estado == "investida" or (estado == "aviso" and ataque == "investida" and _t <= 0.55)
+		var a := troncos[_no] + Vector3.UP * 0.55
+		var b := troncos[k] + Vector3.UP * 0.55
+		_linha = MeshInstance3D.new()
+		var fio := BoxMesh.new()
+		fio.size = Vector3(0.075, 0.075, a.distance_to(b))
+		_linha.mesh = fio
+		_linha.material_override = Rig.mat(Color("f0bc63"), 0.9)
+		get_parent().add_child(_linha)
+		_linha.global_position = (a + b) / 2
+		_linha.look_at(b)
+
+
+func _desatar() -> void:
+	if is_instance_valid(_linha):
+		_linha.queue_free()
+	_no = -1
+	_outro = -1
+
+
+func _limpar_iscas() -> void:
+	_desatar()
+	_tempo_sal = 0
+	if is_instance_valid(_sal):
+		_sal.queue_free()
+
+
+func _tropecar(i: int) -> void:
+	estado = "tonto"
+	ataque = ""
+	_t = TONTO_TEMPO
+	_poeira.emitting = false
+	_estrelas.visible = true
+	travou.emit(i)
+	_dizer("tonto")
+	recarga["investida"] = _ataque("investida", "recarga", 4.5)
+
 
 var mule: Mule
 var rider: Tropeiro
 var fitas: Array[MeshInstance3D] = []
 var _chapas: Array[MeshInstance3D] = []
 var _corpo: AnimatableBody3D
-var _t := 0.0
 var _pausa := 1.5
 var _lado := 1.0
 var _lado_t := 0.0
@@ -68,9 +156,11 @@ func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, sounds: Dic
 	dados = p_dados
 	recarga = {"investida": 1.5, "laco": 3.0, "coice": 0.0}
 	_rng.seed = 4242
-	mule = Mule.new()
+	# A mula do Blender com o Zé montado (MulaZe); sem os .glb, a mula de peças (mula_blindada.glb) ou a de código.
+	mule = MulaZe.new() if MulaZe.disponivel() else Mule.new()
 	mule.name = "MulaBlindada"
 	add_child(mule)
+	mule.modelo_proprio = "personagens/mula_blindada"
 	mule.build("sela", 1871, sounds)
 	_blindar()
 	rider = Tropeiro.new()
@@ -98,7 +188,11 @@ func _blindar() -> void:
 	var ferro := Rig.mat(Color(0.42, 0.43, 0.45), 0.38)
 	var rebite := Rig.mat(Color(0.25, 0.22, 0.2), 0.5)
 	var b := mule.body
-	for s in [-1.0, 1.0]:
+	if mule is MulaZe:
+		_fitas_da_sela(b)   # a armadura já vem no modelo; só as fitas (o ponto fraco) são de código
+		return
+	var modelada := _chapas_do_modelo()
+	for s in ([] if modelada else [-1.0, 1.0]):
 		# Chapas dos lados: duas, sobrepostas como escamas.
 		for k in 2:
 			var mi := MeshInstance3D.new()
@@ -120,6 +214,9 @@ func _blindar() -> void:
 				rv.position = Vector3(s * 0.03, 0.17, -0.25 + r * 0.25)
 				mi.add_child(rv)
 	# Peitoral.
+	if modelada:
+		_fitas_da_sela(b)
+		return
 	var peito := MeshInstance3D.new()
 	var pm := BoxMesh.new()
 	pm.size = Vector3(0.66, 0.5, 0.05)
@@ -139,7 +236,42 @@ func _blindar() -> void:
 	test.position = Vector3(0, 0.2, 0.13)
 	mule.head.add_child(test)
 	_chapas.append(test)
-	# As três fitas de couro trançado que prendem a sela (cilha): vermelhas.
+	_fitas_da_sela(b)
+
+
+## As chapas de ferro do Blender (mula_blindada_chapas.glb: 6 placas com rebites, o peitoral e a
+## testeira). Cada uma vira um MeshInstance3D solto, para cair da mula como as de código.
+## Devolve false se o modelo não existe.
+func _chapas_do_modelo() -> bool:
+	if mule.modelo_proprio == "" or not Modelos.tem(mule.modelo_proprio + "_chapas"):
+		return false
+	var raiz := Modelos.criar(mule.modelo_proprio + "_chapas")
+	if raiz == null:
+		return false
+	var cabeca_no_corpo := mule.neck.transform * mule.head.transform   # a pose de descanso, ainda sem animar
+	for node: Node in raiz.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var xf := Transform3D()
+		var n: Node = mi
+		while n != null and n != raiz:
+			xf = (n as Node3D).transform * xf
+			n = n.get_parent()
+		var chapa := MeshInstance3D.new()
+		chapa.name = String(mi.name)
+		chapa.mesh = mi.mesh
+		if String(mi.name).contains("testeira"):
+			mule.head.add_child(chapa)
+			chapa.transform = cabeca_no_corpo.affine_inverse() * xf
+		else:
+			mule.body.add_child(chapa)
+			chapa.transform = xf
+		_chapas.append(chapa)
+	raiz.free()
+	return true
+
+
+## As três fitas de couro trançado que prendem a sela (cilha): vermelhas. É o ponto fraco do chefão.
+func _fitas_da_sela(b: Node3D) -> void:
 	_mat_fita = StandardMaterial3D.new()
 	_mat_fita.albedo_color = Color(0.78, 0.12, 0.08)
 	_mat_fita.roughness = 0.7
@@ -317,6 +449,7 @@ func alvo_do_golpe(p: Vector3, fwd: Vector3) -> String:
 
 ## No meio da arena, de frente para a trilha (de onde o jogador chega).
 func recolher() -> void:
+	_limpar_iscas()
 	global_position = centro + rumo * 1.5
 	rotation.y = atan2(-rumo.x, -rumo.z)
 	_assentar()
@@ -353,6 +486,7 @@ func acertar_ponto_fraco() -> int:
 
 ## Perdeu: a sela escorrega, o Zé cai e foge a pé; a mula fica, calma.
 func derrotar() -> void:
+	_limpar_iscas()
 	if estado in ["caindo", "vencido"]:
 		return
 	_limpar_avisos()
@@ -361,6 +495,9 @@ func derrotar() -> void:
 	_mat_fita.emission_energy_multiplier = 0.0
 	for f in fitas:
 		f.visible = false
+	if mule is MulaZe:
+		_derrotar_desmontando()
+		return
 	var gt := rider.global_transform
 	rider.get_parent().remove_child(rider)
 	add_child(rider)
@@ -402,6 +539,33 @@ func derrotar() -> void:
 		var t2 := create_tween()
 		t2.tween_property(c, "global_position:y", y, 0.5 + _rng.randf() * 0.3).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		t2.parallel().tween_property(c, "rotation:x", _rng.randf_range(-1.5, 1.5), 0.5)
+
+
+## A derrota com o modelo do Blender: o Zé DESMONTA (a animação do .glb) e, quando pisa no chão,
+## o Zé a pé entra no lugar dele, olha o jogador e foge correndo de costas.
+func _derrotar_desmontando() -> void:
+	var mz := mule as MulaZe
+	var rg := rider.global_transform
+	rider.get_parent().remove_child(rider)
+	add_child(rider)
+	rider.global_transform = rg
+	var dur := mz.ze_desmontar()
+	_voz().say("Ai! A sela!", 2.5)
+	await mz.ze_no_chao
+	var chao := mz.ze_posicao()
+	chao.y = world.height_at(chao.x, chao.z) if world else chao.y
+	var gt := Transform3D(mz.global_basis, chao)
+	_ze_pe = _criar_ze_a_pe(gt)
+	mz.esconder_ze()
+	if _ze_pe != null:
+		_ze_pe.global_position = chao
+		_ze_pe.tocar("parado_olhando")
+	await get_tree().create_timer(0.8).timeout
+	estado = "vencido"
+	_fuga_t = 8.0
+	_voz().say("O Corvo vai saber disso!", 3.0)
+	if _ze_pe != null:
+		_ze_pe.tocar("correr_de_costas")
 
 
 func _entrar_aviso(a: String) -> void:
@@ -463,6 +627,21 @@ func _process(delta: float) -> void:
 		return
 	_andou = 0.0
 	_descontar_recargas(delta)
+	if _tempo_sal > 0:
+		_tempo_sal -= delta
+		if _tempo_sal <= 0:
+			_sal.queue_free()
+		elif estado == "rondando":
+			var dir := (_sal.global_position - global_position).slide(Vector3.UP)
+			if dir.length() < 1.4:
+				_tempo_sal = 0
+				_sal.queue_free()
+				_tropecar(-1)
+			else:
+				_olhar_jogador(delta, 3.0)
+				_mover(dir.normalized(), delta * 3.8)
+				_assentar()
+			return
 	match estado:
 		"guarda":
 			_olhar_jogador(delta, 2.0)
@@ -539,8 +718,12 @@ func _rondar(delta: float) -> void:
 		_lado = -_lado
 	var tan := Vector3(-dir.z, 0, dir.x) * _lado
 	var mv := dir * clampf((d - RONDA_DIST) * 0.5, -1.0, 1.0) + tan * 0.7
+	if ato == 3:
+		var radial := (global_position - centro).slide(Vector3.UP)
+		if radial.length() > 0.2:
+			mv = radial.normalized().rotated(Vector3.UP, PI * 0.5) + radial.normalized() * clampf((7.0 - radial.length()) * 0.5, -1, 1)
 	if mv.length() > 0.01:
-		_mover(mv.normalized(), RONDA_VEL * delta)
+		_mover(mv.normalized(), RONDA_VEL * delta * (1.8 if ato == 3 else 1.0))
 	_olhar_jogador(delta, 3.0)
 	_pausa -= delta
 	if _pausa > 0.0:
@@ -561,13 +744,13 @@ func _avisar(delta: float) -> void:
 		"investida":
 			# Segue o jogador até 70% do aviso; depois trava a mira (quem pula
 			# para o lado na hora certa escapa).
-			if ia and player and _t > total * 0.3:
+			if ia and player and _t > total * 0.3 + (0.35 if avisado else 0.0):
 				_alvo = player.global_position
 				_mirar(_alvo)
 			mule.body.rotation.x = sin(_t * 18.0) * 0.05 - 0.06
 			_desenhar_faixa()
 		"laco":
-			if ia and player and _t > total * 0.3:
+			if ia and player and _t > total * 0.3 + (0.35 if avisado else 0.0):
 				_alvo = player.global_position
 			_olhar_jogador(delta, 4.0)
 			_laco_cabeca.rotation.y += delta * 14.0
@@ -614,19 +797,25 @@ func _investir(delta: float) -> void:
 	var antes := global_position
 	_mover(_rumo, passo)
 	_poeira.emitting = true
+	if _outro >= 0:
+		var a := troncos[_no].slide(Vector3.UP)
+		var b := troncos[_outro].slide(Vector3.UP)
+		var p := global_position.slide(Vector3.UP)
+		if Geometry3D.get_closest_point_to_segment(p, a, b).distance_to(p) < 0.8:
+			_desatar()
+			if ato == 1 or _armada_tarde:
+				_tropecar(-1)
+				return
+			_falar("Já vi essa corda!")
+			var salto := mule.create_tween()
+			salto.tween_property(mule, "position:y", mule.position.y + 0.8, 0.16)
+			salto.tween_property(mule, "position:y", mule.position.y, 0.18)
 	# Bateu num mourão: a mula fica tonta.
 	for i in troncos.size():
 		var tp := troncos[i]
 		if Vector2(global_position.x - tp.x, global_position.z - tp.z).length() < 1.45:
 			global_position = antes
-			estado = "tonto"
-			ataque = ""
-			_t = TONTO_TEMPO
-			_poeira.emitting = false
-			_estrelas.visible = true
-			travou.emit(i)
-			_dizer("tonto")
-			recarga["investida"] = _ataque("investida", "recarga", 4.5)
+			_tropecar(i)
 			return
 	# Atropelou o jogador (uma vez por investida).
 	if player and not _acertou_nesta and dist_corpo(player.global_position) < 0.95:

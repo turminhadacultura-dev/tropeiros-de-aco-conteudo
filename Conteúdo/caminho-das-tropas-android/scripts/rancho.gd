@@ -12,7 +12,84 @@ const MADEIRA := Color(0.36, 0.25, 0.16)
 const SAPE := Color(0.74, 0.62, 0.36)
 const SAPE_ESCURO := Color(0.58, 0.47, 0.26)
 
+## Os pousos da Fase 1 que têm o conjunto todo feito no Blender (casa, galpão, palanque, cerca,
+## bandeirolas e rede, na posição montada lá): nome do pouso -> modelo e onde fica a porta
+## (o [E] de dormir), no sistema local. Fora da Fase 1 (ou sem o .glb) vale a montagem por código.
+const POUSOS_MODELADOS := {
+	"Pouso de Ponta Grossa": {"modelo": "pouso_viamao", "porta": Vector3(0.6, 1.2, 4.5)},       # casa de taipa
+	"Pouso de Santana do Iapó": {"modelo": "pouso_iapo", "porta": Vector3(-3.6, 1.2, 4.5)},      # madeira + taipa
+	"Pouso do Piraí": {"modelo": "pouso_madeira", "porta": Vector3(-1.8, 1.2, 3.9)},             # casa de madeira
+	"Pouso de Jaguariaíva": {"modelo": "pouso_mista", "porta": Vector3(0.1, 1.2, 4.3)},          # casa mista
+}
+
+## Pousos das Fases 3 a 10 (modelos do GPT, `cenario/pouso_<nome>.glb`): 3 variantes por fase, sorteadas entre as 4 paradas.
+## Porta de dormir no sistema local do jogo (o `Modelos.criar` gira o modelo meia volta: (-x, z, y) do Blender).
+const POUSOS_FASES := {
+	3: [
+		{"modelo": "pouso_peabiru_abrigo_laje", "porta": Vector3(0, 1.2, 3.4)},
+		{"modelo": "pouso_peabiru_casa_subterranea", "porta": Vector3(0, 1.2, 3.925)},
+		{"modelo": "pouso_peabiru_oca_comprida", "porta": Vector3(0, 1.2, 3.4)},
+	],
+	4: [
+		{"modelo": "pouso_furnas_boca_furna", "porta": Vector3(0, 1.2, 4.18)},
+		{"modelo": "pouso_furnas_cabana_reflexo", "porta": Vector3(0, 1.2, 3.28)},
+		{"modelo": "pouso_furnas_cupula_cristal", "porta": Vector3(0, 1.2, 3.825)},
+	],
+	5: [
+		{"modelo": "pouso_iapo_casa_barqueiro", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_iapo_galpao_balsa", "porta": Vector3(-2, 1.2, 3.98)},
+		{"modelo": "pouso_iapo_trapiche_palafita", "porta": Vector3(0, 2.9, 3.559)},
+	],
+	6: [
+		{"modelo": "pouso_capao_capela_taipa", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_capao_casa_agregado", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_capao_paiol", "porta": Vector3(0, 1.9, 3.444)},
+	],
+	7: [
+		{"modelo": "pouso_arenito_abrigo_torre", "porta": Vector3(0, 1.2, 3.625)},
+		{"modelo": "pouso_arenito_lapa_acampamento", "porta": Vector3(0, 1.2, 3.4)},
+		{"modelo": "pouso_arenito_rancho_encostado", "porta": Vector3(0, 1.2, 3.18)},
+	],
+	8: [
+		{"modelo": "pouso_vila_casa_pasto", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_vila_estalagem_patio", "porta": Vector3(2, 1.2, 3.88)},
+		{"modelo": "pouso_vila_sobrado_sacada", "porta": Vector3(0, 1.2, 3.505)},
+	],
+	9: [
+		{"modelo": "pouso_geada_abrigo_serraria", "porta": Vector3(-3, 1.2, 3.98)},
+		{"modelo": "pouso_geada_cabana_toras", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_geada_rancho_pinhao", "porta": Vector3(0, 1.2, 3.18)},
+	],
+	10: [
+		{"modelo": "pouso_guartela_abrigo_quatro_eras", "porta": Vector3(0, 1.2, 3.18)},
+		{"modelo": "pouso_guartela_gruta_fachada", "porta": Vector3(0, 1.2, 3.93)},
+		{"modelo": "pouso_guartela_plataforma_cornija", "porta": Vector3(0, 3.2, 4)},
+	],
+}
+
+## As estações da Fase 2 que têm o prédio feito no Blender (casa, plataforma, rampas e o que mais houver):
+## nome da estação -> modelo, altura do piso da plataforma no modelo, onde fica a porta de dormir (os
+## fundos) e, se o modelo traz o quadro de horários e a mesa do mestre, onde ficam (sistema local).
+## Sem o .glb vale a montagem por código (`_estacao`). O modelo tem a linha do trilho na origem e entra
+## a `LINHA_Z` do terreiro, com o topo do trilho (`TRILHO_MODELO`) na altura do trilho da fase.
+const ESTACOES_MODELADAS := {
+	"Estação de Ponta Grossa": {"modelo": "estacao_grande", "plataforma": 0.62, "porta": Vector3(0, 1.2, -4.2)},
+	"Estação de Castro": {"modelo": "estacao_trilhos", "plataforma": 0.78, "porta": Vector3(0, 1.2, -5.4),
+		"quadro": Vector3(1.66, 2.31, -11.14), "quadro_largura": 0.88, "mesa": Vector3(-3.58, 1.41, -12.96)},
+	"Estação de Piraí": {"modelo": "estacao_pequena", "plataforma": 0.62, "porta": Vector3(0, 1.2, -6.1)},
+	"Estação de Jaguariaíva": {"modelo": "estacao_trilhos", "plataforma": 0.78, "porta": Vector3(0, 1.2, -5.4),
+		"quadro": Vector3(1.66, 2.31, -11.14), "quadro_largura": 0.88, "mesa": Vector3(-3.58, 1.41, -12.96)},
+}
+## Peças dos pousos do GPT que não ganham colisão (começam com um destes nomes).
+const SEM_COLISAO := ["apoio", "vidro", "janela", "moldura", "fecho", "porta", "tabuas", "batente", "sacada"]
+const LINHA_Z := -17.0
+const TRILHO_MODELO := 0.41
+
 var nome := ""
+## O modelo do conjunto do pouso (de `POUSOS_MODELADOS`), ou "" para montar por código.
+var pouso_modelo := ""
+## Porta de dormir do `pouso_modelo` quando ele vem de `POUSOS_FASES` (senão vale `POUSOS_MODELADOS`).
+var pouso_porta := Vector3.INF
 ## Na Fase 2 (Caminho dos Trilhos, 1901) o pouso é uma estação de trem.
 var estacao := false
 var _body: StaticBody3D
@@ -34,13 +111,20 @@ func build(p_nome: String, seed_value: int, p_estacao: bool = false, trilho_y: f
 	add_child(_body)
 	var b := MeshBuf.new()
 	if estacao:
-		_estacao(b, trilho_y)
+		var em := ESTACOES_MODELADAS.get(nome, {}) as Dictionary
+		if em.is_empty() or not _estacao_modelada(b, em, trilho_y):
+			_estacao(b, trilho_y)
 		_palanque(b, Vector3(9.5, 0, 1.0))
 		var me := MeshInstance3D.new()
 		me.mesh = b.to_mesh(Props.vc_mat())
 		add_child(me)
 		_placa(Vector3(7.5, 0, -4.0))
 		_cerca(Vector3(-8.0, 0, 11.0), 0.35)
+		_enfeites_da_estacao(trilho_y)
+		_lamparina()
+		return
+	if pouso_modelo != "" and _pouso_modelado():
+		_placa(Vector3(5.5, 0, -10.5))
 		_lamparina()
 		return
 	_casa(b, Vector3(rng.randf_range(-2.0, 2.0), 0, 9.0), rng.randf_range(-0.15, 0.15))
@@ -56,6 +140,26 @@ func build(p_nome: String, seed_value: int, p_estacao: bool = false, trilho_y: f
 	_lamparina()
 
 
+## O conjunto do pouso feito no Blender: casa, galpão e palanque são sólidos; a cerca, as
+## bandeirolas e a rede só enfeitam. Devolve false se o modelo não existe.
+func _pouso_modelado() -> bool:
+	var m := Modelos.criar("cenario/" + pouso_modelo)
+	if m == null:
+		return false
+	add_child(m)
+	for mi: Node in m.find_children("*", "MeshInstance3D", true, false):
+		var n := str(mi.name)
+		if pouso_porta != Vector3.INF:
+			# Pouso do GPT: tudo é sólido, menos os apoios e os detalhes finos (janela, porta, moldura...).
+			if not SEM_COLISAO.any(func(s: String) -> bool: return n.begins_with(s)):
+				(mi as MeshInstance3D).create_trimesh_collision()
+		elif n.begins_with("casa") or n.begins_with("galpao") or n.begins_with("palanque"):
+			(mi as MeshInstance3D).create_trimesh_collision()
+	var porta: Vector3 = pouso_porta if pouso_porta != Vector3.INF else (POUSOS_MODELADOS.get(nome, {}) as Dictionary).get("porta", porta_local)
+	porta_local = porta
+	return true
+
+
 ## Luz da porta (lamparina lá dentro), só aparece à noite e de perto.
 func _lamparina() -> void:
 	var lamp := OmniLight3D.new()
@@ -66,7 +170,7 @@ func _lamparina() -> void:
 	lamp.distance_fade_enabled = true
 	lamp.distance_fade_begin = 70.0
 	lamp.distance_fade_length = 20.0
-	lamp.position = Vector3(0, 1.4, 8.0)
+	lamp.position = Vector3(porta_local.x, 1.4, porta_local.z + 0.8) if pouso_modelo != "" else Vector3(0, 1.4, 8.0)
 	add_child(lamp)
 
 
@@ -322,23 +426,87 @@ func _estacao(b: MeshBuf, trilho_y: float) -> void:
 		Props.tube(b, PackedVector3Array([cx + Vector3(0, y, 0), cx + Vector3(0, y + 0.08, 0)]), 1.7, Color(0.2, 0.2, 0.21), 14)
 	Props.ell(b, cx + Vector3(0, 7.35, 0), Vector3(1.75, 0.6, 1.75), ZINCO)
 	Props.tube(b, PackedVector3Array([cx + Vector3(0, 5.6, -1.6), cx + Vector3(0, 4.9, -2.6)]), 0.14, Color(0.2, 0.2, 0.21), 8)
-	# O quadro de horários na parede da frente, ao lado da porta.
-	_box(b, c + Vector3(-1.75, 1.75, -d - 0.16), Vector3(0.62, 0.45, 0.03), Color(0.1, 0.1, 0.09), Basis())
+	# O quadro de horários na parede da frente, ao lado da porta, e a mesa do relógio de bolso.
+	_quadro_da_estacao(b, c + Vector3(-1.75, 1.75, -d - 0.16), 1.24)
+	_mesa_do_mestre(b, topo)
+
+
+## Os enfeites da estação feitos no Blender: a torre d'água da locomotiva (só quando o prédio é
+## modelado, que não a traz), o sinal ferroviário ao lado da linha e o relógio na parede da frente.
+func _enfeites_da_estacao(trilho_y: float) -> void:
+	var em := ESTACOES_MODELADAS.get(nome, {}) as Dictionary
+	var dy := trilho_y - TRILHO_MODELO
+	if not em.is_empty():
+		var torre := Modelos.criar("cenario/torre_agua")
+		if torre != null:
+			torre.position = Vector3(-16.5, 0.0, -12.0)
+			add_child(torre)
+			for mi: Node in torre.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).create_trimesh_collision()
+	var sinal := Modelos.criar("cenario/sinal_ferroviario")
+	if sinal != null:
+		sinal.position = Vector3(12.0, maxf(dy, 0.0), LINHA_Z - 2.6)
+		add_child(sinal)
+	if not em.is_empty():
+		var rel := Modelos.criar("cenario/relogio_estacao")
+		if rel != null:
+			rel.position = Vector3(-1.5, 2.3 + dy, -11.22)
+			add_child(rel)
+
+
+## A estação feita no Blender no lugar da de código: o prédio e a plataforma são sólidos. Devolve
+## false se o modelo não existe. O quadro de horários (o texto) e a mesa do relógio de bolso ficam por
+## código quando o modelo não os traz.
+func _estacao_modelada(b: MeshBuf, em: Dictionary, trilho_y: float) -> bool:
+	var m := Modelos.criar("cenario/" + str(em["modelo"]))
+	if m == null:
+		return false
+	var dy := trilho_y - TRILHO_MODELO
+	m.position = Vector3(0.0, dy, LINHA_Z)
+	add_child(m)
+	for mi: Node in m.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).create_trimesh_collision()
+	var topo := float(em["plataforma"]) + dy
+	plataforma_topo = topo
+	porta_local = em["porta"]
+	# O chão do prédio acompanha o trilho: se o trilho está mais alto que o terreiro, um sócalo de
+	# tábuas fecha o vão embaixo (senão a estação ficaria suspensa).
+	if dy > 0.02:
+		_box(b, Vector3(0, (dy - 1.5) * 0.5, -11.0), Vector3(7.0, (dy + 1.5) * 0.5, 4.4), TABUA_ESCURA, Basis(), true)
+	if em.has("quadro"):
+		_quadro_da_estacao(null, (em["quadro"] as Vector3) + Vector3(0, dy, 0), float(em.get("quadro_largura", 0.88)))
+	else:
+		_quadro_da_estacao(b, Vector3(-1.75, 1.75, -10.9), 1.24)
+	if em.has("mesa"):
+		relogio_local = (em["mesa"] as Vector3) + Vector3(0, dy, 0)
+	else:
+		_mesa_do_mestre(b, topo)
+	return true
+
+
+## O quadro de horários na parede da frente. Com `b`, desenha também a tabuleta escura (as estações
+## cujo modelo não traz uma); sem ele, só o texto (o modelo já tem a tabuleta).
+func _quadro_da_estacao(b: MeshBuf, centro: Vector3, largura: float) -> void:
+	if b != null:
+		_box(b, centro, Vector3(largura * 0.5, 0.45, 0.03), Color(0.1, 0.1, 0.09), Basis())
 	_quadro = Label3D.new()
 	_quadro.font_size = 30
-	_quadro.pixel_size = 0.0026
+	_quadro.pixel_size = 0.0026 * largura / 1.24
 	_quadro.outline_size = 0
 	_quadro.modulate = Color(0.95, 0.93, 0.85)
 	_quadro.double_sided = false
 	_quadro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_quadro.width = 430.0
 	_quadro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_quadro.position = c + Vector3(-1.75, 1.75, -d - 0.2)
+	_quadro.position = centro + Vector3(0, 0, -0.04)
 	_quadro.rotation.y = PI
 	_quadro.text = "HORÁRIO DOS TRENS"
 	add_child(_quadro)
-	# A mesa do mestre de estação: uma caixa de ferramentas na plataforma, onde
-	# fica o relógio de bolso (o desafio da era da Fase 2).
+
+
+## A mesa do mestre de estação: uma caixa de ferramentas na plataforma, onde fica o relógio de bolso
+## (o desafio da era da Fase 2).
+func _mesa_do_mestre(b: MeshBuf, topo: float) -> void:
 	var mesa := Vector3(3.6, topo, -12.8)
 	_box(b, mesa + Vector3(0, 0.25, 0), Vector3(0.55, 0.25, 0.38), Color(0.36, 0.26, 0.16), Basis())
 	_box(b, mesa + Vector3(0, 0.51, 0), Vector3(0.58, 0.03, 0.41), Color(0.44, 0.33, 0.2), Basis())

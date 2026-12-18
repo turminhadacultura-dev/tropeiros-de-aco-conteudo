@@ -35,7 +35,10 @@ var steps: Dictionary = {}
 var riding := false
 var crouching := false
 ## Multiplica a velocidade (o veneno da jararaca deixa o passo lento).
+var ritmo_viagem := 1.0
 var speed_mult := 1.0
+## As botas de morro (3ª fenda): a subida cansa bem menos.
+var botas := false
 ## Multiplica a gravidade (a Fase 4: o ar oscila entre leve e pesada).
 var gravity_mult := 1.0
 ## Nadar: o corpo boia na água funda (a corredeira do Iapó).
@@ -54,6 +57,7 @@ var _bob := 0.0
 var _last_step_phase := 0.0
 var _step_player: AudioStreamPlayer3D
 var _rng := RandomNumberGenerator.new()
+var reduzir_movimento := false
 var _tremor := 0.0
 var _tremor_forca := 0.0
 
@@ -217,8 +221,13 @@ func _physics_process(delta: float) -> void:
 		if mv.length() > 0.01 and n.y > 0.2:
 			subida = -Vector2(n.x, n.z).dot(Vector2(mv.x, mv.z).normalized()) / n.y
 			if subida > 0.06:
-				speed *= clampf(1.0 - (subida - 0.06) * (1.1 if riding else 2.2), 0.4 if riding else 0.32, 1.0)
-	speed *= speed_mult
+				var cansaco := 1.1 if riding else 2.2
+				var piso := 0.4 if riding else 0.32
+				if botas:
+					cansaco *= 0.35
+					piso = 0.75
+				speed *= clampf(1.0 - (subida - 0.06) * cansaco, piso, 1.0)
+	speed *= speed_mult * ritmo_viagem
 	_running = running and input.length() > 0.1 and not crouching
 	var dir := (transform.basis * Vector3(input.x, 0.0, input.y))
 	dir.y = 0.0
@@ -229,6 +238,8 @@ func _physics_process(delta: float) -> void:
 	if nado:
 		alvo += correnteza
 	var accel := 10.0 if is_on_floor() else 3.0
+	if world != null and world.forma == "bosque_gelo" and global_position.y < world.water_level + 0.3 and is_on_floor() and not crouching:
+		accel = 1.65
 	if nado:
 		# A água arrasta: o corpo entra devagar na velocidade nova.
 		accel = 2.5
@@ -282,7 +293,7 @@ func tremor(forca: float, duracao: float) -> void:
 func _tremor_camera(delta: float) -> void:
 	if _tremor > 0.0:
 		_tremor -= delta
-		var amp := _tremor_forca * clampf(_tremor / 0.35, 0.0, 1.0)
+		var amp := _tremor_forca * (0.2 if reduzir_movimento else 1.0) * clampf(_tremor / 0.35, 0.0, 1.0)
 		camera.position = Vector3(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), 0.0) * amp * 0.05
 		camera.rotation.z = randf_range(-1.0, 1.0) * amp * 0.03
 		return

@@ -1,0 +1,392 @@
+{
+  "borduna": {
+    "id": "borduna",
+    "nome": "Borduna",
+    "tipo": "equipamento",
+    "origem": "fenda_1",
+    "efeito": {},
+    "ajuda_em": [
+      1
+    ],
+    "texto_diario": "Guardei a borduna junto do rebenque.",
+    "icone": "borduna",
+    "implementado": true,
+    "proposta": false
+  },
+  "sal": {
+    "id": "sal",
+    "nome": "Saco de sal",
+    "tipo": "material",
+    "origem": "fenda_1",
+    "efeito": {
+      "quantidade": 3
+    },
+    "ajuda_em": [
+      1
+    ],
+    "texto_diario": "O sal que levo na tropa pode atrair a mula de Zé.",
+    "icone": "sal",
+    "implementado": true,
+    "proposta": true
+  },
+  "botas": {
+    "id": "botas",
+    "nome": "Botas de morro",
+    "tipo": "equipamento",
+    "origem": "fenda_3",
+    "efeito": {},
+    "ajuda_em": [
+      3,
+      4
+    ],
+    "texto_diario": "Com as botas firmes, salto mais alto na pedra.",
+    "icone": "botas",
+    "implementado": true,
+    "proposta": false
+  },
+  "couro": {
+    "id": "couro",
+    "nome": "Cantil de couro cru",
+    "tipo": "agua",
+    "origem": "fenda_3",
+    "efeito": {
+      "extra": 2
+    },
+    "ajuda_em": [
+      3,
+      4
+    ],
+    "texto_diario": "Cabem mais dois goles para a subida.",
+    "icone": "couro",
+    "implementado": true,
+    "proposta": true
+  },
+  "madrinha": {
+    "id": "madrinha",
+    "nome": "Mula madrinha",
+    "tipo": "equipamento",
+    "origem": "fenda_5",
+    "efeito": {},
+    "ajuda_em": [
+      5
+    ],
+    "texto_diario": "A madrinha acompanha a tropa até o rio.",
+    "icone": "madrinha",
+    "implementado": true,
+    "proposta": false
+  },
+  "bruaca": {
+    "id": "bruaca",
+    "nome": "Bruaca extra",
+    "tipo": "material",
+    "origem": "fenda_5",
+    "efeito": {
+      "espacos": 2
+    },
+    "ajuda_em": [
+      5
+    ],
+    "texto_diario": "Reservei uma bruaca para a carga da madrinha.",
+    "icone": "bruaca",
+    "implementado": false,
+    "proposta": true
+  },
+  "arreio": {
+    "id": "arreio",
+    "nome": "Arreio",
+    "tipo": "material",
+    "origem": "fenda_7",
+    "efeito": {},
+    "ajuda_em": [
+      7
+    ],
+    "texto_diario": "Guardei o arreio de couro para a subida da torre.",
+    "icone": "arreio",
+    "implementado": true,
+    "proposta": false
+  },
+  "curado": {
+    "id": "curado",
+    "nome": "Charque curado",
+    "tipo": "provisao",
+    "origem": "fenda_7",
+    "efeito": {
+      "quantidade": 3,
+      "fome": 1
+    },
+    "ajuda_em": [
+      7
+    ],
+    "texto_diario": "Uma porção basta para matar a fome na estrada.",
+    "icone": "curado",
+    "implementado": true,
+    "proposta": true
+  },
+  "facao": {
+    "id": "facao",
+    "nome": "Facão",
+    "tipo": "equipamento",
+    "origem": "fenda_9",
+    "efeito": {},
+    "ajuda_em": [
+      9
+    ],
+    "texto_diario": "Levo o facão à cintura na mata gelada.",
+    "icone": "facao",
+    "implementado": true,
+    "proposta": false
+  },
+  "manta": {
+    "id": "manta",
+    "nome": "Manta de lã",
+    "tipo": "equipamento",
+    "origem": "fenda_9",
+    "efeito": {
+      "reducao": 0.5
+    },
+    "ajuda_em": [
+      9
+    ],
+    "texto_diario": "A lã conserva o calor enquanto procuro abrigo.",
+    "icone": "manta",
+    "implementado": true,
+    "proposta": true
+  },
+  "laco": {
+    "id": "laco",
+    "nome": "Laço de couro",
+    "tipo": "ferramenta",
+    "origem": "chefe_1",
+    "efeito": {
+      "alcance": 8,
+      "recarga": 3,
+      "alvos": [
+        "vigia",
+        "chave",
+        "tora"
+      ],
+      "cone": 0.96
+    },
+    "ajuda_em": [
+      2
+    ],
+    "texto_diario": "Com o laço de Zé, puxo o que está fora do alcance.",
+    "icone": "laco",
+    "implementado": true,
+    "proposta": true
+  },
+  "capacete": {
+    "id": "capacete",
+    "nome": "Capacete de ferroviário",
+    "tipo": "equipamento",
+    "origem": "chefe_2",
+    "efeito": {
+      "golpes": 1
+    },
+    "ajuda_em": [
+      3
+    ],
+    "texto_diario": "O capacete da ferrovia segura o primeiro golpe da luta.",
+    "icone": "capacete",
+    "implementado": true,
+    "proposta": true
+  },
+  "cuia": {
+    "id": "cuia",
+    "nome": "Cuia de erva-mate",
+    "tipo": "provisao",
+    "origem": "chefe_3",
+    "efeito": {
+      "quantidade": 5,
+      "goles": 1,
+      "aviso": 0.3,
+      "calor": 0.2
+    },
+    "ajuda_em": [
+      4
+    ],
+    "texto_diario": "Na trilha do Peabiru, guardei a cuia para preparar mate junto ao fogo. [Revisar: confirmar fonte sobre o uso da erva-mate pelos guaranis]",
+    "icone": "cuia",
+    "implementado": true,
+    "proposta": true
+  },
+  "caco": {
+    "id": "caco",
+    "nome": "Caco de espelho",
+    "tipo": "ferramenta",
+    "origem": "chefe_4",
+    "efeito": {
+      "alcance": 3,
+      "recarga": 5
+    },
+    "ajuda_em": [
+      5,
+      7
+    ],
+    "texto_diario": "Um fio de luz atravessa o vidro das Furnas.",
+    "icone": "caco",
+    "implementado": true,
+    "proposta": true
+  },
+  "alpargatas": {
+    "id": "alpargatas",
+    "nome": "Alpargatas de lona",
+    "tipo": "equipamento",
+    "origem": "chefe_5",
+    "efeito": {
+      "ruido": 0.5
+    },
+    "ajuda_em": [
+      6
+    ],
+    "texto_diario": "A sola de lona abafa meus passos perto dos vigias.",
+    "icone": "alpargatas",
+    "implementado": true,
+    "proposta": true
+  },
+  "fazenda": {
+    "id": "fazenda",
+    "nome": "Rapadura da fazenda",
+    "tipo": "provisao",
+    "origem": "chefe_6",
+    "efeito": {
+      "quantidade": 3,
+      "velocidade": 0.1,
+      "segundos": 90,
+      "fome": 0.2
+    },
+    "ajuda_em": [
+      7
+    ],
+    "texto_diario": "Guardei açúcar da fazenda para correr na arena.",
+    "icone": "fazenda",
+    "implementado": true,
+    "proposta": true
+  },
+  "garra": {
+    "id": "garra",
+    "nome": "Garra do Corvo",
+    "tipo": "ferramenta",
+    "origem": "chefe_7",
+    "efeito": {
+      "alcance": 12,
+      "recarga": 4
+    },
+    "ajuda_em": [
+      8
+    ],
+    "texto_diario": "A garra alcança as argolas acima da trilha.",
+    "icone": "garra",
+    "implementado": true,
+    "proposta": true
+  },
+  "pederneira": {
+    "id": "pederneira",
+    "nome": "Pederneira e aço",
+    "tipo": "ferramenta",
+    "origem": "chefe_8",
+    "efeito": {
+      "alcance": 2,
+      "recarga": 1
+    },
+    "ajuda_em": [
+      9
+    ],
+    "texto_diario": "Uma faísca para o fogo na cerração.",
+    "icone": "pederneira",
+    "implementado": true,
+    "proposta": true
+  },
+  "lenha": {
+    "id": "lenha",
+    "nome": "Lenha",
+    "tipo": "material",
+    "origem": "chefe_8",
+    "efeito": {
+      "quantidade": 3
+    },
+    "ajuda_em": [
+      9
+    ],
+    "texto_diario": "Separei gravetos secos para a geada.",
+    "icone": "lenha",
+    "implementado": true,
+    "proposta": true
+  },
+  "degelo": {
+    "id": "degelo",
+    "nome": "Cantil do degelo",
+    "tipo": "agua",
+    "origem": "chefe_9",
+    "efeito": {
+      "vida": 0.5,
+      "sede": 1,
+      "calor": 1
+    },
+    "ajuda_em": [
+      10
+    ],
+    "texto_diario": "Guardei a água do degelo para a última luta.",
+    "icone": "degelo",
+    "implementado": true,
+    "proposta": true
+  },
+  "insignia": {
+    "id": "insignia",
+    "nome": "Insígnia do Tropeiro de Aço",
+    "tipo": "marca",
+    "origem": "chefe_10",
+    "efeito": {},
+    "ajuda_em": [],
+    "texto_diario": "A insígnia guarda a memória das dez travessias.",
+    "icone": "insignia",
+    "implementado": true,
+    "proposta": true
+  },
+  "lampiao": {
+    "id": "lampiao",
+    "nome": "Lampião",
+    "tipo": "ferramenta",
+    "origem": "toca_2",
+    "efeito": {},
+    "ajuda_em": [
+      2
+    ],
+    "texto_diario": "O lampião ilumina a linha de ferro.",
+    "icone": "lampiao",
+    "implementado": false,
+    "proposta": true
+  },
+  "ampulheta": {
+    "id": "ampulheta",
+    "nome": "Ampulheta",
+    "tipo": "ferramenta",
+    "origem": "toca_4",
+    "efeito": {
+      "alcance": 0,
+      "recarga": 0
+    },
+    "ajuda_em": [
+      4,
+      10
+    ],
+    "texto_diario": "Trouxe das Furnas um punhado de tempo.",
+    "icone": "ampulheta",
+    "implementado": true,
+    "proposta": true
+  },
+  "corda": {
+    "id": "corda",
+    "nome": "Corda da tropa",
+    "tipo": "ferramenta",
+    "origem": "toca_7",
+    "efeito": {},
+    "ajuda_em": [
+      7
+    ],
+    "texto_diario": "A corda da tropa me firma no arenito.",
+    "icone": "corda",
+    "implementado": false,
+    "proposta": true
+  }
+}

@@ -10,6 +10,7 @@ uniform vec2 half_size = vec2(192.0, 1280.0);
 uniform float cell_res = 2.0;
 uniform vec2 grid_n = vec2(193.0, 1281.0);
 uniform float spacing = 0.5;
+uniform vec2 arena = vec2(9000.0);
 uniform float radius = 40.0;
 uniform float water_level = 0.0;
 uniform vec3 player_pos = vec3(0.0);
@@ -51,6 +52,7 @@ void vertex() {
 	s *= 1.0 - 0.45 * m.g;
 	s *= 1.0 - 0.8 * m.b;
 	s *= step(water_level + 0.1, h);
+	s *= smoothstep(14.0, 16.8, length(wxz-arena));
 	// A fase decide quanto capim aparece (o corte é sobre os tufos de menos sorte).
 	s *= step(clamp(0.18 * (2.0 - grama), 0.0, 0.9), r3);
 
@@ -59,7 +61,9 @@ void vertex() {
 	float sa = sin(a);
 	vec3 v = VERTEX;
 	v.xz = vec2(v.x * ca - v.z * sa, v.x * sa + v.z * ca);
-	float tall = 0.55 + r1 * 0.9 + m.g * -0.3;
+	float mancha = textureLod(noise_tex, wxz * 0.045, 0.0).r;
+	s *= smoothstep(0.26, 0.42, mancha);
+	float tall = (0.44 + r1 * 0.95 - m.g * 0.3) * mix(0.68, 1.16, mancha);
 	float t = clamp(v.y / 0.6, 0.0, 1.0);
 	v.y *= tall;
 
@@ -83,8 +87,7 @@ void vertex() {
 	v_var = r3;
 	v_flower = step(0.985, r1) * step(0.5, t);
 	float n1 = texture(noise_tex, wxz * 0.004).r;
-	float n2 = texture(noise_tex, wxz * 0.045).r;
-	v_patch = smoothstep(0.3, 0.75, n1 + (n2 - 0.5) * 0.35);
+	v_patch = smoothstep(0.3, 0.75, n1 + (mancha - 0.5) * 0.35);
 }
 
 void fragment() {

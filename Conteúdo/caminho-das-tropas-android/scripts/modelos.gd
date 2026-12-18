@@ -61,6 +61,16 @@ static func criar(nome: String, colisao: bool = false) -> Node3D:
 	return root
 
 
+## Como `criar`, mas SEM o giro de meia volta: a frente do Blender (−Y) fica virada para +Z,
+## que é o que o enigma da bruaca e o esconderijo da fenda (orientado por `rotation.y`) esperam.
+static func criar_sem_giro(nome: String) -> Node3D:
+	var p := caminho(nome)
+	if p == "":
+		return null
+	var cena := load(p) as PackedScene
+	return cena.instantiate() as Node3D if cena != null else null
+
+
 ## Traz uma peça do modelo (o objeto com esse nome no Blender) para a raiz,
 ## para o jogo poder mexer nela: a fita que balança, o papel que some quando o
 ## jogador arranca o bilhete, a luz do lampião, as asas da libélula.

@@ -132,9 +132,9 @@ func setup(w: WorldGen, p_player: Node3D, composition: Array, start_frac: float,
 			m["gap"] = 1.6
 			_add_body(t, CapsuleShape3D.new(), 0.3, 1.7)
 		else:
-			var mu := Mule.new()
-			add_child(mu)
 			var kind := "sela" if tipo == "sela_cavaleiro" else tipo
+			var mu := MulaV5.nova(kind, seed_k)
+			add_child(mu)
 			mu.build(kind, seed_k, sounds)
 			m["node"] = mu
 			m["half"] = 0.75
@@ -396,6 +396,7 @@ func _social(pp: Vector3, dist_player: float, dt: float) -> void:
 			t.say(_fala(k))
 			cd = _rng.randf_range(14.0, 22.0)
 			if not _greeted:
+				t.gesto("aceno")   # o primeiro cumprimento da tropa vem com um aceno
 				_greeted = true
 				_whistle.play()
 		_talk_cd[k] = cd

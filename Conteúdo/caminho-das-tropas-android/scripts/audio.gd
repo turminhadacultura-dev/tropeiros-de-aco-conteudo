@@ -15,8 +15,102 @@ const EFEITOS := "res://audio/efeitos/"
 static func efeito(nome: String) -> AudioStream:
 	var path := EFEITOS + nome + ".ogg"
 	if not ResourceLoader.exists(path):
-		return null
+		return _sintetizado(nome)
 	return load(path) as AudioStream
+
+
+## Sons da mula feitos por código (16/12/2026) enquanto não há gravação:
+## se o `.ogg` aparecer em `audio/efeitos/`, ele passa na frente.
+static var _sinte: Dictionary = {}
+
+static func _sintetizado(nome: String) -> AudioStream:
+	if not ["relincho_mula", "mula_bufo", "mula_bebendo"].has(nome):
+		return null
+	if not _sinte.has(nome):
+		match nome:
+			"relincho_mula": _sinte[nome] = make_relincho()
+			"mula_bufo": _sinte[nome] = make_bufo()
+			_: _sinte[nome] = make_bebendo()
+	return _sinte[nome] as AudioStream
+
+
+## Relincho: um grito que sobe, estala e cai em tremor, com a voz rouca
+## (harmônicos de dente de serra, vibrato e ruído de sopro).
+static func make_relincho() -> AudioStreamWAV:
+	var dur := 1.3
+	var n := int(dur * RATE)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 31
+	var ph := 0.0
+	var lp := 0.0
+	for k in n:
+		var t := float(k) / RATE
+		var u := t / dur
+		var f: float
+		if u < 0.2:
+			f = lerpf(520.0, 1000.0, u / 0.2)
+		elif u < 0.45:
+			f = lerpf(1000.0, 880.0, (u - 0.2) / 0.25)
+		else:
+			f = lerpf(880.0, 330.0, pow((u - 0.45) / 0.55, 0.8))
+		f *= 1.0 + sin(t * 38.0) * (0.02 + 0.05 * u) + (rng.randf() - 0.5) * 0.02
+		ph += TAU * f / RATE
+		var v := 0.0
+		for h in range(1, 9):
+			v += sin(ph * h) / float(h)
+		lp += ((rng.randf() * 2.0 - 1.0) - lp) * 0.35
+		var env := minf(t * 25.0, 1.0) * pow(1.0 - u, 0.7)
+		env *= 0.75 + 0.25 * sin(t * 24.0)
+		s[k] = (v * 0.28 + lp * 0.25) * env
+	return _wav(s, false)
+
+
+## Bufo: um sopro curto de narinas, com um ronco grave no começo.
+static func make_bufo() -> AudioStreamWAV:
+	var n := int(0.55 * RATE)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	var lp := 0.0
+	for k in n:
+		var t := float(k) / RATE
+		var u := t / 0.55
+		lp += ((rng.randf() * 2.0 - 1.0) - lp) * lerpf(0.5, 0.12, u)
+		var env := minf(t * 60.0, 1.0) * pow(1.0 - u, 1.8)
+		var ronco := sin(TAU * 95.0 * t) * exp(-t * 8.0) * 0.5
+		s[k] = (lp * 0.9 + ronco) * env * 0.7
+	return _wav(s, false)
+
+
+## Bebendo: três goles, cada um um borbulhar que sobe e um engolir grave.
+static func make_bebendo() -> AudioStreamWAV:
+	var dur := 1.8
+	var n := int(dur * RATE)
+	var s := PackedFloat32Array()
+	s.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var lp := 0.0
+	for k in n:
+		var t := float(k) / RATE
+		var v := 0.0
+		for g in 3:
+			var t0 := 0.1 + g * 0.55
+			var d := t - t0
+			if d < 0.0 or d > 0.45:
+				continue
+			var env := sin(PI * d / 0.45)
+			var f := 260.0 + 700.0 * d + sin(d * 60.0) * 90.0
+			v += sin(TAU * f * d) * env * 0.25
+			lp += ((rng.randf() * 2.0 - 1.0) - lp) * 0.2
+			v += lp * env * 0.4
+			if d > 0.3:
+				v += sin(TAU * 110.0 * d) * exp(-(d - 0.3) * 30.0) * 0.35
+		s[k] = v * 0.7
+	return _wav(s, false)
 
 
 ## Chamado gravado de animal, com reserva procedural quando o arquivo falta.

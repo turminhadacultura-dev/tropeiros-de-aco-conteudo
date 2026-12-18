@@ -2,9 +2,9 @@ class_name Fenda
 extends Node3D
 ## A fenda oculta (Documento do Jogo §6, Etapa 17): o rasgo no tempo que o
 ## Corvo deixa para trás. Em 5 fases ela fica escondida em 1 de 3 lugares
-## possíveis, e só se deixa ver de perto. De longe, ela se denuncia por pistas
-## sutis: um tique-taque abafado, faíscas azuladas na folhagem e vaga-lumes
-## voando de ré.
+## possíveis, e só se deixa ver de perto. Os 3 lugares mostram, de longe (60 m ou
+## mais), vaga-lumes voando de ré (`sinal_de_longe`); só onde está a fenda há o
+## tique-taque abafado e as faíscas azuladas, ao chegar perto.
 ##
 ## Este arquivo também escolhe os 3 esconderijos (pela semente da fase, para o
 ## lugar ser sempre o mesmo entre partidas) e monta as peças de cada um.
@@ -26,9 +26,10 @@ const CLAREIRA := 6.0
 static var _cache := {}
 
 var _rasgo: MeshInstance3D
+var _rasgo_modelo: Node3D   ## o rasgo feito no Blender (objetos/fenda_rasgo), se existir
+var _rasgo_mats: Array[StandardMaterial3D] = []
 var _rasgo_mat: ShaderMaterial
 var _faiscas: GPUParticles3D
-var _vagalumes: GPUParticles3D
 var _som: AudioStreamPlayer3D
 var _forca := 0.0
 var _t := 0.0
@@ -138,13 +139,12 @@ func _ready() -> void:
 	_rasgo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_rasgo.position = Vector3(0, 1.25, 0)
 	add_child(_rasgo)
+	_montar_rasgo_modelado()
 	_faiscas = _particulas(Color(0.45, 0.7, 1.0), 0.035, 14, 1.6, false)
 	_faiscas.position = Vector3(0, 1.2, 0)
 	add_child(_faiscas)
-	# Os vaga-lumes voam de ré: andam para dentro da fenda, não para fora.
-	_vagalumes = _particulas(Color(0.95, 1.0, 0.45), 0.05, 7, 3.5, true)
-	_vagalumes.position = Vector3(0, 1.0, 0)
-	add_child(_vagalumes)
+	# Os vaga-lumes de ré não são mais da fenda: ficam nos 3 esconderijos (sinal_de_longe),
+	# visíveis de longe, para o jogador não saber qual deles guarda a fenda.
 	_som = AudioStreamPlayer3D.new()
 	_som.bus = "Efeitos"
 	_som.stream = som_tique_taque()
@@ -171,10 +171,49 @@ func _process(delta: float) -> void:
 
 func _aplicar(d: float) -> void:
 	_rasgo_mat.set_shader_parameter("forca", _forca)
-	_rasgo.visible = _forca > 0.01
+	_rasgo.visible = _forca > 0.01 and _rasgo_modelo == null
+	if _rasgo_modelo != null:
+		_aplicar_rasgo_modelado()
 	var perto := d < FAISCA_DE
 	_faiscas.emitting = perto
-	_vagalumes.emitting = perto
+
+
+## O rasgo do Blender (zigue-zague azul com o contorno claro) no lugar do quadro com shader.
+## Fica em pé, vira sempre para quem olha (só em Y), abre e fecha com a `forca` e respira.
+func _montar_rasgo_modelado() -> void:
+	var m := Modelos.criar_sem_giro("objetos/fenda_rasgo")
+	if m == null:
+		return
+	_rasgo_modelo = m
+	_rasgo_modelo.name = "RasgoModelo"
+	add_child(_rasgo_modelo)
+	for mi: Node in _rasgo_modelo.find_children("*", "MeshInstance3D", true, false):
+		var inst := mi as MeshInstance3D
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for k in inst.mesh.get_surface_count():
+			var base := inst.mesh.surface_get_material(k) as StandardMaterial3D
+			var mat := (base.duplicate() as StandardMaterial3D) if base != null else StandardMaterial3D.new()
+			# Brilha à noite: sem luz própria do mundo, e some devagar com a distância.
+			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+			inst.set_surface_override_material(k, mat)
+			_rasgo_mats.append(mat)
+	_rasgo_modelo.visible = false
+
+
+func _aplicar_rasgo_modelado() -> void:
+	_rasgo_modelo.visible = _forca > 0.01
+	if not _rasgo_modelo.visible:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam != null:
+		var para := cam.global_position - global_position
+		_rasgo_modelo.rotation.y = atan2(para.x, para.z)
+	var respira := 1.0 + 0.035 * sin(_t * 2.4)
+	_rasgo_modelo.scale = Vector3(respira, 0.4 + 0.6 * _forca, respira)
+	for mat in _rasgo_mats:
+		mat.albedo_color.a = _forca
 
 
 ## O jogador está perto e olhando para a fenda? (o [E] atravessa)
@@ -226,6 +265,69 @@ static func _particulas(cor: Color, tam: float, n: int, vida: float, de_re: bool
 	quad.material = m
 	p.draw_pass_1 = quad
 	return p
+
+
+## Os vaga-lumes voando de ré, vistos de longe (decisão de 17/12/2026): um em cada um dos 3
+## esconderijos, tenha ou não a fenda. Puxados para o centro, com bolinhas grandes e macias para
+## aparecerem a 60 m ou mais. Apague com `apagar_sinal` quando a fenda for resolvida.
+static func sinal_de_longe() -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.name = "SinalDeLonge"
+	p.amount = 18
+	p.lifetime = 3.5
+	p.visibility_aabb = AABB(Vector3(-5, -2, -5), Vector3(10, 7, 10))
+	var pm := ParticleProcessMaterial.new()
+	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	pm.emission_sphere_radius = 2.4
+	pm.gravity = Vector3.ZERO
+	pm.radial_accel_min = -0.9
+	pm.radial_accel_max = -0.5
+	pm.tangential_accel_min = -0.4
+	pm.tangential_accel_max = -0.2
+	pm.scale_min = 0.7
+	pm.scale_max = 1.3
+	var cor := Color(0.95, 1.0, 0.45)
+	var cores := Gradient.new()
+	cores.set_color(0, Color(cor.r, cor.g, cor.b, 0.0))
+	cores.add_point(0.2, cor)
+	cores.add_point(0.8, cor)
+	cores.set_color(cores.get_point_count() - 1, Color(cor.r, cor.g, cor.b, 0.0))
+	var gt := GradientTexture1D.new()
+	gt.gradient = cores
+	pm.color_ramp = gt
+	p.process_material = pm
+	# Bolinha macia (radial), não um quadrado: precisa ser grande para aparecer de longe.
+	var halo := Gradient.new()
+	halo.set_color(0, Color(1, 1, 1, 1))
+	halo.set_color(1, Color(1, 1, 1, 0))
+	var tex := GradientTexture2D.new()
+	tex.gradient = halo
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	tex.width = 64
+	tex.height = 64
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.4, 0.4)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.albedo_texture = tex
+	m.no_depth_test = false
+	quad.material = m
+	p.draw_pass_1 = quad
+	return p
+
+
+## Os vaga-lumes se apagam (a fenda foi costurada): param de nascer e o nó some quando o último morre.
+static func apagar_sinal(p: GPUParticles3D) -> void:
+	if p == null or not is_instance_valid(p):
+		return
+	p.emitting = false
+	p.get_tree().create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
 
 
 static func _shader_rasgo() -> Shader:
@@ -296,9 +398,14 @@ static func som_tique_taque() -> AudioStreamWAV:
 ## art/modelos/objetos/<tipo>, ele vale; senão, a peça feita por código; e
 ## para tipos ainda sem peça (as fases que ainda vão nascer), o Props.
 static func esconderijo(tipo: String) -> Node3D:
-	var m := Modelos.criar("objetos/" + tipo)
+	# A fogueira apagada do Blender (Fenda-Fogueira-Apagada.blend) traz as moitas, as pedras e o
+	# capim em volta; fica SEM o giro, com a frente (a fogueira) virada para a trilha.
+	var m := Modelos.criar_sem_giro("objetos/" + tipo)
 	if m != null:
-		return m
+		var raiz := Node3D.new()
+		raiz.name = tipo
+		raiz.add_child(m)
+		return raiz
 	match tipo:
 		"fogueira_apagada": return _fogueira_apagada()
 		"carroca_quebrada": return _carroca_quebrada()

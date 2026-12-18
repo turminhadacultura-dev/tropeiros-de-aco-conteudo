@@ -1,0 +1,90 @@
+{
+  "rebenque": {
+    "id": "rebenque",
+    "nome": "Rebenque",
+    "tipo": "arma",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "R"
+  },
+  "borduna": {
+    "id": "borduna",
+    "nome": "Borduna",
+    "tipo": "arma",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "B"
+  },
+  "facao": {
+    "id": "facao",
+    "nome": "Facão",
+    "tipo": "arma",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "F"
+  },
+  "botas": {
+    "id": "botas",
+    "nome": "Botas de morro",
+    "tipo": "calçado",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "↗"
+  },
+  "inverno": {
+    "id": "inverno",
+    "nome": "Poncho de inverno",
+    "tipo": "roupa",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "❄"
+  },
+  "madrinha": {
+    "id": "madrinha",
+    "nome": "Madrinha",
+    "tipo": "chave",
+    "efeito": 0.0,
+    "empilha": false,
+    "icone": "M"
+  },
+  "cantil": {
+    "id": "cantil",
+    "nome": "Cantil",
+    "tipo": "bebida",
+    "efeito": 0.34,
+    "empilha": false,
+    "icone": "≈"
+  },
+  "pinhao": {
+    "id": "pinhao",
+    "nome": "Pinhão cru",
+    "tipo": "ingrediente",
+    "efeito": 0.0,
+    "empilha": true,
+    "icone": "○"
+  },
+  "assado": {
+    "id": "assado",
+    "nome": "Pinhão assado",
+    "tipo": "comida",
+    "efeito": 0.48,
+    "empilha": true,
+    "icone": "●"
+  },
+  "rapadura": {
+    "id": "rapadura",
+    "nome": "Rapadura",
+    "tipo": "comida",
+    "efeito": 0.32,
+    "empilha": true,
+    "icone": "◆"
+  },
+  "charque": {
+    "id": "charque",
+    "nome": "Charque",
+    "tipo": "comida",
+    "efeito": 0.55,
+    "empilha": true,
+    "icone": "■"
+  }
+}

@@ -353,7 +353,7 @@
     {
       "id": 10,
       "title": "O Platô das Furnas",
-      "narration": "O ciclo chegou: a cachoeira subiu pelo paredão e a água, em vez de cair, forma um degrau de pedra molhada que sobe até um platô largo. No platô, uma ravina separa o caminho do outro lado, e do outro lado há um velho amarrado. Em volta, os degraus de pedra fumegam: as furnas. O bando do Corvo já está perto, e logo vai aparecer o reflexo deles.",
+      "narration": "Na clareira da última toca, as furnas fumegam entre os degraus de pedra, e há um espelho encostado numa estaca. O ar fica leve e pesado, e do espelho sai o Reflexo de Aço, a tua cópia sombria. Para chegar à última página do Joaquim, é preciso vencê-lo.",
       "challenge": {
         "title": "A Rota das Furnas",
         "instruction": "Organize os pontos do caminho na ordem da viagem. Só quem percorreu o vale inteiro sabe a sequência certa, e é ela que revela o platô.",
@@ -371,7 +371,7 @@
           10
         ]
       },
-      "completion_text": "A sequência se fecha e o platô aparece: a clareira do espelho, os cristais, a cartilha, a barranca, os bichos, o céu, os sons, a noite, os objetos do Joaquim e, por último, a cachoeira subindo. O degrau só existe na hora certa — e tu aprendeste a esperar a água, que é a primeira coisa que um tropeiro de verdade aprende na vida.",
+      "completion_text": "O Reflexo racha e cai. Ele só se deixava ferir no alto, na hora em que o ar fica leve — e tu aprendeste a esperar a hora certa, que é a primeira coisa que um tropeiro de verdade aprende na vida.",
       "reward": {
         "badge": {
           "id": "tropeiro_do_espelho",
@@ -385,14 +385,14 @@
         }
       },
       "diario": {
-        "titulo": "O degrau da água",
-        "texto": "A cachoeira subiu e o paredão virou degrau. Subi pro platô. As furnas fumegam nas fendas da pedra — buracos de água quente, como o nome diz.\n\nDo outro lado da ravina, o Joaquim, amarrado. E o cantil de metal amassado flutuando a um palmo do chão, girando devagar, como se chamasse.\n\nO ciclo não avisa. Só obedece. Vê a água subir, Chico.\n\n{pista}"
+        "titulo": "O reflexo vazio",
+        "texto": "Venci o Reflexo. Ele tinha o meu poncho, o meu chapéu e o meu rebenque, e só se deixava ferir no alto, na hora em que o ar fica leve. Tive de esperar a hora certa para pular, e foi esperar que me salvou.\n\nO espelho ficou vazio, e no lugar dele o cantil de metal amassado girando no ar, a um palmo do chão, como se chamasse. As furnas fumegam nas fendas da pedra — buracos de água quente, como o nome diz.\n\nO tempo em volta do cantil já começa a pulsar. Vem, Joaquim!\n\n{pista}"
       }
     }
   ],
   "carta": {
     "titulo": "Deixada num espelho",
-    "texto": "Furnas do Espelho, 1884.\n\nChico, se estás lendo, é porque o salto te trouxe para o avesso do mundo. Sou eu, Joaquim. Aqui a água sobe em vez de cair, o ar fica leve e depois pesado, e o que tu vês refletido nem sempre é quem tu és.\n\nGuarda isto: quando o ar está leve, o pulo vai alto e a cachoeira chega lá em cima. Quando o ar fica pesado, o pulo é curto e a água desce. Espera o ar certo antes de subir, que quem sobe na hora errada cai de volta. E não confia no reflexo: ele copia o que tu fazes, mas não pensa o que tu pensas.\n\nO bando marca a entrada das tocas com um espelhinho amarrado numa estaca, e o rastro com lascas de cristal cravadas no chão. O caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Espera o ar.\n\n— Joaquim"
+    "texto": "Furnas do Espelho, 1884.\n\nChico, se estás lendo, é porque o salto te trouxe para o avesso do mundo. Sou eu, Joaquim. Aqui a água sobe em vez de cair, o ar fica leve e depois pesado, e o que tu vês refletido nem sempre é quem tu és.\n\nGuarda isto: quando o ar está leve, o pulo vai alto e a cachoeira chega lá em cima. Quando o ar fica pesado, o pulo é curto e a água desce. Espera o ar certo antes de subir, que quem sobe na hora errada cai de volta. E não confia no reflexo: ele copia o que tu fazes, mas não pensa o que tu pensas.\n\nVi o Corvo num espelho, e o reflexo dele sorria. Dizia baixinho: \"Sem tropa que pague, não tem trilho. Sem trilho, não tem fim para nós.\"\n\nO bando marca a entrada das tocas com um espelhinho amarrado numa estaca, e o rastro com lascas de cristal cravadas no chão. O caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Espera o ar.\n\n— Joaquim"
   },
   "folha_rota": {
     "titulo": "ROTA INVERTIDA",

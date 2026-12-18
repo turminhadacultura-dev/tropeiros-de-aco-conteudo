@@ -4,7 +4,7 @@
   "target_age": "12+",
   "carta": {
     "titulo": "Sem remetente",
-    "texto": "Caminho de Viamão, 14 de março de 1871.\n\nSe esta carta chegou até você, é porque eu não voltei. Sou eu, Joaquim, o velho tropeiro que te ensinei a ler o caminho.\n\nO bando do Corvo me levou na descida da coxilha. São quatro, e o chefe usa poncho preto. O Corvo. Eles se escondem em tocas no meio da mata, longe da estrada, e mudam de toca toda noite. Se me pegarem — e já me pegaram — vou deixar em cada toca uma página deste diário. Cada página vai dizer onde fica a toca seguinte.\n\nUsa o que eu te ensinei, que é o que ninguém te vai ensinar de novo:\n\nOs marcos de pedra da beira do caminho contam a estrada de cem em cem metros. Use-os. O bando marca a entrada das tocas com fita vermelha e o caminho com marcas de facão nos mourões. Mas também amarra fitas falsas para enganar quem vem atrás. Só a pista certa separa uma da outra. Não confie no que se vê. Confie no que a página diz.\n\nE uma coisa que eu nunca disse a ninguém, e digo a ti porque é a tua vez: se a ferradura aparecer marcada a ferro, não é o bando. É a nossa ferradura, é a companhia. Se a marca estiver do lado errado do mourão, é o Corvo — e ele está mais perto de ti do que parece.\n\nVou deixar o caminho escrito, porque já não confio na minha memória:\n\n{pista}\n\nVai, Chico. Conta as léguas.\n\n— Joaquim"
+    "texto": "Caminho de Viamão, 14 de março de 1871.\n\nSe esta carta chegou até você, é porque eu não voltei. Sou eu, Joaquim, o velho tropeiro que te ensinei a ler o caminho.\n\nO bando do Corvo me levou na descida da coxilha. São quatro, e o chefe usa poncho preto. O Corvo. Eles se escondem em tocas no meio da mata, longe da estrada, e mudam de toca toda noite. Se me pegarem — e já me pegaram — vou deixar em cada toca uma página deste diário. Cada página vai dizer onde fica a toca seguinte.\n\nUsa o que eu te ensinei, que é o que ninguém te vai ensinar de novo:\n\nOs marcos de pedra da beira do caminho contam a estrada de cem em cem metros. Use-os. O bando marca a entrada das tocas com fita vermelha e o caminho com marcas de facão nos mourões. Mas também amarra fitas falsas para enganar quem vem atrás. Só a pista certa separa uma da outra. Não confie no que se vê. Confie no que a página diz.\n\nE uma coisa que eu nunca disse a ninguém, e digo a ti porque é a tua vez: se a ferradura aparecer marcada a ferro, não é o bando. É a nossa ferradura, é a companhia. Se a marca estiver do lado errado do mourão, é o Corvo — e ele está mais perto de ti do que parece.\n\nUma coisa me incomoda, rapaz: ele não quer o dinheiro das tropas para gastar. Quer que ele não chegue aonde vai. Ainda não entendi por quê.\n\nVou deixar o caminho escrito, porque já não confio na minha memória:\n\n{pista}\n\nVai, Chico. Conta as léguas.\n\n— Joaquim"
   },
   "acampamentos": [
     {
@@ -71,8 +71,8 @@
       "title": "Rio Acima",
       "narration": "A toca fica rio acima, escondida pelo barulho do Iapó. Bom lugar para se esconder, ruim para perceber quem chega. O Joaquim dizia que um rio conta como está a própria saúde para quem sabe olhar.",
       "challenge": {
-        "title": "Água Boa",
-        "instruction": "Confirme se a água é boa: encontre o sapo na margem, a libélula e o peixe no rio.",
+        "title": "Vida na margem",
+        "instruction": "Procure três sinais de vida no Iapó. Ache o sapo na margem, a libélula e o peixe no rio.",
         "type": "find_animals",
         "required_animals": [
           "sapo",
@@ -80,7 +80,7 @@
           "peixe"
         ]
       },
-      "completion_text": "Sapo, libélula e peixe: a água é limpa. Os tropeiros que pousam em Santana do Iapó ficaram sabendo que você procura o Joaquim, e mandaram ajuda para a busca.",
+      "completion_text": "O sapo saltou, a libélula passou rente à água e o peixe sumiu na sombra. Tem vida no rio. Dá pra beber? Só de olhar, ninguém sabe. Em Santana do Iapó, os tropeiros já espalharam a notícia da busca por Joaquim.",
       "reward": {
         "badge": {
           "id": "guardiao_aguas",
@@ -89,7 +89,7 @@
         },
         "educational_page": {
           "title": "Santana do Iapó",
-          "text": "Na beira do rio Iapó havia um pouso de tropeiros, parada certa no Caminho de Viamão. No século XVIII o lugar virou a freguesia de Sant'Ana do Iapó, que deu origem à cidade de Castro, no Paraná. Quando o rio enchia, as tropas tinham de esperar a água baixar, e o pouso se enchia de gente."
+          "text": "Imagine uma tropa inteira parada na barranca, à espera de que o rio baixe. Onde dar descanso às mulas? À margem do Iapó, no caminho de Viamão a Sorocaba, uma dessas paradas ficou conhecida como Pouso do Iapó. Ali nasceu Castro, no Paraná."
         }
       },
       "diario": {
@@ -284,7 +284,7 @@
     {
       "id": 10,
       "title": "A Toca do Corvo",
-      "narration": "A toca do Corvo: a mais escondida de todas, num buraco da mata onde nem a lua entra. Ninguém à vista, mas a brasa está quente. Nas cinzas do fogo, alguém riscou com carvão os nomes das tocas, todos fora de ordem.",
+      "narration": "A toca do Corvo: a mais escondida de todas, num buraco da mata onde nem a lua entra. A brasa está quente, e quem guarda a entrada é o Zé Espora, o batedor do bando, de laço na mão e mula blindada de ferro. Para chegar à última página do Joaquim, é preciso passar por ele.",
       "challenge": {
         "title": "A Rota do Joaquim",
         "instruction": "Organize as tocas na ordem da viagem. Só quem fez o caminho inteiro sabe a sequência certa, e é ela que revela o segredo.",
@@ -302,7 +302,7 @@
           10
         ]
       },
-      "completion_text": "Na ordem certa, as páginas do diário formam o mapa do Caminho de Viamão, de pouso em pouso: as aguadas, os vaus, os atalhos e onde as tropas dormem. Era isso que o Corvo queria: com esse mapa, ele saberia onde emboscar cada tropa.",
+      "completion_text": "Vencido o Zé Espora, a última página do Joaquim é sua. Juntas, as dez páginas do diário formam o mapa do Caminho de Viamão, de pouso em pouso: as aguadas, os vaus, os atalhos e onde as tropas dormem. Era isso que o Corvo queria: com esse mapa, ele saberia onde emboscar cada tropa.",
       "reward": {
         "badge": {
           "id": "tropeiro",

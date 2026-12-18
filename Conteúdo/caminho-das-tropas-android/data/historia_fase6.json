@@ -336,7 +336,7 @@
   },
   "carta": {
     "titulo": "Deixada no muro",
-    "texto": "Muros de Capão Alto, 1760.\n\nChico, estás numa fazenda de muros de taipa, de pedra e de cuidado. Sou eu, Joaquim. Aqui o perigo não grita: espia. Capataz tem olho em tudo, e a madrugada é de quem aprende a andar sem ser visto.\n\nGuarda estas regras. Anda agachado quando a luz do lampião passar por ti, e para quando ela voltar. Respira com o muro, que ele esconde quem está quieto. Vigia bem acordado olha para onde se mexe; o que não se mexe, ele não vê. E a corrente que prende o portão se abre com os fechos, não com a força.\n\nO bando deixa um lampião apagado pendurado no muro à entrada das tocas, e marcas na taipa úmida mostram o caminho. O caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Anda no escuro.\n\n— Joaquim"
+    "texto": "Muros de Capão Alto, 1760.\n\nChico, estás numa fazenda de muros de taipa, de pedra e de cuidado. Sou eu, Joaquim. Aqui o perigo não grita: espia. Capataz tem olho em tudo, e a madrugada é de quem aprende a andar sem ser visto.\n\nGuarda estas regras. Anda agachado quando a luz do lampião passar por ti, e para quando ela voltar. Respira com o muro, que ele esconde quem está quieto. Vigia bem acordado olha para onde se mexe; o que não se mexe, ele não vê. E a corrente que prende o portão se abre com os fechos, não com a força.\n\nOs fazendeiros daqui vendem muita mula para a feira. Se a feira some, some o ferro que ainda nem nasceu. O Corvo pensa no tempo como quem corta uma corda.\n\nO bando deixa um lampião apagado pendurado no muro à entrada das tocas, e marcas na taipa úmida mostram o caminho. O caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Anda no escuro.\n\n— Joaquim"
   },
   "folha_rota": {
     "titulo": "ORDEM DA FAZENDA",

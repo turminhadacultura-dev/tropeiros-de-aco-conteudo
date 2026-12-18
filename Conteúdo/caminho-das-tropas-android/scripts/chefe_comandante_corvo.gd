@@ -1,24 +1,19 @@
 class_name ChefeComandanteCorvo
-extends Chefe
+extends "res://scripts/chefe_ciclo.gd"
 ## Comandante Corvo, chefão da Fase 10 e fim da jornada.
 
 const FERRO := Color(0.12, 0.14, 0.16)
 const OURO := Color(1.0, 0.62, 0.22)
 const FISSURA := Color(0.75, 0.18, 0.12)
 
-var comandante: Tropeiro
+var comandante: Node3D
 var maquina: Node3D
 var nucleos: Array[MeshInstance3D] = []
-var nucleos_apagados := 0
 var joaquim: Tropeiro
-var _mat_aviso: StandardMaterial3D
+## Com o modelo do Blender (maquina_tempo.glb) a plataforma ocupa o centro: o Joaquim fica atrás dela.
+var _joaquim_z := 1.5
 var _mat_nucleo: StandardMaterial3D
 var _mat_apagado: StandardMaterial3D
-var _faixas: Array[MeshInstance3D] = []
-var _aneis: Array[MeshInstance3D] = []
-var _t := 0.0
-var _pausa := 1.5
-var _travado_t := 0.0
 
 
 func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, _sounds: Dictionary) -> void:
@@ -27,15 +22,15 @@ func build(p_world: WorldGen, p_player: Player, p_dados: Dictionary, _sounds: Di
 	dados = p_dados
 	recarga = {"fissura": 2.0, "pulso": 3.0, "espelho": 4.0}
 	_rng.seed = 1871
-	_mat_aviso = Chefe.mat_aviso()
 	_mat_nucleo = Rig.mat(OURO, 0.9)
 	_mat_nucleo.emission_enabled = true
 	_mat_nucleo.emission = OURO
 	_mat_nucleo.emission_energy_multiplier = 2.0
 	_mat_apagado = Rig.mat(FERRO, 0.9)
 	_build_corpo()
-	_build_avisos()
-	recolher()
+	maquina.global_position = _chao(centro)
+	joaquim.global_position = _chao(centro + Vector3(0, 0, _joaquim_z))
+	configurar(nucleos, _mat_apagado, ["fissura", "espelho", "pulso"])
 
 
 func _build_corpo() -> void:
@@ -62,183 +57,196 @@ func _build_corpo() -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = b.to_mesh(Props.vc_mat())
 	maquina.add_child(mi)
+	# O modelo do Blender (maquina_tempo.glb: plataforma de 8 m, anel e engrenagens) cobre a placa de código;
+	# os 4 núcleos (o ponto fraco) ficam acesos em cima dos 4 encaixes dele. Sem o .glb, vale a placa.
+	var modelo := Modelos.criar("cenario/maquina_tempo")
+	if modelo != null:
+		var esc := 0.8
+		modelo.scale = Vector3.ONE * esc
+		mi.queue_free()
+		maquina.add_child(modelo)
+		var encaixes := [Vector3(2.43, 0.92, -1.85), Vector3(-2.43, 0.92, -1.85), Vector3(1.75, 0.92, 2.63), Vector3(-1.75, 0.92, 2.63)]
+		for k in nucleos.size():
+			nucleos[k].rotation = Vector3.ZERO
+			nucleos[k].scale = Vector3(1.5, 3.0, 1.5)
+			nucleos[k].position = (encaixes[k] as Vector3) * esc + Vector3(0, 0.75, 0)
+		_joaquim_z = 5.0
 
-	comandante = Tropeiro.new()
-	comandante.name = "Comandante"
-	comandante.poncho_override = Color(0.08, 0.06, 0.05)
-	comandante.hat_override = Color(0.05, 0.05, 0.05)
-	add_child(comandante)
-	comandante.build(1871)
+	# O modelo do Blender (comandante_corvo.glb); sem ele, o Tropeiro por código.
+	comandante = ChefeCorpo.novo("comandante_corvo", 1.25)
+	if comandante != null:
+		add_child(comandante)
+	else:
+		var t := Tropeiro.new()
+		t.name = "Comandante"
+		t.poncho_override = Color(0.08, 0.06, 0.05)
+		t.hat_override = Color(0.05, 0.05, 0.05)
+		add_child(t)
+		t.build(1871)
+		comandante = t
 	joaquim = Tropeiro.new()
 	joaquim.name = "JoaquimDaMaquina"
 	add_child(joaquim)
 	joaquim.build(1871)
 
 
-func _build_avisos() -> void:
-	for k in 4:
-		var f := _mesh_aviso()
-		f.scale = Vector3(12.0, 0.03, 0.8)
-		add_child(f)
-		f.visible = false
-		_faixas.append(f)
-	for k in 5:
-		var a := _mesh_aviso()
-		a.scale = Vector3(2.2, 0.03, 2.2)
-		add_child(a)
-		a.visible = false
-		_aneis.append(a)
-
-
-func _mesh_aviso() -> MeshInstance3D:
-	var no := MeshInstance3D.new()
-	var mesh := PlaneMesh.new()
-	mesh.size = Vector2(1.0, 1.0)
-	no.mesh = mesh
-	no.material_override = _mat_aviso
-	no.rotation.x = -PI * 0.5
-	return no
+var _memoria: Array[Vector3] = []
+var _amostra := 0.0
+var _ultimo_recuo := 0
+var _armado := false
+var _aquecendo := 0.0
 
 
 func recolher() -> void:
-	estado = "guarda"
-	_t = 0.0
-	_pausa = 1.5
-	_travado_t = 0.0
-	global_position = _chao(centro)
-	maquina.global_position = global_position
-	comandante.visible = true
-	comandante.global_position = global_position + Vector3(0, 0, -4.0)
-	joaquim.visible = true
-	joaquim.global_position = global_position + Vector3(0, 0, 1.5)
-	for f in _faixas:
-		f.visible = false
-	for a in _aneis:
-		a.visible = false
+	super()
+	_memoria.clear()
+	_armado = false
+	_aquecendo = 0
 
 
-func _chao(p: Vector3) -> Vector3:
-	return Vector3(p.x, world.height_at(p.x, p.z) if world else p.y, p.z)
+func _eco_atual() -> int:
+	return 4 - pontos_restantes()
 
 
-func comecar() -> void:
-	if estado == "guarda":
-		estado = "rondando"
+func dica_arena() -> String:
+	var i := _eco_atual()
+	if arena.usados.has(i) or i >= 4:
+		return "O eco se fechou. Espere o pulso."
+	match i:
+		0: return "Estique a corda! Afaste-se da fenda." if _armado else "Eco do Zé · arme a corda [E] na fenda."
+		1: return "Eco do trem · sinalize [E] durante o aviso de ataque."
+		2: return "Eco do Reflexo · salte dentro da fenda."
+		3: return "Fique junto do fogo por um instante." if _armado else "Eco do Lobo · acenda a fenda [E]."
+	return ""
 
 
-func forcar(a: String, alvo: Vector3) -> void:
-	ataque = a
-	match a:
+func foco(_cam: Vector3, _fwd: Vector3) -> String:
+	var i := arena.perto(player.global_position, 2.7)
+	if not _pode_usar(i) or _armado:
+		return ""
+	return ["[E] Armar corda", "[E] Sinalizar" if estado == "aviso" else "Aguarde o aviso", "Pule na fenda", "[E] Acender o fogo"][i]
+
+
+func _pode_usar(i: int) -> bool:
+	return i == _eco_atual() and super(i)
+
+
+func _usar_peca(i: int) -> bool:
+	if _armado:
+		return false
+	match i:
+		0:
+			_armado = true
+			arena.rotulos[i].text = "Afaste-se"
+		1:
+			if estado != "aviso":
+				return false
+			_fechar_eco(i)
+		2:
+			if player.velocity.y <= 0.5:
+				return false
+			_fechar_eco(i)
+		3:
+			_armado = true
+			_aquecendo = 0
+			var p := arena.pecas[i].global_position
+			if not arena.quente(p):
+				arena.acender(p)
+	return true
+
+
+func _fechar_eco(i: int) -> void:
+	arena.gastar(i)
+	_armado = false
+	_travar()
+	_t = 8.0
+
+
+func ferramenta(id: String, alcance: float) -> bool:
+	if id == "ampulheta" and _ultimo_recuo != ato and _memoria.size() >= 51:
+		player.global_position = _memoria.front()
+		player.velocity = Vector3.ZERO
+		_ultimo_recuo = ato
+		_memoria.clear()
+		return true
+	var i := arena.perto(player.global_position, alcance, player.forward())
+	if _pode_usar(i) and ((id == "laco" and i in [0,1]) or (id == "pederneira" and i == 3)):
+		return _usar_peca(i)
+	return false
+
+
+func _atividade(delta: float) -> void:
+	super(delta)
+	_amostra += delta
+	while _amostra >= 0.1:
+		_amostra -= 0.1
+		_memoria.append(_chao(player.global_position))
+		if _memoria.size() > 51:
+			_memoria.pop_front()
+	var i := _eco_atual()
+	for k in arena.rotulos.size():
+		arena.rotulos[k].modulate = Color("ffd17a") if k == i else Color("91a3af")
+	if estado == "travado":
+		arena.rotulos[0].text = "Espora"
+		_armado = false
+		return
+	if not _pode_usar(i) or arena.usados.has(i):
+		return
+	var d := player.global_position.distance_to(arena.pecas[i].global_position)
+	if i == 0 and _armado and d > 4.5:
+		_fechar_eco(i)
+	elif i == 2 and d < 2.7 and player.velocity.y > 0.5:
+		_fechar_eco(i)
+	elif i == 3 and _armado:
+		_aquecendo = _aquecendo + delta if d <= 4.0 else 0.0
+		if _aquecendo >= 1.25:
+			_fechar_eco(i)
+
+
+func _rondar() -> void:
+	var ang := _relogio * 0.25
+	comandante.global_position = _chao(centro + Vector3(cos(ang), 0, sin(ang))*4)
+	_olhar(comandante, player.global_position)
+
+
+func _preparar(alvo: Vector3) -> void:
+	match ataque:
 		"fissura":
-			estado = "fissura"
-			_t = _ataque(a, "aviso", 1.3)
-			recarga[a] = _ataque(a, "recarga", 5.0)
-			for k in _faixas.size():
-				var f := _faixas[k]
-				f.visible = true
-				f.global_position = _chao(alvo) + Vector3(cos(TAU * k / 4.0) * 3.0, 0.12, sin(TAU * k / 4.0) * 3.0)
-		"pulso":
-			estado = "pulso"
-			_t = _ataque(a, "aviso", 1.5)
-			recarga[a] = _ataque(a, "recarga", 6.0)
-			for k in _aneis.size():
-				var ang := TAU * k / _aneis.size()
-				var p := _chao(alvo + Vector3(cos(ang), 0, sin(ang)) * (3.0 + k % 2))
-				_aneis[k].visible = true
-				_aneis[k].global_position = p
+			_marcar(centro, alvo, 1.8)
 		"espelho":
-			estado = "espelho"
-			_t = _ataque(a, "aviso", 1.4)
-			recarga[a] = _ataque(a, "recarga", 5.5)
-		"travado":
-			_estado_travado()
-		"vitoria":
-			derrotar()
-
-
-func _process(delta: float) -> void:
-	if world == null:
-		return
-	_descontar_recargas(delta)
-	if estado in ["rondando", "guarda"]:
-		comandante.global_position = _chao(centro + Vector3(cos(Time.get_ticks_msec() * 0.0002), 0, sin(Time.get_ticks_msec() * 0.0002)) * 4.0)
-		comandante.look_at(_chao(player.global_position), Vector3.UP)
-		if ia and estado == "rondando":
-			_pausa -= delta
-			if _pausa <= 0.0:
-				_pausa = _rng.randf_range(2.5, 4.5)
-				var opcoes: Array[String] = []
-				for k in recarga:
-					if float(recarga[k]) <= 0.0:
-						opcoes.append(k)
-				if not opcoes.is_empty():
-					forcar(str(opcoes[_rng.randi() % opcoes.size()]), player.global_position)
-		return
-	if pausado:
-		return
-	_t -= delta
-	match estado:
-		"fissura", "espelho":
-			if _t <= 0.0:
-				if player.global_position.distance_to(maquina.global_position) < 10.0:
-					acertou.emit(estado, (player.global_position - maquina.global_position).normalized() * 5.0)
-				estado = "rondando"
-				for f in _faixas:
-					f.visible = false
+			_marcar(comandante.global_position, alvo, 2)
 		"pulso":
-			if _t <= 0.0:
-				for a in _aneis:
-					if a.visible and Vector2(player.global_position.x - a.global_position.x, player.global_position.z - a.global_position.z).length() < 2.2:
-						acertou.emit("pulso", (player.global_position - a.global_position).normalized() * 5.0)
-						break
-				estado = "rondando"
-				for a in _aneis:
-					a.visible = false
-		"travado":
-			_travado_t -= delta
-			if _travado_t <= 0.0:
-				estado = "rondando"
+			_marcar(alvo, alvo, 3.0)
 
 
-func _estado_travado() -> void:
-	estado = "travado"
-	_travado_t = 5.0
+func _atingiu() -> bool:
+	if ataque == "pulso" and player.global_position.y - _chao(player.global_position).y > 0.28:
+		return false
+	return super()
 
 
-func vulneravel() -> bool:
-	return estado == "travado"
+func _janela(atingiu: bool) -> float:
+	if ataque != "pulso":
+		return super(atingiu)
+	if atingiu:
+		_resposta = "Pulso recebido"
+		return 3.5
+	if super._atingiu():
+		# Estava dentro do disco, mas acima da onda no instante do impacto.
+		_ultimo_recuo = 0
+		_resposta = "Salto preciso"
+		return 8.0
+	_resposta = "Pulso evitado"
+	return 6.0
 
 
-func alvo_do_golpe(p: Vector3, _fwd: Vector3) -> String:
-	if not vulneravel():
-		return "corpo"
-	for n in nucleos:
-		if n.material_override != _mat_apagado and n.global_position.distance_to(p) < 3.0:
-			return "ponto_fraco"
-	return "corpo"
+func _abre(_atingiu_jogador: bool) -> bool:
+	return ataque == "pulso"
 
 
-func pontos_restantes() -> int:
-	return int(dados.get("pontos", 4)) - nucleos_apagados
+func _corpos() -> Array[Node3D]:
+	return [maquina, comandante]
 
 
-func acertar_ponto_fraco() -> int:
-	if not vulneravel():
-		return pontos_restantes()
-	for n in nucleos:
-		if n.material_override != _mat_apagado:
-			n.material_override = _mat_apagado
-			nucleos_apagados += 1
-			break
-	if nucleos_apagados >= int(dados.get("pontos", 4)):
-		derrotar()
-	return maxf(int(dados.get("pontos", 4)) - nucleos_apagados, 0)
-
-
-func derrotar() -> void:
-	estado = "vencido"
-	for n in nucleos:
-		n.material_override = _mat_apagado
-	nucleos_apagados = int(dados.get("pontos", 4))
-	if comandante:
-		comandante.visible = false
+func _finalizar() -> void:
+	comandante.hide()

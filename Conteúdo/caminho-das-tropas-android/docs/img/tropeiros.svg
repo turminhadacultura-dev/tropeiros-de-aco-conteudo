@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-labelledby="titulo">
+<title id="titulo">Tropeiros de Aço — O Caminho das Tropas</title>
+<defs>
+  <linearGradient id="ceu" x2="0" y2="1">
+    <stop stop-color="#22434a"/><stop offset=".37" stop-color="#c87a51"/><stop offset=".68" stop-color="#ffbd65"/>
+  </linearGradient>
+  <linearGradient id="sombra">
+    <stop stop-color="#0b2126"/><stop offset=".36" stop-color="#10292b"/><stop offset=".68" stop-color="#10292b" stop-opacity="0"/>
+  </linearGradient>
+  <path id="pinheiro" d="M-6 0L-2-167Q-49-172-64-203L-77-204-85-211-74-213-69-219-52-217-43-211-47-204-58-203Q-38-180-2-181L-2-200Q-27-203-34-221L-47-224-48-230-39-231-30-236-14-231-10-225-28-221Q-19-209-2-209L-2-242-19-244-22-250-9-255 2-254 9-257 20-251 19-246 4-243 3-220Q20-221 31-234L20-237 24-244 37-247 55-243 59-236 38-233Q32-214 3-211V-189Q45-188 60-216L47-218 44-226 58-228 67-233 81-226 86-220 69-216Q50-178 3-178L6 0Z"/>
+  <path id="estrela" d="M0-12 2-2 10 0 2 2 0 12-2 2-10 0-2-2Z"/>
+</defs>
+<path fill="url(#ceu)" d="M0 0H1280V420H0Z"/>
+<circle cx="929" cy="194" r="126" fill="none" stroke="#ffdb90" opacity=".5"/>
+<circle cx="929" cy="194" r="110" fill="#ffdf93"/>
+<path fill="#ffe2ac" opacity=".45" d="M580 152L770 141 901 152ZM958 115L1118 107 1220 115ZM810 182L1100 176 1180 182Z"/>
+<path fill="#b25d42" d="M440 213L681 161 761 209 850 199 918 229 1000 195 1054 202 1194 152 1280 170V420H440Z"/>
+<path fill="#784742" d="M350 217L566 173 745 235 859 222 936 249 1100 214 1280 196V420H350Z"/>
+<path fill="#374445" d="M260 201Q590 134 779 248L920 270 1000 251 1140 248 1280 192V420H260Z"/>
+<g fill="#21393a">
+  <use href="#pinheiro" transform="translate(775 296) scale(.54)"/><use href="#pinheiro" transform="translate(833 297) scale(.31)"/>
+  <use href="#pinheiro" transform="translate(1050 287) scale(.56)"/><use href="#pinheiro" transform="translate(997 279) scale(.3)"/>
+  <path d="M0 205Q500 143 760 272Q890 310 1084 260L1280 218V420H0Z"/>
+</g>
+<path fill="#10292b" d="M0 240Q629 250 900 314L1280 271V420H0Z"/>
+<path fill="#e39853" d="M938 282C806 294 1098 309 971 326S892 366 1018 420H804C725 331 1084 327 953 308Q882 290 938 282Z"/>
+<path fill="#ffd481" d="M940 286C856 297 1082 313 953 328Q860 344 883 358C838 332 1059 322 952 303Q900 292 940 286Z"/>
+<g fill="#091f24">
+  <use href="#pinheiro" transform="translate(1168 356) scale(1.25)"/>
+  <use href="#pinheiro" transform="translate(1081 350) scale(.78)"/>
+  <use href="#pinheiro" transform="translate(1262 343) scale(.86)"/>
+  <path d="M1280 264Q1147 283 1069 336L1081 303 1058 339 1056 318 1045 343 1023 332 1032 346 972 363 1096 420H1280Z"/>
+  <path d="M814 107q20-6 33 5 9-19 33-18-21 6-30 28-14-13-36-15M900 144q10-4 19 4 10-11 23-8-14 2-22 14-8-8-20-10"/>
+</g>
+<path fill="url(#sombra)" d="M0 0H1280V420H0Z"/>
+<g fill="none" stroke="#ebba77"><rect x="16" y="16" width="1248" height="388"/><path d="M33 59V32H60M1220 388H1247V361M78 311H162M548 311H631"/></g>
+<g fill="#ebba77"><use href="#estrela" x="355" y="73"/><use href="#estrela" x="699" y="115"/><use href="#estrela" x="110" y="241"/></g>
+<g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold">
+  <text x="355" y="173" fill="#fff0cd" font-size="91" letter-spacing="2">TROPEIROS</text>
+  <text x="355" y="267" fill="#f6b467" font-size="98">DE AÇO</text>
+  <text x="355" y="318" fill="#fff0cd" font-size="19" letter-spacing="3">O CAMINHO DAS TROPAS</text>
+</g>
+</svg>

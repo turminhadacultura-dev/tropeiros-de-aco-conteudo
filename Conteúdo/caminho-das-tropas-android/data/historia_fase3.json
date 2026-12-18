@@ -336,7 +336,7 @@
     {
       "id": 10,
       "title": "A Última Clareira",
-      "narration": "A última clareira é a maior: o círculo de pedras no meio, a araucária mais grossa ao lado, e o muro de pedra que a cerca pela metade. O bando acendeu fogo aqui, e o Joaquim deixou o lenço rasgado amarrado no galho. Agora é preciso ordenar o caminho inteiro — só quem o percorreu sabe a sequência, e é ela que revela onde a ferradura ficou.",
+      "narration": "A última clareira é a maior: o círculo de pedras no meio, a araucária mais grossa ao lado, e o muro de pedra que a cerca pela metade. O bando acendeu fogo aqui, e o Joaquim deixou o lenço rasgado amarrado no galho. No meio da clareira, quatro pilares antigos de pedra empilhada: o Guardião do caminho acorda, e é preciso passar por ele.",
       "challenge": {
         "title": "A Rota do Peabiru",
         "instruction": "Organize as clareiras na ordem da viagem. Só quem fez o caminho inteiro sabe a sequência certa, e é ela que revela o segredo.",
@@ -354,7 +354,7 @@
           10
         ]
       },
-      "completion_text": "A sequência se fecha e o segredo sai: a ferradura não foi escondida em lugar nenhum do mato. Foi marcada na pedra de basalto do altar, e a marca ficou do lado certo do mourão. Quem passar por aqui daqui a mil anos vai saber que passou por um caminho lido.",
+      "completion_text": "O Guardião desmorona e o segredo sai: a ferradura não foi escondida em lugar nenhum do mato. Foi marcada na pedra de basalto do altar, e a marca ficou do lado certo do mourão. Quem passar por aqui daqui a mil anos vai saber que passou por um caminho lido.",
       "reward": {
         "badge": {
           "id": "sabio_do_caminho",
@@ -375,7 +375,7 @@
   ],
   "carta": {
     "titulo": "Deixada na pedra",
-    "texto": "Caminho de Peabiru, 1701.\n\nSe esta carta chegou até ti, atravessaste a fenda. Sou eu, Joaquim. Caí num chão de pedra e mata fechada, sem ferro, sem poste, sem fita de ninguém, e aprendi depressa com quem é daqui: este caminho se lê com os olhos e com os pés.\n\nPrimeiro: o caminho é o de pedras. Quem pisa fora dele se perde, e a mata não perdoa. Segundo: aqui a entrada de uma toca não é fita nem facão, é a marca de uma mão pintada de ocre numa pedra, na beira da trilha. O bando não sabe ler isso, e é por isso que tu vais na frente. Terceiro: os antigos deixaram coisas pelo caminho, vestígios que contam quem passou. Olha cada uma com respeito, que ninguém mais vai contar.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Lê a pedra.\n\n— Joaquim"
+    "texto": "Caminho de Peabiru, 1701.\n\nSe esta carta chegou até ti, atravessaste a fenda. Sou eu, Joaquim. Caí num chão de pedra e mata fechada, sem ferro, sem poste, sem fita de ninguém, e aprendi depressa com quem é daqui: este caminho se lê com os olhos e com os pés.\n\nPrimeiro: o caminho é o de pedras. Quem pisa fora dele se perde, e a mata não perdoa. Segundo: aqui a entrada de uma toca não é fita nem facão, é a marca de uma mão pintada de ocre numa pedra, na beira da trilha. O bando não sabe ler isso, e é por isso que tu vais na frente. Terceiro: os antigos deixaram coisas pelo caminho, vestígios que contam quem passou. Olha cada uma com respeito, que ninguém mais vai contar.\n\nEste chão é mais velho que tropa, que estrada, que tudo. Esta terra dobra o tempo, e a máquina sabe disso. Não foi por acaso que ela nos trouxe justo para cá.\n\nO caminho desta vez é este:\n\n{pista}\n\nVai, Chico. Lê a pedra.\n\n— Joaquim"
   },
   "folha_rota": {
     "titulo": "REGISTRO DO CAMINHO",
